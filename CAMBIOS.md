@@ -2,6 +2,9 @@
 
 Un resumen de lo que voy cambiando en el servidor y en la web. Cómo está montado cada paso lo explico en la guía: https://juanmarosado.com/servidor/
 
+## 2026-11-28 · Capturas de Jellyfin en la guía
+- La guía de Jellyfin tiene ahora capturas del proxy y de la biblioteca, y el error de las películas que no aparecían.
+
 ## 2026-11-27 · Jellyfin para ver las películas en casa
 - Las películas del servidor antiguo están ahora en Jellyfin, solo desde casa o por la VPN. Van en un disco aparte que no entra en las copias, porque se pueden recuperar.
 

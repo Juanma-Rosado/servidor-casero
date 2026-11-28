@@ -34,7 +34,7 @@
         "mainEntityOfPage": "https://juanmarosado.com/servidor/",
         "inLanguage": "es",
         "datePublished": "2026-11-22",
-        "dateModified": "2026-11-27",
+        "dateModified": "2026-11-28",
         "author": {
           "@type": "Person",
           "@id": "https://juanmarosado.com/#persona",
@@ -102,7 +102,7 @@
     <li><b>Nivel:</b> 1.º de DAW, sin experiencia previa en servidores</li>
     <li><b>Tiempo:</b> un fin de semana largo</li>
     <li><b>Coste:</b> un dominio (unos 10 € al año)</li>
-    <li><b>Última revisión:</b> 27 de noviembre de 2026</li>
+    <li><b>Última revisión:</b> 28 de noviembre de 2026</li>
   </ul>
 
   <h2>Resultado final</h2>
@@ -620,6 +620,9 @@ chown -R 1000:1000 /srv/media</code></pre>
       - /srv/media:/media:ro</code></pre>
   <p>La configuración (bibliotecas, usuarios, lo que has visto) va en <code>/srv/data</code> y entra en las copias. La caché va en el disco de películas, porque se puede regenerar.</p>
   <p>En NPM, crea <code>jellyfin.casa.tudominio.com</code> hacia <code>http://IP-DE-LA-VM:8096</code> con la lista <code>solo-lan</code>, el certificado <code>*.casa</code> y <b>WebSockets activado</b> (Jellyfin lo usa para el progreso y los controles). En el asistente inicial crea tu usuario y una biblioteca de tipo «Películas» en <code>/media/peliculas</code>. Fuera de casa entras por Tailscale.</p>
+  <figure class="captura"><img src="img/154.webp" width="392" height="476" alt="Proxy host de Jellyfin en NPM" loading="lazy"><figcaption>El proxy host de Jellyfin: lista <code>solo-lan</code> y WebSockets activado.</figcaption></figure>
+  <figure class="captura"><img src="img/153.webp" width="744" height="440" alt="Biblioteca de películas en Jellyfin" loading="lazy"><figcaption>La biblioteca ya escaneada, con las carátulas y los títulos en español.</figcaption></figure>
+  <div class="aviso error"><strong>Error real: las películas copiadas no aparecían</strong><p>Al terminar la copia, Jellyfin solo mostraba 4 de las 18 películas: no se dio cuenta de las que iban llegando. Aparecieron todas con el escaneo automático, que se hace cada 12 horas. Si no quieres esperar, en el panel de control pulsa «Escanear todas las bibliotecas».</p></div>
   <div class="aviso cuidado"><strong>No lo publiques por Cloudflare Tunnel</strong><p>Las condiciones del plan gratuito de Cloudflare no permiten servir vídeo por el túnel, y te pueden cortar el servicio. Para verlo fuera de casa, usa la VPN.</p></div>
   <p>Con dos núcleos, Jellyfin reproduce sin esfuerzo si el dispositivo admite el formato del fichero. Si tiene que convertirlo sobre la marcha, la CPU sufre: dale más núcleos a la VM si ves cortes.</p>
 
