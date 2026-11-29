@@ -2,6 +2,9 @@
 
 Un resumen de lo que voy cambiando en el servidor y en la web. Cómo está montado cada paso lo explico en la guía: https://juanmarosado.com/servidor/
 
+## 2026-11-29 · La web carga más rápido al volver
+- El navegador guarda los estilos, las fuentes y las imágenes, y cada página tiene una sola dirección.
+
 ## 2026-11-28 · Capturas de Jellyfin en la guía
 - La guía de Jellyfin tiene ahora capturas del proxy y de la biblioteca, y el error de las películas que no aparecían.
 
