@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Servidor casero con Proxmox VE: guía paso a paso | Juanma Rosado</title>
-<meta name="description" content="Guía paso a paso para montar un servidor casero con Proxmox VE, ZFS, Docker, Cloudflare Tunnel y copias automáticas.">
+<meta name="description" content="Guía paso a paso para montar un servidor casero con Proxmox VE: ZFS en espejo, Docker, Nextcloud, Jellyfin, Cloudflare Tunnel y copias automáticas.">
 <link rel="canonical" href="https://juanmarosado.com/servidor/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
 <link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
@@ -13,7 +16,7 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Juanma Rosado">
 <meta property="og:title" content="Servidor casero con Proxmox VE: guía paso a paso">
-<meta property="og:description" content="Guía paso a paso para montar un servidor casero con Proxmox VE, ZFS, Docker, Cloudflare Tunnel y copias automáticas.">
+<meta property="og:description" content="Guía paso a paso para montar un servidor casero con Proxmox VE: ZFS en espejo, Docker, Nextcloud, Jellyfin, Cloudflare Tunnel y copias automáticas.">
 <meta property="og:url" content="https://juanmarosado.com/servidor/">
 <meta property="og:image" content="https://juanmarosado.com/servidor/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -28,13 +31,13 @@
       {
         "@type": "TechArticle",
         "headline": "Servidor casero con Proxmox VE: guía paso a paso",
-        "description": "Guía paso a paso para montar un servidor casero con Proxmox VE, ZFS, Docker, Cloudflare Tunnel y copias automáticas.",
+        "description": "Guía paso a paso para montar un servidor casero con Proxmox VE: ZFS en espejo, Docker, Nextcloud, Jellyfin, Cloudflare Tunnel y copias automáticas.",
         "image": "https://juanmarosado.com/servidor/img/og.png",
         "url": "https://juanmarosado.com/servidor/",
         "mainEntityOfPage": "https://juanmarosado.com/servidor/",
         "inLanguage": "es",
         "datePublished": "2026-11-22",
-        "dateModified": "2026-11-29",
+        "dateModified": "2026-11-30",
         "author": {
           "@type": "Person",
           "@id": "https://juanmarosado.com/#persona",
@@ -102,7 +105,7 @@
     <li><b>Nivel:</b> 1.º de DAW, sin experiencia previa en servidores</li>
     <li><b>Tiempo:</b> un fin de semana largo</li>
     <li><b>Coste:</b> un dominio (unos 10 € al año)</li>
-    <li><b>Última revisión:</b> 29 de noviembre de 2026</li>
+    <li><b>Última revisión:</b> 30 de noviembre de 2026</li>
   </ul>
 
   <h2>Resultado final</h2>
@@ -684,6 +687,16 @@ server {
   add_header Referrer-Policy "strict-origin-when-cross-origin" always;
   add_header X-Frame-Options "SAMEORIGIN" always;
 
+  # CSP: el navegador solo carga lo que viene de esta web.
+  # La única excepción es Web3Forms, que recibe el formulario de contacto.
+  # No hay JavaScript ni CSS dentro del HTML, así que no hace falta 'unsafe-inline'.
+  # El script de Cloudflare que oculta el correo va por /cdn-cgi/: es la misma web.
+  # Antes de activarla la probé en todas las páginas en modo Report-Only, que avisa sin bloquear.
+  add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'" always;
+
+  # Permisos que esta web no usa nunca: así ningún script puede pedirlos
+  add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()" always;
+
   # Si la variable está vacía, nginx no manda la cabecera
   add_header Cache-Control $cacheNavegador;
   add_header Cloudflare-CDN-Cache-Control $cacheCloudflare;
@@ -729,6 +742,9 @@ docker run --rm -v "$PWD/default.conf:/etc/nginx/conf.d/default.conf:ro" nginx:1
 docker compose up -d</code></pre>
   <figure class="captura"><img src="img/141.webp" width="688" height="269" alt="Compose del portfolio" loading="lazy"><figcaption>El compose del portfolio en la VM 103.</figcaption></figure>
   <p>Las dos líneas <code>map</code> del principio deciden cuánto tiempo guarda el navegador cada archivo. El CSS y el JS llevan <code>?v=FECHA</code> en la dirección: cuando los cambio, subo la fecha y el navegador los pide de nuevo, así que pueden guardarse un año. El HTML no lleva cabecera y se pide siempre, para que los cambios se vean al momento. Comprueba las cabeceras con <code>curl -sI https://tudominio.com/css/styles.css?v=FECHA</code>.</p>
+  <p>La cabecera <code>Content-Security-Policy</code> (CSP) le dice al navegador de dónde puede cargar scripts, estilos, imágenes y fuentes. Si alguien consiguiera meter código en una página, el navegador no lo ejecutaría porque no viene de la propia web. Para que funcione sin excepciones, la web no lleva nada de JavaScript ni de CSS escrito dentro del HTML: todo está en sus archivos.</p>
+  <div class="aviso consejo"><strong>Prueba la CSP antes de activarla</strong><p>Una CSP mal hecha rompe la web sin avisar: deja de cargar un script o una fuente y ya está. Por eso la puse primero como <code>Content-Security-Policy-Report-Only</code>, que no bloquea nada y solo apunta en la consola del navegador (F12) lo que habría bloqueado. Recorrí todas las páginas, probé el formulario y el botón del tema, y cuando no salió ningún aviso le quité el <code>-Report-Only</code>. Si usas Cloudflare, mira también lo que añade por su cuenta: aquí mete un script para ocultar el correo, pero va por <code>/cdn-cgi/</code>, que es la misma web, y no hace falta añadir nada.</p></div>
+  <p>En la carpeta de la web hay también un <code>.well-known/security.txt</code>, un archivo de texto estándar que dice a quién avisar si alguien encuentra un fallo de seguridad. Lleva una fecha de caducidad (<code>Expires</code>) que hay que renovar cada año.</p>
   <div class="aviso consejo"><strong>Una sola dirección por página</strong><p>Sin la redirección, <code>/</code> y <code>/index.html</code> enseñan lo mismo y los buscadores pueden verlas como dos páginas. La regla mira <code>$request_uri</code>, que es lo que pidió el visitante: si mirara <code>$uri</code>, el paso interno de <code>/</code> a <code>/index.html</code> que hace nginx entraría en la regla y daría un bucle de redirecciones.</p></div>
   <div class="aviso error"><strong>Error típico</strong><p>Si la web carga pero las imágenes dan 404, es un problema de permisos de lectura: <code>chmod -R a+rX /srv/data/portfolio</code>.</p></div>
 
@@ -1201,7 +1217,7 @@ docker inspect NOMBRE --format '{{index .Config.Labels "org.opencontainers.image
     <li><b>Un espejo no es una copia.</b> Necesitas snapshots, copias y una copia fuera del pool, aunque sea en un pendrive.</li>
     <li><b>Separa por riesgo.</b> Lo público y lo experimental, lejos de tus datos personales.</li>
     <li><b>Fija versiones.</b> Actualizar es una decisión, no algo que te pasa.</li>
-    <li><b>Un token es una contraseña.</b> Si lo ves en un chat o captura, regénéralo.</li>
+    <li><b>Un token es una contraseña.</b> Si lo ves en un chat o captura, regenéralo.</li>
     <li><b>Monitoriza desde el principio.</b> Si no te avisa una alerta, te avisa un usuario enfadado.</li>
     <li><b>Que algo esté configurado no significa que funcione.</b> Comprueba de vez en cuando que las tareas automáticas dejan su resultado: el volcado del día, la última ejecución del cron, un aviso de prueba.</li>
     <li><b>No silencies los errores.</b> Un <code>&gt;/dev/null 2&gt;&amp;1</code> en una tarea programada esconde el fallo justo donde no miras.</li>

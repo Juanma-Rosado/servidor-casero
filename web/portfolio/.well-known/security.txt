@@ -1,0 +1,7 @@
+# Si encuentras un fallo de seguridad en esta web o en el servidor, escríbeme.
+# Formato estándar (RFC 9116). Hay que renovar la fecha de Expires antes de que pase.
+# El correo no va aquí en texto plano para que no lo recojan los robots de spam.
+Contact: https://juanmarosado.com/contacto.html
+Expires: 2027-11-30T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://juanmarosado.com/.well-known/security.txt

@@ -16,7 +16,8 @@
 set -euo pipefail
 raiz="$(cd "$(dirname "$0")/.." && pwd)"
 carpetaWeb="$raiz/web/portfolio"
-paginas="index.html sobre-mi.html habilidades.html proyectos.html contacto.html en/ en/projects.html en/about.html en/contact.html js/tema.js servidor/ guia-dual-w11-mint/ guia-dual-w11-mint/img/paso-32.webp sitemap.xml robots.txt favicon.ico comun/css/guia.css comun/js/guia.js img/og.png img/apple-touch-icon.png img/favicon-48.png"
+# /index.html y /habilidades.html no van: ahora redirigen (301) y la comprobación espera 200
+paginas="sobre-mi.html proyectos.html contacto.html en/ en/projects.html en/about.html en/contact.html js/tema.js servidor/ guia-dual-w11-mint/ guia-dual-w11-mint/img/paso-32.webp sitemap.xml robots.txt favicon.ico .well-known/security.txt comun/css/guia.css comun/js/guia.js img/og.png img/apple-touch-icon.png img/favicon-48.png"
 
 # Avisa si se va a publicar algo que todavía no está en un commit
 avisarCambiosSinCommit() {

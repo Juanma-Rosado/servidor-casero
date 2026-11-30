@@ -2,6 +2,10 @@
 
 Un resumen de lo que voy cambiando en el servidor y en la web. Cómo está montado cada paso lo explico en la guía: https://juanmarosado.com/servidor/
 
+## 2026-11-30 · Web más segura y más pulida
+- El navegador solo carga lo que viene de la propia web (cabecera CSP), probado antes en todas las páginas sin bloquear nada.
+- Archivo security.txt para avisar de fallos de seguridad, color de la barra del móvil, texto alternativo de la imagen al compartir y dos novedades nuevas en la portada.
+
 ## 2026-11-29 · Las demos de Reserfy fuera de Google
 - Las dos webs de demostración de Reserfy piden a los buscadores que no las indexen. Se pueden seguir visitando desde Proyectos.
 
