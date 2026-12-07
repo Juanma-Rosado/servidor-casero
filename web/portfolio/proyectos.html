@@ -63,7 +63,7 @@
   <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
   <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/comun/css/fonts.css">
-  <link rel="stylesheet" href="/css/styles.css?v=20261126c">
+  <link rel="stylesheet" href="/css/styles.css?v=20261207">
   <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body>
@@ -84,86 +84,127 @@
 
   <main class="columna" id="contenido">
     <h1>Proyectos</h1>
-    <p class="dato">3 proyectos · Del más nuevo al más antiguo</p>
+    <p class="dato">4 proyectos · Agrupados por dónde los hice</p>
     <p>No son muchos todavía, pero todos funcionan de verdad y están explicados. En cada uno cuento qué hice, cómo y qué falló.</p>
 
-    <!-- Proyecto: arranque dual -->
-    <article class="proyecto" id="arranque-dual">
-      <p class="dato"><time datetime="2026-11-23">23 Nov 2026</time> · Práctica de 1.º de DAW</p>
-      <h2>Windows 11 y Linux Mint en la misma máquina</h2>
-      <p>La práctica consistía en instalar dos sistemas en una máquina virtual de VirtualBox y poder elegir cuál arrancar. Windows 11 pide TPM y Secure Boot, y con Secure Boot las Guest Additions de Linux no cargan si no se firman, así que también hubo que firmarlas.</p>
-      <figure>
-        <img src="/guia-dual-w11-mint/img/paso-22.webp" width="800" height="600" alt="Menú de GRUB con Linux Mint y Windows Boot Manager en la misma máquina virtual" loading="lazy">
-        <figcaption>El menú de GRUB con los dos sistemas.</figcaption>
-      </figure>
-      <ul class="lista-guiones">
-        <li>Windows 11 Pro 24H2 con TPM 2.0 y Secure Boot, y cuenta local con <code>bypassnro</code>.</li>
-        <li>Particiones GPT planificadas antes: 40 GB para Windows y el resto para Linux Mint XFCE, con la partición EFI compartida.</li>
-        <li>Antes de instalar Linux, quité el inicio rápido y BitLocker en Windows.</li>
-        <li>Guest Additions en los dos sistemas, firmadas con una clave MOK.</li>
-      </ul>
-      <h3>Lo que aprendí</h3>
-      <ul class="lista-guiones">
-        <li>Antes de tocar las particiones hay que mirar qué ha hecho Windows por su cuenta: la 24H2 había cifrado el disco con BitLocker sin avisar.</li>
-        <li>Con Secure Boot solo arranca lo que está firmado. Por eso las Guest Additions compilaban bien pero no cargaban hasta registrar la clave MOK.</li>
-        <li>Hay que leer cada pantalla del instalador: por pulsar Intro en vez de Continuar, el teclado se quedó en inglés.</li>
-      </ul>
-      <p class="tecnologias">Windows 11 · Linux Mint · VirtualBox · GRUB · UEFI · Secure Boot</p>
-      <p><a href="/guia-dual-w11-mint/">Leer la guía con las 32 capturas</a></p>
-    </article>
+    <section class="grupo-proyectos" id="personales" aria-labelledby="titulo-personales">
+      <h2 id="titulo-personales">Proyectos personales</h2>
+      <p class="suave">Lo que hago por mi cuenta, fuera de clase.</p>
 
-    <!-- Proyecto: servidor casero -->
-    <article class="proyecto" id="servidor">
-      <p class="dato"><time datetime="2026-10">Oct 2026</time> · Proyecto personal, sigue en marcha</p>
-      <h2>Mi servidor casero con Proxmox</h2>
-      <p>Es un ordenador con un Ryzen 5 2600 que tengo en casa haciendo de servidor. Aloja esta web, una nube privada con Nextcloud y un bloqueador de anuncios para toda la casa. No he abierto ningún puerto del router.</p>
-      <figure>
-        <img src="/servidor/img/004.webp" width="1000" height="452" alt="Panel de Proxmox con el pool ZFS datos en espejo y los dos discos sin errores" loading="lazy">
-        <figcaption>Los dos discos en espejo ZFS, vistos desde el panel de Proxmox.</figcaption>
-      </figure>
-      <ul class="lista-guiones">
-        <li>Proxmox VE sobre dos discos en espejo ZFS, con instantáneas y copias diarias.</li>
-        <li>Dos contenedores LXC: uno con AdGuard Home y Tailscale para el DNS y la VPN, y otro con Nginx Proxy Manager.</li>
-        <li>Dos máquinas virtuales con Docker. En una, Nextcloud, Uptime Kuma y Homepage. En la otra, esta web, separada de la red de casa con el cortafuegos.</li>
-        <li>La web sale a Internet por Cloudflare Tunnel. Los servicios internos usan HTTPS con un certificado comodín.</li>
-        <li>Si algo se cae, me avisa por Telegram.</li>
-      </ul>
-      <h3>Lo que aprendí</h3>
-      <ul class="lista-guiones">
-        <li>Que algo funcione al probarlo a mano no quiere decir que funcione solo. Un script de copias falló cada noche durante semanas desde cron, y no me enteré porque tiraba los errores.</li>
-        <li>Un aviso hay que probarlo hasta que llega. Tenía Telegram configurado, pero los avisos de Proxmox seguían yendo a un correo que nadie leía.</li>
-        <li>En el cortafuegos importa el orden de las reglas: una regla en mal sitio dejó una máquina sin DNS y sin actualizaciones.</li>
-        <li>Cambiar un fichero no cambia lo que ya está en marcha. Ahora compruebo lo que corre de verdad, no lo que dice la configuración.</li>
-      </ul>
-      <p class="tecnologias">Proxmox VE · ZFS · LXC · Docker · Nginx · Cloudflare Tunnel · AdGuard Home · Tailscale · Nextcloud · Linux</p>
-      <p><a href="/servidor/">Leer la guía</a> · <a href="https://github.com/Juanma-Rosado/servidor-casero">Ver la configuración en GitHub</a></p>
-    </article>
+      <!-- Proyecto: servidor casero -->
+      <article class="proyecto" id="servidor">
+        <p class="dato"><time datetime="2026-10">Oct 2026</time> · Proyecto personal, sigue en marcha</p>
+        <h3>Mi servidor casero con Proxmox</h3>
+        <p>Es un ordenador con un Ryzen 5 2600 que tengo en casa haciendo de servidor. Aloja esta web, una nube privada con Nextcloud y un bloqueador de anuncios para toda la casa. No he abierto ningún puerto del router.</p>
+        <figure>
+          <img src="/servidor/img/004.webp" width="1000" height="452" alt="Panel de Proxmox con el pool ZFS datos en espejo y los dos discos sin errores" loading="lazy">
+          <figcaption>Los dos discos en espejo ZFS, vistos desde el panel de Proxmox.</figcaption>
+        </figure>
+        <ul class="lista-guiones">
+          <li>Proxmox VE sobre dos discos en espejo ZFS, con instantáneas y copias diarias.</li>
+          <li>Dos contenedores LXC: uno con AdGuard Home y Tailscale para el DNS y la VPN, y otro con Nginx Proxy Manager.</li>
+          <li>Dos máquinas virtuales con Docker. En una, Nextcloud, Uptime Kuma y Homepage. En la otra, esta web, separada de la red de casa con el cortafuegos.</li>
+          <li>La web sale a Internet por Cloudflare Tunnel. Los servicios internos usan HTTPS con un certificado comodín.</li>
+          <li>Si algo se cae, me avisa por Telegram.</li>
+        </ul>
+        <h4>Lo que aprendí</h4>
+        <ul class="lista-guiones">
+          <li>Que algo funcione al probarlo a mano no quiere decir que funcione solo. Un script de copias falló cada noche durante semanas desde cron, y no me enteré porque tiraba los errores.</li>
+          <li>Un aviso hay que probarlo hasta que llega. Tenía Telegram configurado, pero los avisos de Proxmox seguían yendo a un correo que nadie leía.</li>
+          <li>En el cortafuegos importa el orden de las reglas: una regla en mal sitio dejó una máquina sin DNS y sin actualizaciones.</li>
+          <li>Cambiar un fichero no cambia lo que ya está en marcha. Ahora compruebo lo que corre de verdad, no lo que dice la configuración.</li>
+        </ul>
+        <p class="tecnologias">Proxmox VE · ZFS · LXC · Docker · Nginx · Cloudflare Tunnel · AdGuard Home · Tailscale · Nextcloud · Linux</p>
+        <p><a href="/servidor/">Leer la guía</a> · <a href="https://github.com/Juanma-Rosado/servidor-casero">Ver la configuración en GitHub</a></p>
+      </article>
+    </section>
 
-    <!-- Proyecto: Reserfy -->
-    <article class="proyecto" id="reserfy">
-      <p class="dato"><time datetime="2026-05">May 2026</time> · Proyecto final de 2.º de SMR, en equipo de cuatro</p>
-      <h2>Reserfy, reservas online para restaurantes</h2>
-      <p>Nos inventamos una empresa que vende a los restaurantes un sistema de reservas. Hicimos su web y la de un restaurante de ejemplo, Échale Queso, donde se puede reservar mesa. En noviembre lo recuperé de una copia del servidor antiguo y lo volví a publicar en el mío, arreglando lo que había quedado inseguro.</p>
-      <figure>
-        <img src="/img/proyecto-reserfy.webp" width="1200" height="675" alt="Portada de la web de Reserfy: «Tu mesa lista en un clic»" loading="lazy">
-        <figcaption>La portada de Reserfy.</figcaption>
-      </figure>
-      <ul class="lista-guiones">
-        <li>Las dos webs están hechas con WordPress.</li>
-        <li>El formulario de reservas usa Contact Form 7 y Flamingo, y guarda cada reserva en MariaDB. En la demo, el correo de confirmación se enseña en pantalla en vez de enviarse.</li>
-        <li>Un plugin propio en PHP comprueba en el servidor el teléfono, la fecha, que no sea lunes y que no haya reservas repetidas.</li>
-        <li>Otros plugins propios frenan a los bots y limitan las reservas por IP, borran las reservas de prueba a los 7 días y cierran XML-RPC y los ataques de contraseña.</li>
-        <li>Una aplicación en Python con Flask para ver, editar, cancelar y borrar reservas.</li>
-        <li>Al restaurarlo: versiones fijas, contraseñas fuera del código, un usuario de base de datos con los permisos justos, protección CSRF y sin datos personales.</li>
-      </ul>
-      <h3>Lo que aprendí</h3>
-      <ul class="lista-guiones">
-        <li>Volver a un proyecto meses después es la mejor forma de ver lo que hicimos mal: contraseñas en el código, versiones sin fijar y un usuario de base de datos con todos los permisos.</li>
-        <li>Detrás de un proxy, la aplicación tiene que saber si la visita llegó por HTTPS. WordPress se quedaba en un bucle de redirecciones hasta que hice que el nginx de entrada le pasara lo que dice la cabecera de Cloudflare.</li>
-      </ul>
-      <p class="tecnologias">WordPress · PHP · Python · Flask · MariaDB · Docker · Nginx</p>
-      <p><a href="https://reserfy.juanmarosado.com/">Ver Reserfy</a> · <a href="https://echalequeso.juanmarosado.com/">Ver Échale Queso</a> · <a href="/servidor/#servicios">Cómo lo restauré</a></p>
-    </article>
+    <section class="grupo-proyectos" id="daw" aria-labelledby="titulo-daw">
+      <h2 id="titulo-daw">En DAW</h2>
+      <p class="suave">Ciclo superior de Desarrollo de Aplicaciones Web, desde 2026.</p>
+
+      <!-- Proyecto: arranque dual -->
+      <article class="proyecto" id="arranque-dual">
+        <p class="dato"><time datetime="2026-11-23">23 Nov 2026</time> · Práctica de 1.º de DAW</p>
+        <h3>Windows 11 y Linux Mint en la misma máquina</h3>
+        <p>La práctica consistía en instalar dos sistemas en una máquina virtual de VirtualBox y poder elegir cuál arrancar. Windows 11 pide TPM y Secure Boot, y con Secure Boot las Guest Additions de Linux no cargan si no se firman, así que también hubo que firmarlas.</p>
+        <figure>
+          <img src="/guia-dual-w11-mint/img/paso-22.webp" width="800" height="600" alt="Menú de GRUB con Linux Mint y Windows Boot Manager en la misma máquina virtual" loading="lazy">
+          <figcaption>El menú de GRUB con los dos sistemas.</figcaption>
+        </figure>
+        <ul class="lista-guiones">
+          <li>Windows 11 Pro 24H2 con TPM 2.0 y Secure Boot, y cuenta local con <code>bypassnro</code>.</li>
+          <li>Particiones GPT planificadas antes: 40 GB para Windows y el resto para Linux Mint XFCE, con la partición EFI compartida.</li>
+          <li>Antes de instalar Linux, quité el inicio rápido y BitLocker en Windows.</li>
+          <li>Guest Additions en los dos sistemas, firmadas con una clave MOK.</li>
+        </ul>
+        <h4>Lo que aprendí</h4>
+        <ul class="lista-guiones">
+          <li>Antes de tocar las particiones hay que mirar qué ha hecho Windows por su cuenta: la 24H2 había cifrado el disco con BitLocker sin avisar.</li>
+          <li>Con Secure Boot solo arranca lo que está firmado. Por eso las Guest Additions compilaban bien pero no cargaban hasta registrar la clave MOK.</li>
+          <li>Hay que leer cada pantalla del instalador: por pulsar Intro en vez de Continuar, el teclado se quedó en inglés.</li>
+        </ul>
+        <p class="tecnologias">Windows 11 · Linux Mint · VirtualBox · GRUB · UEFI · Secure Boot</p>
+        <p><a href="/guia-dual-w11-mint/">Leer la guía con las 32 capturas</a></p>
+      </article>
+    </section>
+
+    <section class="grupo-proyectos" id="smr" aria-labelledby="titulo-smr">
+      <h2 id="titulo-smr">En SMR</h2>
+      <p class="suave">Grado medio de Sistemas Microinformáticos y Redes, de 2024 a 2026.</p>
+
+      <!-- Proyecto: Reserfy -->
+      <article class="proyecto" id="reserfy">
+        <p class="dato"><time datetime="2026-05">May 2026</time> · Proyecto final de 2.º de SMR, en equipo de cuatro</p>
+        <h3>Reserfy, reservas online para restaurantes</h3>
+        <p>Nos inventamos una empresa que vende a los restaurantes un sistema de reservas. Hicimos su web y la de un restaurante de ejemplo, Échale Queso, donde se puede reservar mesa. En noviembre lo recuperé de una copia del servidor antiguo y lo volví a publicar en el mío, arreglando lo que había quedado inseguro.</p>
+        <figure>
+          <img src="/img/proyecto-reserfy.webp" width="1200" height="675" alt="Portada de la web de Reserfy: «Tu mesa lista en un clic»" loading="lazy">
+          <figcaption>La portada de Reserfy.</figcaption>
+        </figure>
+        <ul class="lista-guiones">
+          <li>Las dos webs están hechas con WordPress.</li>
+          <li>El formulario de reservas usa Contact Form 7 y Flamingo, y guarda cada reserva en MariaDB. En la demo, el correo de confirmación se enseña en pantalla en vez de enviarse.</li>
+          <li>Un plugin propio en PHP comprueba en el servidor el teléfono, la fecha, que no sea lunes y que no haya reservas repetidas.</li>
+          <li>Otros plugins propios frenan a los bots y limitan las reservas por IP, borran las reservas de prueba a los 7 días y cierran XML-RPC y los ataques de contraseña.</li>
+          <li>Una aplicación en Python con Flask para ver, editar, cancelar y borrar reservas.</li>
+          <li>Al restaurarlo: versiones fijas, contraseñas fuera del código, un usuario de base de datos con los permisos justos, protección CSRF y sin datos personales.</li>
+        </ul>
+        <h4>Lo que aprendí</h4>
+        <ul class="lista-guiones">
+          <li>Volver a un proyecto meses después es la mejor forma de ver lo que hicimos mal: contraseñas en el código, versiones sin fijar y un usuario de base de datos con todos los permisos.</li>
+          <li>Detrás de un proxy, la aplicación tiene que saber si la visita llegó por HTTPS. WordPress se quedaba en un bucle de redirecciones hasta que hice que el nginx de entrada le pasara lo que dice la cabecera de Cloudflare.</li>
+        </ul>
+        <p class="tecnologias">WordPress · PHP · Python · Flask · MariaDB · Docker · Nginx</p>
+        <p><a href="https://reserfy.juanmarosado.com/">Ver Reserfy</a> · <a href="https://echalequeso.juanmarosado.com/">Ver Échale Queso</a> · <a href="/servidor/#servicios">Cómo lo restauré</a></p>
+      </article>
+
+      <!-- Proyecto: Windows Server -->
+      <article class="proyecto" id="windows-server">
+        <p class="dato"><time datetime="2026-02">Feb 2026</time> · Prácticas de 2.º de SMR</p>
+        <h3>Un dominio de Windows Server montado desde cero</h3>
+        <p>En Sistemas Operativos en Red monté con máquinas virtuales la red de una empresa pequeña: desde instalar Windows Server hasta tener dos dominios que confían el uno en el otro. Cada paso quedó documentado con capturas en una práctica.</p>
+        <figure>
+          <img src="/img/proyecto-windows-server.webp" width="1200" height="630" alt="Pestaña Confianzas de los dominios JRT.local y LTG.local: cada uno confía en el otro con una confianza de bosque transitiva" loading="lazy">
+          <figcaption>La confianza entre los dos dominios, vista desde cada lado.</figcaption>
+        </figure>
+        <ul class="lista-guiones">
+          <li>Windows Server en VirtualBox: instalé el 2025 y trabajé también con el 2016 y el 2022. Discos con ReFS y copias con Windows Server Backup, también programadas.</li>
+          <li>El servidor promocionado a controlador de dominio, con DNS y Active Directory comprobados después.</li>
+          <li>Usuarios y grupos creados con PowerShell (<code>New-ADUser</code>), también en masa desde un CSV, y permisos NTFS por grupos.</li>
+          <li>Equipos con Windows 11 unidos al dominio, y un Ubuntu unido también con <code>realmd</code> y <code>sssd</code>.</li>
+          <li>Perfiles móviles y obligatorios, redirección de carpetas con directivas de grupo y cuotas de disco.</li>
+          <li>Con un compañero, dos dominios conectados con reenviadores DNS y una relación de confianza de bosque.</li>
+        </ul>
+        <h4>Lo que aprendí</h4>
+        <ul class="lista-guiones">
+          <li>En Active Directory casi todo depende del DNS. Un equipo solo se une al dominio si usa el controlador como DNS, y los dos dominios no se encontraban ni con un ping hasta que configuramos los reenviadores.</li>
+          <li>Una relación de confianza se configura en los dos dominios: cada lado tiene que confirmarla con un administrador del otro.</li>
+          <li>Unir Ubuntu al dominio no basta para que funcione como un Windows. Pude entrar con los usuarios del dominio, pero tuve que tocar <code>sssd.conf</code> para usar nombres cortos y PAM para que se creara la carpeta personal. Los perfiles móviles y la redirección de carpetas no funcionaron: son directivas de Windows y Linux no las aplica.</li>
+        </ul>
+        <p class="tecnologias">Windows Server · Active Directory · DNS · PowerShell · GPO · NTFS · ReFS · Ubuntu · VirtualBox</p>
+      </article>
+    </section>
 
     <p class="proyecto suave">Estoy en primero de DAW, así que irán saliendo más. El código lo subo a <a href="https://github.com/Juanma-Rosado">GitHub</a>.</p>
   </main>

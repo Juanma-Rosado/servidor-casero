@@ -2,6 +2,10 @@
 
 Un resumen de lo que voy cambiando en el servidor y en la web. Cómo está montado cada paso lo explico en la guía: https://juanmarosado.com/servidor/
 
+## 2026-12-07 · Proyecto nuevo: un dominio de Windows Server
+- Las prácticas de Sistemas Operativos en Red de SMR, en Proyectos: Active Directory, PowerShell, directivas de grupo, Ubuntu en el dominio y dos dominios con una relación de confianza.
+- La página de Proyectos agrupa los trabajos en tres secciones: personales, DAW y SMR.
+
 ## 2026-11-30 · Web más segura y más pulida
 - El navegador solo carga lo que viene de la propia web (cabecera CSP), probado antes en todas las páginas sin bloquear nada.
 - Archivo security.txt para avisar de fallos de seguridad, color de la barra del móvil, texto alternativo de la imagen al compartir y dos novedades nuevas en la portada.

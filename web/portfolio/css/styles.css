@@ -57,7 +57,7 @@ body {
   background: var(--fondo);
 }
 
-h1, h2, h3 {
+h1, h2, h3, h4 {
   line-height: 1.2;
   font-weight: 600;
 }
@@ -277,13 +277,29 @@ main {
 }
 
 /* 5. PROYECTOS */
+/* Cada grupo (personales, DAW, SMR) con su título, más grande que el de los proyectos */
+.grupo-proyectos > h2 {
+  margin-top: 4.5rem;
+  margin-bottom: .3rem;
+  font-size: 1.75rem;
+}
+
+.grupo-proyectos:first-of-type > h2 {
+  margin-top: 2.5rem;
+}
+
 .proyecto {
   margin-top: 3.5rem;
   padding-top: 2rem;
   border-top: 1px solid var(--linea);
 }
 
-.proyecto h2 {
+/* Dentro de un grupo, el primer proyecto va más pegado a la descripción del grupo */
+.grupo-proyectos > p + .proyecto {
+  margin-top: 1.5rem;
+}
+
+.proyecto h3 {
   margin-top: 0;
   font-size: 1.4rem;
 }
@@ -304,8 +320,9 @@ main {
 }
 
 /* «Lo que aprendí»: separado un poco de la lista de lo que hice */
-.proyecto h3 {
-  margin-top: 1.75rem;
+.proyecto h4 {
+  margin: 1.75rem 0 .3rem;
+  font-size: 1.05rem;
 }
 
 /* Tecnologías de cada proyecto, separadas por puntos */
