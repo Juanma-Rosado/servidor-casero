@@ -17,6 +17,10 @@ raiz="$(cd "$(dirname "$0")/.." && pwd)"
 plantillas="$(cygpath -m "$raiz/scripts/imagenes")"
 carpetaImagenes="$raiz/web/portfolio/img"
 edge="/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+# Perfil de Edge temporal, que se intenta borrar al terminar.
+# Edge tarda unos segundos en soltar algunos ficheros: si no se pueden borrar, se quedan en la carpeta temporal
+perfilEdge="$(mktemp -d)"
+trap 'rm -rf "$perfilEdge" 2> /dev/null || true' EXIT
 
 # Hace una captura de una plantilla: capturar PLANTILLA ANCHO ALTO DESTINO
 capturar() {
@@ -27,7 +31,9 @@ capturar() {
   # --allow-file-access-from-files deja cargar las fuentes desde el disco
   # --default-background-color=00000000 deja el fondo transparente (para las esquinas del icono)
   # --virtual-time-budget espera a que cargue todo; sin él, a veces salía el icono sin la J
+  # --user-data-dir con un perfil aparte: si Edge ya está abierto, sin él no hace la captura
   "$edge" --headless --disable-gpu --hide-scrollbars \
+    --user-data-dir="$(cygpath -w "$perfilEdge")" \
     --allow-file-access-from-files \
     --virtual-time-budget=3000 \
     --default-background-color=00000000 \
