@@ -116,9 +116,10 @@ function mostrarCapitulo() {
   window.scrollTo(0, 0);
 }
 
-// Pone un botón "Copiar" en cada bloque de código
+// Pone un botón "Copiar" en cada bloque de código.
+// Los de clase "salida" enseñan lo que sale por pantalla: esos no se copian.
 function prepararBloquesCodigo() {
-  document.querySelectorAll("pre").forEach((bloque) => {
+  document.querySelectorAll("pre:not(.salida)").forEach((bloque) => {
     const codigo = bloque.querySelector("code");
     const boton = document.createElement("button");
     boton.className = "boton-copiar";

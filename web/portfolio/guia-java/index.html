@@ -1,0 +1,1757 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprender Java desde cero, con ejercicios resueltos | Juanma Rosado</title>
+<meta name="description" content="Guía para aprender Java desde cero con Java 25: variables, objetos, condiciones, bucles y excepciones, con ejercicios y sus soluciones para copiar.">
+<link rel="canonical" href="https://juanmarosado.com/guia-java/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Aprender Java desde cero, con ejercicios resueltos">
+<meta property="og:description" content="Java 25 desde el primer programa hasta las excepciones, con 25 ejercicios y sus soluciones.">
+<meta property="og:url" content="https://juanmarosado.com/guia-java/">
+<meta property="og:image" content="https://juanmarosado.com/guia-java/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: aprender Java desde cero, con ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la guía como artículo técnico y las migas de pan (Inicio › Proyectos › guía) -->
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Aprender Java desde cero, con ejercicios resueltos",
+        "description": "Guía para aprender Java desde cero con Java 25: variables, objetos, condiciones, bucles y excepciones, con ejercicios y sus soluciones para copiar.",
+        "image": "https://juanmarosado.com/guia-java/img/og.png",
+        "url": "https://juanmarosado.com/guia-java/",
+        "mainEntityOfPage": "https://juanmarosado.com/guia-java/",
+        "inLanguage": "es",
+        "datePublished": "2026-12-07",
+        "dateModified": "2026-12-07",
+        "author": {
+          "@type": "Person",
+          "@id": "https://juanmarosado.com/#persona",
+          "name": "Juanma Rosado Trujillo",
+          "url": "https://juanmarosado.com/sobre-mi.html"
+        },
+        "publisher": {
+          "@id": "https://juanmarosado.com/#persona"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Inicio",
+            "item": "https://juanmarosado.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Proyectos",
+            "item": "https://juanmarosado.com/proyectos.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Aprender Java desde cero",
+            "item": "https://juanmarosado.com/guia-java/"
+          }
+        ]
+      }
+    ]
+  }
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261126b">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="css/propio.css?v=20261207">
+</head>
+<body data-nombre-guia="Aprender Java desde cero">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button">☰ Capítulos</button><span id="titulo-movil"></span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Java desde cero</p>
+    <p class="lateral__subtitulo">Java 25 · 25 ejercicios resueltos</p>
+    <ol class="indice" id="indice"></ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+
+<!-- Capítulo 00: presentación -->
+<article class="capitulo" id="inicio" data-titulo="Cómo usar esta guía">
+  <p class="antetitulo">Programación · 1.º DAW · Temas 1 a 3</p>
+  <h1>Aprender Java desde cero</h1>
+  <p class="entradilla">Lo que he aprendido de Java en primero de DAW, contado desde el principio y con los ejercicios que hice en clase. Cada ejercicio tiene mi solución, probada con Java 25, y un botón para copiarla.</p>
+  <ul class="ficha">
+    <li><b>Autor:</b> Juanma Rosado Trujillo</li>
+    <li><b>Versión de Java:</b> 25 (la última con soporte largo)</li>
+    <li><b>Temas:</b> 1 a 3 de Programación. Iré añadiendo los siguientes según los termine</li>
+    <li><b>Última revisión:</b> 7 de diciembre de 2026</li>
+  </ul>
+
+  <h2>Para quién es</h2>
+  <p>Para quien no ha programado nunca o empieza el ciclo de DAW o DAM. No hace falta saber nada antes: solo tener un ordenador donde instalar Java.</p>
+
+  <h2>Qué vas a aprender</h2>
+  <div class="tabla"><table>
+    <tr><th>Capítulo</th><th>Qué se ve</th><th>Ejercicios</th></tr>
+    <tr><td>1. Preparar Java</td><td>Instalar el JDK y ejecutar el primer programa</td><td>1</td></tr>
+    <tr><td>2. Datos y operaciones</td><td>Variables, tipos, constantes, pedir datos y hacer cuentas</td><td>6</td></tr>
+    <tr><td>3. Usar objetos</td><td>Crear objetos, referencias, <code>String</code>, <code>Math</code> y <code>Random</code></td><td>3</td></tr>
+    <tr><td>4. Tomar decisiones</td><td><code>if</code>, <code>else if</code> y <code>switch</code></td><td>4</td></tr>
+    <tr><td>5. Repetir</td><td><code>while</code>, <code>do-while</code> y <code>for</code></td><td>8</td></tr>
+    <tr><td>6. Errores</td><td>Excepciones, depurar y planes de prueba</td><td>3</td></tr>
+  </table></div>
+
+  <div class="aviso consejo"><strong>Cómo leer esta guía</strong>
+    <p>Lee la explicación, escribe tú el ejercicio y ejecútalo. Abre <b>Ver mi solución</b> solo cuando el tuyo funcione o cuando lleves un rato atascado. Los bloques oscuros tienen botón <b>Copiar</b>; los claros enseñan lo que sale por pantalla, y lo que escribe el usuario va <kbd>resaltado</kbd>.</p>
+  </div>
+
+  <div class="aviso">
+    <strong>De dónde salen los ejercicios</strong>
+    <p>Son las prácticas de Programación del IES Belén, contadas con mis palabras. Las soluciones son mías. En el capítulo 3 he cambiado las clases que nos dio el profesor por clases que ya trae Java, para que puedas hacerlos sin ellas.</p>
+  </div>
+</article>
+
+<!-- Capítulo 01: instalar Java y el primer programa -->
+<article class="capitulo" id="preparar" data-titulo="Preparar Java">
+  <p class="antetitulo">Capítulo 1 · Tema 1</p>
+  <h2 class="t1">Preparar Java</h2>
+  <p class="entradilla">Un programa es una lista de instrucciones que el ordenador sigue en orden. Para escribirlo en Java hace falta el JDK, que trae el compilador y la máquina virtual que lo ejecuta.</p>
+
+  <h3 class="t2">Instalar el JDK</h3>
+  <ol class="pasos">
+    <li><strong>Descarga Java 25</strong>
+      <p>Entra en <a href="https://adoptium.net/es/" target="_blank" rel="noopener">adoptium.net</a> y descarga el instalador de Temurin 25 (LTS) para tu sistema. Es gratis y es el que uso.</p>
+    </li>
+    <li><strong>Instálalo con las opciones por defecto</strong>
+      <p>En Windows, marca también <b>Set JAVA_HOME variable</b>. Así otros programas, como Eclipse, encuentran Java solos.</p>
+    </li>
+    <li><strong>Comprueba que funciona</strong>
+      <p>Abre una terminal (PowerShell en Windows) y escribe:</p>
+      <pre data-lenguaje="powershell"><code>java -version</code></pre>
+      <p>Tiene que salir <code>openjdk version "25…"</code> o una versión más nueva.</p>
+    </li>
+  </ol>
+
+  <div class="aviso cuidado"><strong>Necesitas Java 25 o más nuevo</strong>
+    <p>Los programas de esta guía empiezan con <code>void main()</code> y usan <code>IO.println</code>. Es la forma corta que trae Java 25. Con una versión anterior no compilan, y los ejemplos que veas por Internet con <code>public static void main(String[] args)</code> y <code>System.out.println</code> son la forma antigua de lo mismo.</p>
+  </div>
+
+  <h3 class="t2">El primer programa</h3>
+  <p>Crea un archivo de texto llamado <code>HolaMundo.java</code> y escribe dentro el programa del ejercicio. Para ejecutarlo, abre la terminal en esa carpeta y escribe <code>java HolaMundo.java</code>: Java lo compila y lo ejecuta de una vez.</p>
+  <p>Lo que hay entre <code>/*</code> y <code>*/</code>, o detrás de <code>//</code>, son <b>comentarios</b>. Java no los lee: son notas para quien lea el código. Las instrucciones terminan en punto y coma y van dentro de las llaves de <code>main</code>, que es donde empieza el programa.</p>
+
+  <h3 class="t2">En clase usamos Eclipse</h3>
+  <p>Un IDE es un editor que compila, ejecuta y marca los errores mientras escribes. En clase usamos Eclipse: se crea un proyecto Java, dentro un archivo en la carpeta <code>src</code>, y se ejecuta con el botón verde. Para empezar basta con el Bloc de notas y la terminal; el IDE ayuda cuando los programas crecen.</p>
+
+  <section class="ejercicio" id="ej-hola">
+    <h3 class="t3">Ejercicio 1.1 · Hola mundo</h3>
+    <p>Escribe un programa que salude y se despida en dos líneas. Añade un comentario de varias líneas que diga qué hace y otro de una sola línea.</p>
+    <pre class="salida"><code>Hola Mundo!
+Adios Mundo!</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>HolaMundo.java</span></summary>
+      <pre data-lenguaje="java"><code>/*
+ Este programa imprime Hola Mundo!
+*/
+
+//Este es otro comentario
+
+void main() {
+  IO.println("Hola Mundo!");
+  IO.println("Adios Mundo!");
+}</code></pre>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 02: datos, entrada, salida y operadores -->
+<article class="capitulo" id="datos" data-titulo="Datos y operaciones">
+  <p class="antetitulo">Capítulo 2 · Tema 1</p>
+  <h2 class="t1">Datos y operaciones</h2>
+  <p class="entradilla">Casi todos los programas hacen lo mismo: piden datos, los guardan, hacen cuentas con ellos y enseñan el resultado. Este capítulo va de esas cuatro cosas.</p>
+
+  <h3 class="t2">Variables y tipos</h3>
+  <p>Una <b>variable</b> es un hueco en la memoria con un nombre, donde se guarda un dato. En Java cada variable tiene un <b>tipo</b>, que dice qué clase de dato cabe en ella, y no puede cambiar.</p>
+  <div class="tabla"><table>
+    <tr><th>Tipo</th><th>Guarda</th><th>Ejemplo</th></tr>
+    <tr><td><code>int</code></td><td>Números enteros</td><td><code>int edad = 19;</code></td></tr>
+    <tr><td><code>long</code></td><td>Enteros muy grandes</td><td><code>long poblacion = 8_100_000_000L;</code></td></tr>
+    <tr><td><code>double</code></td><td>Números con decimales</td><td><code>double precio = 1.55;</code></td></tr>
+    <tr><td><code>boolean</code></td><td>Verdadero o falso</td><td><code>boolean aprobado = true;</code></td></tr>
+    <tr><td><code>char</code></td><td>Un solo carácter</td><td><code>char letra = 'A';</code></td></tr>
+    <tr><td><code>String</code></td><td>Texto (no es un tipo primitivo: es una clase)</td><td><code>String nombre = "Juanma";</code></td></tr>
+  </table></div>
+  <p>Los decimales se escriben con <b>punto</b>, no con coma. El texto va entre comillas dobles y un carácter suelto entre comillas simples.</p>
+  <p>Los nombres de variables empiezan en minúscula y, si son varias palabras, cada una nueva empieza en mayúscula: <code>precioLitroAgua</code>. Mejor un nombre largo que se entienda que una letra suelta.</p>
+
+  <h3 class="t2">Constantes</h3>
+  <p>Una <b>constante</b> es una variable que no puede cambiar. Se marca con <code>final</code> y su nombre va en mayúsculas con guiones bajos. Sirve para no dejar números sueltos en el código: <code>HORAS_A_MINUTOS</code> explica más que un 60.</p>
+  <pre data-lenguaje="java"><code>final int HORAS_A_MINUTOS = 60;
+final double KELVIN_BASE = 273.15;</code></pre>
+
+  <h3 class="t2">Pedir datos y enseñarlos</h3>
+  <p><code>IO.println(texto)</code> escribe en pantalla y salta de línea; <code>IO.print</code> escribe sin saltar. <code>IO.readln(pregunta)</code> enseña la pregunta y devuelve lo que escriba el usuario, siempre como texto. Para usarlo como número hay que convertirlo:</p>
+  <pre data-lenguaje="java"><code>// Lo que escribe el usuario llega como texto: lo convierto a número
+int edad = Integer.parseInt(IO.readln("¿Cuántos años tienes?: "));
+double altura = Double.parseDouble(IO.readln("¿Cuánto mides (en metros)?: "));
+
+// Con + se une texto con lo que haya en las variables
+IO.println("Tienes " + edad + " años y mides " + altura + " m");</code></pre>
+
+  <h3 class="t2">Operadores</h3>
+  <div class="tabla"><table>
+    <tr><th>Tipo</th><th>Operadores</th><th>Ojo con</th></tr>
+    <tr><td>Aritméticos</td><td><code>+ - * / %</code></td><td>Entre enteros, <code>/</code> quita los decimales: <code>17 / 5</code> da 3. <code>%</code> es el resto: <code>17 % 5</code> da 2.</td></tr>
+    <tr><td>Abreviados</td><td><code>+= -= *= /= ++ --</code></td><td><code>suma += precio</code> es lo mismo que <code>suma = suma + precio</code>.</td></tr>
+    <tr><td>Comparación</td><td><code>== != &lt; &lt;= &gt; &gt;=</code></td><td>Dan un <code>boolean</code>. Una igualdad se compara con dos iguales.</td></tr>
+    <tr><td>Lógicos</td><td><code>&amp;&amp; || !</code></td><td>«y», «o» y «no». <code>&amp;&amp;</code> solo es cierto si los dos lados lo son.</td></tr>
+  </table></div>
+
+  <h3 class="t2">Convertir de un tipo a otro</h3>
+  <p>De un tipo pequeño a uno grande Java convierte solo: un <code>int</code> cabe en un <code>double</code>. Al revés hay que pedirlo con un <b>cast</b>, poniendo el tipo entre paréntesis, y se pierde lo que no cabe: <code>(int) 70.7</code> da 70, sin redondear.</p>
+  <p>Si en una división uno de los dos números es decimal, el resultado también lo es. Por eso en la fórmula de los grados Fahrenheit se escribe <code>9 / 5.0</code>: <code>9 / 5</code> daría 1.</p>
+
+  <h3 class="t2">Ejercicios</h3>
+
+  <section class="ejercicio" id="ej-operaciones">
+    <h4 class="t3">Ejercicio 2.1 · Las cinco operaciones</h4>
+    <p>Pide dos números enteros y enseña su suma, su diferencia, su producto, el resultado de dividirlos y el resto de la división.</p>
+    <pre class="salida"><code>Introduce un número entero: <kbd>17</kbd>
+Introduce otro número entero: <kbd>5</kbd>
+La suma de 17 y 5 es 22
+La diferencia de 17 y 5 es 12
+El producto de 17 y 5 es 85
+La división de 17 y 5 es 3
+El módulo de 17 y 5 es 2</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>OperacionesTeclado.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Pedimos los 2 números enteros
+  int num1 = Integer.parseInt(IO.readln("Introduce un número entero: "));
+  int num2 = Integer.parseInt(IO.readln("Introduce otro número entero: "));
+
+  // Hago e imprimo las operaciones
+
+  // Suma
+  IO.println("La suma de " + num1 + " y " + num2 + " es " + (num1 + num2));
+
+  // Diferencia
+  IO.println("La diferencia de " + num1 + " y " + num2 + " es " + (num1 - num2));
+
+  // Producto
+  IO.println("El producto de " + num1 + " y " + num2 + " es " + (num1 * num2));
+
+  // División
+  IO.println("La división de " + num1 + " y " + num2 + " es " + (num1 / num2));
+
+  // Módulo
+  IO.println("El módulo de " + num1 + " y " + num2 + " es " + (num1 % num2));
+}</code></pre>
+    </details>
+    <div class="aviso error"><strong>Prueba a dividir entre cero</strong>
+      <p>Si el segundo número es 0, el programa se para con <code>ArithmeticException: / by zero</code>. Todavía no sabemos evitarlo; en el capítulo 4 se arregla con un <code>if</code>.</p>
+    </div>
+  </section>
+
+  <section class="ejercicio" id="ej-inversion">
+    <h4 class="t3">Ejercicio 2.2 · Reparto de una inversión</h4>
+    <p>Tres personas ponen dinero en un negocio. Pide lo que ha puesto cada una y enseña qué porcentaje del total le corresponde a cada una.</p>
+    <pre class="salida"><code>¿Cuanto ha invertido la persona1?: <kbd>1000</kbd>
+¿Cuanto ha invertido la persona2?: <kbd>2500</kbd>
+¿Cuanto ha invertido la persona3?: <kbd>1500</kbd>
+El porcentaje de inversión de cada persona es:
+Persona 1: 20.0%
+Persona 2: 50.0%
+Persona 3: 30.0%</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>PorcentajeInversion.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Pido la cantidad invertida de la persona1
+  double inversionPersona1 = Double.parseDouble(IO.readln("¿Cuanto ha invertido la persona1?: "));
+
+  // Pido la cantidad invertida de la persona2
+  double inversionPersona2 = Double.parseDouble(IO.readln("¿Cuanto ha invertido la persona2?: "));
+
+  // Pido la cantidad invertida de la persona3
+  double inversionPersona3 = Double.parseDouble(IO.readln("¿Cuanto ha invertido la persona3?: "));
+
+  // Calculo la inversión total
+  double inversionTotal = inversionPersona1 + inversionPersona2 + inversionPersona3;
+
+  // Calculo el porcentaje de cada persona
+  double porcentajePersona1 = inversionPersona1 / inversionTotal * 100;
+  double porcentajePersona2 = inversionPersona2 / inversionTotal * 100;
+  double porcentajePersona3 = inversionPersona3 / inversionTotal * 100;
+
+  // Imprimo el resultado
+  IO.println("El porcentaje de inversión de cada persona es: ");
+  IO.println("Persona 1: " + porcentajePersona1 + "%");
+  IO.println("Persona 2: " + porcentajePersona2 + "%");
+  IO.println("Persona 3: " + porcentajePersona3 + "%");
+
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-piscina">
+    <h4 class="t3">Ejercicio 2.3 · Llenar una piscina</h4>
+    <p>Pide el largo, el ancho y la altura de una piscina en metros y lo que cuesta un litro de agua. Calcula cuántos litros caben (un metro cúbico son 1000 litros) y cuánto cuesta llenarla.</p>
+    <pre class="salida"><code>Introduce el largo de tu piscina: <kbd>8</kbd>
+Introduce el ancho de tu piscina: <kbd>4</kbd>
+Introduce la altura de tu piscina: <kbd>1.5</kbd>
+Introduce el precio por litro de agua: <kbd>0.002</kbd>
+Tu piscina tiene un total de 48000.0L, y llenarla costará 96.0€</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>CosteLlenadoPiscina.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  /*
+   * Formulas: Volumen = largo * ancho * altura Litros = volumen * 1000
+   */
+
+  // Pedimos el largo de la piscina
+  double largo = Double.parseDouble(IO.readln("Introduce el largo de tu piscina: "));
+
+  // Pedimos el ancho de la piscina
+  double ancho = Double.parseDouble(IO.readln("Introduce el ancho de tu piscina: "));
+
+  // Pedimos la altura de la piscina
+  double altura = Double.parseDouble(IO.readln("Introduce la altura de tu piscina: "));
+
+  // Pedimos el precio por litro de agua
+  double precioLitroAgua = Double.parseDouble(IO.readln("Introduce el precio por litro de agua: "));
+
+  // Calculamos el volumen de la piscina (l3)
+  double volumen = largo * ancho * altura;
+
+  // Calculamos los litros de la piscina
+  double litros = volumen * 1000;
+
+  // Calculamos el precio del llenado de la piscina
+  double precioLlenado = litros * precioLitroAgua;
+
+  // Imprimimos el resultado
+  IO.println("Tu piscina tiene un total de " + litros + "L, y llenarla costará " + precioLlenado + "€");
+
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-dos-cifras">
+    <h4 class="t3">Ejercicio 2.4 · ¿No tiene dos cifras?</h4>
+    <p>Pide un número entero y enseña <code>true</code> si <b>no</b> tiene exactamente dos cifras y <code>false</code> si las tiene. Sin <code>if</code>: solo con operadores de comparación y lógicos.</p>
+    <pre class="salida"><code>Introduce un número entero: <kbd>150</kbd>
+¿No tiene 2 digitos?: true</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>NoDosDigitos.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Pedimos un numero entero
+  int numero = Integer.parseInt(IO.readln("Introduce un número entero: "));
+
+  // Creamos una variable boleana para ver si no tiene 2 digitos
+  boolean noTiene2Digitos = !(numero &gt;= 10 &amp;&amp; numero &lt; 100);
+
+  // Imprimimos el resultado
+  IO.println("¿No tiene 2 digitos?: " + noTiene2Digitos);
+
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-temperaturas">
+    <h4 class="t3">Ejercicio 2.5 · Grados Celsius a Fahrenheit y Kelvin</h4>
+    <p>Pide una temperatura en grados Celsius y enseña cuánto es en Fahrenheit (<code>C × 9/5 + 32</code>) y en Kelvin (<code>C + 273,15</code>), los dos sin decimales. Guarda el 273,15 en una constante.</p>
+    <pre class="salida"><code>CONVERSIÓN DE TEMPERATURAS
+Introduzca una temperatura en grados Celsius: <kbd>21.5</kbd>
+La temperatura 21.5 en grados Celsius equivale a 70 grados Fahrenheit y 294 grados Kelvin</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>ConversionTemperaturas.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Creamos la constante de la equivalencia entre celcius y kelvin
+  final double KELVIN_BASE = 273.15;
+
+  // Imprimimos el enunciado
+  IO.println("CONVERSIÓN DE TEMPERATURAS");
+
+  // Pedimos la temperatura en grados Celsius
+  double celsius = Double.parseDouble(IO.readln("Introduzca una temperatura en grados Celsius: "));
+
+  // Calculamos la temperatura en grados Fahrenheit
+  int fahrenheit = (int) ((celsius * (9 / 5.0)) + 32);
+
+  // Calculamos la temperatura en grados Kelvin
+  int kelvin = (int) (celsius + KELVIN_BASE);
+
+  // Imprimimos los resultados
+  IO.println("La temperatura " + celsius + " en grados Celsius equivale a " + fahrenheit + " grados Fahrenheit y " + kelvin + " grados Kelvin");
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-viaje">
+    <h4 class="t3">Ejercicio 2.6 · Reto del tema: calculadora de viajes</h4>
+    <p>Este fue mi examen del tema 1. Pide la distancia del viaje en kilómetros, el precio del litro de combustible, lo que gasta el coche cada 100 km, la velocidad media y cuántas personas van (contando al conductor). Enseña:</p>
+    <ul>
+      <li>El tiempo del viaje en horas y minutos.</li>
+      <li>Los litros de combustible que hacen falta y lo que cuestan.</li>
+      <li>Lo que paga cada persona.</li>
+      <li>Si el viaje sale rentable: cada persona paga 15 € o menos.</li>
+      <li>Si es largo y caro: más de 4 horas y más de 20 € por persona.</li>
+    </ul>
+    <pre class="salida"><code>CALCULADORA DE VIAJES
+
+Introduzca la distancia total del viaje (km): <kbd>520</kbd>
+Introduzca el precio del combustible por litro (euros): <kbd>1.55</kbd>
+Introduzca el consumo del vehiculo (litros por cada 100 km): <kbd>6.5</kbd>
+Introduzca la velocidad media del vehiculo (km/h): <kbd>100</kbd>
+Introduzca el número de pasajeros del vehículo, incluyendo al conductor: <kbd>3</kbd>
+==================================================
+RESULTADOS
+==================================================
+Tiempo estimado: 5 horas y 12 minutos
+Combustible necesario: 33.800000000000004 litros
+Coste total del combustible: 52.39000000000001 euros
+Coste por pasajero: 17.463333333333335 euros
+¿Ha sido el viaje rentable?: false
+¿Ha sido el viaje largo y caro?: false
+FIN DEL PROGRAMA</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>CalculadoraViaje.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Creo una constante para pasar de horas a minutos (1 hora = 60 minutos)
+  final int HORAS_A_MINUTOS = 60;
+
+  // Imprimimos la cabecera
+  IO.println("CALCULADORA DE VIAJES");
+  IO.println();
+
+
+  // Pedimos la distancia total del viaje
+  double distanciaTotal = Double.parseDouble(IO.readln("Introduzca la distancia total del viaje (km): "));
+
+  // Pedimos el precio del combustible por litros
+  double precioCombustible = Double.parseDouble(IO.readln("Introduzca el precio del combustible por litro (euros): "));
+
+  // Pedimos el consumo del vehiculo en litros por cada 100 km
+  double consumoVehiculo = Double.parseDouble(IO.readln("Introduzca el consumo del vehiculo (litros por cada 100 km): "));
+
+  // Pedimos la velocidad media del vehiculo en km/h
+  int velocidadMedia = Integer.parseInt(IO.readln("Introduzca la velocidad media del vehiculo (km/h): "));
+
+  // Pedimos el número de pasajeros del vehículo, incluyendo al conductor
+  int numeroPasajeros = Integer.parseInt(IO.readln("Introduzca el número de pasajeros del vehículo, incluyendo al conductor: "));
+
+
+  // Calculamos el tiempo estimado de viaje en horas y minutos
+  double tiempoEstimadoViajeHorasYMinutos = distanciaTotal / velocidadMedia;
+  int tiempoEstimadoHoras = (int) (tiempoEstimadoViajeHorasYMinutos);
+  double tiempoEstimadoMinutos = (tiempoEstimadoViajeHorasYMinutos * HORAS_A_MINUTOS) - (tiempoEstimadoHoras * HORAS_A_MINUTOS);
+  int tiempoEstimadoMinutosInt = (int) (tiempoEstimadoMinutos);
+
+  // Calculamos el combustible necesario (en litros)
+  double combustibleNecesario = (distanciaTotal / 100) * consumoVehiculo;
+
+  // Calculamos el coste total del combustible, en euros
+  double costeTotalCombustible = combustibleNecesario * precioCombustible;
+
+  // Calculamos el coste por pasajero, en euros
+  double costePorPasajero = costeTotalCombustible / numeroPasajeros;
+
+  // Calculamos si ha sido rentable el viaje
+  boolean viajeRentable = costePorPasajero &lt;= 15;
+
+  // Calculamos si el viaje ha sido largo y caro
+  boolean viajeLargoYCaro = (tiempoEstimadoViajeHorasYMinutos &gt; 4) &amp;&amp; (costePorPasajero &gt; 20);
+
+
+  // Imprimimos la cabecera de resultados
+  IO.println("==================================================");
+  IO.println("RESULTADOS");
+  IO.println("==================================================");
+
+  // Imprimo el tiempo estimado
+  IO.println("Tiempo estimado: " + tiempoEstimadoHoras + " horas y " + tiempoEstimadoMinutosInt + " minutos");
+
+  // Imprimo el combustible necesario
+  IO.println("Combustible necesario: " + combustibleNecesario + " litros");
+
+  // Imprimo el total del combustible
+  IO.println("Coste total del combustible: " + costeTotalCombustible + " euros");
+
+  // Imprimo el coste por pasajero
+  IO.println("Coste por pasajero: " + costePorPasajero + " euros");
+
+  // Imprimo si el viaje ha sido rentable o no
+  IO.println("¿Ha sido el viaje rentable?: " + viajeRentable);
+
+  // Imprimo si el viaje ha sido largo y caro
+  IO.println("¿Ha sido el viaje largo y caro?: " + viajeLargoYCaro);
+
+  // Imprimo el fin del programa
+  IO.println("FIN DEL PROGRAMA");
+}</code></pre>
+    </details>
+    <div class="aviso"><strong>¿Por qué sale 33.800000000000004?</strong>
+      <p>El ordenador guarda los <code>double</code> en binario, y números como 0,1 no tienen una representación exacta, igual que 1/3 no la tiene en decimal. Por eso a veces aparece una cola de cifras. La cuenta está bien; para enseñarla bonita se usa <code>String.format("%.2f", numero)</code>, que deja dos decimales.</p>
+    </div>
+  </section>
+</article>
+
+<!-- Capítulo 03: usar objetos -->
+<article class="capitulo" id="objetos" data-titulo="Usar objetos">
+  <p class="antetitulo">Capítulo 3 · Tema 2</p>
+  <h2 class="t1">Usar objetos</h2>
+  <p class="entradilla">Java está pensado para trabajar con objetos: cosas que guardan datos y saben hacer tareas con ellos. Antes de crear los nuestros, toca aprender a usar los que ya vienen hechos.</p>
+
+  <h3 class="t2">Clases y objetos</h3>
+  <p>Una <b>clase</b> es el molde y un <b>objeto</b> es cada cosa hecha con ese molde. La clase <code>Point</code> describe un punto con una <code>x</code> y una <code>y</code>; cada punto que creas es un objeto distinto con sus propios valores.</p>
+  <ul>
+    <li><b>Estado:</b> los datos que guarda el objeto (sus atributos).</li>
+    <li><b>Comportamiento:</b> lo que sabe hacer (sus métodos). Llamar a un método es «mandarle un mensaje»: <code>cadena.length()</code>.</li>
+    <li><b>Interfaz:</b> lo que se puede usar desde fuera. Para usar un objeto basta con conocer su interfaz, no cómo está hecho por dentro.</li>
+  </ul>
+
+  <h3 class="t2">Crear objetos y referencias</h3>
+  <p>Los objetos se crean con <code>new</code> y un <b>constructor</b>, que les da sus valores iniciales. La variable no guarda el objeto: guarda una <b>referencia</b>, una flecha que apunta a él.</p>
+  <pre data-lenguaje="java"><code>// Las clases que no están en java.lang hay que importarlas
+import java.awt.Point;
+
+// new crea el objeto; punto guarda la referencia
+Point punto = new Point(2, 3);</code></pre>
+  <ul>
+    <li><code>Point otro = punto;</code> no copia el objeto: copia la flecha. Las dos variables apuntan al mismo punto.</li>
+    <li><code>==</code> entre objetos dice si son <b>el mismo</b> objeto. Para saber si tienen <b>los mismos datos</b> se usa <code>equals</code>.</li>
+    <li>Una referencia que vale <code>null</code> no apunta a nada. Si la usas, el programa se para con <code>NullPointerException</code>.</li>
+    <li>Los objetos a los que ya no apunta nadie los borra solo el recolector de basura de Java.</li>
+  </ul>
+
+  <h3 class="t2">Lo estático: de la clase, no del objeto</h3>
+  <p>Algunos datos y métodos son <code>static</code>: pertenecen a la clase entera y se usan sin crear ningún objeto. <code>Math.PI</code>, <code>Math.sqrt(16)</code>, <code>Math.pow(2, 10)</code> o <code>Integer.MAX_VALUE</code> son de este tipo.</p>
+
+  <h3 class="t2">Clases envoltorio</h3>
+  <p>Cada tipo primitivo tiene una clase que lo «envuelve»: <code>Integer</code> para <code>int</code>, <code>Double</code> para <code>double</code>, <code>Boolean</code>… Traen métodos útiles como <code>Integer.parseInt</code>, que ya estamos usando para leer números. Son <b>inmutables</b>: una vez creado, su valor no cambia.</p>
+
+  <h3 class="t2">String, la clase que más se usa</h3>
+  <p>Un <code>String</code> también es un objeto inmutable: sus métodos no lo cambian, sino que devuelven uno nuevo.</p>
+  <div class="tabla"><table>
+    <tr><th>Para</th><th>Métodos</th></tr>
+    <tr><td>Saber cómo es</td><td><code>length()</code>, <code>isEmpty()</code>, <code>isBlank()</code></td></tr>
+    <tr><td>Comparar</td><td><code>equals()</code>, <code>equalsIgnoreCase()</code>, <code>compareTo()</code>, <code>contains()</code>, <code>startsWith()</code>, <code>endsWith()</code></td></tr>
+    <tr><td>Sacar trozos</td><td><code>charAt(posicion)</code>, <code>substring(desde, hasta)</code>, <code>indexOf(texto)</code></td></tr>
+    <tr><td>Transformar</td><td><code>toUpperCase()</code>, <code>toLowerCase()</code>, <code>trim()</code>, <code>replace()</code></td></tr>
+  </table></div>
+  <p>Las posiciones empiezan en 0: el primer carácter es <code>charAt(0)</code> y el último <code>charAt(cadena.length() - 1)</code>.</p>
+
+  <div class="aviso cuidado"><strong>Los textos se comparan con equals</strong>
+    <p><code>texto == "s"</code> compara referencias, no letras, y puede dar <code>false</code> aunque el usuario haya escrito una s. Para textos, siempre <code>texto.equals("s")</code>.</p>
+  </div>
+
+  <h3 class="t2">Ejercicios</h3>
+
+  <section class="ejercicio" id="ej-referencias">
+    <h4 class="t3">Ejercicio 3.1 · Dos nombres para el mismo objeto</h4>
+    <p>Crea dos <code>Point</code> con las mismas coordenadas y comprueba con <code>==</code> y con <code>equals</code> si son el mismo objeto y si tienen los mismos datos. Después crea una tercera variable igualándola a la primera, cambia la <code>x</code> a través de ella y enseña las dos. Por último, pon la tercera a <code>null</code> e intenta usarla.</p>
+    <pre class="salida"><code>punto1 = (2, 3)
+punto2 = (2, 3)
+¿punto1 y punto2 son el mismo objeto?: false
+¿Tienen los mismos datos?: true
+
+punto1 = (10, 3)
+punto3 = (10, 3)
+¿punto1 y punto3 son el mismo objeto?: true
+
+punto1 sigue existiendo: (10, 3)
+Exception in thread "main" java.lang.NullPointerException: Cannot read field "x" because "&lt;local3&gt;" is null</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>ReferenciasApp.java</span></summary>
+      <pre data-lenguaje="java"><code>import java.awt.Point;
+
+void main() {
+  // Creo dos puntos con las mismas coordenadas
+  Point punto1 = new Point(2, 3);
+  Point punto2 = new Point(2, 3);
+
+  // Son dos objetos distintos aunque tengan los mismos datos
+  IO.println("punto1 = (" + punto1.x + ", " + punto1.y + ")");
+  IO.println("punto2 = (" + punto2.x + ", " + punto2.y + ")");
+  IO.println("¿punto1 y punto2 son el mismo objeto?: " + (punto1 == punto2));
+  IO.println("¿Tienen los mismos datos?: " + punto1.equals(punto2));
+  IO.println();
+
+  // punto3 no es un objeto nuevo: copia la referencia de punto1
+  Point punto3 = punto1;
+
+  // Cambio la x a través de punto3
+  punto3.x = 10;
+
+  // El cambio también se ve desde punto1, porque los dos nombres apuntan al mismo objeto
+  IO.println("punto1 = (" + punto1.x + ", " + punto1.y + ")");
+  IO.println("punto3 = (" + punto3.x + ", " + punto3.y + ")");
+  IO.println("¿punto1 y punto3 son el mismo objeto?: " + (punto1 == punto3));
+  IO.println();
+
+  // Si una referencia vale null, no apunta a ningún objeto
+  punto3 = null;
+  IO.println("punto1 sigue existiendo: (" + punto1.x + ", " + punto1.y + ")");
+
+  // Esta línea lanza NullPointerException y el programa termina aquí
+  IO.println("punto3 = (" + punto3.x + ", " + punto3.y + ")");
+}</code></pre>
+    </details>
+    <p class="nota">Adaptada: en clase lo hice con una clase <code>Persona</code> que nos dio el profesor.</p>
+  </section>
+
+  <section class="ejercicio" id="ej-navaja">
+    <h4 class="t3">Ejercicio 3.2 · La navaja suiza de las cadenas</h4>
+    <p>Pide dos textos y enseña, usando solo métodos de <code>String</code>:</p>
+    <ul>
+      <li>La longitud de cada uno, si está vacío y si solo tiene espacios.</li>
+      <li>Los dos unidos.</li>
+      <li>Si son iguales, distinguiendo mayúsculas y sin distinguirlas.</li>
+      <li>El resultado de compararlos por orden alfabético, de las dos formas.</li>
+      <li>Si el primero contiene al segundo, empieza por él o termina por él.</li>
+      <li>El primer y el último carácter del primero, el primero sin su primera letra, y el primero en minúsculas y en mayúsculas.</li>
+    </ul>
+    <pre class="salida"><code>Introduce la primera cadena: <kbd>Hola Mundo</kbd>
+Introduce la segunda cadena: <kbd>mundo</kbd>
+
+Cadena1:
+Longitud: 10
+¿La cadena está vacía?: false
+¿Sólo contiene caracteres en blanco?: false
+…
+Unión ambas cadenas: Hola Mundomundo
+
+¿Ambas cadenas son iguales?: false
+¿Ambas cadenas son iguales (ignorando mayúsculas)?: false
+
+Comparación alfabética (Sensible a mayúsculas): -37
+Comparación alfabética (No sensible a mayúsculas): -5
+…
+Primer carácter de la primera cadena: H
+Último carácter de la primera cadena: o
+
+Primera cadena sin el primer carácter: ola Mundo
+
+Primera cadena con todas las letras en minúscula: hola mundo
+Primera cadena con todas las letras en mayúscula: HOLA MUNDO</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>NavajaSuizaCadenasApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Pedimos las dos cadenas
+  String cadena1 = IO.readln("Introduce la primera cadena: ");
+  String cadena2 = IO.readln("Introduce la segunda cadena: ");
+
+  // Longitud, si están vacías y si solo tienen espacios
+  int longitud1 = cadena1.length();
+  int longitud2 = cadena2.length();
+  boolean vacia1 = cadena1.isEmpty();
+  boolean vacia2 = cadena2.isEmpty();
+  boolean blanco1 = cadena1.isBlank();
+  boolean blanco2 = cadena2.isBlank();
+
+  IO.println();
+  IO.println("Cadena1:");
+  IO.println("Longitud: " + longitud1);
+  IO.println("¿La cadena está vacía?: " + vacia1);
+  IO.println("¿Sólo contiene caracteres en blanco?: " + blanco1);
+  IO.println();
+
+  IO.println("Cadena2:");
+  IO.println("Longitud: " + longitud2);
+  IO.println("¿La cadena está vacía?: " + vacia2);
+  IO.println("¿Sólo contiene caracteres en blanco?: " + blanco2);
+  IO.println();
+
+  // Unimos las dos cadenas
+  String concatenacion = cadena1 + cadena2;
+  IO.println("Unión ambas cadenas: " + concatenacion);
+  IO.println();
+
+  // Comparamos si son iguales, con y sin distinguir mayúsculas
+  boolean sonIgualesExactas = cadena1.equals(cadena2);
+  boolean sonIgualesIgnorandoMayusculas = cadena1.equalsIgnoreCase(cadena2);
+
+  IO.println("¿Ambas cadenas son iguales?: " + sonIgualesExactas);
+  IO.println("¿Ambas cadenas son iguales (ignorando mayúsculas)?: " + sonIgualesIgnorandoMayusculas);
+  IO.println();
+
+  // Comparamos el orden alfabético: negativo, cero o positivo
+  int valorCompararAlfabeticamenteSensibleMayusculas = cadena1.compareTo(cadena2);
+  int valorCompararAlfabeticamenteNoSensibleMayusculas = cadena1.compareToIgnoreCase(cadena2);
+
+  IO.println("Comparación alfabética (Sensible a mayúsculas): " + valorCompararAlfabeticamenteSensibleMayusculas);
+  IO.println("Comparación alfabética (No sensible a mayúsculas): " + valorCompararAlfabeticamenteNoSensibleMayusculas);
+  IO.println();
+
+  // ¿La primera contiene a la segunda?
+  boolean laPrimeraContieneALaSegunda = cadena1.contains(cadena2);
+  IO.println("¿La primera cadena contiene a la segunda?: " + laPrimeraContieneALaSegunda);
+  IO.println();
+
+  // ¿La primera empieza por la segunda?
+  boolean laPrimeraComienzaPorLaSegunda = cadena1.startsWith(cadena2);
+  IO.println("¿La primera cadena comienza por la segunda?: " + laPrimeraComienzaPorLaSegunda);
+  IO.println();
+
+  // ¿La primera termina por la segunda?
+  boolean laPrimeraTerminaPorLaSegunda = cadena1.endsWith(cadena2);
+  IO.println("¿La primera cadena termina por la segunda?: " + laPrimeraTerminaPorLaSegunda);
+  IO.println();
+
+  // Primer y último carácter de la primera cadena
+  char primerCaracter = cadena1.charAt(0);
+  char ultimoCaracter = cadena1.charAt(cadena1.length() - 1);
+
+  IO.println("Primer carácter de la primera cadena: " + primerCaracter);
+  IO.println("Último carácter de la primera cadena: " + ultimoCaracter);
+  IO.println();
+
+  // La primera cadena sin su primer carácter
+  String primeraCadenaSinPrimerCaracter = cadena1.substring(1);
+  IO.println("Primera cadena sin el primer carácter: "+ primeraCadenaSinPrimerCaracter);
+  IO.println();
+
+  // La primera cadena en minúsculas y en mayúsculas
+  String primeraCadenaMinusculas = cadena1.toLowerCase();
+  String primeraCadenaMayusculas = cadena1.toUpperCase();
+
+  IO.println("Primera cadena con todas las letras en minúscula: " + primeraCadenaMinusculas);
+  IO.println("Primera cadena con todas las letras en mayúscula: " + primeraCadenaMayusculas);
+}</code></pre>
+    </details>
+    <div class="aviso error"><strong>Si la primera cadena está vacía, falla</strong>
+      <p>Pulsa Intro sin escribir nada y el programa se para en <code>charAt(0)</code> con <code>StringIndexOutOfBoundsException</code>: en un texto vacío no hay posición 0. Cuando veas el <code>if</code> en el capítulo 4, vuelve aquí y comprueba antes <code>cadena1.isEmpty()</code>.</p>
+    </div>
+  </section>
+
+  <section class="ejercicio" id="ej-circulo">
+    <h4 class="t3">Ejercicio 3.3 · Un círculo al azar</h4>
+    <p>Pide un radio mínimo y uno máximo, y elige al azar un radio entre los dos con un objeto <code>Random</code>. Enseña el área (π·r²) y el perímetro (2·π·r) usando <code>Math.PI</code> y <code>Math.pow</code>. Después pide un factor de escala, multiplica el radio por él, vuelve a calcular y enseña también la suma del área y el perímetro nuevos.</p>
+    <pre class="salida"><code>MANIPULACIÓN DE CÍRCULOS
+Introduzca el límite mínimo del radio: <kbd>1</kbd>
+Introduzca el límite máximo del radio (mayor que el anterior): <kbd>5</kbd>
+La longitud del radio obtenida al azar es de: 3.2359246041183845
+El área del círculo vale 32.89627026379161 y el perímetro vale 20.331913927737553
+Introduzca el factor por el que quiere ampliar (mayor que 1) o reducir (menor que 1) el círculo: <kbd>2</kbd>
+Después del escalado, el área del círculo vale 131.58508105516643 y el perímetro 40.663827855475105
+La suma de área y perímetro es 172.24890891064155</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>CirculoAleatorioApp.java</span></summary>
+      <pre data-lenguaje="java"><code>import java.util.Random;
+
+void main() {
+  // Imprimimos la cabecera
+  IO.println("MANIPULACIÓN DE CÍRCULOS");
+
+  // Solicitamos el limite minimo y maximo
+  double limiteMin = Double.parseDouble(IO.readln("Introduzca el límite mínimo del radio: "));
+  double limiteMax = Double.parseDouble(IO.readln("Introduzca el límite máximo del radio (mayor que el anterior): "));
+
+  // Calculamos la longitud del radio al azar, entre los dos límites
+  Random aleatorio = new Random();
+  double radio = aleatorio.nextDouble(limiteMin, limiteMax);
+  IO.println("La longitud del radio obtenida al azar es de: " + radio);
+
+  // Calculamos el area y el perimetro con la constante PI de la clase Math
+  double area = Math.PI * Math.pow(radio, 2);
+  double perimetro = 2 * Math.PI * radio;
+  IO.println("El área del círculo vale " + area + " y el perímetro vale " + perimetro);
+
+  // Solicitamos un valor real de escala
+  double escala = Double.parseDouble(IO.readln("Introduzca el factor por el que quiere ampliar (mayor que 1) o reducir (menor que 1) el círculo: "));
+
+  // Escalamos el circulo y volvemos a calcular
+  double radioEscalado = radio * escala;
+  double areaEscalado = Math.PI * Math.pow(radioEscalado, 2);
+  double perimetroEscalado = 2 * Math.PI * radioEscalado;
+  IO.println("Después del escalado, el área del círculo vale " + areaEscalado + " y el perímetro " + perimetroEscalado);
+
+  // Sumamos el area y el perimetro e imprimimos
+  IO.println("La suma de área y perímetro es " + (areaEscalado + perimetroEscalado));
+}</code></pre>
+    </details>
+    <p class="nota">Adaptada: en el examen del tema el círculo era un objeto de una librería de clase; aquí hago yo las cuentas con <code>Math</code>.</p>
+  </section>
+</article>
+
+<!-- Capítulo 04: estructuras de selección -->
+<article class="capitulo" id="decisiones" data-titulo="Tomar decisiones">
+  <p class="antetitulo">Capítulo 4 · Tema 3</p>
+  <h2 class="t1">Tomar decisiones</h2>
+  <p class="entradilla">Hasta ahora los programas hacían siempre lo mismo. Con las estructuras de selección hacen una cosa u otra según los datos.</p>
+
+  <h3 class="t2">if, else if y else</h3>
+  <pre data-lenguaje="java"><code>if (nota &gt;= 5) {
+  IO.println("Aprobado");
+} else if (nota &gt;= 4) {
+  IO.println("Casi: a recuperación");
+} else {
+  IO.println("Suspenso");
+}</code></pre>
+  <ul>
+    <li>La condición va entre paréntesis y tiene que dar un <code>boolean</code>.</li>
+    <li>Se comprueban en orden y solo se ejecuta el primer bloque que se cumple. Por eso, en el <code>else if</code> de arriba ya se sabe que la nota es menor que 5.</li>
+    <li>Pon siempre las llaves, aunque el bloque tenga una sola línea.</li>
+  </ul>
+
+  <h3 class="t2">El operador ternario</h3>
+  <p>Para elegir entre dos valores en una sola línea: <code>condición ? siEsCierto : siEsFalso</code>.</p>
+  <pre data-lenguaje="java"><code>String resultado = nota &gt;= 5 ? "Aprobado" : "Suspenso";</code></pre>
+
+  <h3 class="t2">switch</h3>
+  <p>Cuando hay que comparar una variable con muchos valores concretos, <code>switch</code> se lee mejor que una cadena de <code>else if</code>. Cada <code>case</code> termina con <code>break</code>; si se te olvida, sigue ejecutando el siguiente. <code>default</code> recoge cualquier otro valor. Funciona con enteros, caracteres y <code>String</code>.</p>
+  <p>Java también tiene una forma moderna, con flechas y sin <code>break</code>, que puede devolver un valor directamente:</p>
+  <pre data-lenguaje="java"><code>String nombre = switch (mes) {
+  case 1 -&gt; "Enero";
+  case 2 -&gt; "Febrero";
+  default -&gt; "Mes no válido";
+};</code></pre>
+
+  <h3 class="t2">Dónde vive cada variable</h3>
+  <p>Una variable solo existe dentro de las llaves donde se declara: su <b>ámbito</b>. Si la declaras dentro de un <code>if</code>, fuera del <code>if</code> no existe. Si la necesitas después, declárala antes.</p>
+
+  <h3 class="t2">Ejercicios</h3>
+
+  <section class="ejercicio" id="ej-bisiesto">
+    <h4 class="t3">Ejercicio 4.1 · ¿Año bisiesto?</h4>
+    <p>Pide un año y di si es bisiesto. Lo es si se divide entre 4, salvo los que se dividen entre 100, que solo lo son si además se dividen entre 400. 2024 y 2000 lo son; 1900 no.</p>
+    <pre class="salida"><code>AÑOS BISIESTOS
+Introduce un año: <kbd>1900</kbd>
+El año 1900 NO es bisiesto</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>EsBisiestoApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Imprimimos la cabecera
+  IO.println("AÑOS BISIESTOS");
+
+  // Solicitamos el año
+  int ano = Integer.parseInt(IO.readln("Introduce un año: "));
+
+  // Calculamos si es bisiesto o no
+  if ((ano % 4 == 0) &amp;&amp; ((ano % 100 != 0) || (ano % 400 == 0))) {
+    IO.println("El año " + ano + " es bisiesto");
+  } else {
+    IO.println("El año " + ano + " NO es bisiesto");
+  }
+
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-ecuacion">
+    <h4 class="t3">Ejercicio 4.2 · Ecuación de segundo grado</h4>
+    <p>Pide los coeficientes <code>a</code>, <code>b</code> y <code>c</code> de <code>ax² + bx + c = 0</code>. Calcula el discriminante (<code>b² − 4ac</code>): si es positivo hay dos soluciones, si es cero hay una y si es negativo no hay soluciones reales. La raíz cuadrada se hace con <code>Math.sqrt</code>.</p>
+    <pre class="salida"><code>PROGRAMA DE CÁLCULO DE ECUACIONES DE SEGUNDO GRADO
+Introduce el valor del coeficiente a: <kbd>1</kbd>
+Introduce el valor del coeficiente b: <kbd>-3</kbd>
+Introduce el valor del coeficiente c: <kbd>2</kbd>
+La ecuación tiene 2 soluciones: 2.0 y 1.0</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>EcuacionesSegundoGradoApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Imprimimos la cabecera
+  IO.println("PROGRAMA DE CÁLCULO DE ECUACIONES DE SEGUNDO GRADO");
+
+  // Solicitamos los valores del coeficiente
+  double a = Double.parseDouble(IO.readln("Introduce el valor del coeficiente a: "));
+  double b = Double.parseDouble(IO.readln("Introduce el valor del coeficiente b: "));
+  double c = Double.parseDouble(IO.readln("Introduce el valor del coeficiente c: "));
+
+  // Calculamos el discriminante
+  double discriminante = b * b - 4 * a * c;
+
+  // Programa principal
+  if (discriminante &gt; 0) {
+    double x1 = (-b + Math.sqrt(discriminante)) / (2 * a);
+    double x2 = (-b - Math.sqrt(discriminante)) / (2 * a);
+    IO.println("La ecuación tiene 2 soluciones: " + x1 + " y " + x2);
+  } else if (discriminante == 0) {
+    double x = -b / (2 * a);
+    IO.println("La ecuación tiene 1 solución: " + x);
+  } else {
+    IO.println("La ecuación no tiene soluciones reales");
+  }
+
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-meses">
+    <h4 class="t3">Ejercicio 4.3 · El nombre del mes</h4>
+    <p>Pide un número del 1 al 12 y enseña el nombre del mes con un <code>switch</code>. Si el número no es válido, avisa. Truco: guarda el nombre en una variable y escribe el mensaje una sola vez, al final.</p>
+    <pre class="salida"><code>NOMBRES DE MES
+Introduce un número entero del 1 al 12 y te diré que mes ocupa esa posición: <kbd>10</kbd>
+El mes con posición 10 tiene el nombre "Octubre"</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>NombreMesesMejoradaApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Imprimimos la cabecera
+  IO.println("NOMBRES DE MES");
+
+  // Solicitamos la posición del mes
+  int mes = Integer
+      .parseInt(IO.readln("Introduce un número entero del 1 al 12 y te diré que mes ocupa esa posición: "));
+
+  // Programa principal con switch
+  String nombre;
+  switch (mes) {
+    case 1:
+      nombre = "Enero";
+      break;
+    case 2:
+      nombre = "Febrero";
+      break;
+    case 3:
+      nombre = "Marzo";
+      break;
+    case 4:
+      nombre = "Abril";
+      break;
+    case 5:
+      nombre = "Mayo";
+      break;
+    case 6:
+      nombre = "Junio";
+      break;
+    case 7:
+      nombre = "Julio";
+      break;
+    case 8:
+      nombre = "Agosto";
+      break;
+    case 9:
+      nombre = "Septiembre";
+      break;
+    case 10:
+      nombre = "Octubre";
+      break;
+    case 11:
+      nombre = "Noviembre";
+      break;
+    case 12:
+      nombre = "Diciembre";
+      break;
+    default:
+      nombre = null;
+  }
+
+  if (nombre == null) {
+    IO.println("Introdujiste una posición no válida. Debe ser un número entre 1 y 12, ambos inclusive");
+  } else {
+    IO.println("El mes con posición " + mes + " tiene el nombre \"" + nombre + "\"");
+  }
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-imc">
+    <h4 class="t3">Ejercicio 4.4 · Índice de masa corporal</h4>
+    <p>Pide el peso en kilos y la altura en metros y calcula el IMC (<code>peso / altura²</code>). Según el valor, enseña su clasificación: menos de 16, ingreso por infrapeso; de 16 a 17, infrapeso; de 17 a 18, bajo peso; de 18 a 25, normal; de 25 a 30, obesidad de grado I; de 30 a 35, grado II; de 35 a 40, grado III, y más de 40, grado IV.</p>
+    <pre class="salida"><code>PROGRAMA DE CÁLCULO DE ÍNDICE DE MASA CORPORAL
+Introduce tu peso (en kg): <kbd>52</kbd>
+Introduce tu altura (en metros): <kbd>1.75</kbd>
+Su IMC es de 16.979591836734695, con un diagnóstico de infrapeso</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>CalculaIMCApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Imprimimos la cabecera
+  IO.println("PROGRAMA DE CÁLCULO DE ÍNDICE DE MASA CORPORAL");
+
+  // Solicitamos el peso en kg
+  double peso = Double.parseDouble(IO.readln("Introduce tu peso (en kg): "));
+
+  // Solicitamos la altura en metros
+  double altura = Double.parseDouble(IO.readln("Introduce tu altura (en metros): "));
+
+  // Calculamos el IMC
+  double imc = peso / (altura * altura);
+
+  // Como cada else if solo se mira si fallan los anteriores, basta con el límite de arriba
+  if (imc &lt; 16) {
+    IO.println("Su IMC es de " + imc + ", con un diagnóstico de ingreso en hospital por infrapeso");
+  } else if (imc &lt; 17) {
+    IO.println("Su IMC es de " + imc + ", con un diagnóstico de infrapeso");
+  } else if (imc &lt;= 18) {
+    IO.println("Su IMC es de " + imc + ", con un diagnóstico de bajo peso");
+  } else if (imc &lt;= 25) {
+    IO.println("Su IMC es de " + imc + ", con un diagnóstico de peso normal (saludable)");
+  } else if (imc &lt;= 30) {
+    IO.println("Su IMC es de " + imc + ", con un diagnóstico de sobrepeso (obesidad de grado I)");
+  } else if (imc &lt;= 35) {
+    IO.println("Su IMC es de " + imc + ", con un diagnóstico de sobrepeso crónico (obesidad de grado II)");
+  } else if (imc &lt;= 40) {
+    IO.println("Su IMC es de " + imc + ", con un diagnóstico de obesidad premórbida (obesidad de grado III)");
+  } else {
+    IO.println("Su IMC es de " + imc + ", con un diagnóstico de obesidad mórbida (obesidad de grado IV)");
+  }
+}</code></pre>
+    </details>
+    <div class="aviso error"><strong>Error real: el IMC de 17 daba error</strong>
+      <p>En mi primera versión cada rango tenía sus dos límites: <code>imc &gt;= 16 &amp;&amp; imc &lt; 17</code>, después <code>imc &gt; 17 &amp;&amp; imc &lt;= 18</code>… Un IMC de 17 justo no entraba en ninguno y el programa decía «Error». Como un <code>else if</code> solo se mira si los anteriores han fallado, basta con poner el límite de arriba y no queda ningún hueco.</p>
+    </div>
+  </section>
+</article>
+
+<!-- Capítulo 05: estructuras de repetición -->
+<article class="capitulo" id="bucles" data-titulo="Repetir con bucles">
+  <p class="antetitulo">Capítulo 5 · Tema 3</p>
+  <h2 class="t1">Repetir con bucles</h2>
+  <p class="entradilla">Un bucle repite un bloque de código mientras se cumpla una condición. Con ellos un programa puede pedir datos hasta que sean correctos, recorrer números o jugar varias partidas.</p>
+
+  <h3 class="t2">Los tres bucles</h3>
+  <div class="tabla"><table>
+    <tr><th>Bucle</th><th>Cuándo usarlo</th></tr>
+    <tr><td><code>while (condición) { … }</code></td><td>Cuando no sabes cuántas vueltas habrá. Si la condición es falsa al principio, no entra nunca.</td></tr>
+    <tr><td><code>do { … } while (condición);</code></td><td>Cuando el bloque tiene que ejecutarse al menos una vez, como pedir un dato y repetir si está mal.</td></tr>
+    <tr><td><code>for (int i = 1; i &lt;= 10; i++) { … }</code></td><td>Cuando sabes cuántas vueltas: inicio, condición y paso en una línea.</td></tr>
+  </table></div>
+  <pre data-lenguaje="java"><code>// Pide la edad hasta que sea positiva: se pregunta al menos una vez
+int edad;
+do {
+  edad = Integer.parseInt(IO.readln("Edad: "));
+} while (edad &lt;= 0);
+
+// Cuenta del 1 al 5
+for (int i = 1; i &lt;= 5; i++) {
+  IO.println(i);
+}</code></pre>
+
+  <h3 class="t2">Antes de escribir un bucle</h3>
+  <ul>
+    <li><b>Que termine.</b> Algo dentro del bucle tiene que acercar la condición a ser falsa. Si no, es un bucle infinito.</li>
+    <li><b>Contadores y acumuladores.</b> Un contador suma 1 en cada vuelta (<code>intento++</code>); un acumulador va sumando valores (<code>suma += numero</code>). Los dos se ponen a cero antes del bucle.</li>
+    <li><b>Prueba los extremos.</b> Comprueba la primera vuelta, la última y qué pasa si no hay ninguna.</li>
+  </ul>
+
+  <h3 class="t2">break y continue</h3>
+  <p><code>break</code> sale del bucle en el momento y <code>continue</code> salta a la vuelta siguiente. Existen, pero casi siempre se puede escribir una condición mejor, y el código se entiende más sin ellos. En mis soluciones no los uso.</p>
+
+  <h3 class="t2">Ejercicios</h3>
+
+  <section class="ejercicio" id="ej-divisores">
+    <h4 class="t3">Ejercicio 5.1 · Divisores de un número</h4>
+    <p>Pide un número mayor que cero y enseña todos sus divisores. Un número <code>i</code> es divisor si el resto de dividir entre él es cero.</p>
+    <pre class="salida"><code>DIVISORES DE UN NÚMERO
+Introduce un número entero para que calcule sus divisores: <kbd>12</kbd>
+Es divisible por 1
+Es divisible por 2
+Es divisible por 3
+Es divisible por 4
+Es divisible por 6
+Es divisible por 12</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>CalculaDivisoresApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Imprimimos la cabecera
+  IO.println("DIVISORES DE UN NÚMERO");
+
+  // Solicitamos un número entero mayor de 0
+  int num = Integer.parseInt(IO.readln("Introduce un número entero para que calcule sus divisores: "));
+
+  if (num &gt; 0) {
+    for (int i = 1; i &lt;= num; i++) {
+      if (num % i == 0) {
+        IO.println("Es divisible por " + i);
+      }
+    }
+  } else {
+    IO.println("Error. Introduce un número mayor que 0.");
+  }
+
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-invertir">
+    <h4 class="t3">Ejercicio 5.2 · Dar la vuelta a un número</h4>
+    <p>Pide un número entero positivo y enséñalo al revés, haciendo cuentas y sin convertirlo en texto. Pista: <code>% 10</code> da la última cifra y <code>/ 10</code> la quita.</p>
+    <pre class="salida"><code>INVERSIÓN DE NÚMEROS
+Introduce un número entero positivo: <kbd>1234</kbd>
+El resultado de invertir el número 1234 es 4321</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>InvierteNumeroApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Imprimimos la cabecera
+  IO.println("INVERSIÓN DE NÚMEROS");
+
+  // Solicitamos un número entero positivo
+  int num = Integer.parseInt(IO.readln("Introduce un número entero positivo: "));
+  int original = num;
+  int invertido = 0;
+  int cifra;
+
+  // Bucle para invertir
+  while (original != 0) {
+    cifra = original % 10;
+    invertido = invertido * 10 + cifra;
+    original = original / 10;
+  }
+  // Imprimimos el resultado
+  IO.println("El resultado de invertir el número " + num + " es " + invertido);
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-contrasena">
+    <h4 class="t3">Ejercicio 5.3 · Pedir la contraseña</h4>
+    <p>Guarda una contraseña en una constante y pídela hasta que el usuario la acierte. Al final, di cuántos intentos ha necesitado.</p>
+    <pre class="salida"><code>SOLICITUD CONTRASEÑA
+Introduce la contraseña: <kbd>hola</kbd>
+La contraseña no es correcta. Inténtelo de nuevo
+Introduce la contraseña: <kbd>java</kbd>
+La contraseña no es correcta. Inténtelo de nuevo
+Introduce la contraseña: <kbd>javamola</kbd>
+Has necesitado 3 intentos para introducir correctamente la contraseña</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>ValidaPasswordApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Imprimimos la cabecera
+  IO.println("SOLICITUD CONTRASEÑA");
+
+  // Creamos la constante contraseña
+  final String CONTRASENA = "javamola";
+
+  // Inicializamos las variables
+  String contrasenaIntroducida;
+  int intento = 0;
+
+  do {
+    // Solicitamos la contraseña
+    contrasenaIntroducida = IO.readln("Introduce la contraseña: ");
+    intento++;
+    if (!contrasenaIntroducida.equals(CONTRASENA)) {
+      IO.println("La contraseña no es correcta. Inténtelo de nuevo");
+    }
+  } while (!contrasenaIntroducida.equals(CONTRASENA));
+  IO.println("Has necesitado " + intento + " intentos para introducir correctamente la contraseña");
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-mayor-menor">
+    <h4 class="t3">Ejercicio 5.4 · Mayor, menor y media</h4>
+    <p>Pregunta cuántos números se van a introducir, pídelos uno a uno y enseña el mayor, el menor y la media. Si la cantidad no es mayor que cero, avisa.</p>
+    <pre class="salida"><code>MAYOR, MENOR Y MEDIA
+¿Cuántos números deseas introducir?: <kbd>4</kbd>
+Introduce el número 1: <kbd>7</kbd>
+Introduce el número 2: <kbd>-2</kbd>
+Introduce el número 3: <kbd>10.5</kbd>
+Introduce el número 4: <kbd>3</kbd>
+El mayor de los números introducidos ha sido: 10.5
+El menor de los números introducidos ha sido: -2.0
+La media de todos los números vale: 4.625</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>MayorMenorMediaApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Imprimimos la cabecera
+  IO.println("MAYOR, MENOR Y MEDIA");
+
+  // Solicitamos la cantidad de valores a introducir
+  int numIntroducir = Integer.parseInt(IO.readln("¿Cuántos números deseas introducir?: "));
+
+  // Programa principal
+  if (numIntroducir &gt; 0) {
+    int contador = 1;
+    double primero = Double.parseDouble(IO.readln("Introduce el número " + contador + ": "));
+    double max = primero;
+    double min = primero;
+    double suma = primero;
+
+    for (contador = 2; contador &lt;= numIntroducir; contador++) {
+      double num = Double.parseDouble(IO.readln("Introduce el número " + contador + ": "));
+      if (num &gt; max) {
+        max = num;
+      }
+      if (num &lt; min) {
+        min = num;
+      }
+      suma += num;
+    }
+
+    // Calculamos la media
+    double media = suma / numIntroducir;
+
+    // Imprimimos los resultados
+    IO.println("El mayor de los números introducidos ha sido: " + max);
+    IO.println("El menor de los números introducidos ha sido: " + min);
+    IO.println("La media de todos los números vale: " + media);
+
+  } else {
+    IO.println("Error. Debes introducir al menos un número");
+  }
+}</code></pre>
+    </details>
+    <div class="aviso consejo"><strong>Por qué el primer número va aparte</strong>
+      <p>Si el mayor empezara en 0 y todos los números fueran negativos, el programa diría que el mayor es 0. Tomar el primer número como mayor y menor a la vez evita ese fallo.</p>
+    </div>
+  </section>
+
+  <section class="ejercicio" id="ej-factores">
+    <h4 class="t3">Ejercicio 5.5 · Factores primos</h4>
+    <p>Pide un número mayor que 1 y descomponlo en factores primos. Prueba a dividir desde 2 en adelante y, mientras un número divida, apúntalo y divide.</p>
+    <pre class="salida"><code>CALCULO DE FACTORES PRIMOS
+Introduce un número entero mayor que 1 para descomponerlo en factores primos: <kbd>60</kbd>
+2 es un factor primo
+2 es un factor primo
+3 es un factor primo
+5 es un factor primo</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>FactoresPrimosApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Imprimimos la cabecera
+  IO.println("CALCULO DE FACTORES PRIMOS");
+
+  // Solicitamos un número entero mayor que 1
+  int num = Integer.parseInt(IO.readln("Introduce un número entero mayor que 1 para descomponerlo en factores primos: "));
+
+  // Bucle for
+  for (int i = 2; i &lt;= num; i++) {
+    while (num % i == 0) {
+      IO.println(i + " es un factor primo");
+      num /= i;
+    }
+  }
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-triangulo">
+    <h4 class="t3">Ejercicio 5.6 · Triángulo de números</h4>
+    <p>Pide una altura (repite si no es mayor que cero) y dibuja un triángulo donde cada fila sube hasta su número y vuelve a bajar. Hacen falta bucles dentro de otro bucle.</p>
+    <pre class="salida"><code>TRIÁNGULO DE NÚMEROS
+Introduce la altura del triángulo (entero mayor que cero): <kbd>0</kbd>
+Error. La altura tiene que ser mayor que cero.
+Introduce la altura del triángulo (entero mayor que cero): <kbd>4</kbd>
+1
+121
+12321
+1234321</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>TrianguloNumericoApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Imprimimos la cabecera
+  IO.println("TRIÁNGULO DE NÚMEROS");
+
+  // Inicializo la variable altura
+  int altura;
+
+  do {
+    // Solicitamos la altura
+    altura = Integer.parseInt(IO.readln("Introduce la altura del triángulo (entero mayor que cero): "));
+    if (altura &lt;= 0) {
+      IO.println("Error. La altura tiene que ser mayor que cero.");
+    }
+  } while (altura &lt;= 0);
+  // Bucle for
+  for (int i = 1; i &lt;= altura; i++) {
+    for (int j = 1; j &lt;= i; j++) {
+      IO.print(j);
+    }
+    for (int j = i - 1; j &gt;= 1; j--) {
+      IO.print(j);
+    }
+    IO.println();
+  }
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-calculadora">
+    <h4 class="t3">Ejercicio 5.7 · Calculadora con menú</h4>
+    <p>Pide dos enteros y una letra con la operación (s, r, p, d o m) y enseña el resultado con un <code>switch</code> sobre la letra. Después pregunta si se quiere seguir (c) o terminar (t), y repite mientras se elija seguir. Acepta las letras en mayúscula o en minúscula.</p>
+    <pre class="salida"><code>CALCULADORA POR MENU AVANZADA
+Introduzca un número entero: <kbd>17</kbd>
+Introduzca otro número entero: <kbd>5</kbd>
+Introduzca la operación a realizar (s=suma, r=resta, p=producto, d=division, m=resto de la división): <kbd>d</kbd>
+El cociente de la división de 17 entre 5 vale 3
+¿Quiere continuar realizando operaciones (c) o terminar (t): <kbd>t</kbd>
+Terminando programa</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>CalculadoraMenuAvanzadoApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Imprimimos la cabecera
+  IO.println("CALCULADORA POR MENU AVANZADA");
+
+  // Inicializamos las variables
+  int num1;
+  int num2;
+  String letra;
+  String confirmacion;
+
+  // Bucle do while
+  do {
+    num1 = Integer.parseInt(IO.readln("Introduzca un número entero: "));
+    num2 = Integer.parseInt(IO.readln("Introduzca otro número entero: "));
+    letra = IO
+        .readln(
+            "Introduzca la operación a realizar (s=suma, r=resta, p=producto, d=division, m=resto de la división): ")
+        .toLowerCase();
+    switch (letra) {
+      case "s":
+        IO.println("La suma de " + num1 + " más " + num2 + " vale " + (num1 + num2));
+        break;
+      case "r":
+        IO.println("La resta de " + num1 + " menos " + num2 + " vale " + (num1 - num2));
+        break;
+      case "p":
+        IO.println("El producto de " + num1 + " por " + num2 + " vale " + (num1 * num2));
+        break;
+      case "d":
+        IO.println("El cociente de la división de " + num1 + " entre " + num2 + " vale " + (num1 / num2));
+        break;
+      case "m":
+        IO.println("El resto de la división de " + num1 + " entre " + num2 + " vale " + (num1 % num2));
+        break;
+      default:
+        IO.println("La operación seleccionada no es correcta ('" + letra + "')");
+    }
+    confirmacion = IO.readln("¿Quiere continuar realizando operaciones (c) o terminar (t): ").toLowerCase();
+  } while (confirmacion.equals("c"));
+  IO.println("Terminando programa");
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-adivina">
+    <h4 class="t3">Ejercicio 5.8 · Reto del tema: adivina el número</h4>
+    <p>El ordenador piensa un número del 1 al 100 y el jugador tiene 10 intentos para acertarlo. En cada intento, si el número está fuera de rango se vuelve a pedir sin gastar intento, y si falla se le dice si el secreto es mayor o menor. Al terminar, se pregunta si quiere jugar otra partida.</p>
+    <pre class="salida"><code>ADIVINA EL NÚMERO
+NUEVO JUEGO
+He pensado un número entre 1 y 100. Intenta adivinarlo
+Intento 1. Introduce un número entre 1 y 100: <kbd>50</kbd>
+El número es mayor que 50
+Intento 2. Introduce un número entre 1 y 100: <kbd>75</kbd>
+El número es menor que 75
+Intento 3. Introduce un número entre 1 y 100: <kbd>63</kbd>
+Has acertado en 3 intentos. El número era 63
+¿Quieres jugar otra partida (s/n)?: <kbd>n</kbd>
+Me he divertido mucho. Vuelve cuando quieras</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>AdivinaNumeroApp.java</span></summary>
+      <pre data-lenguaje="java"><code>// Importamos solo la clase Random, que genera los números aleatorios
+import java.util.Random;
+
+void main() {
+  // Constantes del juego: rango del número secreto y máximo de intentos
+  final int MIN_NUMERO = 1;
+  final int MAX_NUMERO = 100;
+  final int MAX_INTENTOS = 10;
+
+  // Mostramos el título del programa
+  IO.println("ADIVINA EL NÚMERO");
+
+  // Declaramos las variables que se usan durante todo el programa
+  Random random = new Random();
+  int numIntroducido;
+  int intento;
+  boolean fueraDeRango;
+  String jugar;
+
+  // Bucle de partidas: se repite mientras el usuario quiera jugar otra
+  do {
+    // Avisamos del inicio de una nueva partida
+    IO.println("NUEVO JUEGO");
+
+    // Reiniciamos el contador de intentos para la nueva partida
+    intento = 0;
+
+    // Generamos el número secreto entre MIN_NUMERO y MAX_NUMERO, ambos incluidos
+    int numeroSecreto = random.nextInt(MAX_NUMERO - MIN_NUMERO + 1) + MIN_NUMERO;
+
+    // Explicamos al usuario en qué rango está el número secreto
+    IO.println("He pensado un número entre " + MIN_NUMERO + " y " + MAX_NUMERO + ". Intenta adivinarlo");
+
+    // Bucle de intentos: termina al acertar o al agotar los intentos
+    do {
+      // Contamos el intento actual
+      intento++;
+
+      // Pedimos el número hasta que esté dentro del rango permitido
+      do {
+        numIntroducido = Integer.parseInt(
+            IO.readln("Intento " + intento + ". Introduce un número entre " + MIN_NUMERO + " y " + MAX_NUMERO + ": "));
+        fueraDeRango = numIntroducido &lt; MIN_NUMERO || numIntroducido &gt; MAX_NUMERO;
+        if (fueraDeRango) {
+          IO.println(
+              "Error. El número tiene que estar entre " + MIN_NUMERO + " y " + MAX_NUMERO + ". Vuelve a intentarlo");
+        }
+      } while (fueraDeRango);
+
+      // Si no ha acertado, indicamos si el número secreto es mayor o menor
+      if (numeroSecreto != numIntroducido) {
+        if (numeroSecreto &lt; numIntroducido) {
+          IO.println("El número es menor que " + numIntroducido);
+        } else {
+          IO.println("El número es mayor que " + numIntroducido);
+        }
+      }
+    } while (numeroSecreto != numIntroducido &amp;&amp; intento &lt; MAX_INTENTOS);
+
+    // Mostramos el resultado de la partida: acierto o intentos agotados
+    if (numeroSecreto == numIntroducido) {
+      IO.println("Has acertado en " + intento + " intentos. El número era " + numeroSecreto);
+    } else {
+      IO.println(
+          "Has alcanzado " + MAX_INTENTOS + " intentos. El número era " + numeroSecreto + ". Partida finalizada.");
+    }
+
+    // Preguntamos si quiere jugar otra partida
+    jugar = IO.readln("¿Quieres jugar otra partida (s/n)?: ");
+  } while (jugar.equalsIgnoreCase("s"));
+
+  // Nos despedimos del usuario
+  IO.println("Me he divertido mucho. Vuelve cuando quieras");
+}</code></pre>
+    </details>
+    <div class="aviso consejo"><strong>Tres bucles, uno dentro de otro</strong>
+      <p>El de fuera repite partidas, el del medio repite intentos y el de dentro repite la pregunta hasta que el número esté en rango. Si te pierdes, escribe primero una sola partida sin validar nada y añade los bucles de uno en uno.</p>
+    </div>
+  </section>
+</article>
+
+<!-- Capítulo 06: excepciones, depuración y pruebas -->
+<article class="capitulo" id="errores" data-titulo="Errores y excepciones">
+  <p class="antetitulo">Capítulo 6 · Tema 3</p>
+  <h2 class="t1">Errores y excepciones</h2>
+  <p class="entradilla">Si el usuario escribe «doce» donde se esperaba un número, <code>Integer.parseInt</code> no puede convertirlo y el programa se para. Este capítulo va de evitarlo y de encontrar los fallos del propio código.</p>
+
+  <h3 class="t2">Qué es una excepción</h3>
+  <p>Una <b>excepción</b> es un aviso de que algo ha ido mal mientras el programa se ejecutaba. Si nadie la recoge, el programa termina y enseña el error. Las más habituales al empezar:</p>
+  <div class="tabla"><table>
+    <tr><th>Excepción</th><th>Cuándo salta</th></tr>
+    <tr><td><code>NumberFormatException</code></td><td>Al convertir a número un texto que no lo es</td></tr>
+    <tr><td><code>ArithmeticException</code></td><td>Al dividir un entero entre cero</td></tr>
+    <tr><td><code>NullPointerException</code></td><td>Al usar una referencia que vale <code>null</code></td></tr>
+    <tr><td><code>StringIndexOutOfBoundsException</code></td><td>Al pedir una posición que no existe en un texto</td></tr>
+  </table></div>
+
+  <h3 class="t2">Recogerlas con try y catch</h3>
+  <pre data-lenguaje="java"><code>try {
+  // Lo que puede fallar
+  int numero = Integer.parseInt(IO.readln("Número: "));
+  IO.println("Has escrito " + numero);
+} catch (NumberFormatException e) {
+  // Lo que se hace si falla: el programa sigue después
+  IO.println("Eso no es un número");
+}</code></pre>
+  <p>Si algo falla dentro del <code>try</code>, Java salta al <code>catch</code> de esa excepción y el programa sigue. Metido en un bucle, sirve para pedir un dato hasta que sea correcto.</p>
+
+  <h3 class="t2">Depurar con Eclipse</h3>
+  <p>Cuando el programa no da lo que esperas, el depurador permite verlo por dentro:</p>
+  <ol class="pasos">
+    <li><strong>Pon un punto de ruptura</strong>
+      <p>Haz doble clic en el margen izquierdo de la línea donde quieres que se pare.</p>
+    </li>
+    <li><strong>Ejecuta en modo depuración</strong>
+      <p>Con el botón del insecto, en vez del verde. El programa se para en esa línea.</p>
+    </li>
+    <li><strong>Mira las variables y avanza paso a paso</strong>
+      <p>La vista <b>Variables</b> enseña lo que vale cada una. Con <b>F6</b> avanzas una línea y ves cómo cambian. El fallo está donde un valor deja de ser el que esperabas.</p>
+    </li>
+  </ol>
+
+  <h3 class="t2">Plan de pruebas</h3>
+  <p>Probar un programa con un solo dato no demuestra nada. Un <b>plan de pruebas</b> es una tabla con los casos que vas a probar y lo que debería salir, escrita antes de mirar el resultado. Para el ejercicio 5.4 podría ser:</p>
+  <div class="tabla"><table>
+    <tr><th>Caso</th><th>Datos</th><th>Resultado esperado</th></tr>
+    <tr><td>Normal</td><td>4 números: 7, -2, 10.5, 3</td><td>Mayor 10.5, menor -2, media 4.625</td></tr>
+    <tr><td>Un solo número</td><td>1 número: 8</td><td>Mayor, menor y media 8</td></tr>
+    <tr><td>Todos negativos</td><td>3 números: -5, -1, -9</td><td>Mayor -1, menor -9</td></tr>
+    <tr><td>Cantidad no válida</td><td>0</td><td>Mensaje de error</td></tr>
+    <tr><td>Texto en vez de número</td><td>«cuatro»</td><td>Hoy se para; con el ejercicio 6.2, mensaje y se vuelve a pedir</td></tr>
+  </table></div>
+
+  <h3 class="t2">Ejercicios</h3>
+
+  <section class="ejercicio" id="ej-numero-seguro">
+    <h4 class="t3">Ejercicio 6.1 · Pedir un número sin que se rompa</h4>
+    <p>Pide un número entero hasta que el usuario escriba uno válido. Cada vez que escriba otra cosa, avisa y vuelve a pedirlo.</p>
+    <pre class="salida"><code>INTRODUCCIÓN DE NÚMERO SEGURA CANSINA
+Introduce un número entero: <kbd>doce</kbd>
+El dato introducido no es un número válido
+Introduce un número entero: <kbd>12</kbd>
+El número introducido es 12</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>NumeroSeguroCansinoApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Imprimimos la cabecera
+  IO.println("INTRODUCCIÓN DE NÚMERO SEGURA CANSINA");
+
+  // Inicializamos la variable correcto
+  boolean correcto = false;
+
+  // Bucle while
+  while (!correcto) {
+    try {
+      int num = Integer.parseInt(IO.readln("Introduce un número entero: "));
+      IO.println("El número introducido es " + num);
+      correcto = true;
+    } catch (NumberFormatException e) {
+      IO.println("El dato introducido no es un número válido");
+    }
+  }
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-mayor-menor-seguro">
+    <h4 class="t3">Ejercicio 6.2 · Mayor, menor y media, a prueba de errores</h4>
+    <p>Repite el ejercicio 5.4, pero sin que se pare nunca: la cantidad tiene que ser un entero mayor que cero y cada número un número real. Si no, avisa y vuelve a pedirlo.</p>
+    <pre class="salida"><code>MAYOR, MENOR Y MEDIA (A PRUEBA DE USUARIOS MALICIOSOS)
+¿Cuántos números deseas introducir?: <kbd>cero</kbd>
+El valor introducido no es un número entero correcto. Inténtelo de nuevo
+¿Cuántos números deseas introducir?: <kbd>0</kbd>
+El valor introducido no es un número superior a cero. Inténtelo de nuevo
+¿Cuántos números deseas introducir?: <kbd>3</kbd>
+Introduce el número 1: <kbd>8</kbd>
+Introduce el número 2: <kbd>nada</kbd>
+El valor introducido no es un número real correcto. Inténtelo de nuevo
+Introduce el número 2: <kbd>-4</kbd>
+Introduce el número 3: <kbd>2.5</kbd>
+El mayor de los números introducidos ha sido: 8.0
+El menor de los números introducidos ha sido: -4.0
+La media de todos los números vale: 2.1666666666666665</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>MayorMenorMediaExcepcionesApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Imprimimos la cabecera
+  IO.println("MAYOR, MENOR Y MEDIA (A PRUEBA DE USUARIOS MALICIOSOS)");
+
+  // Inicializamos las variables para pedir la cantidad de números
+  boolean cantidadCorrecta = false;
+  int cantidadNumeros = 0;
+
+  // Pedimos la cantidad hasta que sea un entero mayor que cero
+  while (!cantidadCorrecta) {
+    try {
+      cantidadNumeros = Integer.parseInt(IO.readln("¿Cuántos números deseas introducir?: "));
+      if (cantidadNumeros &lt;= 0) {
+        IO.println("El valor introducido no es un número superior a cero. Inténtelo de nuevo");
+      } else {
+        cantidadCorrecta = true;
+      }
+    } catch (NumberFormatException e) {
+      IO.println("El valor introducido no es un número entero correcto. Inténtelo de nuevo");
+    }
+  }
+
+  // Inicializamos las variables para los cálculos
+  double numero = 0;
+  double suma = 0;
+  double mayor = 0;
+  double menor = 0;
+
+  // Pedimos tantos números como se haya indicado
+  for (int i = 1; i &lt;= cantidadNumeros; i++) {
+    // Reiniciamos el control de validación para cada número
+    boolean numeroCorrecto = false;
+
+    // Pedimos el número hasta que sea un real válido
+    while (!numeroCorrecto) {
+      try {
+        numero = Double.parseDouble(IO.readln("Introduce el número " + i + ": "));
+        numeroCorrecto = true;
+      } catch (NumberFormatException e) {
+        IO.println("El valor introducido no es un número real correcto. Inténtelo de nuevo");
+      }
+    }
+
+    // Acumulamos el número para calcular la media
+    suma += numero;
+
+    // El primer número es, de momento, el mayor y el menor
+    if (i == 1 || numero &gt; mayor) {
+      mayor = numero;
+    }
+    if (i == 1 || numero &lt; menor) {
+      menor = numero;
+    }
+  }
+
+  // Mostramos los resultados
+  IO.println("El mayor de los números introducidos ha sido: " + mayor);
+  IO.println("El menor de los números introducidos ha sido: " + menor);
+  IO.println("La media de todos los números vale: " + (suma / cantidadNumeros));
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-caja">
+    <h4 class="t3">Ejercicio 6.3 · Reto final: caja registradora</h4>
+    <p>Junta todo lo del tema. Pide cuántos productos se compran (de 1 a 10) y el precio de cada uno (mayor que cero), repitiendo si el dato no es válido. Suma el total y aplica un 5 % de descuento si llega a 20 € y un 10 % si llega a 100 €. Enseña el total, el descuento y lo que queda por pagar. Usa constantes para los límites y los porcentajes.</p>
+    <pre class="salida"><code>CAJA REGISTRADORA
+Introduzca la cantidad de productos a comprar (entero mayor que cero): <kbd>12</kbd>
+La cantidad de productos introducida debe estar entre 1 y 10.
+Inténtelo de nuevo
+Introduzca la cantidad de productos a comprar (entero mayor que cero): <kbd>3</kbd>
+Introduzca el precio del producto 1 (mayor que cero): <kbd>abc</kbd>
+El dato introducido no es un número válido. Inténtelo de nuevo
+Introduzca el precio del producto 1 (mayor que cero): <kbd>15.5</kbd>
+Introduzca el precio del producto 2 (mayor que cero): <kbd>-2</kbd>
+El precio introducido no es superior a cero. Inténtelo de nuevo
+Introduzca el precio del producto 2 (mayor que cero): <kbd>30</kbd>
+Introduzca el precio del producto 3 (mayor que cero): <kbd>60.25</kbd>
+El importe de la compra es de: 105.75
+La compra tiene un descuento del 10.0% que es de 10.575000000000001
+El importe total de la compra es de: 95.175</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>CajaRegistradoraApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Cantidad mínima y máxima de productos
+  final int MIN_PRODUCTOS = 1;
+  final int MAX_PRODUCTOS = 10;
+  // Límite del importe a partir del cual se aplica el descuento inferior
+  final double LIMITE_INFERIOR_DESCUENTO = 20;
+  // Límite del importe a partir del cual se aplica el descuento superior
+  final double LIMITE_SUPERIOR_DESCUENTO = 100;
+  // Porcentaje de descuento para la banda inferior
+  final double PORCENTAJE_DESCUENTO_INFERIOR = 0.05;
+  // Porcentaje de descuento para la banda superior
+  final double PORCENTAJE_DESCUENTO_SUPERIOR = 0.10;
+
+  // Imprimimos la cabecera
+  IO.println("CAJA REGISTRADORA");
+
+  // Solicitamos la cantidad de productos a comprar (entre 1 y 10)
+  // Se pide hasta que el dato sea un entero dentro del rango
+  int cantidadProductos = 0;
+  boolean valorCorrecto = false;
+  while (!valorCorrecto) {
+    try {
+      cantidadProductos = Integer
+          .parseInt(IO.readln("Introduzca la cantidad de productos a comprar (entero mayor que cero): "));
+      // Si está en rango terminamos. Si no, mensaje y volvemos a pedir
+      if (cantidadProductos &gt;= MIN_PRODUCTOS &amp;&amp; cantidadProductos &lt;= MAX_PRODUCTOS) {
+        valorCorrecto = true;
+      } else {
+        IO.println("La cantidad de productos introducida debe estar entre 1 y 10.");
+        IO.println("Inténtelo de nuevo");
+      }
+    } catch (NumberFormatException e) {
+      IO.println("El dato introducido no es un número válido. Inténtelo de nuevo");
+    }
+  }
+
+  // Iniciamos el total a cero
+  double total = 0.0;
+
+  // Para cada producto solicitamos su precio
+  for (int i = 1; i &lt;= cantidadProductos; i++) {
+    double precio = 0.0;
+    // Reiniciamos la bandera para cada producto
+    valorCorrecto = false;
+    while (!valorCorrecto) {
+      try {
+        precio = Double.parseDouble(IO.readln("Introduzca el precio del producto " + i + " (mayor que cero): "));
+        // Si el precio es mayor que cero terminamos. Si no, mensaje y volvemos a pedir
+        if (precio &gt; 0) {
+          valorCorrecto = true;
+        } else {
+          IO.println("El precio introducido no es superior a cero. Inténtelo de nuevo");
+        }
+      } catch (NumberFormatException e) {
+        IO.println("El dato introducido no es un número válido. Inténtelo de nuevo");
+      }
+    }
+    // Añadimos el precio al total
+    total += precio;
+  }
+
+  // Aquí ya tenemos el importe total de la compra
+  IO.println("El importe de la compra es de: " + total);
+
+  // Calculamos el porcentaje de descuento según el importe
+  double porcentaje = 0;
+  if (total &gt;= LIMITE_SUPERIOR_DESCUENTO) {
+    porcentaje = PORCENTAJE_DESCUENTO_SUPERIOR;
+  } else if (total &gt;= LIMITE_INFERIOR_DESCUENTO) {
+    porcentaje = PORCENTAJE_DESCUENTO_INFERIOR;
+  }
+
+  // Calculamos el descuento en euros. Inicialmente es cero (sin descuento)
+  double descuento = 0;
+  if (porcentaje == 0) {
+    // No se aplica descuento
+    IO.println("La compra no tiene descuento");
+  } else {
+    // Se aplica descuento: lo calculamos y lo mostramos
+    descuento = total * porcentaje;
+    IO.println("La compra tiene un descuento del " + (porcentaje * 100) + "% que es de " + descuento);
+  }
+
+  // Por último mostramos el importe final tras el posible descuento
+  IO.println("El importe total de la compra es de: " + (total - descuento));
+}</code></pre>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 07: lo siguiente y fuentes -->
+<article class="capitulo" id="siguiente" data-titulo="Lo que viene">
+  <p class="antetitulo">Capítulo 7 · Y ahora qué</p>
+  <h2 class="t1">Lo que viene</h2>
+  <p class="entradilla">Con esto ya puedes escribir programas que piden datos, deciden, repiten y no se rompen con cualquier cosa. El siguiente paso es crear tus propias clases.</p>
+
+  <h3 class="t2">Próximos capítulos</h3>
+  <p>Iré añadiendo cada tema cuando lo termine en clase. El siguiente es el tema 4: escribir clases propias con atributos, métodos y constructores, para que los objetos del capítulo 3 dejen de venir hechos.</p>
+
+  <h3 class="t2">Lo que me ha servido</h3>
+  <ul>
+    <li><b>Escribir el programa antes de mirar la solución.</b> Leer código se parece a aprender a nadar mirando: hasta que no lo escribes, no sabes si lo entiendes.</li>
+    <li><b>Nombres largos.</b> <code>precioLitroAgua</code> se entiende sin comentario; <code>p</code> no.</li>
+    <li><b>Probar los casos raros.</b> Cero, negativos, textos vacíos y letras donde van números. Casi todos mis fallos de esta guía estaban ahí.</li>
+    <li><b>Un comentario por bloque.</b> Dice qué hace el trozo que viene, no cada línea.</li>
+  </ul>
+
+  <h3 class="t2">Fuentes</h3>
+  <ul>
+    <li>Material de clase: Programación, bloques 1 a 3, 1.º DAW, IES Belén (Málaga).</li>
+    <li>Documentación oficial: <a href="https://docs.oracle.com/en/java/javase/25/docs/api/" target="_blank" rel="noopener">API de Java 25</a> y <a href="https://openjdk.org/jeps/512" target="_blank" rel="noopener">JEP 512</a>, que explica la forma corta con <code>void main()</code>.</li>
+  </ul>
+</article>
+
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Aprender Java desde cero</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. El código de las soluciones lo puedes copiar y usar como quieras.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). HTML, CSS y JavaScript sin librerías.</p>
+    <p>Otras guías: <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">Windows 11 y Linux Mint</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261207"></script>
+</body>
+</html>

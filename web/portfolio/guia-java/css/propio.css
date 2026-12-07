@@ -1,0 +1,79 @@
+/* propio.css: estilos que solo usa la guía de Java.
+   El resto está en /comun/css/guia.css, compartido con las otras guías. */
+
+/* Cada ejercicio, separado del anterior con una línea */
+.ejercicio {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--linea);
+}
+
+/* Lo que sale por pantalla: bloque claro, para no confundirlo con el código */
+pre.salida {
+  color: var(--texto);
+  background: var(--caja);
+  border: 1px solid var(--linea);
+}
+
+pre.salida code {
+  padding-top: 14px;
+}
+
+/* Lo que escribe el usuario en la consola */
+kbd {
+  padding: 0 .3em;
+  font-family: var(--mono);
+  font-size: .95em;
+  font-weight: 600;
+  color: var(--acento);
+  background: var(--acento-suave);
+  border-radius: 3px;
+}
+
+/* La solución, cerrada hasta que se pulsa */
+.solucion {
+  margin: 1.1em 0;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: 4px;
+}
+
+.solucion summary {
+  padding: 10px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.solucion summary span {
+  margin-left: 8px;
+  font: .8rem var(--mono);
+  font-weight: 400;
+  color: var(--suave);
+}
+
+.solucion[open] summary {
+  border-bottom: 1px solid var(--linea);
+}
+
+.solucion pre {
+  margin: 0;
+  border-radius: 0 0 3px 3px;
+}
+
+/* Nota pequeña bajo un ejercicio (solución adaptada) */
+.nota {
+  font-size: .88rem;
+  color: var(--suave);
+}
+
+/* Licencia del pie */
+.licencia {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.licencia svg {
+  flex: none;
+  width: 88px;
+  height: 31px;
+}

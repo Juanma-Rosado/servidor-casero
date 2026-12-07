@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Proyectos | Juanma Rosado</title>
-  <meta name="description" content="Proyectos de Juanma Rosado: servidor casero con Proxmox, Docker y Cloudflare Tunnel, Reserfy (WordPress y Flask) y arranque dual Windows 11 y Linux Mint.">
+  <meta name="description" content="Proyectos de Juanma Rosado: una guía de Java con ejercicios resueltos, un servidor casero con Proxmox, Reserfy (WordPress y Flask), un arranque dual y un dominio de Windows Server.">
   <!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
   <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
@@ -18,12 +18,12 @@
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="Juanma Rosado">
   <meta property="og:title" content="Proyectos | Juanma Rosado">
-  <meta property="og:description" content="Un servidor casero con Proxmox VE, Reserfy (reservas online con WordPress y Flask) y el arranque dual de Windows 11 y Linux Mint.">
+  <meta property="og:description" content="Una guía de Java desde cero, un servidor casero con Proxmox VE, Reserfy (reservas online con WordPress y Flask), un arranque dual y un dominio de Windows Server.">
   <meta property="og:url" content="https://juanmarosado.com/proyectos.html">
-  <meta property="og:image" content="https://juanmarosado.com/img/og.png?v=20261207">
+  <meta property="og:image" content="https://juanmarosado.com/img/og.png?v=20261207b">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Juanma Rosado, estudiante de DAW en Málaga que busca prácticas, con sus cuatro proyectos">
+  <meta property="og:image:alt" content="Juanma Rosado, estudiante de DAW en Málaga que busca prácticas, con sus cinco proyectos">
   <meta name="twitter:card" content="summary_large_image">
   <!-- Datos para los buscadores: la lista de mis proyectos -->
   <script type="application/ld+json">
@@ -41,20 +41,32 @@
           {
             "@type": "ListItem",
             "position": 1,
+            "url": "https://juanmarosado.com/guia-java/",
+            "name": "Aprender Java desde cero"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
             "url": "https://juanmarosado.com/guia-dual-w11-mint/",
             "name": "Windows 11 y Linux Mint en la misma máquina"
           },
           {
             "@type": "ListItem",
-            "position": 2,
+            "position": 3,
             "url": "https://juanmarosado.com/servidor/",
             "name": "Mi servidor casero con Proxmox"
           },
           {
             "@type": "ListItem",
-            "position": 3,
+            "position": 4,
             "url": "https://juanmarosado.com/proyectos.html#reserfy",
             "name": "Reserfy, reservas online para restaurantes"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "url": "https://juanmarosado.com/proyectos.html#windows-server",
+            "name": "Un dominio de Windows Server montado desde cero"
           }
         ]
       }
@@ -84,7 +96,7 @@
 
   <main class="columna" id="contenido">
     <h1>Proyectos</h1>
-    <p class="dato">4 proyectos · Agrupados por dónde los hice</p>
+    <p class="dato">5 proyectos · Agrupados por dónde los hice</p>
     <p>No son muchos todavía, pero todos funcionan de verdad y están explicados. En cada uno cuento qué hice, cómo y qué falló.</p>
 
     <section class="grupo-proyectos" id="personales" aria-labelledby="titulo-personales">
@@ -122,6 +134,31 @@
     <section class="grupo-proyectos" id="daw" aria-labelledby="titulo-daw">
       <h2 id="titulo-daw">En DAW</h2>
       <p class="suave">Ciclo superior de Desarrollo de Aplicaciones Web, desde 2026.</p>
+
+      <!-- Proyecto: guía de Java -->
+      <article class="proyecto" id="guia-java">
+        <p class="dato"><time datetime="2026-12-07">7 Dic 2026</time> · Programación de 1.º de DAW, sigue creciendo</p>
+        <h3>Aprender Java desde cero</h3>
+        <p>Una guía con lo que llevo aprendido de Java en primero, desde instalarlo hasta las excepciones. Cada tema tiene sus ejercicios, contados con mis palabras, y mi solución, probada con Java 25 y lista para copiar. La iré ampliando con cada tema que termine.</p>
+        <figure>
+          <img src="/guia-java/img/og.png" width="1200" height="630" alt="Portada de la guía Aprender Java desde cero: Java 25, variables, objetos, bucles y excepciones, 25 ejercicios resueltos" loading="lazy">
+          <figcaption>La portada de la guía.</figcaption>
+        </figure>
+        <ul class="lista-guiones">
+          <li>Siete capítulos: preparar Java, datos y operaciones, objetos, decisiones, bucles y excepciones.</li>
+          <li>25 ejercicios, cada uno con lo que sale por pantalla y la solución en un desplegable.</li>
+          <li>Java 25 con la forma corta que usamos en clase: <code>void main()</code> e <code>IO.println</code>.</li>
+          <li>El código de la guía es el mismo que compilé y ejecuté con datos de prueba al escribirla.</li>
+        </ul>
+        <h4>Lo que aprendí</h4>
+        <ul class="lista-guiones">
+          <li>Repasar mis soluciones para explicarlas sacó un fallo: en el ejercicio del IMC, un valor de 17 justo no entraba en ningún rango y salía «Error».</li>
+          <li>Los casos raros son los que rompen los programas: un texto vacío paraba el de las cadenas y un cero paraba el de las divisiones.</li>
+          <li>Quien lee la guía no tiene las clases que nos dio el profesor, así que rehíce los ejercicios del tema 2 con clases que ya trae Java.</li>
+        </ul>
+        <p class="tecnologias">Java 25 · Eclipse · HTML · CSS · JavaScript</p>
+        <p><a href="/guia-java/">Abrir la guía con los 25 ejercicios</a></p>
+      </article>
 
       <!-- Proyecto: arranque dual -->
       <article class="proyecto" id="arranque-dual">

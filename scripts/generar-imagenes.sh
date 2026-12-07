@@ -3,6 +3,7 @@
 #
 #  - web/portfolio/img/og.png              imagen al compartir la web (1200 × 630)
 #  - web/portfolio/guia-dual-w11-mint/img/og.png  la de la guía de arranque dual (1200 × 630)
+#  - web/portfolio/guia-java/img/og.png    la de la guía de Java (1200 × 630)
 #  - web/portfolio/img/favicon-48.png      icono de la pestaña (48 × 48)
 #  - web/portfolio/img/apple-touch-icon.png icono del iPhone (180 × 180, sin esquinas)
 #  - web/portfolio/favicon.ico             el mismo icono de 48 en formato .ico
@@ -32,15 +33,31 @@ capturar() {
   # --default-background-color=00000000 deja el fondo transparente (para las esquinas del icono)
   # --virtual-time-budget espera a que cargue todo; sin él, a veces salía el icono sin la J
   # --user-data-dir con un perfil aparte: si Edge ya está abierto, sin él no hace la captura
+  local temporal="${destino%.png}-nueva.png"
+  local segundos
+  rm -f "$temporal"
   "$edge" --headless --disable-gpu --hide-scrollbars \
-    --user-data-dir="$(cygpath -w "$perfilEdge")" \
+    --user-data-dir="$(cygpath -w "$perfilEdge/perfil")" \
     --allow-file-access-from-files \
     --virtual-time-budget=3000 \
     --default-background-color=00000000 \
     --window-size="$ancho,$alto" \
-    --screenshot="$(cygpath -w "$destino")" \
-    "file:///$plantillas/$plantilla" > /dev/null 2>&1
-  echo "  $(basename "$destino") ($ancho × $alto)"
+    --screenshot="$(cygpath -w "$temporal")" \
+    "file:///$plantillas/$plantilla" > /dev/null 2>&1 || true
+  # Si Edge sigue abierto de la captura anterior, el comando vuelve antes de guardar la imagen
+  # y sin avisar de nada. Por eso la captura va a un archivo aparte y espero a que aparezca.
+  for segundos in $(seq 1 20); do
+    if [ -s "$temporal" ]; then
+      # Un segundo más para que Edge termine de escribirla
+      sleep 1
+      mv "$temporal" "$destino"
+      echo "  $(basename "$destino") ($ancho × $alto)"
+      return
+    fi
+    sleep 1
+  done
+  echo "  ERROR: Edge no ha generado $destino" >&2
+  exit 1
 }
 
 # Un .ico puede llevar dentro un PNG tal cual: cabecera de 6 bytes,
@@ -61,6 +78,8 @@ EOF
 echo "== Generando imágenes"
 capturar "og.html" 1200 630 "$carpetaImagenes/og.png"
 capturar "og-guia-dual.html" 1200 630 "$raiz/web/portfolio/guia-dual-w11-mint/img/og.png"
+mkdir -p "$raiz/web/portfolio/guia-java/img"
+capturar "og-guia-java.html" 1200 630 "$raiz/web/portfolio/guia-java/img/og.png"
 capturar "icono.html?tam=48" 48 48 "$carpetaImagenes/favicon-48.png"
 capturar "icono.html?tam=180&cuadrado" 180 180 "$carpetaImagenes/apple-touch-icon.png"
 crearIco

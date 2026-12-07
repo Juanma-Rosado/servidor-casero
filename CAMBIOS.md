@@ -2,6 +2,10 @@
 
 Un resumen de lo que voy cambiando en el servidor y en la web. Cómo está montado cada paso lo explico en la guía: https://juanmarosado.com/servidor/
 
+## 2026-12-07 · Guía nueva: aprender Java desde cero
+- Una guía con los temas 1 a 3 de Programación de DAW: 25 ejercicios con mis soluciones, probadas con Java 25 y con botón para copiarlas. Se irá ampliando con cada tema.
+- La guía sale en Proyectos, en la portada y en la imagen para compartir la web.
+
 ## 2026-12-07 · Proyecto nuevo: un dominio de Windows Server
 - Las prácticas de Sistemas Operativos en Red de SMR, en Proyectos: Active Directory, PowerShell, directivas de grupo, Ubuntu en el dominio y dos dominios con una relación de confianza.
 - La página de Proyectos agrupa los trabajos en tres secciones: personales, DAW y SMR.

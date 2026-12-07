@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects | Juanma Rosado</title>
-  <meta name="description" content="Projects by Juanma Rosado: a home server with Proxmox, Docker and Cloudflare Tunnel, Reserfy (WordPress and Flask) and a Windows 11 and Linux Mint dual boot.">
+  <meta name="description" content="Projects by Juanma Rosado: a Java guide with solved exercises, a home server with Proxmox, Reserfy (WordPress and Flask), a dual boot and a Windows Server domain.">
   <!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
   <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
@@ -18,12 +18,12 @@
   <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="Juanma Rosado">
   <meta property="og:title" content="Projects | Juanma Rosado">
-  <meta property="og:description" content="A home server with Proxmox VE, Reserfy (online table bookings with WordPress and Flask) and a Windows 11 and Linux Mint dual boot.">
+  <meta property="og:description" content="A Java guide from scratch, a home server with Proxmox VE, Reserfy (online table bookings with WordPress and Flask), a dual boot and a Windows Server domain.">
   <meta property="og:url" content="https://juanmarosado.com/en/projects.html">
-  <meta property="og:image" content="https://juanmarosado.com/img/og.png?v=20261207">
+  <meta property="og:image" content="https://juanmarosado.com/img/og.png?v=20261207b">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Juanma Rosado, web development student in Málaga looking for an internship, with his four projects">
+  <meta property="og:image:alt" content="Juanma Rosado, web development student in Málaga looking for an internship, with his five projects">
   <meta name="twitter:card" content="summary_large_image">
   <!-- Los mismos datos que Proyectos, con los textos en inglés -->
   <script type="application/ld+json">
@@ -41,20 +41,32 @@
           {
             "@type": "ListItem",
             "position": 1,
+            "url": "https://juanmarosado.com/guia-java/",
+            "name": "Learn Java from scratch"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
             "url": "https://juanmarosado.com/guia-dual-w11-mint/",
             "name": "Windows 11 and Linux Mint on the same machine"
           },
           {
             "@type": "ListItem",
-            "position": 2,
+            "position": 3,
             "url": "https://juanmarosado.com/servidor/",
             "name": "My home server with Proxmox"
           },
           {
             "@type": "ListItem",
-            "position": 3,
+            "position": 4,
             "url": "https://juanmarosado.com/en/projects.html#reserfy",
             "name": "Reserfy, online table bookings for restaurants"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "url": "https://juanmarosado.com/en/projects.html#windows-server",
+            "name": "A Windows Server domain built from scratch"
           }
         ]
       }
@@ -84,7 +96,7 @@
 
   <main class="columna" id="contenido">
     <h1>Projects</h1>
-    <p class="dato">4 projects · Grouped by where I made them · The guides are in Spanish</p>
+    <p class="dato">5 projects · Grouped by where I made them · The guides are in Spanish</p>
     <p>There aren't many yet, but all of them really work and are documented. For each one I explain what I did, how, and what went wrong.</p>
 
     <section class="grupo-proyectos" id="personal" aria-labelledby="titulo-personal">
@@ -122,6 +134,31 @@
     <section class="grupo-proyectos" id="daw" aria-labelledby="titulo-daw">
       <h2 id="titulo-daw">Web development course (DAW)</h2>
       <p class="suave">Higher vocational course in web application development, since 2026.</p>
+
+      <!-- Proyecto: guía de Java -->
+      <article class="proyecto" id="java-guide">
+        <p class="dato"><time datetime="2026-12-07">7 Dec 2026</time> · Programming, 1st year, still growing</p>
+        <h3>Learn Java from scratch</h3>
+        <p>A guide with what I've learned about Java in my first year, from installing it to exceptions. Each topic has its exercises, written in my own words, and my solution, tested with Java 25 and ready to copy. I'll add each new topic when I finish it.</p>
+        <figure>
+          <img src="/guia-java/img/og.png" width="1200" height="630" alt="Cover of the guide Learn Java from scratch: Java 25, variables, objects, loops and exceptions, 25 solved exercises" loading="lazy">
+          <figcaption>The cover of the guide.</figcaption>
+        </figure>
+        <ul class="lista-guiones">
+          <li>Seven chapters: setting up Java, data and operations, objects, decisions, loops and exceptions.</li>
+          <li>25 exercises, each with its console output and the solution in a drop-down.</li>
+          <li>Java 25 with the short form we use in class: <code>void main()</code> and <code>IO.println</code>.</li>
+          <li>The code in the guide is the same code I compiled and ran with test data while writing it.</li>
+        </ul>
+        <h4>What I learned</h4>
+        <ul class="lista-guiones">
+          <li>Going over my solutions to explain them found a bug: in the BMI exercise, a value of exactly 17 didn't fit any range and printed "Error".</li>
+          <li>Edge cases are what break programs: an empty string stopped the string one and a zero stopped the division one.</li>
+          <li>Readers don't have the classes our teacher gave us, so I redid the topic 2 exercises with classes that come with Java.</li>
+        </ul>
+        <p class="tecnologias">Java 25 · Eclipse · HTML · CSS · JavaScript</p>
+        <p><a href="/guia-java/" hreflang="es">Open the guide (Spanish), with 25 exercises</a></p>
+      </article>
 
       <!-- Proyecto: arranque dual -->
       <article class="proyecto" id="dual-boot">
