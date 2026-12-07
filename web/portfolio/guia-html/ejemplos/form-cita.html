@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <title>Cita en secretaría</title>
+  </head>
+  <body>
+    <form action="" method="post">
+      <fieldset>
+        <legend>Reserva de Citas - Secretaría</legend>
+        <p><label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" name="nombre" required minlength="3" maxlength="50"></p>
+        <p><label for="fecha">Fecha de la cita</label>
+          <input type="date" id="fecha" name="fecha" required min="2026-09-15" max="2027-06-22"></p>
+        <p><label for="hora">Hora de la cita</label>
+          <input type="time" id="hora" name="hora" required min="09:00" max="13:30" step="900"></p>
+        <button type="submit">Solicitar cita</button>
+      </fieldset>
+    </form>
+  </body>
+</html>

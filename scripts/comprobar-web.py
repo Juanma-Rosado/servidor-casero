@@ -5,6 +5,7 @@
 #  - Los enlaces y recursos internos (href, src) apuntan a ficheros que existen.
 #  - Las imágenes tienen alt, width y height.
 #  - Cada dirección del sitemap corresponde a una página que existe.
+#  - Los ejemplos de la guía de HTML solo se comprueban en parte (ver CARPETA_EJEMPLOS).
 #
 # Uso (desde la raíz del repositorio):  python scripts/comprobar-web.py
 # Sale con código 1 si encuentra algún problema.
@@ -21,6 +22,11 @@ DOMINIO = "juanmarosado.com"
 
 # Páginas que no se indexan y no necesitan canonical ni descripción
 SIN_SEO = {"404.html"}
+
+# Los ejemplos de la guía de HTML son mis soluciones de clase tal cual: no se indexan
+# y no siguen las reglas de las páginas de la web (un h1, imágenes con tamaño…).
+# De ellos solo se comprueba el idioma, el título y que los enlaces existan.
+CARPETA_EJEMPLOS = "guia-html/ejemplos/"
 
 
 class LectorPagina(HTMLParser):
@@ -107,9 +113,10 @@ def comprobarPagina(pagina, problemas):
     anotar('falta lang="%s"' % idiomaEsperado)
   if not lector.titulo.strip():
     anotar("falta el título")
-  if lector.numeroH1 != 1:
+  esEjemplo = nombre.startswith(CARPETA_EJEMPLOS)
+  if lector.numeroH1 != 1 and not esEjemplo:
     anotar("tiene %d h1 (debe tener 1)" % lector.numeroH1)
-  if nombre not in SIN_SEO:
+  if nombre not in SIN_SEO and not esEjemplo:
     if not lector.descripcion:
       anotar("falta la meta descripción")
     if not lector.canonical:
@@ -122,7 +129,8 @@ def comprobarPagina(pagina, problemas):
       anotar("JSON-LD no válido: %s" % error)
 
   for imagen in lector.imagenes:
-    for atributo in ("alt", "width", "height"):
+    atributosObligatorios = ("alt",) if esEjemplo else ("alt", "width", "height")
+    for atributo in atributosObligatorios:
       if atributo not in imagen:
         anotar("imagen %s sin %s" % (imagen.get("src"), atributo))
 

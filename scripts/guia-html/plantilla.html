@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprender HTML desde cero, con ejercicios resueltos | Juanma Rosado</title>
+<meta name="description" content="Guía para aprender HTML desde cero: etiquetas de bloque y de línea, tablas, formularios con validación y contenido incrustado, con ejercicios, su resultado en vivo y el código para copiar.">
+<link rel="canonical" href="https://juanmarosado.com/guia-html/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Aprender HTML desde cero, con ejercicios resueltos">
+<meta property="og:description" content="Etiquetas, tablas, formularios y contenido incrustado, con 35 ejercicios, su resultado en vivo y el código.">
+<meta property="og:url" content="https://juanmarosado.com/guia-html/">
+<meta property="og:image" content="https://juanmarosado.com/guia-html/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: aprender HTML desde cero, con ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la guía como artículo técnico y las migas de pan (Inicio › Proyectos › guía) -->
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Aprender HTML desde cero, con ejercicios resueltos",
+        "description": "Guía para aprender HTML desde cero: etiquetas de bloque y de línea, tablas, formularios con validación y contenido incrustado, con ejercicios, su resultado en vivo y el código para copiar.",
+        "image": "https://juanmarosado.com/guia-html/img/og.png",
+        "url": "https://juanmarosado.com/guia-html/",
+        "mainEntityOfPage": "https://juanmarosado.com/guia-html/",
+        "inLanguage": "es",
+        "datePublished": "2026-12-07",
+        "dateModified": "2026-12-07",
+        "author": {
+          "@type": "Person",
+          "@id": "https://juanmarosado.com/#persona",
+          "name": "Juanma Rosado Trujillo",
+          "url": "https://juanmarosado.com/sobre-mi.html"
+        },
+        "publisher": {
+          "@id": "https://juanmarosado.com/#persona"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Inicio",
+            "item": "https://juanmarosado.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Proyectos",
+            "item": "https://juanmarosado.com/proyectos.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Aprender HTML desde cero",
+            "item": "https://juanmarosado.com/guia-html/"
+          }
+        ]
+      }
+    ]
+  }
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261126b">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="css/propio.css?v=20261207">
+</head>
+<body data-nombre-guia="Aprender HTML desde cero">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button">☰ Capítulos</button><span id="titulo-movil"></span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">HTML desde cero</p>
+    <p class="lateral__subtitulo">HTML5 · 35 ejercicios resueltos</p>
+    <ol class="indice" id="indice"></ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+
+<!-- Capítulo 00: presentación -->
+<article class="capitulo" id="inicio" data-titulo="Cómo usar esta guía">
+  <p class="antetitulo">Lenguajes de Marcas · 1.º DAW · Tema 2</p>
+  <h1>Aprender HTML desde cero</h1>
+  <p class="entradilla">Lo que he aprendido de HTML en primero de DAW, contado desde el principio y con los ejercicios que hice en clase. Cada ejercicio tiene su resultado funcionando dentro de la guía y mi solución, con un botón para copiarla.</p>
+  <ul class="ficha">
+    <li><b>Autor:</b> Juanma Rosado Trujillo</li>
+    <li><b>Versión:</b> HTML5, sin CSS ni JavaScript salvo donde el ejercicio lo pide</li>
+    <li><b>Temas:</b> tema 2 de Lenguajes de Marcas. Iré añadiendo los siguientes según los termine</li>
+    <li><b>Última revisión:</b> 7 de diciembre de 2026</li>
+  </ul>
+
+  <h2>Para quién es</h2>
+  <p>Para quien no ha hecho nunca una página web o empieza el ciclo de DAW, DAM o ASIR. Solo hace falta un editor de texto y un navegador.</p>
+
+  <h2>Qué vas a aprender</h2>
+  <div class="tabla"><table>
+    <tr><th>Capítulo</th><th>Qué se ve</th><th>Ejercicios</th></tr>
+    <tr><td>1. La primera página</td><td>Qué es HTML, la estructura de un documento y cómo comprobarlo</td><td>—</td></tr>
+    <tr><td>2. Etiquetas de bloque</td><td>Encabezados, párrafos, listas, <code>div</code> y las etiquetas semánticas</td><td>6</td></tr>
+    <tr><td>3. Etiquetas de línea</td><td>Dar significado a palabras sueltas dentro de un texto</td><td>5</td></tr>
+    <tr><td>4. Tablas</td><td>Filas, columnas, cabeceras y celdas combinadas</td><td>5</td></tr>
+    <tr><td>5. Formularios</td><td>Campos, botones, listas y agrupaciones</td><td>8</td></tr>
+    <tr><td>6. Validar formularios</td><td>Campos obligatorios, límites y patrones sin JavaScript</td><td>7</td></tr>
+    <tr><td>7. Contenido incrustado</td><td>Mapas, vídeos, PDF e imágenes adaptativas</td><td>4</td></tr>
+  </table></div>
+
+  <div class="aviso consejo"><strong>Cómo leer esta guía</strong>
+    <p>Lee la explicación, escribe tú el ejercicio y ábrelo en el navegador. Debajo de cada enunciado está el <b>resultado</b> funcionando: los formularios se pueden rellenar y enviar para ver cómo los valida el navegador. Abre <b>Ver mi solución</b> cuando el tuyo se parezca o lleves un rato atascado.</p>
+  </div>
+
+  <div class="aviso">
+    <strong>De dónde salen los ejercicios</strong>
+    <p>Son las prácticas de Lenguajes de Marcas del IES Belén, contadas con mis palabras. Las soluciones son mías. Las imágenes, el gráfico y los PDF de los ejemplos los he hecho yo para la guía.</p>
+  </div>
+</article>
+
+<!-- Capítulo 01: qué es HTML y la estructura de una página -->
+<article class="capitulo" id="primera" data-titulo="La primera página">
+  <p class="antetitulo">Capítulo 1 · Tema 2</p>
+  <h2 class="t1">La primera página</h2>
+  <p class="entradilla">HTML no es un lenguaje de programación: no hace cuentas ni toma decisiones. Es un lenguaje de marcas. Se escribe el texto y se marca con etiquetas qué es cada trozo: esto es un título, esto un párrafo, esto una lista.</p>
+
+  <h3 class="t2">Etiquetas, elementos y atributos</h3>
+  <p>Una <b>etiqueta</b> va entre los signos <code>&lt;</code> y <code>&gt;</code>. Casi todas tienen una de apertura y otra de cierre, con una barra, y lo que hay entre las dos es su contenido. Todo junto es un <b>elemento</b>:</p>
+  <pre data-lenguaje="html"><code>&lt;p&gt;Esto es un párrafo.&lt;/p&gt;</code></pre>
+  <p>Los <b>atributos</b> van en la etiqueta de apertura y añaden información: <code>&lt;a href="https://juanmarosado.com"&gt;</code> dice a dónde lleva un enlace. Algunos elementos no tienen contenido ni cierre, como <code>&lt;img&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;input&gt;</code> o <code>&lt;meta&gt;</code>.</p>
+  <p>Los elementos se meten unos dentro de otros, y se cierran en orden inverso al que se abrieron: el último que se abre es el primero que se cierra.</p>
+
+  <h3 class="t2">El esqueleto de cualquier página</h3>
+  <p>Todas las páginas empiezan igual. Esta es la plantilla de la que salen todos los ejercicios:</p>
+  <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Título de la pestaña&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;!-- Aquí va lo que se ve en la página --&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  <div class="tabla"><table>
+    <tr><th>Parte</th><th>Para qué sirve</th></tr>
+    <tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>Le dice al navegador que es HTML5. Va siempre en la primera línea.</td></tr>
+    <tr><td><code>&lt;html lang="es"&gt;</code></td><td>Envuelve todo. <code>lang</code> dice el idioma, que usan los lectores de pantalla y los buscadores.</td></tr>
+    <tr><td><code>&lt;head&gt;</code></td><td>Datos de la página que no se ven: la codificación, el título de la pestaña, los estilos…</td></tr>
+    <tr><td><code>&lt;meta charset="UTF-8"&gt;</code></td><td>La codificación del texto. Sin ella, las tildes y la ñ pueden salir rotas.</td></tr>
+    <tr><td><code>&lt;body&gt;</code></td><td>Todo lo que se ve en la página.</td></tr>
+  </table></div>
+  <p>Lo que hay entre <code>&lt;!--</code> y <code>--&gt;</code> es un <b>comentario</b>: el navegador no lo enseña.</p>
+
+  <h3 class="t2">Escribir y abrir la página</h3>
+  <ol class="pasos">
+    <li><strong>Escribe el archivo</strong>
+      <p>Con cualquier editor de texto. Uno como Visual Studio Code ayuda: colorea las etiquetas y cierra las que abres. Guarda el archivo con la extensión <code>.html</code>, por ejemplo <code>index.html</code>.</p>
+    </li>
+    <li><strong>Ábrelo en el navegador</strong>
+      <p>Doble clic en el archivo. Cada vez que lo cambies, guarda y recarga la página con <kbd>F5</kbd>.</p>
+    </li>
+    <li><strong>Míralo por dentro</strong>
+      <p>Con <kbd>F12</kbd> se abren las herramientas del navegador. En la pestaña <b>Elementos</b> se ve cómo ha entendido el navegador tu HTML, y al pasar el ratón por cada etiqueta se ilumina el trozo de página que ocupa.</p>
+    </li>
+  </ol>
+
+  <div class="aviso cuidado"><strong>El navegador perdona los errores, pero no los arregla bien</strong>
+    <p>Si te olvidas de cerrar una etiqueta o la cierras en mal sitio, la página se ve igual, porque el navegador intenta adivinar lo que querías. A veces acierta y a veces no. Para salir de dudas, pasa tu archivo por el <a href="https://validator.w3.org/#validate_by_upload" target="_blank" rel="noopener">validador del W3C</a>: te dice cada error y en qué línea está.</p>
+  </div>
+
+  <h3 class="t2">Bloque y línea</h3>
+  <p>Los elementos que se ven en la página son de dos tipos, y casi todo lo del tema sale de esta diferencia:</p>
+  <ul>
+    <li><b>De bloque</b>: empiezan en una línea nueva y ocupan todo el ancho, como un párrafo o un título. Son los ladrillos de la página (capítulo 2).</li>
+    <li><b>De línea</b>: van dentro del texto, sin saltar de línea, y ocupan solo lo que miden, como una palabra en negrita o un enlace (capítulo 3).</li>
+  </ul>
+  <p>Un elemento de bloque puede llevar dentro elementos de línea, pero uno de línea no puede llevar dentro uno de bloque.</p>
+</article>
+
+<!-- Capítulo 02: etiquetas de bloque y maquetación semántica -->
+<article class="capitulo" id="bloque" data-titulo="Etiquetas de bloque">
+  <p class="antetitulo">Capítulo 2 · Tema 2</p>
+  <h2 class="t1">Etiquetas de bloque</h2>
+  <p class="entradilla">Con las etiquetas de bloque se hace el esqueleto de la página: los títulos, los párrafos, las listas y las zonas grandes, como la cabecera o el pie.</p>
+
+  <h3 class="t2">Títulos y párrafos</h3>
+  <p>Hay seis niveles de títulos, de <code>&lt;h1&gt;</code> a <code>&lt;h6&gt;</code>, y los párrafos van en <code>&lt;p&gt;</code>. El nivel no es el tamaño de la letra: es la importancia. Lo normal es un solo <code>&lt;h1&gt;</code> por página, con el título principal, y no saltarse niveles: debajo de un <code>&lt;h2&gt;</code> va un <code>&lt;h3&gt;</code>, no un <code>&lt;h4&gt;</code>.</p>
+  <p>Los saltos de línea y los espacios de más que escribas en el código no se ven: el navegador los junta en uno solo. Para separar texto se usan párrafos.</p>
+
+  <h3 class="t2">Listas</h3>
+  <ul>
+    <li><code>&lt;ul&gt;</code>: lista sin orden, con viñetas. Para cosas donde el orden da igual, como los ingredientes.</li>
+    <li><code>&lt;ol&gt;</code>: lista ordenada, con números. Para pasos que van uno detrás de otro.</li>
+    <li><code>&lt;li&gt;</code>: cada elemento de la lista, en las dos.</li>
+  </ul>
+
+  <h3 class="t2">Agrupar con div</h3>
+  <p><code>&lt;div&gt;</code> es una caja sin significado: solo agrupa otros elementos, normalmente para darles estilo juntos con CSS. Si el grupo es algo con nombre propio, como la cabecera o el menú, hay una etiqueta mejor.</p>
+
+  <h3 class="t2">Las etiquetas semánticas</h3>
+  <p>Se comportan como un <code>&lt;div&gt;</code>, pero dicen qué es cada zona. A la vista no cambia nada; a un lector de pantalla y a Google, sí: saben dónde está el menú y dónde empieza el contenido.</p>
+  <div class="tabla"><table>
+    <tr><th>Etiqueta</th><th>Qué es</th></tr>
+    <tr><td><code>&lt;header&gt;</code></td><td>La cabecera: el nombre de la web, el logo…</td></tr>
+    <tr><td><code>&lt;nav&gt;</code></td><td>El menú de navegación.</td></tr>
+    <tr><td><code>&lt;main&gt;</code></td><td>El contenido principal. Solo hay uno por página.</td></tr>
+    <tr><td><code>&lt;section&gt;</code></td><td>Una parte del contenido con su propio tema, que suele tener título.</td></tr>
+    <tr><td><code>&lt;article&gt;</code></td><td>Algo que se entiende por sí solo, como una noticia o una entrada de un blog.</td></tr>
+    <tr><td><code>&lt;aside&gt;</code></td><td>Lo que está al lado del contenido: anuncios, avisos, enlaces relacionados.</td></tr>
+    <tr><td><code>&lt;footer&gt;</code></td><td>El pie: el autor, los derechos, el contacto.</td></tr>
+  </table></div>
+
+  <h3 class="t2">Citas e imágenes</h3>
+  <p><code>&lt;blockquote&gt;</code> es una cita larga, en su propio bloque. Una imagen se pone con <code>&lt;img&gt;</code>: <code>src</code> es el archivo, <code>alt</code> el texto que la sustituye si no carga o si no se puede ver, y <code>width</code> y <code>height</code> su tamaño, que le guardan el hueco mientras carga. Para darle un pie de foto, la imagen va dentro de <code>&lt;figure&gt;</code> junto a un <code>&lt;figcaption&gt;</code>.</p>
+
+  <h3 class="t2">Ejercicios</h3>
+
+  <section class="ejercicio" id="ej-noticia">
+    <h4 class="t3">Ejercicio 2.1 · Una noticia</h4>
+    <p>Maqueta una noticia de periódico: un titular principal, dos apartados con su propio título, un subtítulo dentro de uno de ellos y al menos tres párrafos repartidos entre los apartados. Ábrela con <kbd>F12</kbd> y fíjate en que cada elemento empieza en una línea nueva.</p>
+    {{EJEMPLO:bloque-noticia:540}}
+  </section>
+
+  <section class="ejercicio" id="ej-tarjeta">
+    <h4 class="t3">Ejercicio 2.2 · Tarjeta de usuario</h4>
+    <p>Haz una tarjeta de presentación metida entera en un <code>&lt;div&gt;</code>: el nombre como título, una frase sobre la persona y, en otro <code>&lt;div&gt;</code> dentro del primero, los enlaces a sus redes.</p>
+    {{EJEMPLO:bloque-tarjeta:190}}
+  </section>
+
+  <section class="ejercicio" id="ej-receta">
+    <h4 class="t3">Ejercicio 2.3 · Una receta</h4>
+    <p>Escribe una receta de cocina con dos apartados: los ingredientes, en una lista sin orden, y la preparación, en una lista numerada.</p>
+    {{EJEMPLO:bloque-receta:460}}
+  </section>
+
+  <section class="ejercicio" id="ej-esqueleto">
+    <h4 class="t3">Ejercicio 2.4 · El esqueleto de una web</h4>
+    <p>Monta la estructura de una web personal con etiquetas semánticas: una cabecera con el título del sitio, un menú con enlaces dentro de una lista, el contenido principal vacío por ahora y un pie con los derechos de autor y el año.</p>
+    {{EJEMPLO:bloque-esqueleto:290}}
+    <p class="nota">El menú enlaza con los otros ejercicios del capítulo: se pueden abrir desde el resultado.</p>
+  </section>
+
+  <section class="ejercicio" id="ej-publicaciones">
+    <h4 class="t3">Ejercicio 2.5 · Rellenar el contenido</h4>
+    <p>Sigue con la web del ejercicio anterior. Dentro del contenido principal, añade una sección de últimas publicaciones con dos artículos, cada uno con su título y su texto. Fuera de la sección, pon una barra lateral para anuncios o avisos.</p>
+    {{EJEMPLO:bloque-publicaciones:690}}
+  </section>
+
+  <section class="ejercicio" id="ej-testimonios">
+    <h4 class="t3">Ejercicio 2.6 · Testimonios</h4>
+    <p>Haz una sección de opiniones de clientes con una cita destacada y una foto con su pie, que diga quién es.</p>
+    {{EJEMPLO:bloque-testimonios:440}}
+  </section>
+</article>
+
+<!-- Capítulo 03: etiquetas de línea -->
+<article class="capitulo" id="linea" data-titulo="Etiquetas de línea">
+  <p class="antetitulo">Capítulo 3 · Tema 2</p>
+  <h2 class="t1">Etiquetas de línea</h2>
+  <p class="entradilla">Las etiquetas de línea van dentro de un párrafo y le dan significado a un trozo de texto: que es importante, que es una abreviatura, que es una fecha o que es código.</p>
+
+  <h3 class="t2">Las que más se usan</h3>
+  <div class="tabla"><table>
+    <tr><th>Etiqueta</th><th>Para qué</th><th>Cómo se ve</th></tr>
+    <tr><td><code>&lt;strong&gt;</code></td><td>Algo importante</td><td><strong>negrita</strong></td></tr>
+    <tr><td><code>&lt;em&gt;</code></td><td>Énfasis: lo que se diría con otro tono</td><td><em>cursiva</em></td></tr>
+    <tr><td><code>&lt;a href="…"&gt;</code></td><td>Un enlace</td><td><a href="#linea">subrayado</a></td></tr>
+    <tr><td><code>&lt;abbr title="…"&gt;</code></td><td>Una abreviatura; en <code>title</code>, lo que significa</td><td>sale al pasar el ratón</td></tr>
+    <tr><td><code>&lt;dfn&gt;</code></td><td>La palabra que se está definiendo</td><td><i>cursiva</i></td></tr>
+    <tr><td><code>&lt;cite&gt;</code></td><td>El título de una obra</td><td><i>cursiva</i></td></tr>
+    <tr><td><code>&lt;q&gt;</code></td><td>Una cita corta dentro de una frase</td><td>le pone comillas solo</td></tr>
+    <tr><td><code>&lt;span&gt;</code></td><td>Nada: es el <code>&lt;div&gt;</code> de las de línea, para dar estilo</td><td>igual que el texto</td></tr>
+  </table></div>
+  <p><code>&lt;b&gt;</code> e <code>&lt;i&gt;</code> también ponen negrita y cursiva, pero sin decir por qué. Si el texto es importante o va enfatizado, mejor <code>&lt;strong&gt;</code> y <code>&lt;em&gt;</code>.</p>
+
+  <h3 class="t2">Texto técnico, fechas y correcciones</h3>
+  <ul>
+    <li><code>&lt;code&gt;</code> es código, <code>&lt;var&gt;</code> el nombre de una variable, <code>&lt;kbd&gt;</code> una tecla y <code>&lt;samp&gt;</code> lo que responde un programa.</li>
+    <li><code>&lt;time datetime="2026-10-26"&gt;</code> marca una fecha. El texto se escribe como se quiera, y en <code>datetime</code> va en el formato año-mes-día, que entienden los buscadores.</li>
+    <li><code>&lt;sub&gt;</code> y <code>&lt;sup&gt;</code> son el subíndice y el superíndice: H<sub>2</sub>O y x<sup>2</sup>.</li>
+    <li><code>&lt;mark&gt;</code> resalta, <code>&lt;small&gt;</code> es la letra pequeña, y <code>&lt;del&gt;</code> e <code>&lt;ins&gt;</code> enseñan lo que se ha quitado y lo que se ha puesto: <del>50 €</del> <ins>40 €</ins>.</li>
+  </ul>
+
+  <h3 class="t2">Ejercicios</h3>
+
+  <section class="ejercicio" id="ej-semantica">
+    <h4 class="t3">Ejercicio 3.1 · Dar significado a un texto</h4>
+    <p>Escribe un párrafo que hable de la teoría de la relatividad y de quién la formuló, que defina la palabra <i>física</i> según la RAE y que cite una frase de don Quijote nombrando el libro. Marca cada cosa con su etiqueta de línea: lo importante, la abreviatura, la definición, la obra y la cita. Sin <code>&lt;span&gt;</code> y sin etiquetas de bloque dentro del párrafo.</p>
+    {{EJEMPLO:linea-semantica:120}}
+  </section>
+
+  <section class="ejercicio" id="ej-tecnico">
+    <h4 class="t3">Ejercicio 3.2 · Instrucciones técnicas</h4>
+    <p>Escribe cuatro frases de un manual: el atajo para guardar en Windows, el nombre de una variable y un comando para ejecutar, el mensaje que sale cuando una página no existe, y la fecha en la que se publicó el manual, que puedan leer los buscadores.</p>
+    {{EJEMPLO:linea-tecnico:170}}
+  </section>
+
+  <section class="ejercicio" id="ej-formulas">
+    <h4 class="t3">Ejercicio 3.3 · Fórmulas, avisos y rebajas</h4>
+    <p>Escribe la fórmula del agua y el cuadrado de un número, una frase con una parte resaltada, una nota legal en letra pequeña y un producto rebajado de 50 € a 40 €, con el precio viejo tachado.</p>
+    {{EJEMPLO:linea-formulas:235}}
+  </section>
+
+  <section class="ejercicio" id="ej-anidar">
+    <h4 class="t3">Ejercicio 3.4 · ¿Válido o no? (teoría)</h4>
+    <p>Di cuáles de estos cinco trozos de HTML son correctos y por qué:</p>
+    <pre data-lenguaje="html"><code>&lt;!-- A --&gt;
+&lt;p&gt;Visita nuestro &lt;a href="#"&gt;&lt;span&gt;sitio web&lt;/span&gt;&lt;/a&gt; para más información.&lt;/p&gt;
+&lt;!-- B --&gt;
+&lt;span&gt;El contenido incluye &lt;div&gt;un bloque de texto&lt;/div&gt; dentro de una línea.&lt;/span&gt;
+&lt;!-- C --&gt;
+&lt;strong&gt;&lt;a href="#"&gt;Enlace destacado&lt;/a&gt;&lt;/strong&gt;
+&lt;!-- D --&gt;
+&lt;code&gt;&lt;pre&gt;function init() {}&lt;/pre&gt;&lt;/code&gt;
+&lt;!-- E --&gt;
+&lt;em&gt;Texto con &lt;strong&gt;algo importante&lt;/strong&gt; en la misma frase.&lt;/em&gt;</code></pre>
+    <details class="solucion">
+      <summary>Ver mi respuesta</summary>
+      <div class="respuesta">
+        <p><b>A, válido.</b> <code>a</code> y <code>span</code> son de línea, y un párrafo puede llevar elementos de línea. Un <code>span</code> dentro de un <code>a</code> es correcto.</p>
+        <p><b>B, no válido.</b> <code>span</code> es de línea y solo puede llevar texto y otros elementos de línea. <code>div</code> es de bloque, y uno de bloque no puede ir dentro de uno de línea.</p>
+        <p><b>C, válido.</b> <code>strong</code> puede llevar otros elementos de línea, y <code>a</code> lo es.</p>
+        <p><b>D, no válido.</b> <code>code</code> es de línea y no puede llevar dentro un <code>pre</code>, que es de bloque. El orden correcto es al revés: <code>pre</code> por fuera y <code>code</code> por dentro.</p>
+        <p><b>E, válido.</b> <code>em</code> y <code>strong</code> son de línea y se pueden meter uno dentro del otro.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-caja">
+    <h4 class="t3">Ejercicio 3.5 · El tamaño de un elemento de línea (teoría)</h4>
+    <p>A un <code>&lt;span&gt;</code> le damos este estilo con CSS. Explica qué propiedades tienen efecto y cuáles no:</p>
+    <pre data-lenguaje="css"><code>span.etiqueta {
+  width: 150px;
+  height: 40px;
+  margin-top: 25px;
+  margin-left: 15px;
+  padding: 10px;
+  background-color: #e0e0e0;
+}</code></pre>
+    <ol>
+      <li>¿Cambian su tamaño <code>width</code> y <code>height</code>?</li>
+      <li>¿Qué hacen el margen de la izquierda y el de arriba?</li>
+      <li>¿Qué pasa con el relleno de arriba y de abajo respecto a las líneas de texto de alrededor?</li>
+      <li>¿Qué valor de <code>display</code> le deja tener ancho, alto y márgenes verticales sin saltar de línea?</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi respuesta</summary>
+      <div class="respuesta">
+        <p><b>1.</b> No. En un elemento de línea, el tamaño lo marca su contenido dentro de la línea de texto, y el navegador no hace caso de <code>width</code> ni de <code>height</code>.</p>
+        <p><b>2.</b> <code>margin-left</code> sí funciona y lo separa a los lados. <code>margin-top</code> no hace nada: los márgenes verticales no se aplican a los elementos de línea.</p>
+        <p><b>3.</b> El relleno de arriba y de abajo sí se ve, porque el fondo gris crece, pero no hace más alta la línea ni aparta el texto de alrededor. Por eso el fondo se monta encima de las líneas de arriba y de abajo.</p>
+        <p><b>4.</b> <code>inline-block</code>. Sigue en la misma línea que el texto, pero acepta ancho, alto y márgenes verticales como uno de bloque.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 04: tablas -->
+<article class="capitulo" id="tablas" data-titulo="Tablas">
+  <p class="antetitulo">Capítulo 4 · Tema 2</p>
+  <h2 class="t1">Tablas</h2>
+  <p class="entradilla">Una tabla sirve para datos que se leen en filas y columnas, como un horario o una lista de precios. No para colocar cosas en la página: para eso está CSS.</p>
+
+  <h3 class="t2">Filas y celdas</h3>
+  <p>La tabla va en <code>&lt;table&gt;</code> y se escribe fila a fila. Cada fila es un <code>&lt;tr&gt;</code>, y dentro van sus celdas: <code>&lt;th&gt;</code> para las de cabecera, que salen en negrita y centradas, y <code>&lt;td&gt;</code> para las de datos. El título de la tabla va en <code>&lt;caption&gt;</code>, justo después de abrir <code>&lt;table&gt;</code>.</p>
+  <pre data-lenguaje="html"><code>&lt;table&gt;
+  &lt;caption&gt;Precios&lt;/caption&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Producto&lt;/th&gt;
+    &lt;th&gt;Precio&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Ratón&lt;/td&gt;
+    &lt;td&gt;15 €&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+  <p>Sin CSS, una tabla no tiene bordes: en los resultados de este capítulo se ven los datos colocados, pero sin rayas.</p>
+
+  <h3 class="t2">Cabecera, cuerpo y pie</h3>
+  <p>Las filas se pueden agrupar en tres partes: <code>&lt;thead&gt;</code> para la fila de títulos, <code>&lt;tbody&gt;</code> para los datos y <code>&lt;tfoot&gt;</code> para los totales. El navegador lo usa, por ejemplo, para repetir la cabecera en cada hoja al imprimir una tabla larga.</p>
+
+  <h3 class="t2">Columnas</h3>
+  <p>Como la tabla se escribe por filas, para dar estilo a una columna entera hay que nombrarla aparte: <code>&lt;colgroup&gt;</code>, después del <code>&lt;caption&gt;</code>, con un <code>&lt;col&gt;</code> por columna. Con <code>span="3"</code> un mismo <code>&lt;col&gt;</code> vale para tres columnas seguidas. A una columna solo se le puede cambiar el fondo, el ancho y el borde.</p>
+
+  <h3 class="t2">Juntar celdas</h3>
+  <p><code>colspan="3"</code> hace que una celda ocupe tres columnas, y <code>rowspan="2"</code> que ocupe dos filas. Lo difícil es lo que viene después: en las filas siguientes hay que <b>quitar</b> las celdas que ya ocupa la celda grande. Si una celda con <code>rowspan="2"</code> está en la primera columna, la fila de abajo empieza ya por la segunda.</p>
+  <div class="aviso consejo"><strong>Dibújala antes en papel</strong>
+    <p>Con celdas combinadas, me ha servido dibujar la tabla en una cuadrícula y tachar las casillas que ya ocupa cada celda grande. Después solo hay que escribir, fila a fila, las casillas que quedan sin tachar.</p>
+  </div>
+
+  <h3 class="t2">Ejercicios</h3>
+
+  <section class="ejercicio" id="ej-productos">
+    <h4 class="t3">Ejercicio 4.1 · Catálogo de productos</h4>
+    <p>Haz una tabla con tres productos de informática y tres columnas: nombre, categoría y precio. Ponle un título y una primera fila con el nombre de cada columna.</p>
+    {{EJEMPLO:tabla-productos:140}}
+  </section>
+
+  <section class="ejercicio" id="ej-gastos">
+    <h4 class="t3">Ejercicio 4.2 · Gastos del mes</h4>
+    <p>Apunta en una tabla tres gastos del mes con la fecha, el concepto y el importe. Separa la cabecera, el cuerpo y el pie, y en el pie pon el total.</p>
+    {{EJEMPLO:tabla-gastos:165}}
+  </section>
+
+  <section class="ejercicio" id="ej-inventario">
+    <h4 class="t3">Ejercicio 4.3 · Inventario de almacén</h4>
+    <p>Haz el inventario de un almacén con código, descripción, ubicación y unidades. Sin tocar las celdas, pon de otro color la primera columna y la última.</p>
+    {{EJEMPLO:tabla-inventario:140}}
+  </section>
+
+  <section class="ejercicio" id="ej-horario">
+    <h4 class="t3">Ejercicio 4.4 · Horario de clase</h4>
+    <p>Haz el horario de lunes a miércoles. Una asignatura tiene que durar dos horas seguidas en una sola celda, el recreo tiene que ocupar toda la fila y las columnas de los días tienen que medir lo mismo.</p>
+    {{EJEMPLO:tabla-horario:235}}
+  </section>
+
+  <section class="ejercicio" id="ej-ventas">
+    <h4 class="t3">Ejercicio 4.5 · Ventas por región</h4>
+    <p>Haz el informe de ventas de un año con dos regiones y dos tipos de producto en cada una. La cabecera tiene dos filas: en la primera, «Ventas por trimestre» encima de los cuatro trimestres. Cada región ocupa una sola celda para sus dos filas, el pie lleva los totales de cada trimestre y las columnas de las regiones tienen otro color que las de las cifras.</p>
+    {{EJEMPLO:tabla-ventas:210}}
+  </section>
+</article>
+
+<!-- Capítulo 05: formularios -->
+<article class="capitulo" id="formularios" data-titulo="Formularios">
+  <p class="antetitulo">Capítulo 5 · Tema 2</p>
+  <h2 class="t1">Formularios</h2>
+  <p class="entradilla">Un formulario recoge lo que escribe el usuario y lo manda a un servidor. HTML trae campos para casi todo: texto, fechas, colores, archivos…</p>
+
+  <h3 class="t2">El formulario y sus campos</h3>
+  <p>Todo va dentro de <code>&lt;form&gt;</code>. Su atributo <code>action</code> dice a qué dirección se mandan los datos y <code>method</code> cómo: con <code>get</code> van en la dirección, a la vista (sirve para un buscador), y con <code>post</code> van ocultos dentro de la petición (para datos personales o contraseñas).</p>
+  <p>Casi todos los campos son un <code>&lt;input&gt;</code> con un <code>type</code> distinto. Cada campo necesita un <code>name</code>: es el nombre con el que llega su valor al servidor. Sin <code>name</code>, el dato no se envía.</p>
+  <div class="tabla"><table>
+    <tr><th><code>type</code></th><th>Qué pide</th></tr>
+    <tr><td><code>text</code>, <code>password</code></td><td>Texto, o texto oculto con puntos</td></tr>
+    <tr><td><code>radio</code></td><td>Una sola opción de varias. Las del mismo grupo comparten <code>name</code></td></tr>
+    <tr><td><code>checkbox</code></td><td>Casillas que se marcan o no, cada una por su cuenta</td></tr>
+    <tr><td><code>date</code>, <code>time</code></td><td>Una fecha o una hora, con su selector</td></tr>
+    <tr><td><code>number</code>, <code>range</code></td><td>Un número escrito, o elegido con una barra deslizante</td></tr>
+    <tr><td><code>email</code>, <code>url</code>, <code>search</code></td><td>Texto con forma de correo, de dirección web o de búsqueda</td></tr>
+    <tr><td><code>color</code>, <code>file</code></td><td>Un color de una paleta, o archivos del ordenador</td></tr>
+  </table></div>
+
+  <h3 class="t2">Etiquetas para cada campo</h3>
+  <p>Cada campo lleva su texto en un <code>&lt;label&gt;</code>, unido a él con <code>for</code>, que tiene el mismo valor que el <code>id</code> del campo. Así, al pulsar el texto se activa el campo, y un lector de pantalla sabe qué se pide en cada uno.</p>
+  <pre data-lenguaje="html"><code>&lt;label for="usuario"&gt;Usuario&lt;/label&gt;
+&lt;input type="text" id="usuario" name="usuario"&gt;</code></pre>
+
+  <h3 class="t2">Botones, textos largos y listas</h3>
+  <ul>
+    <li><code>&lt;button type="submit"&gt;</code> envía el formulario y <code>type="reset"</code> lo deja como estaba. También existen como <code>&lt;input type="submit"&gt;</code>, pero <code>&lt;button&gt;</code> puede llevar dentro cualquier contenido.</li>
+    <li><code>&lt;textarea&gt;</code> es un texto de varias líneas. <code>rows</code> y <code>cols</code> dicen cuántas líneas y cuántas letras de ancho mide.</li>
+    <li><code>placeholder</code> es un texto de ejemplo dentro del campo, que desaparece al escribir. No sustituye al <code>&lt;label&gt;</code>.</li>
+    <li><code>&lt;select&gt;</code> es un desplegable con una <code>&lt;option&gt;</code> por opción. Con <code>&lt;optgroup label="…"&gt;</code> se agrupan, y <code>selected</code> marca la que sale elegida al principio.</li>
+    <li><code>&lt;datalist&gt;</code> es una lista de sugerencias para un campo de texto, que se une con el atributo <code>list</code>. A diferencia del desplegable, se puede escribir otra cosa.</li>
+  </ul>
+
+  <h3 class="t2">Agrupar y enseñar datos</h3>
+  <p><code>&lt;fieldset&gt;</code> agrupa campos que van juntos, con un recuadro, y <code>&lt;legend&gt;</code> le pone título. <code>&lt;progress&gt;</code> es una barra de avance, como la de una descarga, y <code>&lt;meter&gt;</code> una medida dentro de un rango conocido, como el espacio ocupado de un disco. Los dos llevan <code>value</code> y <code>max</code>.</p>
+
+  <div class="aviso"><strong>Prueba los formularios de los resultados</strong>
+    <p>Se pueden rellenar y pulsar el botón de enviar. El navegador comprueba los datos, pero no los manda a ningún sitio: los ejemplos de la guía no tienen servidor detrás.</p>
+  </div>
+
+  <h3 class="t2">Ejercicios</h3>
+
+  <section class="ejercicio" id="ej-sesion">
+    <h4 class="t3">Ejercicio 5.1 · Iniciar sesión</h4>
+    <p>Haz el formulario de entrada al aula virtual del instituto: usuario y contraseña, cada uno con su etiqueta unida al campo, y un botón para entrar.</p>
+    {{EJEMPLO:form-sesion:145}}
+  </section>
+
+  <section class="ejercicio" id="ej-hardware">
+    <h4 class="t3">Ejercicio 5.2 · Elegir el equipo</h4>
+    <p>Para el aula de informática, deja elegir un solo monitor entre uno de 24 y uno de 27 pulgadas, y marcar los periféricos que se quieran de entre teclado ergonómico, ratón y auriculares con micro.</p>
+    {{EJEMPLO:form-hardware:230}}
+  </section>
+
+  <section class="ejercicio" id="ej-tutoria">
+    <h4 class="t3">Ejercicio 5.3 · Pedir una tutoría</h4>
+    <p>Pide la fecha y la hora para una tutoría, con un botón para borrar lo escrito y otro para pedirla.</p>
+    {{EJEMPLO:form-tutoria:140}}
+  </section>
+
+  <section class="ejercicio" id="ej-consulta">
+    <h4 class="t3">Ejercicio 5.4 · Una consulta</h4>
+    <p>Haz un formulario de consulta con un asunto y un texto largo de cinco líneas por cuarenta letras, con un texto de ejemplo que invite a escribir.</p>
+    {{EJEMPLO:form-consulta:220}}
+  </section>
+
+  <section class="ejercicio" id="ej-datos">
+    <h4 class="t3">Ejercicio 5.5 · Datos personales</h4>
+    <p>Pide el nombre y los dos apellidos en un grupo titulado «Datos identificativos», y la dirección, la localidad y el código postal en otro titulado «Lugar de residencia».</p>
+    {{EJEMPLO:form-datos:360}}
+  </section>
+
+  <section class="ejercicio" id="ej-modulo">
+    <h4 class="t3">Ejercicio 5.6 · Elegir un módulo</h4>
+    <p>Haz un desplegable para elegir un módulo del instituto, con las opciones agrupadas por familia: en Informática, Lenguaje de Marcas, Sistemas Informáticos y Bases de Datos; en Administración, Gestión Financiera y Recursos Humanos. Una de ellas tiene que salir elegida al principio.</p>
+    {{EJEMPLO:form-modulo:70}}
+  </section>
+
+  <section class="ejercicio" id="ej-buscador">
+    <h4 class="t3">Ejercicio 5.7 · Buscador de aulas</h4>
+    <p>Haz un buscador de aulas y talleres que sugiera al menos cinco lugares del instituto mientras se escribe.</p>
+    {{EJEMPLO:form-buscador:70}}
+    <p class="nota">Pulsa en el campo o escribe una letra para ver las sugerencias.</p>
+  </section>
+
+  <section class="ejercicio" id="ej-estado">
+    <h4 class="t3">Ejercicio 5.8 · Estado del curso</h4>
+    <p>Sin formulario, enseña cuánto temario se ha dado (un 60 %) con una barra de avance, y con medidores el espacio ocupado del servidor (85 de 100), la asistencia (95 de 100) y la nota media (7,5 de 10).</p>
+    {{EJEMPLO:form-estado:170}}
+  </section>
+</article>
+
+<!-- Capítulo 06: validación de formularios -->
+<article class="capitulo" id="validar" data-titulo="Validar formularios">
+  <p class="antetitulo">Capítulo 6 · Tema 2</p>
+  <h2 class="t1">Validar formularios</h2>
+  <p class="entradilla">El navegador puede comprobar los datos antes de enviarlos, sin una línea de JavaScript: que no falte nada, que el correo tenga forma de correo o que un número esté entre dos valores.</p>
+
+  <h3 class="t2">Los atributos que validan</h3>
+  <div class="tabla"><table>
+    <tr><th>Atributo</th><th>Qué comprueba</th></tr>
+    <tr><td><code>required</code></td><td>Que el campo no esté vacío. En un grupo de <code>radio</code>, que se haya elegido uno</td></tr>
+    <tr><td><code>type="email"</code>, <code>type="url"</code></td><td>Que tenga forma de correo o de dirección web</td></tr>
+    <tr><td><code>min</code>, <code>max</code></td><td>El valor más pequeño y el más grande, en números, fechas y horas</td></tr>
+    <tr><td><code>step</code></td><td>De cuánto en cuánto se puede elegir. En una hora va en segundos: <code>step="900"</code> son 15 minutos</td></tr>
+    <tr><td><code>minlength</code>, <code>maxlength</code></td><td>Cuántas letras como mínimo y como máximo</td></tr>
+    <tr><td><code>pattern</code></td><td>Que el texto siga una expresión regular, como 8 números y una letra</td></tr>
+    <tr><td><code>accept</code></td><td>Qué tipos de archivo se pueden subir</td></tr>
+  </table></div>
+  <p>Con <code>pattern</code>, el mensaje de error es genérico. Si se añade un <code>title</code> que explique el formato, el navegador lo enseña junto al error.</p>
+
+  <h3 class="t2">Expresiones regulares</h3>
+  <p>Una expresión regular describe la forma de un texto. Para los formularios basta con unas pocas piezas:</p>
+  <ul>
+    <li><code>[0-9]</code> es un número y <code>[A-Za-z]</code> una letra, mayúscula o minúscula.</li>
+    <li><code>{8}</code> repite lo de antes 8 veces: <code>[0-9]{8}[A-Za-z]</code> es un DNI.</li>
+    <li><code>.</code> es cualquier carácter y <code>{8,}</code> significa 8 o más veces.</li>
+    <li><code>(?=.*\d)</code> comprueba que en algún sitio hay un número, sin gastar caracteres. Se pone uno de estos por cada condición de una contraseña.</li>
+  </ul>
+
+  <h3 class="t2">Archivos y valores que cambian</h3>
+  <p>Para subir archivos, el <code>&lt;form&gt;</code> tiene que usar <code>method="post"</code> y <code>enctype="multipart/form-data"</code>; si no, solo se envía el nombre del archivo. Con <code>multiple</code> se pueden elegir varios a la vez.</p>
+  <p><code>&lt;output&gt;</code> enseña un resultado que cambia, como el número que marca una barra deslizante. Se actualiza con una línea de JavaScript en el atributo <code>oninput</code> del formulario, que se ejecuta cada vez que cambia un campo.</p>
+
+  <div class="aviso cuidado"><strong>La validación del navegador no protege el servidor</strong>
+    <p>Sirve para avisar al usuario sin esperar al servidor, pero cualquiera puede quitar un <code>required</code> con <kbd>F12</kbd> o mandar los datos sin pasar por el formulario. El servidor tiene que volver a comprobarlo todo.</p>
+  </div>
+
+  <h3 class="t2">Ejercicios</h3>
+
+  <section class="ejercicio" id="ej-contacto">
+    <h4 class="t3">Ejercicio 6.1 · Contacto profesional</h4>
+    <p>Haz un formulario de contacto dentro de un grupo, que no se pueda enviar si falta algún dato obligatorio o si el correo o la página web no tienen la forma correcta.</p>
+    {{EJEMPLO:form-contacto:375}}
+  </section>
+
+  <section class="ejercicio" id="ej-preferencias">
+    <h4 class="t3">Ejercicio 6.2 · Preferencias del ordenador</h4>
+    <p>Para configurar el puesto de un alumno: el número de monitores, obligatorio y de 1 a 4; el brillo, con una barra de 0 a 100 que avance de 5 en 5, empiece en 50 y enseñe su valor al moverla; y el color del editor, que empiece en <code>#1e1e1e</code>.</p>
+    {{EJEMPLO:form-preferencias:180}}
+  </section>
+
+  <section class="ejercicio" id="ej-cita">
+    <h4 class="t3">Ejercicio 6.3 · Cita en secretaría</h4>
+    <p>Dentro de un grupo titulado «Reserva de Citas - Secretaría», pide el nombre (entre 3 y 50 letras), una fecha dentro del curso, del 15 de septiembre de 2026 al 22 de junio de 2027, y una hora de 9:00 a 13:30 en tramos de 15 minutos. Todo obligatorio.</p>
+    {{EJEMPLO:form-cita:220}}
+  </section>
+
+  <section class="ejercicio" id="ej-entrega">
+    <h4 class="t3">Ejercicio 6.4 · Entregar una práctica</h4>
+    <p>Haz el formulario para entregar prácticas de la asignatura: el título del trabajo y los archivos, los dos obligatorios. Se tienen que poder subir varios archivos a la vez, solo PDF, ZIP o RAR.</p>
+    {{EJEMPLO:form-entrega:180}}
+  </section>
+
+  <section class="ejercicio" id="ej-alta">
+    <h4 class="t3">Ejercicio 6.5 · Alta de usuario</h4>
+    <p>Pide el DNI (8 números y una letra), el código postal (5 números) y una contraseña de 8 a 16 caracteres con al menos un número, una minúscula y una mayúscula. Todo obligatorio, y que el error explique qué formato se espera.</p>
+    {{EJEMPLO:form-alta:175}}
+  </section>
+
+  <section class="ejercicio" id="ej-encuesta">
+    <h4 class="t3">Ejercicio 6.6 · Encuesta de calidad</h4>
+    <p>Haz una encuesta del instituto: valorar las instalaciones entre deficiente, aceptable y excelente; elegir el curso en un desplegable; puntuar la enseñanza del 1 al 10 con una barra que enseñe su valor; y unas observaciones de 20 a 250 letras. Todo obligatorio. Añade un medidor con la nota media del departamento y una barra de avance completa.</p>
+    {{EJEMPLO:form-encuesta:415}}
+  </section>
+
+  <section class="ejercicio" id="ej-matricula">
+    <h4 class="t3">Ejercicio 6.7 · Matrícula completa</h4>
+    <p>El ejercicio final junta casi todo. Una matrícula en cuatro grupos:</p>
+    <ol>
+      <li><b>Datos personales</b>, todos obligatorios: nombre y apellidos (5 letras o más), DNI, correo, teléfono de 9 números, fecha de nacimiento con un máximo y foto de carné (solo imágenes).</li>
+      <li><b>Datos académicos</b>: el ciclo en un desplegable agrupado en grado medio y superior, optativas con sugerencias y la modalidad, ordinaria o con beca, obligatoria.</li>
+      <li><b>Documentación y preferencias</b>: el expediente en PDF, el color del carné, el nivel de informática del 1 al 10 con su valor, un medidor con las plazas ocupadas y una barra de avance al 80 %.</li>
+      <li><b>Observaciones y confirmación</b>: observaciones de hasta 500 letras, aceptar la protección de datos (obligatorio) y los botones de borrar y enviar.</li>
+    </ol>
+    {{EJEMPLO:form-matricula:935}}
+  </section>
+</article>
+
+<!-- Capítulo 07: contenido incrustado -->
+<article class="capitulo" id="incrustado" data-titulo="Contenido incrustado">
+  <p class="antetitulo">Capítulo 7 · Tema 2</p>
+  <h2 class="t1">Contenido incrustado</h2>
+  <p class="entradilla">Una página puede llevar dentro otras cosas: un mapa, un vídeo de YouTube, un PDF u otra página entera. Y puede elegir qué imagen enseñar según la pantalla.</p>
+
+  <h3 class="t2">Otra página dentro: iframe</h3>
+  <p><code>&lt;iframe src="…"&gt;</code> mete una página dentro de otra, en un rectángulo con su propio ancho y alto. Así se ponen los mapas y los vídeos. Atributos que conviene conocer:</p>
+  <ul>
+    <li><code>title</code>: qué contiene, para los lectores de pantalla.</li>
+    <li><code>loading="lazy"</code>: no lo carga hasta que el usuario baja hasta él.</li>
+    <li><code>allow</code> y <code>allowfullscreen</code>: los permisos que tiene, como la pantalla completa en un vídeo.</li>
+    <li><code>srcdoc</code>: en lugar de una dirección, el HTML que tiene que enseñar, escrito ahí mismo.</li>
+    <li><code>sandbox</code>: lo encierra. Sin valor, no puede ejecutar JavaScript, ni enviar formularios, ni tocar la página que lo contiene; con <code>sandbox="allow-scripts"</code> se le devuelve solo lo que se pone.</li>
+  </ul>
+  <div class="aviso consejo"><strong>Esta guía usa lo mismo</strong>
+    <p>Cada resultado de la guía es un <code>iframe</code> con <code>sandbox="allow-scripts allow-forms"</code>: el ejemplo puede ejecutar su JavaScript y validar sus formularios, pero no puede tocar la guía.</p>
+  </div>
+
+  <h3 class="t2">Archivos: embed y object</h3>
+  <p>Los dos enseñan un archivo dentro de la página, como un PDF, y llevan el tipo del archivo en <code>type</code>, por ejemplo <code>application/pdf</code>. La diferencia está en qué pasa si el navegador no sabe enseñarlo:</p>
+  <ul>
+    <li><code>&lt;embed src="…"&gt;</code> no tiene etiqueta de cierre ni contenido. Si no puede enseñar el archivo, deja el hueco vacío.</li>
+    <li><code>&lt;object data="…"&gt;</code> sí se cierra, y lo que lleva dentro solo se ve si el archivo no se puede enseñar. Ahí va un texto con un enlace para descargarlo.</li>
+  </ul>
+
+  <h3 class="t2">Imágenes según la pantalla: picture</h3>
+  <p><code>&lt;picture&gt;</code> deja elegir la imagen según el ancho de la pantalla o el formato que entienda el navegador. Dentro van varios <code>&lt;source&gt;</code>, cada uno con su condición en <code>media</code> y su archivo en <code>srcset</code>, y al final un <code>&lt;img&gt;</code> obligatorio con el <code>alt</code>. El navegador lee los <code>&lt;source&gt;</code> en orden, usa el primero que cumple su condición y, si ninguno la cumple, el del <code>&lt;img&gt;</code>. Por eso los anchos se ponen de mayor a menor.</p>
+
+  <h3 class="t2">Ejercicios</h3>
+
+  <section class="ejercicio" id="ej-iframe">
+    <h4 class="t3">Ejercicio 7.1 · Mapa, vídeo y HTML suelto</h4>
+    <p>Pon tres iframes: un mapa de OpenStreetMap o Google Maps a todo el ancho y 450 píxeles de alto; un vídeo de YouTube que se pueda ver a pantalla completa, con los permisos que necesita el reproductor y que no cargue hasta que se llegue a él; y un tercero que, sin dirección, enseñe un título y un párrafo escritos en el propio atributo, encerrado de forma que solo pueda ejecutar JavaScript.</p>
+    {{EJEMPLO:incrustado-iframe:1000:sin-sandbox}}
+  </section>
+
+  <section class="ejercicio" id="ej-embed">
+    <h4 class="t3">Ejercicio 7.2 · PDF y gráfico con embed</h4>
+    <p>Con <code>&lt;embed&gt;</code>, enseña un PDF a todo el ancho y 600 píxeles de alto, y un gráfico SVG con su tipo.</p>
+    {{EJEMPLO:incrustado-embed:990:sin-sandbox}}
+  </section>
+
+  <section class="ejercicio" id="ej-object">
+    <h4 class="t3">Ejercicio 7.3 · PDF con object</h4>
+    <p>Con <code>&lt;object&gt;</code>, enseña un PDF de 800 × 500 píxeles. Si el navegador no puede enseñarlo, que salga un texto con un enlace para descargarlo.</p>
+    {{EJEMPLO:incrustado-object:540:sin-sandbox}}
+    <p class="nota">En el móvil, muchos navegadores no enseñan PDF dentro de la página: ahí se ve el texto con el enlace, que es justo para lo que está.</p>
+  </section>
+
+  <section class="ejercicio" id="ej-picture">
+    <h4 class="t3">Ejercicio 7.4 · Una portada para cada pantalla</h4>
+    <p>Haz una portada que cambie de imagen según el ancho: una para pantallas de 1024 píxeles o más, otra para las de 768 o más y otra para las pequeñas, que será también la imagen por defecto.</p>
+    {{EJEMPLO:incrustado-picture:440}}
+    <p class="nota">El ancho que cuenta es el del recuadro, no el de tu pantalla. Abre el ejemplo en otra pestaña y cambia el tamaño de la ventana para ver cómo cambia la imagen.</p>
+  </section>
+</article>
+
+<!-- Capítulo 08: lo siguiente y fuentes -->
+<article class="capitulo" id="siguiente" data-titulo="Lo que viene">
+  <p class="antetitulo">Capítulo 8 · Y ahora qué</p>
+  <h2 class="t1">Lo que viene</h2>
+  <p class="entradilla">Con esto ya puedes escribir una página completa y bien marcada: que se entienda, que la lea un lector de pantalla y que recoja datos. Le falta lo que no es de HTML: el aspecto.</p>
+
+  <h3 class="t2">Próximos capítulos</h3>
+  <p>Iré añadiendo cada tema de Lenguajes de Marcas cuando lo termine en clase. Mientras tanto, el siguiente paso natural es CSS, que es lo que le da a una página colores, tamaños y posiciones.</p>
+
+  <h3 class="t2">Lo que me ha servido</h3>
+  <ul>
+    <li><b>Pensar primero qué es cada cosa, y después cómo se ve.</b> Si es un título, va en un <code>&lt;h2&gt;</code> aunque lo quiera pequeño; el tamaño ya se cambia con CSS.</li>
+    <li><b>Tener <kbd>F12</kbd> abierto.</b> Ver cómo ha entendido el navegador mi HTML me ha ahorrado muchos errores de etiquetas mal cerradas.</li>
+    <li><b>Un <code>&lt;label&gt;</code> para cada campo.</b> Se nota al usar el formulario: se puede pulsar en el texto y no hay que apuntar al cuadradito.</li>
+    <li><b>Probar a romper los formularios.</b> Dejar campos vacíos, escribir letras en el DNI o una fecha fuera de rango. Así se ve si cada validación hace lo que tiene que hacer.</li>
+  </ul>
+
+  <h3 class="t2">Fuentes</h3>
+  <ul>
+    <li>Material de clase: Lenguajes de Marcas y Sistemas de Gestión de Información, tema 2, 1.º DAW, IES Belén (Málaga).</li>
+    <li><a href="https://developer.mozilla.org/es/docs/Web/HTML" target="_blank" rel="noopener">Documentación de HTML de MDN</a>, la referencia que más he usado para mirar cada etiqueta y sus atributos.</li>
+    <li><a href="https://html.spec.whatwg.org/multipage/" target="_blank" rel="noopener">El estándar de HTML</a>, que dice qué puede ir dentro de qué.</li>
+    <li><a href="https://validator.w3.org/" target="_blank" rel="noopener">El validador del W3C</a>, para comprobar los ejercicios.</li>
+  </ul>
+</article>
+
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Aprender HTML desde cero</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. El código de las soluciones lo puedes copiar y usar como quieras.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). HTML, CSS y JavaScript sin librerías.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">Windows 11 y Linux Mint</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261207"></script>
+</body>
+</html>

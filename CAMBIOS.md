@@ -2,6 +2,11 @@
 
 Un resumen de lo que voy cambiando en el servidor y en la web. Cómo está montado cada paso lo explico en la guía: https://juanmarosado.com/servidor/
 
+## 2026-12-07 · Guía nueva: aprender HTML desde cero
+- Una guía con el tema de HTML de Lenguajes de Marcas de DAW: 35 ejercicios con mis soluciones para copiar. En 33 se ve el resultado funcionando dentro de la guía, y los formularios se pueden probar.
+- Los ejemplos tienen sus propias reglas de seguridad en el servidor, solo para su carpeta, y se enseñan aislados del resto de la web.
+- La guía sale en Proyectos, en la portada y en la imagen para compartir la web. La guía del servidor explica la excepción.
+
 ## 2026-12-07 · Guía nueva: aprender Java desde cero
 - Una guía con los temas 1 a 3 de Programación de DAW: 25 ejercicios con mis soluciones, probadas con Java 25 y con botón para copiarlas. Se irá ampliando con cada tema.
 - La guía sale en Proyectos, en la portada y en la imagen para compartir la web.

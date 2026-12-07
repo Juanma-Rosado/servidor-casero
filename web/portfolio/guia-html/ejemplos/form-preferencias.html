@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <title>Preferencias del entorno</title>
+  </head>
+  <body>
+    <form action="" method="post" oninput="valor.value = brillo.value">
+      <p><label for="monitores">Número de monitores</label>
+        <input type="number" id="monitores" name="monitores" min="1" max="4" required></p>
+      <p><label for="brillo">Brillo de la pantalla</label>
+        <input type="range" id="brillo" name="brillo" min="0" max="100" step="5" value="50">
+        <output name="valor" for="brillo">50</output></p>
+      <p><label for="tema">Color del tema del IDE</label>
+        <input type="color" id="tema" name="tema" value="#1e1e1e"></p>
+      <button type="submit">Guardar preferencias</button>
+    </form>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>PDF de ejemplo (guía de HTML)</title>
+  <!-- Los PDF de los ejercicios de <embed> y <object>: documento.pdf y manual.pdf.
+       ?doc=documento o ?doc=manual. Lo convierte en PDF scripts/generar-imagenes.sh. -->
+  <link rel="stylesheet" href="../../web/portfolio/comun/css/fonts.css">
+  <style>
+    @page {
+      size: A4;
+      margin: 25mm;
+    }
+
+    body {
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 13pt;
+      line-height: 1.5;
+      color: #1f1d1a;
+    }
+
+    h1 {
+      margin: 0 0 4mm;
+      padding-bottom: 3mm;
+      font-size: 26pt;
+      font-weight: 600;
+      border-bottom: 2mm solid #b0442a;
+    }
+
+    .dato {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10pt;
+      color: #6b665e;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="titulo">Documento de ejemplo</h1>
+  <p class="dato">Guía «Aprender HTML desde cero» · juanmarosado.com</p>
+  <p id="texto">Este PDF está incrustado en la página con la etiqueta <b>embed</b>. Si lo ves aquí, el navegador sabe mostrar PDF dentro de la página.</p>
+  <p>No tiene más contenido: solo sirve para probar el ejercicio.</p>
+  <script>
+    // Cambia el título y el texto según el PDF que se genera
+    if (new URLSearchParams(location.search).get("doc") === "manual") {
+      document.getElementById("titulo").textContent = "Manual de ejemplo";
+      document.getElementById("texto").innerHTML = "Este PDF está incrustado con la etiqueta <b>object</b>. Si el navegador no supiera mostrarlo, saldría en su lugar el texto alternativo con el enlace de descarga.";
+    }
+  </script>
+</body>
+</html>

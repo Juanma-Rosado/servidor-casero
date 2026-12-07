@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Foto del ejercicio de testimonios (guía de HTML)</title>
+  <!-- La «foto» del cliente del ejercicio de <figure> (cliente.jpg, 300 × 300):
+       un retrato dibujado con CSS, para no usar fotos de otros.
+       La convierte en JPG scripts/generar-imagenes.sh. -->
+  <style>
+    body {
+      width: 300px;
+      height: 300px;
+      margin: 0;
+      position: relative;
+      overflow: hidden;
+      background: #e9e2d4;
+    }
+
+    /* Cabeza */
+    .cabeza {
+      position: absolute;
+      top: 62px;
+      left: 105px;
+      width: 90px;
+      height: 100px;
+      background: #c98d6b;
+      border-radius: 45px 45px 42px 42px;
+    }
+
+    /* Pelo */
+    .pelo {
+      position: absolute;
+      top: 52px;
+      left: 100px;
+      width: 100px;
+      height: 46px;
+      background: #3b2a20;
+      border-radius: 50px 50px 14px 14px;
+    }
+
+    /* Cuerpo */
+    .cuerpo {
+      position: absolute;
+      top: 176px;
+      left: 55px;
+      width: 190px;
+      height: 160px;
+      background: #b0442a;
+      border-radius: 95px 95px 0 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="cuerpo"></div>
+  <div class="cabeza"></div>
+  <div class="pelo"></div>
+</body>
+</html>

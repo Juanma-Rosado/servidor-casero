@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Matrícula</title>
+</head>
+
+<body>
+  <form action="" method="post" enctype="multipart/form-data" oninput="valorNivel.value = nivel.value">
+    <fieldset>
+      <legend>Datos Personales</legend>
+      <p><label for="nombre">Nombre y Apellidos</label>
+        <input type="text" id="nombre" name="nombre" required minlength="5">
+      </p>
+      <p><label for="dni">DNI/NIE</label>
+        <input type="text" id="dni" name="dni" required pattern="[0-9]{8}[A-Za-z]" title="8 números y una letra">
+      </p>
+      <p><label for="correo">Correo electrónico</label>
+        <input type="email" id="correo" name="correo" required>
+      </p>
+      <p><label for="tel">Teléfono</label>
+        <input type="text" id="tel" name="telefono" required pattern="[0-9]{9}" title="9 números">
+      </p>
+      <p><label for="nac">Fecha de nacimiento</label>
+        <input type="date" id="nac" name="nacimiento" required max="2011-12-31">
+      </p>
+      <p><label for="foto">Foto de carné</label>
+        <input type="file" id="foto" name="foto" required accept="image/*">
+      </p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Datos Académicos</legend>
+      <p><label for="titulacion">Titulación</label>
+        <select id="titulacion" name="titulacion" required>
+          <optgroup label="Grado Medio">
+            <option value="smr">Sistemas Microinformáticos y Redes</option>
+            <option value="ga">Gestión Administrativa</option>
+          </optgroup>
+          <optgroup label="Grado Superior">
+            <option value="daw">Desarrollo de Aplicaciones Web</option>
+            <option value="asir">Administración de Sistemas Informáticos en Red</option>
+          </optgroup>
+        </select>
+      </p>
+      <p><label for="optativa">Optativas</label>
+        <input type="search" id="optativa" name="optativa" list="optativas">
+        <datalist id="optativas">
+          <option value="Inglés Técnico"></option>
+          <option value="Programación Avanzada"></option>
+          <option value="Seguridad Informática"></option>
+        </datalist>
+      </p>
+      <p>Modalidad de matrícula:
+        <input type="radio" id="ord" name="modalidad" value="ordinaria" required><label for="ord">Ordinaria</label>
+        <input type="radio" id="beca" name="modalidad" value="beca" required><label for="beca">Beca</label>
+      </p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Documentación y Preferencias</legend>
+      <p><label for="exp">Expediente académico anterior</label>
+        <input type="file" id="exp" name="expediente" accept=".pdf">
+      </p>
+      <p><label for="color">Color del carnet estudiantil</label>
+        <input type="color" id="color" name="color" value="#3366cc">
+      </p>
+      <p><label for="nivel">Nivel inicial de informática (1 al 10)</label>
+        <input type="range" id="nivel" name="nivel" min="1" max="10" value="5">
+        <output name="valorNivel" for="nivel">5</output>
+      </p>
+      <p><label for="plazas">Ocupación actual de plazas del ciclo</label>
+        <meter id="plazas" min="0" max="30" value="24">24</meter>
+      </p>
+      <p><label for="avance">Cumplimentación de la solicitud</label>
+        <progress id="avance" max="100" value="80">80%</progress>
+      </p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Observaciones y Confirmación</legend>
+      <p><label for="obs">Observaciones médicas o dietéticas</label><br>
+        <textarea id="obs" name="observaciones" rows="5" cols="40" maxlength="500"></textarea>
+      </p>
+      <p><input type="checkbox" id="rgpd" name="rgpd" required>
+        <label for="rgpd">Acepto la política de protección de datos</label>
+      </p>
+      <input type="reset" value="Borrar">
+      <button type="submit">Enviar matrícula</button>
+    </fieldset>
+  </form>
+</body>
+</html>

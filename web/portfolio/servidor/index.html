@@ -37,7 +37,7 @@
         "mainEntityOfPage": "https://juanmarosado.com/servidor/",
         "inLanguage": "es",
         "datePublished": "2026-11-22",
-        "dateModified": "2026-11-30",
+        "dateModified": "2026-12-07",
         "author": {
           "@type": "Person",
           "@id": "https://juanmarosado.com/#persona",
@@ -105,7 +105,7 @@
     <li><b>Nivel:</b> 1.º de DAW, sin experiencia previa en servidores</li>
     <li><b>Tiempo:</b> un fin de semana largo</li>
     <li><b>Coste:</b> un dominio (unos 10 € al año)</li>
-    <li><b>Última revisión:</b> 30 de noviembre de 2026</li>
+    <li><b>Última revisión:</b> 7 de diciembre de 2026</li>
   </ul>
 
   <h2>Resultado final</h2>
@@ -719,6 +719,26 @@ server {
     index index.html index.htm;
   }
 
+  # Los ejemplos de la guía de HTML son mis soluciones tal cual: llevan estilos y
+  # JavaScript dentro del HTML (style, oninput), PDF con &lt;object&gt; y &lt;embed&gt;, y un mapa y un vídeo de fuera.
+  # Con la CSP de arriba no funcionarían, así que tienen la suya, más abierta, solo en esta carpeta.
+  # La guía los enseña dentro de un iframe con sandbox, que no les deja tocar la página que los contiene.
+  # form-action 'none': los formularios se validan pero no se envían (no hay nada que los reciba).
+  # X-Robots-Tag: no se indexan; en Google tiene que salir la guía, no cada ejemplo.
+  # Un add_header aquí hace que no se hereden los de arriba, por eso se repiten todos.
+  location ^~ /guia-html/ejemplos/ {
+    root /usr/share/nginx/html;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src 'self' https://www.openstreetmap.org https://www.youtube-nocookie.com; object-src 'self'; form-action 'none'; frame-ancestors 'self'; base-uri 'self'" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()" always;
+    add_header X-Robots-Tag "noindex" always;
+    add_header Cache-Control $cacheNavegador;
+    add_header Cloudflare-CDN-Cache-Control $cacheCloudflare;
+  }
+
   # Página propia para las direcciones que no existen (con estado 404)
   error_page 404 /404.html;
 
@@ -743,6 +763,7 @@ docker compose up -d</code></pre>
   <figure class="captura"><img src="img/141.webp" width="688" height="269" alt="Compose del portfolio" loading="lazy"><figcaption>El compose del portfolio en la VM 103.</figcaption></figure>
   <p>Las dos líneas <code>map</code> del principio deciden cuánto tiempo guarda el navegador cada archivo. El CSS y el JS llevan <code>?v=FECHA</code> en la dirección: cuando los cambio, subo la fecha y el navegador los pide de nuevo, así que pueden guardarse un año. El HTML no lleva cabecera y se pide siempre, para que los cambios se vean al momento. Comprueba las cabeceras con <code>curl -sI https://tudominio.com/css/styles.css?v=FECHA</code>.</p>
   <p>La cabecera <code>Content-Security-Policy</code> (CSP) le dice al navegador de dónde puede cargar scripts, estilos, imágenes y fuentes. Si alguien consiguiera meter código en una página, el navegador no lo ejecutaría porque no viene de la propia web. Para que funcione sin excepciones, la web no lleva nada de JavaScript ni de CSS escrito dentro del HTML: todo está en sus archivos.</p>
+  <p>Hay una sola carpeta con otra CSP: los ejemplos de la <a href="/guia-html/">guía de HTML</a>. Son mis soluciones de clase tal cual, con estilos y JavaScript dentro del HTML, PDF y un mapa de fuera, y con la CSP general se veían rotos. En nginx, un <code>location</code> con su propio <code>add_header</code> no hereda ninguna cabecera del <code>server</code>, así que hay que repetirlas todas. Para que esa CSP más abierta no ponga en riesgo el resto de la web, la guía enseña los ejemplos dentro de un <code>iframe</code> con <code>sandbox</code>, que no les deja tocar la página que los contiene, y no se indexan.</p>
   <div class="aviso consejo"><strong>Prueba la CSP antes de activarla</strong><p>Una CSP mal hecha rompe la web sin avisar: deja de cargar un script o una fuente y ya está. Por eso la puse primero como <code>Content-Security-Policy-Report-Only</code>, que no bloquea nada y solo apunta en la consola del navegador (F12) lo que habría bloqueado. Recorrí todas las páginas, probé el formulario y el botón del tema, y cuando no salió ningún aviso le quité el <code>-Report-Only</code>. Si usas Cloudflare, mira también lo que añade por su cuenta: aquí mete un script para ocultar el correo, pero va por <code>/cdn-cgi/</code>, que es la misma web, y no hace falta añadir nada.</p></div>
   <p>En la carpeta de la web hay también un <code>.well-known/security.txt</code>, un archivo de texto estándar que dice a quién avisar si alguien encuentra un fallo de seguridad. Lleva una fecha de caducidad (<code>Expires</code>) que hay que renovar cada año.</p>
   <div class="aviso consejo"><strong>Una sola dirección por página</strong><p>Sin la redirección, <code>/</code> y <code>/index.html</code> enseñan lo mismo y los buscadores pueden verlas como dos páginas. La regla mira <code>$request_uri</code>, que es lo que pidió el visitante: si mirara <code>$uri</code>, el paso interno de <code>/</code> a <code>/index.html</code> que hace nginx entraría en la regla y daría un bucle de redirecciones.</p></div>

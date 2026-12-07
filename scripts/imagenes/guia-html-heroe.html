@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Portadas del ejercicio de picture (guía de HTML)</title>
+  <!-- Las tres imágenes del ejercicio de <picture>: heroe1.jpg, heroe2.jpg y heroe3.jpg.
+       Cada una dice para qué pantalla es, así se ve cuál elige el navegador.
+       ?n=1, ?n=2 o ?n=3. La convierte en JPG scripts/generar-imagenes.sh. -->
+  <link rel="stylesheet" href="../../web/portfolio/comun/css/fonts.css">
+  <style>
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 6%;
+      box-sizing: border-box;
+      font-family: "IBM Plex Sans", sans-serif;
+      color: #f6f3ec;
+      background: #b0442a;
+    }
+
+    body.n2 {
+      background: #2f6b5a;
+    }
+
+    body.n3 {
+      background: #3d4a7a;
+    }
+
+    p {
+      margin: 0;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 26px;
+      opacity: .85;
+    }
+
+    h1 {
+      margin: 8px 0 0;
+      font-size: 56px;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+  </style>
+</head>
+<body>
+  <p id="archivo">heroe1.jpg</p>
+  <h1 id="texto">Pantalla de 1024 px o más</h1>
+  <script>
+    // Cambia el texto y el color según la imagen que se pide
+    const numero = new URLSearchParams(location.search).get("n") || "1";
+    const textos = {
+      "1": "Pantalla de 1024 px o más",
+      "2": "Pantalla de 768 px o más",
+      "3": "Pantalla pequeña (móvil)"
+    };
+    document.body.className = "n" + numero;
+    document.getElementById("archivo").textContent = "heroe" + numero + ".jpg";
+    document.getElementById("texto").textContent = textos[numero];
+  </script>
+</body>
+</html>

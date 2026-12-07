@@ -4,6 +4,8 @@
 #  - web/portfolio/img/og.png              imagen al compartir la web (1200 × 630)
 #  - web/portfolio/guia-dual-w11-mint/img/og.png  la de la guía de arranque dual (1200 × 630)
 #  - web/portfolio/guia-java/img/og.png    la de la guía de Java (1200 × 630)
+#  - web/portfolio/guia-html/img/og.png    la de la guía de HTML (1200 × 630)
+#  - web/portfolio/guia-html/ejemplos/     fotos y PDF de los ejercicios de la guía de HTML
 #  - web/portfolio/img/favicon-48.png      icono de la pestaña (48 × 48)
 #  - web/portfolio/img/apple-touch-icon.png icono del iPhone (180 × 180, sin esquinas)
 #  - web/portfolio/favicon.ico             el mismo icono de 48 en formato .ico
@@ -33,7 +35,8 @@ capturar() {
   # --default-background-color=00000000 deja el fondo transparente (para las esquinas del icono)
   # --virtual-time-budget espera a que cargue todo; sin él, a veces salía el icono sin la J
   # --user-data-dir con un perfil aparte: si Edge ya está abierto, sin él no hace la captura
-  local temporal="${destino%.png}-nueva.png"
+  # La extensión del destino (.png o .jpg) decide el formato de la captura
+  local temporal="${destino%.*}-nueva.${destino##*.}"
   local segundos
   rm -f "$temporal"
   "$edge" --headless --disable-gpu --hide-scrollbars \
@@ -52,6 +55,28 @@ capturar() {
       sleep 1
       mv "$temporal" "$destino"
       echo "  $(basename "$destino") ($ancho × $alto)"
+      return
+    fi
+    sleep 1
+  done
+  echo "  ERROR: Edge no ha generado $destino" >&2
+  exit 1
+}
+
+# Convierte una plantilla en PDF: imprimirPdf PLANTILLA DESTINO
+imprimirPdf() {
+  local plantilla="$1"
+  local destino="$2"
+  local temporal="${destino%.pdf}-nuevo.pdf"
+  local segundos
+  rm -f "$temporal"
+  "$edge" --headless --disable-gpu     --user-data-dir="$(cygpath -w "$perfilEdge/perfil")"     --allow-file-access-from-files     --virtual-time-budget=3000     --no-pdf-header-footer     --print-to-pdf="$(cygpath -w "$temporal")"     "file:///$plantillas/$plantilla" > /dev/null 2>&1 || true
+  # Igual que en las capturas: espero a que Edge termine de escribir el archivo
+  for segundos in $(seq 1 20); do
+    if [ -s "$temporal" ]; then
+      sleep 1
+      mv "$temporal" "$destino"
+      echo "  $(basename "$destino")"
       return
     fi
     sleep 1
@@ -80,6 +105,17 @@ capturar "og.html" 1200 630 "$carpetaImagenes/og.png"
 capturar "og-guia-dual.html" 1200 630 "$raiz/web/portfolio/guia-dual-w11-mint/img/og.png"
 mkdir -p "$raiz/web/portfolio/guia-java/img"
 capturar "og-guia-java.html" 1200 630 "$raiz/web/portfolio/guia-java/img/og.png"
+mkdir -p "$raiz/web/portfolio/guia-html/img"
+capturar "og-guia-html.html" 1200 630 "$raiz/web/portfolio/guia-html/img/og.png"
 capturar "icono.html?tam=48" 48 48 "$carpetaImagenes/favicon-48.png"
 capturar "icono.html?tam=180&cuadrado" 180 180 "$carpetaImagenes/apple-touch-icon.png"
 crearIco
+
+echo "== Recursos de los ejercicios de la guía de HTML"
+ejemplosHtml="$raiz/web/portfolio/guia-html/ejemplos"
+capturar "guia-html-heroe.html?n=1" 1200 400 "$ejemplosHtml/heroe1.jpg"
+capturar "guia-html-heroe.html?n=2" 900 400 "$ejemplosHtml/heroe2.jpg"
+capturar "guia-html-heroe.html?n=3" 600 400 "$ejemplosHtml/heroe3.jpg"
+capturar "guia-html-cliente.html" 300 300 "$ejemplosHtml/cliente.jpg"
+imprimirPdf "guia-html-documento.html?doc=documento" "$ejemplosHtml/documento.pdf"
+imprimirPdf "guia-html-documento.html?doc=manual" "$ejemplosHtml/manual.pdf"

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Encuesta de calidad</title>
+</head>
+
+<body>
+  <form action="" method="post" oninput="valor.value = nivel.value">
+    <h2>Valore las instalaciones del centro</h2>
+    <input type="radio" id="def" name="instalaciones" value="deficiente" required><label
+      for="def">Deficiente</label>
+    <input type="radio" id="ace" name="instalaciones" value="aceptable" required>
+    <label for="ace">Aceptable</label>
+    <input type="radio" id="exc" name="instalaciones" value="excelente" required>
+    <label for="exc">Excelente</label>
+
+    <p>
+      <label for="curso">Curso matriculado</label>
+      <select id="curso" name="curso" required>
+        <option value="">Elija un curso</option>
+        <option value="1smr">1º SMR</option>
+        <option value="2smr">2º SMR</option>
+        <option value="1daw">1º DAW</option>
+        <option value="2daw">2º DAW</option>
+      </select>
+    </p>
+
+    <p>
+      <label for="nivel">Valore la enseñanza del 1 al 10</label>
+      <input type="range" id="nivel" name="nivel" min="1" max="10" step="1" value="5" list="marcas">
+      <datalist id="marcas">
+        <option value="1"></option>
+        <option value="2"></option>
+        <option value="3"></option>
+        <option value="4"></option>
+        <option value="5"></option>
+        <option value="6"></option>
+        <option value="7"></option>
+        <option value="8"></option>
+        <option value="9"></option>
+        <option value="10"></option>
+      </datalist>
+      <output name="valor" for="nivel">5</output>
+    </p>
+
+    <p><label for="obs">Observaciones</label><br>
+      <textarea id="obs" name="observaciones" rows="5" cols="40" required minlength="20"
+        maxlength="250"></textarea>
+    </p>
+
+    <p><label for="media">Nota media histórica del departamento</label>
+      <meter id="media" min="0" max="10" value="7.5">7.5</meter>
+    </p>
+    <p><label for="fin">Cuestionario completado</label>
+      <progress id="fin" max="100" value="100">100%</progress>
+    </p>
+
+    <button type="submit">Enviar encuesta</button>
+  </form>
+</body>
+</html>
