@@ -3,7 +3,7 @@
 services:
   # Base de datos
   db:
-    image: mariadb:11.8.9
+    image: mariadb:11.8.10
     container_name: nextcloud-db
     restart: unless-stopped
     command: --transaction-isolation=READ-COMMITTED --binlog-format=ROW
@@ -14,6 +14,13 @@ services:
       MARIADB_PASSWORD: ${MARIADB_PASSWORD}
     volumes:
       - /srv/data/nextcloud/db:/var/lib/mysql
+    # Dice cuándo MariaDB acepta conexiones de verdad, no solo cuándo ha arrancado
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 1m
 
   # Caché para que Nextcloud vaya más rápido
   redis:
@@ -23,12 +30,16 @@ services:
 
   # Nextcloud
   app:
-    image: nextcloud:35.0.2-apache
+    image: nextcloud:35.0.4-apache
     container_name: nextcloud
     restart: unless-stopped
+    # Espera a que la base de datos responda. Sin esto, al actualizar, Nextcloud
+    # arrancó antes que MariaDB y la actualización de la base se quedó a medias.
     depends_on:
-      - db
-      - redis
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
     ports:
       - "8080:80"
     environment:

@@ -413,7 +413,7 @@ curl -fsSL https://get.docker.com | sh</code></pre>
       <p>Crea <code>/opt/npm/docker-compose.yml</code>:</p>
 <pre data-lenguaje="yaml"><code>services:
   npm:
-    image: jc21/nginx-proxy-manager:2.16.0
+    image: jc21/nginx-proxy-manager:2.17.1
     restart: unless-stopped
     ports:
       - "80:80"
@@ -429,7 +429,7 @@ curl -fsSL https://get.docker.com | sh</code></pre>
       <figure class="captura"><img src="img/070.webp" width="1000" height="227" alt="Panel de NPM" loading="lazy"><figcaption>El panel de NPM recién instalado, sin proxy hosts todavía.</figcaption></figure>
     </li>
   </ol>
-  <div class="aviso consejo"><strong>Versiones fijas</strong><p>Fíjate en que la imagen lleva una versión concreta (<code>2.16.0</code>) y no <code>latest</code>. Así una actualización nunca llega sin que tú lo decidas.</p></div>
+  <div class="aviso consejo"><strong>Versiones fijas</strong><p>Fíjate en que la imagen lleva una versión concreta (<code>2.17.1</code>) y no <code>latest</code>. Así una actualización nunca llega sin que tú lo decidas.</p></div>
   <div class="aviso comprobacion"><strong>Comprueba que funciona</strong><p>El panel carga en el puerto 81 y <code>docker ps</code> muestra el contenedor <code>npm</code> en estado <i>Up</i>.</p></div>
 </article>
 
@@ -511,14 +511,14 @@ df -h /srv/data</code></pre>
   <p>Crea <code>/srv/data/stacks/utilidades/docker-compose.yml</code>:</p>
 <pre data-lenguaje="yaml"><code>services:
   uptime-kuma:
-    image: louislam/uptime-kuma:2.5.8
+    image: louislam/uptime-kuma:2.5.13
     restart: unless-stopped
     ports: ["3001:3001"]
     volumes:
       - /srv/data/utilidades/kuma:/app/data
 
   homepage:
-    image: ghcr.io/gethomepage/homepage:v2.7.0
+    image: ghcr.io/gethomepage/homepage:v2.10.0
     restart: unless-stopped
     ports: ["3000:3000"]
     environment:
@@ -538,7 +538,7 @@ P1=$(openssl rand -base64 24); P2=$(openssl rand -base64 24)
 printf "MARIADB_ROOT_PASSWORD='%s'\nMARIADB_PASSWORD='%s'\nMYSQL_PASSWORD='%s'\n" "$P1" "$P2" "$P2" &gt; .env</code></pre>
 <pre data-lenguaje="yaml"><code>services:
   db:
-    image: mariadb:11.8.9
+    image: mariadb:11.8.10
     container_name: nextcloud-db
     restart: unless-stopped
     command: --transaction-isolation=READ-COMMITTED --binlog-format=ROW
@@ -549,16 +549,26 @@ printf "MARIADB_ROOT_PASSWORD='%s'\nMARIADB_PASSWORD='%s'\nMYSQL_PASSWORD='%s'\n
       MARIADB_PASSWORD: ${MARIADB_PASSWORD}
     volumes:
       - /srv/data/nextcloud/db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 1m
   redis:
     image: redis:7.4.12-alpine
     container_name: nextcloud-redis
     restart: unless-stopped
   app:
-    image: nextcloud:35.0.2-apache
+    image: nextcloud:35.0.4-apache
     container_name: nextcloud
     restart: unless-stopped
     ports: ["8080:80"]
-    depends_on: [db, redis]
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
     environment:
       MYSQL_HOST: db
       MYSQL_DATABASE: nextcloud
@@ -569,6 +579,7 @@ printf "MARIADB_ROOT_PASSWORD='%s'\nMARIADB_PASSWORD='%s'\nMYSQL_PASSWORD='%s'\n
       - /srv/data/nextcloud/html:/var/www/html</code></pre>
   <figure class="captura"><img src="img/115.webp" width="683" height="594" alt="Compose de Nextcloud" loading="lazy"><figcaption>El compose de Nextcloud en la VM, con las contraseñas generadas en el <code>.env</code>.</figcaption></figure>
   <div class="aviso error"><strong>Error típico: un <code>$</code> dentro de la contraseña</strong><p>Docker Compose trata <code>$</code> como el inicio de una variable, tanto en el compose como en un <code>.env</code> sin comillas, y la contraseña que recibe el contenedor ya no es la que escribiste. Pon los valores del <code>.env</code> entre comillas simples, como arriba. Para ver lo que reciben de verdad los contenedores: <code>docker compose config</code>.</p></div>
+  <div class="aviso error"><strong>Error real: Nextcloud se actualiza a medias</strong><p>Al pasar de la 35.0.2 a la 35.0.4, Nextcloud arrancó antes de que MariaDB aceptara conexiones. Copió el código nuevo, pero la actualización de la base falló con <code>Connection refused</code> y <code>occ status</code> marcaba <code>needsDbUpgrade: true</code>. Se arregla a mano con <code>docker exec -u www-data nextcloud php occ upgrade</code>. Para que no vuelva a pasar, la base lleva un <code>healthcheck</code> y Nextcloud espera a que esté sana (<code>condition: service_healthy</code>), como en el compose de arriba. Un <code>depends_on</code> normal solo espera a que el contenedor arranque, no a que la base responda.</p></div>
   <div class="aviso cuidado"><strong>El archivo .env no se sube a ningún repositorio</strong><p>Contiene contraseñas. Si algún día publicas tus compose en GitHub, sube solo un <code>.env.example</code> con valores falsos. Este proyecto lo hace así: <code>.env</code> está en el <code>.gitignore</code>.</p></div>
   <h4 class="t3">Tareas de fondo de Nextcloud</h4>
   <p>Nextcloud tiene tareas periódicas: vaciar la papelera, limpiar versiones y ficheros temporales o enviar avisos. Por defecto solo se lanzan cuando alguien abre la web (modo «AJAX»), así que con poco uso pasan semanas sin ejecutarse. Pásalo a cron:</p>
@@ -580,7 +591,7 @@ printf "MARIADB_ROOT_PASSWORD='%s'\nMARIADB_PASSWORD='%s'\nMYSQL_PASSWORD='%s'\n
   <p>Portainer da una interfaz web para ver y gestionar los contenedores de cada VM. Como el resto, va en su propio compose, <code>/srv/data/stacks/portainer/docker-compose.yml</code>, para que su versión quede fija y escrita:</p>
 <pre data-lenguaje="yaml"><code>services:
   portainer:
-    image: portainer/portainer-ce:2.45.3
+    image: portainer/portainer-ce:2.45.5
     container_name: portainer
     restart: always
     ports: ["9443:9443"]
@@ -645,7 +656,7 @@ chown -R 1000:1000 /srv/media</code></pre>
   <p>Una web estática servida con nginx. Los archivos de tu web están en <code>/srv/data/portfolio</code>.</p>
 <pre data-lenguaje="yaml"><code>services:
   portfolio:
-    image: nginx:1.31.8-alpine3.24
+    image: nginx:1.31.11-alpine3.24
     container_name: portfolio
     restart: unless-stopped
     ports: ["8081:80"]
@@ -770,7 +781,7 @@ server {
   return 301 https://tudominio.com$request_uri;
 }</code></pre>
 <pre data-lenguaje="bash"><code># Comprueba la configuración antes de aplicarla
-docker run --rm -v "$PWD/default.conf:/etc/nginx/conf.d/default.conf:ro" nginx:1.31.8-alpine3.24 nginx -t
+docker run --rm -v "$PWD/default.conf:/etc/nginx/conf.d/default.conf:ro" nginx:1.31.11-alpine3.24 nginx -t
 docker compose up -d</code></pre>
   <figure class="captura"><img src="img/141.webp" width="688" height="269" alt="Compose del portfolio" loading="lazy"><figcaption>El compose del portfolio en la VM 103.</figcaption></figure>
   <p>Las dos líneas <code>map</code> del principio deciden cuánto tiempo guarda el navegador cada archivo. El CSS y el JS llevan <code>?v=FECHA</code> en la dirección: cuando los cambio, subo la fecha y el navegador los pide de nuevo, así que pueden guardarse un año. El HTML no lleva cabecera y se pide siempre, para que los cambios se vean al momento. Comprueba las cabeceras con <code>curl -sI https://tudominio.com/css/styles.css?v=FECHA</code>.</p>
@@ -854,7 +865,7 @@ proxy_set_header X-Forwarded-Proto $esquema_visitante;</code></pre>
       <p>En el LXC 101, crea <code>/opt/cloudflared/docker-compose.yml</code> y un <code>.env</code> con el token:</p>
 <pre data-lenguaje="yaml"><code>services:
   cloudflared:
-    image: cloudflare/cloudflared:2026.10.7
+    image: cloudflare/cloudflared:2026.12.0
     restart: unless-stopped
     command: tunnel --no-autoupdate run
     environment:
@@ -1198,8 +1209,8 @@ cat /var/log/copia-usb.log</code></pre></li>
 <pre data-lenguaje="bash"><code># Ver la versión que corre ahora
 docker inspect NOMBRE --format '{{index .Config.Labels "org.opencontainers.image.version"}}'
 # Cambiar en el compose, por ejemplo
-#   image: jc21/nginx-proxy-manager:latest  →  jc21/nginx-proxy-manager:2.16.0</code></pre>
-  <p>Si quieres asegurarte de que siempre es la misma imagen, aunque la etiqueta se vuelva a publicar, añade su huella: <code>image: nginx:1.31.8-alpine3.24@sha256:…</code>. La sacas con <code>docker image inspect IMAGEN --format '{{json .RepoDigests}}'</code>.</p>
+#   image: jc21/nginx-proxy-manager:latest  →  jc21/nginx-proxy-manager:2.17.1</code></pre>
+  <p>Si quieres asegurarte de que siempre es la misma imagen, aunque la etiqueta se vuelva a publicar, añade su huella: <code>image: nginx:1.31.11-alpine3.24@sha256:…</code>. La sacas con <code>docker image inspect IMAGEN --format '{{json .RepoDigests}}'</code>.</p>
   <div class="aviso error"><strong>Error real: el compose dice una versión y corre otra</strong><p>Cambiar la etiqueta en el compose no cambia el contenedor que ya está en marcha: hay que recrearlo. Aquí varios servicios siguieron semanas con <code>latest</code> después de fijar la versión. Compruébalo con <code>docker ps --format '{{.Names}} {{.Image}}'</code>. Si la imagen ya está descargada, recrea sin descargar nada con <code>docker compose up -d --pull never</code>.</p></div>
   <h4 class="t3">Limpieza</h4>
   <p>Las imágenes antiguas se quedan en el disco después de actualizar. <code>docker image prune -a</code> borra las que no usa ningún contenedor. En este servidor liberó 2,6 GB.</p>

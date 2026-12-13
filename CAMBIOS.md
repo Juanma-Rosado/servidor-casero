@@ -2,6 +2,10 @@
 
 Un resumen de lo que voy cambiando en el servidor y en la web. Cómo está montado cada paso lo explico en la guía: https://juanmarosado.com/servidor/
 
+## 2026-12-13 · Imágenes Docker actualizadas
+- Nextcloud, MariaDB, WordPress, nginx, Portainer, Uptime Kuma, Homepage, Mailpit, Nginx Proxy Manager y cloudflared, a su última versión.
+- Nextcloud arrancaba antes que su base de datos y la actualización se quedaba a medias. Ahora espera a que la base responda. Está en la guía como error real.
+
 ## 2026-12-13 · Pruebas de restauración
 - Probé que las copias sirven: restauré la de AdGuard y la base de datos de Nextcloud en máquinas de prueba, y comprobé que los archivos de copia están enteros. La guía explica cómo hacerlo.
 - La primera imagen de Proyectos carga antes.

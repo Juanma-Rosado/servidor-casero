@@ -2,7 +2,7 @@
 # El token del túnel está en el .env del servidor.
 services:
   cloudflared:
-    image: cloudflare/cloudflared:2026.10.7
+    image: cloudflare/cloudflared:2026.12.0
     container_name: cloudflared
     restart: unless-stopped
     command: tunnel --no-autoupdate run

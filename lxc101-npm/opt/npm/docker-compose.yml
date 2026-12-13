@@ -2,7 +2,7 @@
 # El puerto 81 es el panel de administración.
 services:
   npm:
-    image: jc21/nginx-proxy-manager:2.16.0
+    image: jc21/nginx-proxy-manager:2.17.1
     container_name: npm
     restart: unless-stopped
     ports:
