@@ -37,7 +37,7 @@
         "mainEntityOfPage": "https://juanmarosado.com/servidor/",
         "inLanguage": "es",
         "datePublished": "2026-11-22",
-        "dateModified": "2026-12-07",
+        "dateModified": "2026-12-13",
         "author": {
           "@type": "Person",
           "@id": "https://juanmarosado.com/#persona",
@@ -105,7 +105,7 @@
     <li><b>Nivel:</b> 1.º de DAW, sin experiencia previa en servidores</li>
     <li><b>Tiempo:</b> un fin de semana largo</li>
     <li><b>Coste:</b> un dominio (unos 10 € al año)</li>
-    <li><b>Última revisión:</b> 7 de diciembre de 2026</li>
+    <li><b>Última revisión:</b> 13 de diciembre de 2026</li>
   </ul>
 
   <h2>Resultado final</h2>
@@ -326,6 +326,18 @@ qm start 9103
 qm guest exec 9103 -- docker ps
 qm stop 9103 &amp;&amp; qm destroy 9103 --purge 1</code></pre>
   <div class="aviso consejo"><strong>En este servidor</strong><p>La copia de la VM 103 (2 GB comprimida, 66 GB de discos) se restauró en 80 segundos. Arrancó, levantó sus contenedores y la web respondió dentro de la máquina.</p></div>
+  <p>Con un contenedor es más rápido: se restaura sin arrancarlo y se mira dentro con <code>pct mount</code>. Para saber si un archivo de copia está entero sin restaurarlo, <code>zstd -t</code> lo descomprime de prueba sin escribir nada.</p>
+<pre data-lenguaje="bash"><code>pct restore 900 /datos/backups/dump/vzdump-lxc-100-FECHA.tar.zst --storage datos --unique 1
+pct mount 900
+# La configuración restaurada tiene que ser igual que la de la máquina de verdad
+sha256sum /var/lib/lxc/900/rootfs/opt/AdGuardHome/AdGuardHome.yaml
+pct exec 100 -- sha256sum /opt/AdGuardHome/AdGuardHome.yaml
+pct unmount 900 &amp;&amp; pct destroy 900 --purge 1
+# Prueba de los archivos de copia de anoche
+zstd -t /datos/backups/dump/vzdump-*-FECHA*.zst</code></pre>
+  <p>El volcado de la base de datos también se prueba: se importa en una MariaDB nueva sin red (<code>docker run --network none</code>), se cuentan las tablas y se borra.</p>
+  <div class="aviso error"><strong>Error real: <code>Access denied for user 'root'</code> a mitad de la prueba</strong><p>El volcado lleva todas las bases, también la <code>mysql</code> con los usuarios del servidor de verdad. Al importarla, la contraseña de root de la MariaDB de prueba cambia y las consultas de después ya no entran. Manda las consultas de comprobación detrás del volcado, en la misma sesión: <code>{ gunzip -c volcado.sql.gz; echo "select count(*) from nextcloud.oc_users;"; } | mariadb -uroot -p</code>.</p></div>
+  <div class="aviso consejo"><strong>En este servidor</strong><p>En diciembre restauré la copia de AdGuard: su configuración era idéntica a la de la máquina de verdad. Los cuatro archivos de copia de esa noche pasaron <code>zstd -t</code> y el volcado de Nextcloud se importó en dos minutos, con sus 138 tablas.</p></div>
 </article>
 
 <!-- Capítulo 04: AdGuard -->

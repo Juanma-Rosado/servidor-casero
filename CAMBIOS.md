@@ -2,6 +2,10 @@
 
 Un resumen de lo que voy cambiando en el servidor y en la web. Cómo está montado cada paso lo explico en la guía: https://juanmarosado.com/servidor/
 
+## 2026-12-13 · Pruebas de restauración
+- Probé que las copias sirven: restauré la de AdGuard y la base de datos de Nextcloud en máquinas de prueba, y comprobé que los archivos de copia están enteros. La guía explica cómo hacerlo.
+- La primera imagen de Proyectos carga antes.
+
 ## 2026-12-13 · Revisión del servidor y actualizaciones
 - Revisados los discos, las copias y los servicios: todo bien, salvo un disco que sigue perdiendo la conexión de vez en cuando y al que le toca cambiar el cable.
 - Instaladas las actualizaciones de seguridad del nodo y un kernel nuevo, con un reinicio de unos minutos.
