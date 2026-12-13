@@ -2,6 +2,10 @@
 
 Un resumen de lo que voy cambiando en el servidor y en la web. Cómo está montado cada paso lo explico en la guía: https://juanmarosado.com/servidor/
 
+## 2026-12-13 · Ejemplos de HTML válidos y repaso de la web
+- Los formularios de la guía de HTML ya no llevan `action=""`, que no es HTML válido, y la guía explica por qué. También corregidos un desplegable obligatorio y dos anchos en porcentaje.
+- Descripciones más cortas en Proyectos y en la guía de HTML, para que los buscadores no las corten. Revisados en toda la web los enlaces, el contraste, el móvil y la accesibilidad.
+
 ## 2026-12-07 · Guía nueva: aprender HTML desde cero
 - Una guía con el tema de HTML de Lenguajes de Marcas de DAW: 35 ejercicios con mis soluciones para copiar. En 33 se ve el resultado funcionando dentro de la guía, y los formularios se pueden probar.
 - Los ejemplos tienen sus propias reglas de seguridad en el servidor, solo para su carpeta, y se enseñan aislados del resto de la web.

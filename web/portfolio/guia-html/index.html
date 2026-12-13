@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aprender HTML desde cero, con ejercicios resueltos | Juanma Rosado</title>
-<meta name="description" content="Guía para aprender HTML desde cero: etiquetas de bloque y de línea, tablas, formularios con validación y contenido incrustado, con ejercicios, su resultado en vivo y el código para copiar.">
+<meta name="description" content="Aprende HTML desde cero: etiquetas, tablas, formularios con validación y contenido incrustado, con 35 ejercicios, su resultado en vivo y el código.">
 <link rel="canonical" href="https://juanmarosado.com/guia-html/">
 <!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
 <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
@@ -31,13 +31,13 @@
       {
         "@type": "TechArticle",
         "headline": "Aprender HTML desde cero, con ejercicios resueltos",
-        "description": "Guía para aprender HTML desde cero: etiquetas de bloque y de línea, tablas, formularios con validación y contenido incrustado, con ejercicios, su resultado en vivo y el código para copiar.",
+        "description": "Aprende HTML desde cero: etiquetas, tablas, formularios con validación y contenido incrustado, con 35 ejercicios, su resultado en vivo y el código.",
         "image": "https://juanmarosado.com/guia-html/img/og.png",
         "url": "https://juanmarosado.com/guia-html/",
         "mainEntityOfPage": "https://juanmarosado.com/guia-html/",
         "inLanguage": "es",
         "datePublished": "2026-12-07",
-        "dateModified": "2026-12-07",
+        "dateModified": "2026-12-13",
         "author": {
           "@type": "Person",
           "@id": "https://juanmarosado.com/#persona",
@@ -106,7 +106,7 @@
     <li><b>Autor:</b> Juanma Rosado Trujillo</li>
     <li><b>Versión:</b> HTML5, sin CSS ni JavaScript salvo donde el ejercicio lo pide</li>
     <li><b>Temas:</b> tema 2 de Lenguajes de Marcas. Iré añadiendo los siguientes según los termine</li>
-    <li><b>Última revisión:</b> 7 de diciembre de 2026</li>
+    <li><b>Última revisión:</b> 13 de diciembre de 2026</li>
   </ul>
 
   <h2>Para quién es</h2>
@@ -1052,7 +1052,7 @@
   <p class="entradilla">Un formulario recoge lo que escribe el usuario y lo manda a un servidor. HTML trae campos para casi todo: texto, fechas, colores, archivos…</p>
 
   <h3 class="t2">El formulario y sus campos</h3>
-  <p>Todo va dentro de <code>&lt;form&gt;</code>. Su atributo <code>action</code> dice a qué dirección se mandan los datos y <code>method</code> cómo: con <code>get</code> van en la dirección, a la vista (sirve para un buscador), y con <code>post</code> van ocultos dentro de la petición (para datos personales o contraseñas).</p>
+  <p>Todo va dentro de <code>&lt;form&gt;</code>. Su atributo <code>action</code> dice a qué dirección se mandan los datos y <code>method</code> cómo: con <code>get</code> van en la dirección, a la vista (sirve para un buscador), y con <code>post</code> van ocultos dentro de la petición (para datos personales o contraseñas). Si no pones <code>action</code>, los datos van a la misma página: así están los ejemplos de esta guía, porque no hay un servidor que los reciba. No lo dejes vacío (<code>action=""</code>): parece lo mismo, pero no es HTML válido.</p>
   <p>Casi todos los campos son un <code>&lt;input&gt;</code> con un <code>type</code> distinto. Cada campo necesita un <code>name</code>: es el nombre con el que llega su valor al servidor. Sin <code>name</code>, el dato no se envía.</p>
   <div class="tabla"><table>
     <tr><th><code>type</code></th><th>Qué pide</th></tr>
@@ -1104,7 +1104,7 @@
     &lt;title&gt;Iniciar sesión&lt;/title&gt;
   &lt;/head&gt;
   &lt;body&gt;
-    &lt;form action="" method="post"&gt;
+    &lt;form method="post"&gt;
       &lt;p&gt;
         &lt;label for="usuario"&gt;Usuario:&lt;/label&gt;
         &lt;input type="text" id="usuario" name="usuario"&gt;
@@ -1139,7 +1139,7 @@
   &lt;/head&gt;
 
   &lt;body&gt;
-    &lt;form action="" method="post"&gt;
+    &lt;form method="post"&gt;
       &lt;h3&gt;Monitor&lt;/h3&gt;
       &lt;p&gt;
         &lt;input type="radio" name="monitor" value="24" id="monitor24"&gt;
@@ -1181,7 +1181,7 @@
     &lt;title&gt;Solicitar una tutoría&lt;/title&gt;
   &lt;/head&gt;
   &lt;body&gt;
-    &lt;form action="" method="post"&gt;
+    &lt;form method="post"&gt;
       &lt;p&gt;&lt;label for="fecha"&gt;Fecha deseada&lt;/label&gt; &lt;input type="date" id="fecha" name="fecha"&gt;&lt;/p&gt;
       &lt;p&gt;&lt;label for="hora"&gt;Hora&lt;/label&gt; &lt;input type="time" id="hora" name="hora"&gt;&lt;/p&gt;
       &lt;input type="reset" value="Borrar"&gt;
@@ -1208,7 +1208,7 @@
     &lt;title&gt;Consulta general&lt;/title&gt;
   &lt;/head&gt;
   &lt;body&gt;
-    &lt;form action="" method="post"&gt;
+    &lt;form method="post"&gt;
       &lt;p&gt;&lt;label for="asunto"&gt;Asunto&lt;/label&gt; &lt;input type="text" id="asunto" name="asunto"&gt;&lt;/p&gt;
       &lt;p&gt;
         &lt;label for="consulta"&gt;Consulta&lt;/label&gt;&lt;br&gt;
@@ -1237,7 +1237,7 @@
     &lt;title&gt;Datos personales&lt;/title&gt;
   &lt;/head&gt;
   &lt;body&gt;
-    &lt;form action="" method="post"&gt;
+    &lt;form method="post"&gt;
       &lt;fieldset&gt;
         &lt;legend&gt;Datos Identificativos&lt;/legend&gt;
         &lt;p&gt;&lt;label for="nombre"&gt;Nombre&lt;/label&gt; &lt;input type="text" id="nombre" name="nombre"&gt;&lt;/p&gt;
@@ -1272,7 +1272,7 @@
     &lt;title&gt;Elegir módulo&lt;/title&gt;
   &lt;/head&gt;
   &lt;body&gt;
-    &lt;form action="" method="post"&gt;
+    &lt;form method="post"&gt;
       &lt;label for="modulo"&gt;Módulo profesional&lt;/label&gt;
       &lt;select id="modulo" name="modulo"&gt;
         &lt;optgroup label="Familia Profesional de Informática"&gt;
@@ -1307,7 +1307,7 @@
     &lt;title&gt;Buscador de aulas&lt;/title&gt;
   &lt;/head&gt;
   &lt;body&gt;
-    &lt;form action="" method="get"&gt;
+    &lt;form method="get"&gt;
       &lt;label for="buscar"&gt;Buscar&lt;/label&gt;
       &lt;input type="search" id="buscar" name="q" list="lugares"&gt;
       &lt;datalist id="lugares"&gt;
@@ -1417,7 +1417,7 @@
     &lt;title&gt;Contacto profesional&lt;/title&gt;
   &lt;/head&gt;
   &lt;body&gt;
-    &lt;form action="" method="post"&gt;
+    &lt;form method="post"&gt;
       &lt;fieldset&gt;
         &lt;legend&gt;Contacto profesional&lt;/legend&gt;
         &lt;p&gt;&lt;label for="nombre"&gt;Nombre&lt;/label&gt; &lt;input type="text" id="nombre" name="nombre" required&gt;&lt;/p&gt;
@@ -1449,7 +1449,7 @@
     &lt;title&gt;Preferencias del entorno&lt;/title&gt;
   &lt;/head&gt;
   &lt;body&gt;
-    &lt;form action="" method="post" oninput="valor.value = brillo.value"&gt;
+    &lt;form method="post" oninput="valor.value = brillo.value"&gt;
       &lt;p&gt;&lt;label for="monitores"&gt;Número de monitores&lt;/label&gt;
         &lt;input type="number" id="monitores" name="monitores" min="1" max="4" required&gt;&lt;/p&gt;
       &lt;p&gt;&lt;label for="brillo"&gt;Brillo de la pantalla&lt;/label&gt;
@@ -1480,7 +1480,7 @@
     &lt;title&gt;Cita en secretaría&lt;/title&gt;
   &lt;/head&gt;
   &lt;body&gt;
-    &lt;form action="" method="post"&gt;
+    &lt;form method="post"&gt;
       &lt;fieldset&gt;
         &lt;legend&gt;Reserva de Citas - Secretaría&lt;/legend&gt;
         &lt;p&gt;&lt;label for="nombre"&gt;Nombre completo&lt;/label&gt;
@@ -1513,7 +1513,7 @@
     &lt;title&gt;Entrega de prácticas&lt;/title&gt;
   &lt;/head&gt;
   &lt;body&gt;
-    &lt;form action="" method="post" enctype="multipart/form-data"&gt;
+    &lt;form method="post" enctype="multipart/form-data"&gt;
       &lt;fieldset&gt;
         &lt;legend&gt;Entrega de Prácticas de LMSGI&lt;/legend&gt;
         &lt;p&gt;&lt;label for="titulo"&gt;Título del trabajo&lt;/label&gt;
@@ -1544,7 +1544,7 @@
     &lt;title&gt;Alta de usuario&lt;/title&gt;
   &lt;/head&gt;
   &lt;body&gt;
-    &lt;form action="" method="post"&gt;
+    &lt;form method="post"&gt;
       &lt;p&gt;&lt;label for="dni"&gt;DNI/NIE&lt;/label&gt;
         &lt;input type="text" id="dni" name="dni" required pattern="[0-9]{8}[A-Za-z]" title="8 números seguidos de una letra"&gt;&lt;/p&gt;
       &lt;p&gt;&lt;label for="cp"&gt;Código Postal&lt;/label&gt;
@@ -1577,7 +1577,7 @@
 &lt;/head&gt;
 
 &lt;body&gt;
-  &lt;form action="" method="post" oninput="valor.value = nivel.value"&gt;
+  &lt;form method="post" oninput="valor.value = nivel.value"&gt;
     &lt;h2&gt;Valore las instalaciones del centro&lt;/h2&gt;
     &lt;input type="radio" id="def" name="instalaciones" value="deficiente" required&gt;&lt;label
       for="def"&gt;Deficiente&lt;/label&gt;
@@ -1657,7 +1657,7 @@
 &lt;/head&gt;
 
 &lt;body&gt;
-  &lt;form action="" method="post" enctype="multipart/form-data" oninput="valorNivel.value = nivel.value"&gt;
+  &lt;form method="post" enctype="multipart/form-data" oninput="valorNivel.value = nivel.value"&gt;
     &lt;fieldset&gt;
       &lt;legend&gt;Datos Personales&lt;/legend&gt;
       &lt;p&gt;&lt;label for="nombre"&gt;Nombre y Apellidos&lt;/label&gt;
@@ -1684,6 +1684,7 @@
       &lt;legend&gt;Datos Académicos&lt;/legend&gt;
       &lt;p&gt;&lt;label for="titulacion"&gt;Titulación&lt;/label&gt;
         &lt;select id="titulacion" name="titulacion" required&gt;
+          &lt;option value=""&gt;Elige una titulación&lt;/option&gt;
           &lt;optgroup label="Grado Medio"&gt;
             &lt;option value="smr"&gt;Sistemas Microinformáticos y Redes&lt;/option&gt;
             &lt;option value="ga"&gt;Gestión Administrativa&lt;/option&gt;
@@ -1795,7 +1796,7 @@
 
   &lt;body&gt;
     &lt;h2&gt;Mapa&lt;/h2&gt;
-    &lt;iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-3.71,40.40,-3.68,40.42&amp;amp;layer=mapnik" width="100%" height="450" title="Mapa"&gt;&lt;/iframe&gt;
+    &lt;iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-3.71,40.40,-3.68,40.42&amp;amp;layer=mapnik" style="width: 100%;" height="450" title="Mapa"&gt;&lt;/iframe&gt;
     &lt;h2&gt;Video&lt;/h2&gt;
     &lt;iframe src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy" title="Video"&gt;&lt;/iframe&gt;
     &lt;h2&gt;Iframe&lt;/h2&gt;
@@ -1823,7 +1824,7 @@
 
   &lt;body&gt;
     &lt;h2&gt;Documento&lt;/h2&gt;
-    &lt;embed src="documento.pdf" type="application/pdf" width="100%" height="600"&gt;
+    &lt;embed src="documento.pdf" type="application/pdf" style="width: 100%;" height="600"&gt;
     &lt;h2&gt;Gráfico&lt;/h2&gt;
     &lt;embed src="grafico.svg" type="image/svg+xml"&gt;
   &lt;/body&gt;

@@ -6,7 +6,7 @@
 </head>
 
 <body>
-  <form action="" method="post" enctype="multipart/form-data" oninput="valorNivel.value = nivel.value">
+  <form method="post" enctype="multipart/form-data" oninput="valorNivel.value = nivel.value">
     <fieldset>
       <legend>Datos Personales</legend>
       <p><label for="nombre">Nombre y Apellidos</label>
@@ -33,6 +33,7 @@
       <legend>Datos Académicos</legend>
       <p><label for="titulacion">Titulación</label>
         <select id="titulacion" name="titulacion" required>
+          <option value="">Elige una titulación</option>
           <optgroup label="Grado Medio">
             <option value="smr">Sistemas Microinformáticos y Redes</option>
             <option value="ga">Gestión Administrativa</option>
