@@ -1,0 +1,12 @@
+# Aplica la curva silenciosa del ventilador de la CPU en cada arranque.
+[Unit]
+Description=Curva silenciosa del ventilador de la CPU
+After=systemd-modules-load.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/ventiladores.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1223,6 +1223,22 @@ docker inspect NOMBRE --format '{{index .Config.Labels "org.opencontainers.image
 <pre data-lenguaje="bash"><code>docker compose pull &amp;&amp; docker compose up -d</code></pre></li>
     <li><strong>Mira Uptime Kuma</strong><p>Si el monitor sigue en verde, listo. Si no, vuelve a la versión anterior y repite el último paso.</p></li>
   </ol>
+  <p>Una copia rápida antes de actualizar es una snapshot de ZFS del disco de la máquina, por ejemplo <code>zfs snapshot datos/vm-102-disk-1@antes-actualizar</code>. Se hace en un segundo y, si algo sale mal, se vuelve atrás con <code>zfs rollback</code> con la máquina apagada. Bórrala unos días después, cuando todo vaya bien.</p>
+  <p>AdGuard Home no va en Docker: se actualiza con su propio actualizador, que guarda la versión anterior en <code>agh-backup</code>.</p>
+<pre data-lenguaje="bash"><code>pct exec 100 -- sh -c "cd /opt/AdGuardHome &amp;&amp; ./AdGuardHome --update -v"
+# Comprueba que sigue resolviendo y bloqueando
+nslookup juanmarosado.com 192.168.0.253
+nslookup doubleclick.net 192.168.0.253</code></pre>
+  <div class="aviso consejo"><strong>En este servidor</strong><p>El paso de la 0.107 a la 1.0 no necesitó migrar nada: la configuración solo cambió de orden. Después avisó de que su carpeta tenía permisos 755 y quería 700, y se arregló con <code>chmod 700 /opt/AdGuardHome</code>.</p></div>
+
+  <h3 class="t2">Ventiladores más silenciosos</h3>
+  <p>La placa decide la velocidad del ventilador de la CPU con una curva de la BIOS. En este servidor la curva no bajaba del 50 % (unas 1780 rpm) aunque la CPU estuviera a 40 °C, y se oía mucho. La curva se puede cambiar desde Linux, sin reiniciar ni entrar en la BIOS. Primero carga el driver del chip de la placa (en las ASRock y en muchas otras es un Nuvoton) y mira qué ve:</p>
+<pre data-lenguaje="bash"><code>modprobe nct6775
+# Velocidad de cada ventilador, temperatura de la CPU y puntos de la curva
+grep . /sys/class/hwmon/hwmon*/fan*_input
+grep . /sys/class/hwmon/hwmon*/pwm2_auto_point*</code></pre>
+  <p>Los puntos de la curva están en el propio chip: aunque el script que los cambia falle, la placa sigue controlando el ventilador. Aquí la curva nueva va al 30 % hasta 40 °C, al 45 % a 55 °C, al 67 % a 68 °C y al 100 % desde 80 °C. En reposo el ventilador bajó de 1780 a unas 1160 rpm. Como al reiniciar se pierde, un servicio de systemd la vuelve a poner en cada arranque (<code>ventiladores.sh</code> y <code>ventiladores.service</code> en el repositorio).</p>
+  <div class="aviso cuidado"><strong>Haz una prueba de carga antes de bajar la curva</strong><p>Pon todos los núcleos al 100 % un par de minutos (<code>for i in $(seq 12); do timeout 150 sh -c "while :; do :; done" &amp; done</code>) y mira la temperatura. Aquí la CPU llegó a 94 °C con el ventilador al máximo, muy cerca de su límite de 95 °C. La curva no tenía la culpa, porque la de la BIOS también lo ponía al máximo. Lo normal en un Ryzen 5 2600 con el disipador de serie son 70-75 °C, así que toca limpiar el polvo y cambiar la pasta térmica.</p></div>
 </article>
 
 <!-- Capítulo 13: Errores -->

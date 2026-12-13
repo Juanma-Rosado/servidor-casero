@@ -2,6 +2,10 @@
 
 Un resumen de lo que voy cambiando en el servidor y en la web. Cómo está montado cada paso lo explico en la guía: https://juanmarosado.com/servidor/
 
+## 2026-12-13 · AdGuard Home 1.0 y un servidor más silencioso
+- AdGuard Home actualizado a la 1.0.
+- El ventilador de la CPU iba al 50 % aunque el servidor estuviera parado. Ahora sigue una curva más suave que se aplica en cada arranque. En una prueba de carga la CPU se calentó demasiado: toca limpiar el disipador y cambiar la pasta térmica.
+
 ## 2026-12-13 · Imágenes Docker actualizadas
 - Nextcloud, MariaDB, WordPress, nginx, Portainer, Uptime Kuma, Homepage, Mailpit, Nginx Proxy Manager y cloudflared, a su última versión.
 - Nextcloud arrancaba antes que su base de datos y la actualización se quedaba a medias. Ahora espera a que la base responda. Está en la guía como error real.
