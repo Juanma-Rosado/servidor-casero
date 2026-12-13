@@ -4,7 +4,7 @@ Un resumen de lo que voy cambiando en el servidor y en la web. Cómo está monta
 
 ## 2026-12-13 · Revisión del servidor y actualizaciones
 - Revisados los discos, las copias y los servicios: todo bien, salvo un disco que sigue perdiendo la conexión de vez en cuando y al que le toca cambiar el cable.
-- Instaladas las actualizaciones de seguridad del nodo y un kernel nuevo.
+- Instaladas las actualizaciones de seguridad del nodo y un kernel nuevo, con un reinicio de unos minutos.
 
 ## 2026-12-13 · Ejemplos de HTML válidos y repaso de la web
 - Los formularios de la guía de HTML ya no llevan `action=""`, que no es HTML válido, y la guía explica por qué. También corregidos un desplegable obligatorio y dos anchos en porcentaje.
