@@ -81,7 +81,7 @@
   <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
   <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/comun/css/fonts.css">
-  <link rel="stylesheet" href="/css/styles.css?v=20261217">
+  <link rel="stylesheet" href="/css/styles.css?v=20261217b">
   <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body>
@@ -111,11 +111,12 @@
 
       <!-- Proyecto: servidor casero -->
       <article class="proyecto" id="servidor">
+        <img class="portada" src="/img/portada-servidor.webp" width="1200" height="675" alt="" fetchpriority="high">
         <p class="dato"><time datetime="2026-10">Oct 2026</time> · Proyecto personal, sigue en marcha</p>
         <h3>Mi servidor casero con Proxmox</h3>
         <p>Es un ordenador con un Ryzen 5 2600 que tengo en casa haciendo de servidor. Aloja esta web, una nube privada con Nextcloud y un bloqueador de anuncios para toda la casa. No he abierto ningún puerto del router.</p>
         <figure>
-          <img src="/servidor/img/004.webp" width="1000" height="452" alt="Panel de Proxmox con el pool ZFS datos en espejo y los dos discos sin errores" fetchpriority="high">
+          <img src="/servidor/img/004.webp" width="1000" height="452" alt="Panel de Proxmox con el pool ZFS datos en espejo y los dos discos sin errores" loading="lazy">
           <figcaption>Los dos discos en espejo ZFS, vistos desde el panel de Proxmox.</figcaption>
         </figure>
         <ul class="lista-guiones">
@@ -143,13 +144,10 @@
 
       <!-- Proyecto: guía de HTML -->
       <article class="proyecto" id="guia-html">
+        <img class="portada" src="/img/portada-html.webp" width="1200" height="675" alt="" loading="lazy">
         <p class="dato"><time datetime="2026-12">Dic 2026</time> · Lenguajes de Marcas de 1.º de DAW, sigue creciendo</p>
         <h3>Aprender HTML desde cero</h3>
         <p>La segunda guía de DAW, con el tema de HTML de Lenguajes de Marcas: etiquetas, tablas, formularios y contenido incrustado. Cada ejercicio se ve funcionando dentro de la guía, con mi solución debajo para copiarla.</p>
-        <figure>
-          <img src="/guia-html/img/og.png" width="1200" height="630" alt="Portada de la guía Aprender HTML desde cero: etiquetas, tablas, formularios y contenido incrustado, 35 ejercicios resueltos" loading="lazy">
-          <figcaption>La portada de la guía.</figcaption>
-        </figure>
         <ul class="lista-guiones">
           <li>Siete capítulos: la primera página, etiquetas de bloque y de línea, tablas, formularios, validación y contenido incrustado.</li>
           <li>35 ejercicios. En 33 se ve el resultado en vivo, y los formularios se pueden rellenar para ver cómo los valida el navegador.</li>
@@ -168,13 +166,10 @@
 
       <!-- Proyecto: guía de Java -->
       <article class="proyecto" id="guia-java">
+        <img class="portada" src="/img/portada-java.webp" width="1200" height="675" alt="" loading="lazy">
         <p class="dato"><time datetime="2026-12">Dic 2026</time> · Programación de 1.º de DAW, sigue creciendo</p>
         <h3>Aprender Java desde cero</h3>
         <p>Una guía con lo que llevo aprendido de Java en primero, desde instalarlo hasta las excepciones. Cada tema tiene sus ejercicios, contados con mis palabras, y mi solución, probada con Java 25 y lista para copiar. La iré ampliando con cada tema que termine.</p>
-        <figure>
-          <img src="/guia-java/img/og.png" width="1200" height="630" alt="Portada de la guía Aprender Java desde cero: Java 25, variables, objetos, bucles y excepciones, 25 ejercicios resueltos" loading="lazy">
-          <figcaption>La portada de la guía.</figcaption>
-        </figure>
         <ul class="lista-guiones">
           <li>Seis capítulos: preparar Java, datos y operaciones, objetos, decisiones, bucles y excepciones.</li>
           <li>25 ejercicios, cada uno con lo que sale por pantalla y la solución en un desplegable.</li>
@@ -193,6 +188,7 @@
 
       <!-- Proyecto: arranque dual -->
       <article class="proyecto" id="arranque-dual">
+        <img class="portada" src="/img/portada-arranque-dual.webp" width="1200" height="675" alt="" loading="lazy">
         <p class="dato"><time datetime="2026-11">Nov 2026</time> · Práctica de 1.º de DAW</p>
         <h3>Windows 11 y Linux Mint en la misma máquina</h3>
         <p>La práctica consistía en instalar dos sistemas en una máquina virtual de VirtualBox y poder elegir cuál arrancar. Windows 11 pide TPM y Secure Boot, y con Secure Boot las Guest Additions de Linux no cargan si no se firman, así que también hubo que firmarlas.</p>
@@ -223,6 +219,7 @@
 
       <!-- Proyecto: Reserfy -->
       <article class="proyecto" id="reserfy">
+        <img class="portada" src="/img/portada-reserfy.webp" width="1200" height="675" alt="" loading="lazy">
         <p class="dato"><time datetime="2026-05">May 2026</time> · Proyecto final de 2.º de SMR, en equipo de cuatro</p>
         <h3>Reserfy, reservas online para restaurantes</h3>
         <p>Nos inventamos una empresa que vende a los restaurantes un sistema de reservas. Hicimos su web y la de un restaurante de ejemplo, Échale Queso, donde se puede reservar mesa. En noviembre lo recuperé de una copia del servidor antiguo y lo volví a publicar en el mío, arreglando lo que había quedado inseguro.</p>
@@ -249,6 +246,7 @@
 
       <!-- Proyecto: Windows Server -->
       <article class="proyecto" id="windows-server">
+        <img class="portada" src="/img/portada-windows-server.webp" width="1200" height="675" alt="" loading="lazy">
         <p class="dato"><time datetime="2026-02">Feb 2026</time> · Prácticas de 2.º de SMR</p>
         <h3>Un dominio de Windows Server montado desde cero</h3>
         <p>En Sistemas Operativos en Red monté con máquinas virtuales la red de una empresa pequeña: desde instalar Windows Server hasta tener dos dominios que confían el uno en el otro. Cada paso quedó documentado con capturas en una práctica.</p>

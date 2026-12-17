@@ -313,6 +313,17 @@ main {
   border: 1px solid var(--linea);
 }
 
+/* Foto de portada de cada proyecto: panorámica, recortada para que todas midan lo mismo */
+.proyecto .portada {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  margin-bottom: 1rem;
+  border: 0;
+  border-radius: 4px;
+}
+
 .proyecto figcaption {
   margin-top: .4rem;
   font-size: .9rem;
