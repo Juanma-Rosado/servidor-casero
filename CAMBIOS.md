@@ -2,6 +2,9 @@
 
 Un resumen de lo que voy cambiando en el servidor y en la web. Cómo está montado cada paso lo explico en la guía: https://juanmarosado.com/servidor/
 
+## 2026-12-17 · CV actualizado
+- El CV que se descarga de la web ya no indica fechas de disponibilidad para las prácticas.
+
 ## 2026-12-13 · AdGuard Home 1.0 y un servidor más silencioso
 - AdGuard Home actualizado a la 1.0.
 - El ventilador de la CPU iba al 50 % aunque el servidor estuviera parado. Ahora sigue una curva más suave que se aplica en cada arranque. En una prueba de carga la CPU se calentó demasiado: toca limpiar el disipador y cambiar la pasta térmica.
