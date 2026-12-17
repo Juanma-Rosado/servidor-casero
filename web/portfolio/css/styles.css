@@ -393,6 +393,32 @@ main {
   cursor: wait;
 }
 
+/* Los botones que son enlaces no llevan subrayado */
+a.boton {
+  display: inline-block;
+  text-decoration: none;
+}
+
+/* Fila de botones de la portada: CV y contacto */
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-block: 1.5rem 0;
+}
+
+/* Botón con solo el borde, para la acción que va en segundo lugar */
+.boton-secundario {
+  color: var(--texto);
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--texto);
+}
+
+.boton-secundario:hover {
+  color: var(--fondo);
+  box-shadow: none;
+}
+
 /* Casilla trampa para robots: fuera de la pantalla */
 .trampa {
   position: absolute;

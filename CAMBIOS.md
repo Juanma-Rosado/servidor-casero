@@ -2,6 +2,10 @@
 
 Un resumen de lo que voy cambiando en el servidor y en la web. Cómo está montado cada paso lo explico en la guía: https://juanmarosado.com/servidor/
 
+## 2026-12-17 · Repaso de la web
+- La portada tiene ahora botones para descargar el CV y para contactar, y en Novedades solo quedan las cinco más importantes.
+- Erratas corregidas en Proyectos y en las guías de Java y HTML, y cada guía enlaza ya a todas las demás.
+
 ## 2026-12-17 · CV actualizado
 - El CV que se descarga de la web ya no indica fechas de disponibilidad para las prácticas.
 
