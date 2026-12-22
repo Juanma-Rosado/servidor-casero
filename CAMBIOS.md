@@ -2,6 +2,9 @@
 
 Un resumen de lo que voy cambiando en el servidor y en la web. Cómo está montado cada paso lo explico en la guía: https://juanmarosado.com/servidor/
 
+## 2026-12-22 · Actualizaciones del nodo
+- Instaladas las actualizaciones de Proxmox y de seguridad. El kernel nuevo entra en el próximo reinicio.
+
 ## 2026-12-22 · Avisos nuevos y limpieza en el servidor
 - El servidor avisa por Telegram si un disco pierde la conexión, queda poco espacio, falta una copia o el certificado no se renueva. Uno de los discos llevaba cinco días fallando sin que nadie avisara: toca revisar su cable.
 - Borradas las imágenes de Docker antiguas, que hacían crecer las copias de cada noche. Los dos fallos están en la guía como errores reales.
