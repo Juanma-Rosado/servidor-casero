@@ -2,6 +2,15 @@
 
 Un resumen de lo que voy cambiando en el servidor y en la web. Cómo está montado cada paso lo explico en la guía: https://juanmarosado.com/servidor/
 
+## 2026-12-22 · Avisos nuevos y limpieza en el servidor
+- El servidor avisa por Telegram si un disco pierde la conexión, queda poco espacio, falta una copia o el certificado no se renueva. Uno de los discos llevaba cinco días fallando sin que nadie avisara: toca revisar su cable.
+- Borradas las imágenes de Docker antiguas, que hacían crecer las copias de cada noche. Los dos fallos están en la guía como errores reales.
+
+## 2026-12-22 · Mejoras en la web
+- La guía de Windows 11 y Linux Mint se llama ahora «Dual boot», que es como la busca la gente.
+- En las guías, las capturas se amplían también con el teclado, y el móvil descarga fotos de portada más ligeras.
+- Las páginas se abren también sin escribir el .html, y el README explica todo lo que hay en el repositorio.
+
 ## 2026-12-17 · Fotos de portada en Proyectos
 - Cada proyecto tiene ahora una foto de portada. Las capturas reales siguen debajo.
 

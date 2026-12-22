@@ -37,7 +37,7 @@
         "mainEntityOfPage": "https://juanmarosado.com/servidor/",
         "inLanguage": "es",
         "datePublished": "2026-11-22",
-        "dateModified": "2026-12-17",
+        "dateModified": "2026-12-22",
         "author": {
           "@type": "Person",
           "@id": "https://juanmarosado.com/#persona",
@@ -77,7 +77,7 @@
 <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
 <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/comun/css/fonts.css">
-<link rel="stylesheet" href="/comun/css/guia.css?v=20261126b">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261222">
 <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body data-nombre-guia="Servidor casero con Proxmox">
@@ -105,7 +105,7 @@
     <li><b>Nivel:</b> 1.º de DAW, sin experiencia previa en servidores</li>
     <li><b>Tiempo:</b> un fin de semana largo</li>
     <li><b>Coste:</b> un dominio (unos 10 € al año)</li>
-    <li><b>Última revisión:</b> 17 de diciembre de 2026</li>
+    <li><b>Última revisión:</b> 22 de diciembre de 2026</li>
   </ul>
 
   <h2>Resultado final</h2>
@@ -737,6 +737,12 @@ server {
     return 301 /sobre-mi.html#habilidades;
   }
 
+  # Si alguien escribe la dirección sin .html (juanmarosado.com/proyectos), va a la página buena.
+  # La lista va a mano para que cada página siga teniendo una sola dirección.
+  location ~ ^/(proyectos|sobre-mi|contacto|en/projects|en/about|en/contact)$ {
+    return 301 /$1.html;
+  }
+
   location / {
     root /usr/share/nginx/html;
     index index.html index.htm;
@@ -1076,6 +1082,23 @@ Secreto:   nombre = token   valor = (tu token)</code></pre>
       <figure class="captura"><img src="img/016.webp" width="265" height="133" alt="default-matcher" loading="lazy"><figcaption>El comparador <code>default-matcher</code>, que decide a qué destino van los avisos.</figcaption></figure>
     </li>
   </ol>
+  <h3 class="t2">4. Lo que no avisa nadie</h3>
+  <p>Kuma mira si las webs responden y Proxmox avisa cuando una copia da error. Entre los dos quedan huecos: un disco que se desconecta y vuelve, el espacio que se va acabando o una copia que ni siquiera empezó. Para eso hay un script en el nodo, <a href="https://github.com/Juanma-Rosado/servidor-casero/blob/main/pve/usr/local/bin/vigilar-servidor.sh"><code>vigilar-servidor.sh</code></a>, que cada hora comprueba:</p>
+  <div class="tabla"><table>
+    <tr><th>Qué mira</th><th>Cuándo avisa</th></tr>
+    <tr><td>Conexión de los discos</td><td>Un enlace SATA se reinicia 20 veces o más en un día</td></tr>
+    <tr><td>Espacio</td><td>Quedan menos de 20 GB en el pool, o un disco del nodo o de una VM pasa del 85 %</td></tr>
+    <tr><td>Copias</td><td>Falta alguna de las últimas 30 horas: máquinas, configuración, base de datos o pendrive</td></tr>
+    <tr><td>Certificado de <code>*.casa</code></td><td>Le quedan menos de 14 días y no se ha renovado</td></tr>
+  </table></div>
+  <p>Manda el aviso con <code>sendmail root</code>, y Proxmox lo reenvía a Telegram. Avisa cuando empieza el problema y cuando se arregla. Si sigue igual, lo recuerda una vez por semana: un aviso que llega cada hora se acaba ignorando.</p>
+<pre data-lenguaje="bash"><code>chmod 700 /usr/local/bin/vigilar-servidor.sh
+printf '%s\n' 'PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin' \
+  '15 * * * * root /usr/local/bin/vigilar-servidor.sh' &gt; /etc/cron.d/vigilar-servidor
+# Lo que ha detectado hasta ahora
+cat /var/log/vigilar-servidor.log</code></pre>
+  <div class="aviso error"><strong>Error real: un disco fallando cinco días sin ningún aviso</strong><p>Uno de los dos discos del espejo empezó a perder la conexión más de 200 veces al día. ZFS repetía cada operación y no perdía datos, así que <code>zpool status</code> decía que todo estaba bien y no llegó ningún aviso. Solo se veía en el registro del kernel: <code>journalctl -k --since "24 hours ago" | grep -c "hard resetting link"</code>. Si te pasa, mira primero el cable de datos y el puerto. Para saber si es el cable o el disco, intercambia los cables de los dos discos y mira cuál falla después.</p></div>
+
   <div class="aviso comprobacion"><strong>Comprueba que funciona</strong><p>Para el contenedor de Nextcloud durante un minuto: Kuma te avisa por Telegram. Vuelve a encenderlo y recibes el aviso de recuperación.</p></div>
 </article>
 
@@ -1200,7 +1223,7 @@ cryptsetup close copia-usb</code></pre></li>
 systemctl start copia-usb.service
 cat /var/log/copia-usb.log</code></pre></li>
   </ol>
-  <div class="aviso consejo"><strong>En este servidor</strong><p>Cada juego (las cuatro máquinas y la configuración) ocupa 8,7 GB y tarda unos 11 minutos en copiarse y comprobarse. En el pendrive de 64 GB caben de sobra las 3 copias que se guardan, y al terminar llega a Telegram «✅ Copia en el pendrive: OK» con el espacio libre (o «❌ … ERROR» con el motivo). Como el asunto lleva emojis, el script lo codifica en UTF-8 (<code>=?UTF-8?B?…?=</code>).</p></div>
+  <div class="aviso consejo"><strong>En este servidor</strong><p>Cada juego (las cuatro máquinas y la configuración) ocupaba 8,7 GB al principio y tardaba unos 11 minutos en copiarse y comprobarse. En diciembre llegó a 15 GB por culpa de las imágenes antiguas de Docker (está más abajo, en Limpieza). En el pendrive de 64 GB caben las 3 copias que se guardan, y al terminar llega a Telegram «✅ Copia en el pendrive: OK» con el espacio libre (o «❌ … ERROR» con el motivo). Como el asunto lleva emojis, el script lo codifica en UTF-8 (<code>=?UTF-8?B?…?=</code>).</p></div>
   <p>Para restaurar desde otro ordenador: <code>cryptsetup open /dev/sdX1 copia-usb</code> con tu contraseña, <code>mount /dev/mapper/copia-usb /mnt</code>, y la copia de la máquina se restaura con <code>qmrestore</code> o <code>pct restore</code> como en el capítulo de copias.</p>
   <p>Ojo: el pendrive está en casa, junto al servidor. Un robo o un incendio se llevan los dos.</p>
 
@@ -1214,6 +1237,11 @@ docker inspect NOMBRE --format '{{index .Config.Labels "org.opencontainers.image
   <div class="aviso error"><strong>Error real: el compose dice una versión y corre otra</strong><p>Cambiar la etiqueta en el compose no cambia el contenedor que ya está en marcha: hay que recrearlo. Aquí varios servicios siguieron semanas con <code>latest</code> después de fijar la versión. Compruébalo con <code>docker ps --format '{{.Names}} {{.Image}}'</code>. Si la imagen ya está descargada, recrea sin descargar nada con <code>docker compose up -d --pull never</code>.</p></div>
   <h4 class="t3">Limpieza</h4>
   <p>Las imágenes antiguas se quedan en el disco después de actualizar. <code>docker image prune -a</code> borra las que no usa ningún contenedor. En este servidor liberó 2,6 GB.</p>
+  <div class="aviso error"><strong>Error real: las imágenes viejas también van en las copias</strong><p>Después de actualizar dejé las imágenes anteriores por si había que volver atrás, y se me olvidaron. Cada noche se copiaban con el resto de la máquina: el juego de copias pasó de 10,8 a 15,1 GB y al pool le quedaban 29 GB. A los nueve días borré 15 imágenes y liberé 8,6 GB. Ahora, cuando la versión nueva lleva una semana bien, borro la anterior y la snapshot que hice antes de actualizar.</p></div>
+  <p>Si tienes contenedores que solo se encienden a ratos, como <code>wp-cli</code>, <code>prune -a</code> también borra su imagen. En ese caso es mejor quitar las viejas por su nombre. En una VM, <code>fstrim</code> devuelve después el hueco a ZFS:</p>
+<pre data-lenguaje="bash"><code>docker images
+docker rmi nextcloud:35.0.2-apache
+sudo fstrim -v /</code></pre>
 
   <h3 class="t2">Cómo actualizar con seguridad</h3>
   <ol class="pasos">
@@ -1269,6 +1297,8 @@ grep . /sys/class/hwmon/hwmon*/pwm2_auto_point*</code></pre>
     <tr><td>Un subdominio nuevo funciona desde fuera pero en casa «no existe»</td><td>AdGuard preguntó antes de que existiera y guardó la respuesta negativa (hasta 30 min)</td><td>AdGuard → DNS → «Borrar caché» e <code>ipconfig /flushdns</code>; o crear el DNS antes de probar el nombre</td></tr>
     <tr><td>Proxmox da «got timeout» al añadir un disco grande</td><td>El volumen ZFS se crea, pero tarda más de lo que Proxmox espera y no se conecta a la VM</td><td>No repetir el comando: comprobar con <code>zfs list</code> y conectar el volumen que ya existe con <code>qm set</code></td></tr>
     <tr><td>Cambias el CSS de la web y no se ve</td><td>Cloudflare guarda el fichero en caché (hasta 4 h)</td><td>Enlazarlo como <code>style.css?v=FECHA</code> y cambiar la fecha en cada cambio</td></tr>
+    <tr><td>ZFS dice que todo va bien, pero el disco se desconecta a cada rato</td><td>Cable de datos, puerto o disco: ZFS repite la operación y no cuenta error</td><td>Contar los «hard resetting link» de <code>journalctl -k</code> e intercambiar los cables</td></tr>
+    <tr><td>Las copias ocupan cada vez más sin haber metido datos</td><td>Imágenes Docker antiguas dentro de las máquinas</td><td><code>docker rmi</code> de las versiones viejas y <code>fstrim</code></td></tr>
   </table></div>
 
   <h3 class="t2">Lecciones</h3>
@@ -1298,6 +1328,6 @@ grep . /sys/class/hwmon/hwmon*/pwm2_auto_point*</code></pre>
   </div></main>
 </div>
 <script src="/js/main.js?v=20261126d"></script>
-<script src="/comun/js/guia.js?v=20261207"></script>
+<script src="/comun/js/guia.js?v=20261222"></script>
 </body>
 </html>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arranque dual de Windows 11 y Linux Mint: guía | Juanma Rosado</title>
-<meta name="description" content="Guía paso a paso para instalar Windows 11 Pro y Linux Mint XFCE con arranque dual en una misma máquina virtual de VirtualBox.">
+<title>Dual boot de Windows 11 y Linux Mint, paso a paso | Juanma Rosado</title>
+<meta name="description" content="Cómo hacer dual boot de Windows 11 y Linux Mint paso a paso: particiones, BitLocker, GRUB y Secure Boot, con 32 capturas en VirtualBox.">
 <link rel="canonical" href="https://juanmarosado.com/guia-dual-w11-mint/">
 <!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
 <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
@@ -15,8 +15,8 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Juanma Rosado">
-<meta property="og:title" content="Arranque dual de Windows 11 y Linux Mint en VirtualBox">
-<meta property="og:description" content="Arranque dual de Windows 11 Pro y Linux Mint XFCE en una misma máquina virtual de VirtualBox, paso a paso.">
+<meta property="og:title" content="Dual boot de Windows 11 y Linux Mint, paso a paso">
+<meta property="og:description" content="Cómo hacer dual boot de Windows 11 y Linux Mint paso a paso: particiones, BitLocker, GRUB y Secure Boot, con 32 capturas en VirtualBox.">
 <meta property="og:url" content="https://juanmarosado.com/guia-dual-w11-mint/">
 <meta property="og:image" content="https://juanmarosado.com/guia-dual-w11-mint/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -30,14 +30,14 @@
     "@graph": [
       {
         "@type": "TechArticle",
-        "headline": "Arranque dual de Windows 11 y Linux Mint en VirtualBox",
-        "description": "Guía paso a paso para instalar Windows 11 Pro y Linux Mint XFCE con arranque dual en una misma máquina virtual de VirtualBox.",
+        "headline": "Dual boot de Windows 11 y Linux Mint, paso a paso",
+        "description": "Cómo hacer dual boot de Windows 11 y Linux Mint paso a paso: particiones, BitLocker, GRUB y Secure Boot, con 32 capturas en VirtualBox.",
         "image": "https://juanmarosado.com/guia-dual-w11-mint/img/og.png",
         "url": "https://juanmarosado.com/guia-dual-w11-mint/",
         "mainEntityOfPage": "https://juanmarosado.com/guia-dual-w11-mint/",
         "inLanguage": "es",
         "datePublished": "2026-11-23",
-        "dateModified": "2026-12-17",
+        "dateModified": "2026-12-22",
         "author": {
           "@type": "Person",
           "@id": "https://juanmarosado.com/#persona",
@@ -77,11 +77,11 @@
 <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
 <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/comun/css/fonts.css">
-<link rel="stylesheet" href="/comun/css/guia.css?v=20261126b">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261222">
 <script src="/js/tema.js?v=20261126"></script>
 <link rel="stylesheet" href="css/propio.css?v=20261126">
 </head>
-<body data-nombre-guia="Arranque dual de Windows 11 y Linux Mint">
+<body data-nombre-guia="Dual boot de Windows 11 y Linux Mint">
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 <div class="barra-movil"><button id="boton-menu" type="button">☰ Capítulos</button><span id="titulo-movil"></span></div>
 <div class="maqueta">
@@ -100,13 +100,13 @@
 <!-- Capítulo 00: Objetivo, entorno y planificación -->
 <article class="capitulo" id="inicio" data-titulo="Objetivo y planificación">
   <p class="antetitulo">Sistemas Informáticos · 1.º DAW · Unidad 2</p>
-  <h1>Arranque dual de Windows 11 y Linux Mint</h1>
-  <p class="entradilla">Arranque dual en una misma máquina virtual: primero Windows 11 Pro y después Linux Mint XFCE, de forma que al encender la máquina el gestor GRUB permita elegir cuál arrancar.</p>
+  <h1>Dual boot de Windows 11 y Linux Mint</h1>
+  <p class="entradilla">Cómo hacer un dual boot (arranque dual) de Windows 11 y Linux en una máquina virtual: primero Windows 11 Pro y después Linux Mint XFCE, de forma que al encenderla el gestor GRUB permita elegir cuál arrancar.</p>
   <ul class="ficha">
     <li><b>Autor:</b> Juanma Rosado Trujillo</li>
     <li><b>Hipervisor:</b> VirtualBox (tipo 2)</li>
     <li><b>Sistemas:</b> Windows 11 Pro 24H2 y Linux Mint 22.3 XFCE</li>
-    <li><b>Última revisión:</b> 17 de diciembre de 2026</li>
+    <li><b>Última revisión:</b> 22 de diciembre de 2026</li>
   </ul>
 
   <h2>Objetivo</h2>
@@ -509,6 +509,6 @@ sudo ls /boot/efi/EFI</code></pre>
   </div></main>
 </div>
 <script src="/js/main.js?v=20261126d"></script>
-<script src="/comun/js/guia.js?v=20261207"></script>
+<script src="/comun/js/guia.js?v=20261222"></script>
 </body>
 </html>

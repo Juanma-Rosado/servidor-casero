@@ -2,7 +2,7 @@
 #
 #  - Cada página tiene título, descripción, canonical, lang ("es", o "en" en en/) y un solo h1.
 #  - Los bloques JSON-LD son JSON válido.
-#  - Los enlaces y recursos internos (href, src) apuntan a ficheros que existen.
+#  - Los enlaces y recursos internos (href, src, srcset) apuntan a ficheros que existen.
 #  - Las imágenes tienen alt, width y height.
 #  - Cada dirección del sitemap corresponde a una página que existe.
 #  - Los ejemplos de la guía de HTML solo se comprueban en parte (ver CARPETA_EJEMPLOS).
@@ -63,7 +63,8 @@ class LectorPagina(HTMLParser):
       self.enJson = True
       self.bloquesJson.append("")
 
-    for nombre in ("href", "src"):
+    # En esta web cada srcset lleva una sola imagen
+    for nombre in ("href", "src", "srcset"):
       if datos.get(nombre):
         self.enlaces.append(datos[nombre])
 

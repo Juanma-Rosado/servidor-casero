@@ -45,6 +45,8 @@ pve/etc/systemd/system/copia-usb.service|pve|/etc/systemd/system/copia-usb.servi
 pve/etc/cron.d/copia-usb|pve|/etc/cron.d/copia-usb|si
 pve/usr/local/bin/ventiladores.sh|pve|/usr/local/bin/ventiladores.sh|si
 pve/etc/systemd/system/ventiladores.service|pve|/etc/systemd/system/ventiladores.service|si
+pve/usr/local/bin/vigilar-servidor.sh|pve|/usr/local/bin/vigilar-servidor.sh|si
+pve/etc/cron.d/vigilar-servidor|pve|/etc/cron.d/vigilar-servidor|si
 pve/etc/sanoid/sanoid.conf|pve|/etc/sanoid/sanoid.conf|no
 pve/etc/pve/jobs.cfg|pve|/etc/pve/jobs.cfg|no
 pve/etc/pve/storage.cfg|pve|/etc/pve/storage.cfg|no

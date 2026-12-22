@@ -532,6 +532,22 @@ figcaption {
   background: #fff;
 }
 
+.visor__cerrar {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 6px 12px;
+  font: 500 .85rem var(--mono);
+  color: #fff;
+  background: #000;
+  border: 1px solid #fff;
+  cursor: pointer;
+}
+
+.visor__cerrar:focus-visible {
+  outline-color: #fff;
+}
+
 /* 9. TABLAS */
 table {
   width: 100%;
@@ -678,13 +694,16 @@ svg .flecha2 {
     width: min(86vw, 330px);
     height: 100%;
     transform: translateX(-102%);
-    transition: transform .25s;
+    /* Cerrado también se oculta: si no, el teclado entraba en enlaces que no se ven */
+    visibility: hidden;
+    transition: transform .25s, visibility .25s;
     box-shadow: 0 0 40px #0006;
   }
 
   /* guia.js pone la clase menu-abierto en el body al pulsar el botón */
   body.menu-abierto .lateral {
     transform: none;
+    visibility: visible;
   }
 
   .barra-movil {

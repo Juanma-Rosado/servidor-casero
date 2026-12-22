@@ -11,7 +11,10 @@ He escrito una guía paso a paso de cómo lo monté: https://juanmarosado.com/se
 | `web/portfolio/` | Mi portfolio (HTML, CSS y JavaScript, sin frameworks) | VM 103, `/srv/data/portfolio` |
 | `web/portfolio/servidor/` | La guía del servidor | VM 103, `/srv/data/portfolio/servidor` |
 | `web/portfolio/guia-dual-w11-mint/` | La guía de la práctica de arranque dual de Windows 11 y Linux Mint | VM 103, `/srv/data/portfolio/guia-dual-w11-mint` |
+| `web/portfolio/guia-java/` | La guía para aprender Java desde cero | VM 103, `/srv/data/portfolio/guia-java` |
+| `web/portfolio/guia-html/` | La guía para aprender HTML desde cero, con los ejercicios funcionando | VM 103, `/srv/data/portfolio/guia-html` |
 | `vm103-profesional/stacks/portfolio/` | Compose y nginx del portfolio | VM 103, `/srv/data/stacks/portfolio` |
+| `vm103-profesional/stacks/reserfy/` | Reserfy, el proyecto final de SMR: dos WordPress, sus bases de datos y el panel en Flask | VM 103, `/srv/data/stacks/reserfy` |
 | `vm102-personal/stacks/nextcloud/` | Nextcloud con MariaDB y Redis | VM 102, `/srv/data/stacks/nextcloud` |
 | `vm102-personal/stacks/utilidades/` | Uptime Kuma y Homepage | VM 102, `/srv/data/stacks/utilidades` |
 | `vm102-personal/stacks/jellyfin/` | Jellyfin, para ver películas | VM 102, `/srv/data/stacks/jellyfin` |
@@ -20,8 +23,8 @@ He escrito una guía paso a paso de cómo lo monté: https://juanmarosado.com/se
 | `vm10x-*/stacks/portainer/` | Portainer en cada VM | VM 102 y 103, `/srv/data/stacks/portainer` |
 | `vm10x-*/etc-docker-daemon.json` | Límite de tamaño de los logs de Docker | `/etc/docker/daemon.json` |
 | `lxc101-npm/` | Nginx Proxy Manager y cloudflared | LXC 101, `/opt/npm` y `/opt/cloudflared` |
-| `pve/` | El nodo Proxmox: copias, cron, sanoid, vzdump, almacenamiento, avisos y SSH | Nodo `pve` |
-| `scripts/` | Scripts para mantener el servidor y el repositorio iguales y publicar la web | Mi PC |
+| `pve/` | El nodo Proxmox: copias (también la del pendrive cifrado), avisos, ventiladores, cron, sanoid, vzdump, almacenamiento y SSH | Nodo `pve` |
+| `scripts/` | Scripts para mantener el servidor y el repositorio iguales, montar las guías de Java y HTML y publicar la web | Mi PC |
 | `CAMBIOS.md` | Resumen de lo que voy cambiando | — |
 
 ## Cómo trabajo con este repositorio
@@ -47,11 +50,11 @@ El repositorio es la referencia: lo que hay aquí es lo que hay en el servidor. 
 
 ## Cómo está montado
 
-- Nodo Proxmox `pve`: dos discos en espejo ZFS, donde están todas las máquinas, y copias diarias con vzdump.
+- Nodo Proxmox `pve`: dos discos en espejo ZFS, donde están todas las máquinas, y copias diarias con vzdump y en un pendrive cifrado. Un script avisa por Telegram si un disco falla, queda poco espacio o falta una copia.
 - LXC 100 `adguard`: AdGuard Home para el DNS y Tailscale para entrar desde fuera.
 - LXC 101 `npm`: Nginx Proxy Manager y el túnel de Cloudflare.
 - VM 102 `personal`: Nextcloud, Jellyfin, Uptime Kuma, Homepage y Portainer.
-- VM 103 `profesional`: el portfolio. Está aislada y no puede llegar al resto de la red de casa.
+- VM 103 `profesional`: el portfolio y Reserfy. Está aislada y no puede llegar al resto de la red de casa.
 
 ## Contraseñas
 

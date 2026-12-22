@@ -111,7 +111,11 @@
 
       <!-- Proyecto: servidor casero -->
       <article class="proyecto" id="server">
-        <img class="portada" src="/img/portada-servidor.webp" width="1200" height="675" alt="" fetchpriority="high">
+        <!-- En el móvil se descarga la foto pequeña -->
+        <picture>
+          <source media="(max-width: 560px)" srcset="/img/portada-servidor-800.webp">
+          <img class="portada" src="/img/portada-servidor.webp" width="1200" height="675" alt="" fetchpriority="high">
+        </picture>
         <p class="dato"><time datetime="2026-10">Oct 2026</time> · Personal project, still going</p>
         <h3>My home server with Proxmox</h3>
         <p>It's a computer with a Ryzen 5 2600 that works as a server at home. It hosts this site, a private cloud with Nextcloud and an ad blocker for the whole house. I haven't opened any port on the router.</p>
@@ -124,7 +128,7 @@
           <li>Two LXC containers: one with AdGuard Home and Tailscale for DNS and VPN, and another one with Nginx Proxy Manager.</li>
           <li>Two virtual machines with Docker. One runs Nextcloud, Uptime Kuma and Homepage. The other one runs this site, kept apart from the home network by the firewall.</li>
           <li>The site reaches the Internet through Cloudflare Tunnel. Internal services use HTTPS with a wildcard certificate.</li>
-          <li>If something goes down, I get a message on Telegram.</li>
+          <li>If something goes down, a disk starts failing or a backup is missing, I get a message on Telegram.</li>
         </ul>
         <h4>What I learned</h4>
         <ul class="lista-guiones">
@@ -144,7 +148,10 @@
 
       <!-- Proyecto: guía de HTML -->
       <article class="proyecto" id="html-guide">
-        <img class="portada" src="/img/portada-html.webp" width="1200" height="675" alt="" loading="lazy">
+        <picture>
+          <source media="(max-width: 560px)" srcset="/img/portada-html-800.webp">
+          <img class="portada" src="/img/portada-html.webp" width="1200" height="675" alt="" loading="lazy">
+        </picture>
         <p class="dato"><time datetime="2026-12">Dec 2026</time> · Markup Languages, 1st year of DAW, still growing</p>
         <h3>Learn HTML from scratch</h3>
         <p>My second DAW guide, with the HTML topic from Markup Languages: tags, tables, forms and embedded content. Every exercise runs inside the guide, with my solution below it, ready to copy.</p>
@@ -166,7 +173,10 @@
 
       <!-- Proyecto: guía de Java -->
       <article class="proyecto" id="java-guide">
-        <img class="portada" src="/img/portada-java.webp" width="1200" height="675" alt="" loading="lazy">
+        <picture>
+          <source media="(max-width: 560px)" srcset="/img/portada-java-800.webp">
+          <img class="portada" src="/img/portada-java.webp" width="1200" height="675" alt="" loading="lazy">
+        </picture>
         <p class="dato"><time datetime="2026-12">Dec 2026</time> · Programming, 1st year, still growing</p>
         <h3>Learn Java from scratch</h3>
         <p>A guide with what I've learned about Java in my first year, from installing it to exceptions. Each topic has its exercises, written in my own words, and my solution, tested with Java 25 and ready to copy. I'll add each new topic when I finish it.</p>
@@ -188,7 +198,10 @@
 
       <!-- Proyecto: arranque dual -->
       <article class="proyecto" id="dual-boot">
-        <img class="portada" src="/img/portada-arranque-dual.webp" width="1200" height="675" alt="" loading="lazy">
+        <picture>
+          <source media="(max-width: 560px)" srcset="/img/portada-arranque-dual-800.webp">
+          <img class="portada" src="/img/portada-arranque-dual.webp" width="1200" height="675" alt="" loading="lazy">
+        </picture>
         <p class="dato"><time datetime="2026-11">Nov 2026</time> · Class assignment, 1st year</p>
         <h3>Windows 11 and Linux Mint on the same machine</h3>
         <p>The task was to install two operating systems in one VirtualBox virtual machine and choose which one to start. Windows 11 needs TPM and Secure Boot, and with Secure Boot the Linux Guest Additions don't load unless they are signed, so I had to sign them too.</p>
@@ -219,7 +232,10 @@
 
       <!-- Proyecto: Reserfy -->
       <article class="proyecto" id="reserfy">
-        <img class="portada" src="/img/portada-reserfy.webp" width="1200" height="675" alt="" loading="lazy">
+        <picture>
+          <source media="(max-width: 560px)" srcset="/img/portada-reserfy-800.webp">
+          <img class="portada" src="/img/portada-reserfy.webp" width="1200" height="675" alt="" loading="lazy">
+        </picture>
         <p class="dato"><time datetime="2026-05">May 2026</time> · Final project of my IT systems course, team of four</p>
         <h3>Reserfy, online table bookings for restaurants</h3>
         <p>We made up a company that sells a booking system to restaurants. We built its website and the website of an example restaurant, Échale Queso, where you can book a table. In November I restored it from a backup of the old server and put it back online on mine, fixing the parts that weren't secure.</p>
@@ -246,7 +262,10 @@
 
       <!-- Project: Windows Server -->
       <article class="proyecto" id="windows-server">
-        <img class="portada" src="/img/portada-windows-server.webp" width="1200" height="675" alt="" loading="lazy">
+        <picture>
+          <source media="(max-width: 560px)" srcset="/img/portada-windows-server-800.webp">
+          <img class="portada" src="/img/portada-windows-server.webp" width="1200" height="675" alt="" loading="lazy">
+        </picture>
         <p class="dato"><time datetime="2026-02">Feb 2026</time> · Class assignments, IT systems course</p>
         <h3>A Windows Server domain built from scratch</h3>
         <p>In the Network Operating Systems module I used virtual machines to build the network of a small company: from installing Windows Server to having two domains that trust each other. Every step is documented with screenshots in an assignment.</p>

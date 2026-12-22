@@ -1,0 +1,3 @@
+# Cada hora: avisa por Telegram de cortes de disco, poco espacio, copias sin hacer y certificado
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+15 * * * * root /usr/local/bin/vigilar-servidor.sh

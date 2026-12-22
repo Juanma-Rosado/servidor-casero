@@ -10,6 +10,7 @@ const TITULO_PAGINA = document.title;
 
 const capitulos = [...document.querySelectorAll(".capitulo")];
 const indice = document.getElementById("indice");
+const botonMenu = document.getElementById("boton-menu");
 
 crearIndice();
 crearPaginadores();
@@ -17,15 +18,22 @@ prepararBloquesCodigo();
 prepararCapturas();
 
 // En el móvil, el índice se abre y se cierra con el botón de arriba
-document.getElementById("boton-menu").addEventListener("click", () => {
-  document.body.classList.toggle("menu-abierto");
+botonMenu.addEventListener("click", () => {
+  const estaAbierto = document.body.classList.contains("menu-abierto");
+  abrirMenu(!estaAbierto);
 });
 indice.addEventListener("click", () => {
-  document.body.classList.remove("menu-abierto");
+  abrirMenu(false);
 });
 window.addEventListener("hashchange", mostrarCapitulo);
 
 mostrarCapitulo();
+
+// Abre o cierra el índice en el móvil. aria-expanded le dice al lector de pantalla cómo está.
+function abrirMenu(abierto) {
+  document.body.classList.toggle("menu-abierto", abierto);
+  botonMenu.setAttribute("aria-expanded", String(abierto));
+}
 
 // Crea el índice lateral a partir de los capítulos de la página
 function crearIndice() {
@@ -112,7 +120,7 @@ function mostrarCapitulo() {
   } else {
     document.title = titulo + " · " + NOMBRE_GUIA;
   }
-  document.body.classList.remove("menu-abierto");
+  abrirMenu(false);
   window.scrollTo(0, 0);
 }
 
@@ -159,7 +167,7 @@ function seleccionarTexto(codigo, boton) {
   boton.textContent = "Selecciona y copia";
 }
 
-// Las capturas se amplían al pulsarlas.
+// Las capturas se amplían al pulsarlas, con el ratón o con el teclado (Tab y luego Intro o espacio).
 // Si una no carga, pongo un hueco que dice qué imagen falta.
 function prepararCapturas() {
   document.querySelectorAll(".captura img").forEach((imagen) => {
@@ -167,7 +175,18 @@ function prepararCapturas() {
     if (imagen.complete && imagen.naturalWidth === 0) {
       ponerHueco(imagen);
     }
+    // Para el teclado y los lectores de pantalla, cada captura es un botón
+    imagen.tabIndex = 0;
+    imagen.setAttribute("role", "button");
+    imagen.setAttribute("aria-label", "Ampliar captura: " + imagen.alt);
     imagen.addEventListener("click", () => abrirVisor(imagen));
+    imagen.addEventListener("keydown", (evento) => {
+      if (evento.key === "Enter" || evento.key === " ") {
+        // Sin esto, el espacio también bajaría la página
+        evento.preventDefault();
+        abrirVisor(imagen);
+      }
+    });
   });
 }
 
@@ -184,28 +203,42 @@ function ponerHueco(imagen) {
   imagen.replaceWith(hueco);
 }
 
-// Enseña la captura en grande. Se cierra con un clic o con Esc.
+// Enseña la captura en grande. Se cierra con un clic, con Esc o con el botón.
 function abrirVisor(imagen) {
   const visor = document.createElement("div");
   visor.className = "visor";
+  visor.setAttribute("role", "dialog");
+  visor.setAttribute("aria-modal", "true");
+  visor.setAttribute("aria-label", "Captura ampliada");
 
   const grande = document.createElement("img");
   grande.src = imagen.currentSrc || imagen.src;
   grande.alt = imagen.alt;
-  visor.append(grande);
 
-  function cerrarConEscape(evento) {
+  const botonCerrar = document.createElement("button");
+  botonCerrar.type = "button";
+  botonCerrar.className = "visor__cerrar";
+  botonCerrar.textContent = "Cerrar";
+  visor.append(grande, botonCerrar);
+
+  function usarTeclado(evento) {
     if (evento.key === "Escape") {
       cerrarVisor();
+    } else if (evento.key === "Tab") {
+      // El botón es lo único que se puede pulsar: el foco no sale de la captura
+      evento.preventDefault();
     }
   }
 
+  // Al cerrar, el foco vuelve a la captura en la que estabas
   function cerrarVisor() {
     visor.remove();
-    document.removeEventListener("keydown", cerrarConEscape);
+    document.removeEventListener("keydown", usarTeclado);
+    imagen.focus({ preventScroll: true });
   }
 
   visor.addEventListener("click", cerrarVisor);
-  document.addEventListener("keydown", cerrarConEscape);
+  document.addEventListener("keydown", usarTeclado);
   document.body.append(visor);
+  botonCerrar.focus();
 }
