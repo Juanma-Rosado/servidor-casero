@@ -9,6 +9,7 @@ Un resumen de lo que voy cambiando en el servidor y en la web. Cómo está monta
 ## 2026-12-22 · Mejoras en la web
 - La guía de Windows 11 y Linux Mint se llama ahora «Dual boot», que es como la busca la gente.
 - En las guías, las capturas se amplían también con el teclado, y el móvil descarga fotos de portada más ligeras.
+- El navegador ya no enseña páginas antiguas después de publicar una nueva.
 - Las páginas se abren también sin escribir el .html, y el README explica todo lo que hay en el repositorio.
 
 ## 2026-12-17 · Fotos de portada en Proyectos

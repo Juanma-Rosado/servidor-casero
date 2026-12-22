@@ -673,13 +673,15 @@ chown -R 1000:1000 /srv/media</code></pre>
 #  - Fuentes: un año. No cambian nunca.
 #  - Imágenes: una semana. Si cambio una, la nueva tarda como mucho eso en verse.
 #  - CSS, JS y PDF sin versión: un día.
-#  - El HTML no lleva cabecera: se pide siempre de nuevo y se ven los cambios al momento.
+#  - HTML: «no-cache» no es «no guardar», es «pregunta siempre si ha cambiado». Sin esta cabecera,
+#    el navegador decide por su cuenta y puede enseñar durante horas una página antigua.
 map "$uri|$arg_v" $cacheNavegador {
   default "";
   ~*\.(css|js)\|.+$ "public, max-age=31536000, immutable";
   ~*\.woff2\| "public, max-age=31536000, immutable";
   ~*\.(webp|png|jpg|svg|ico)\| "public, max-age=604800";
   ~*\.(css|js|pdf)\| "public, max-age=86400";
+  ~*\.html\| "no-cache";
 }
 
 # Cloudflare guarda las imágenes y los archivos sin versión solo 2 horas,
@@ -790,7 +792,7 @@ server {
 docker run --rm -v "$PWD/default.conf:/etc/nginx/conf.d/default.conf:ro" nginx:1.31.11-alpine3.24 nginx -t
 docker compose up -d</code></pre>
   <figure class="captura"><img src="img/141.webp" width="688" height="269" alt="Compose del portfolio" loading="lazy"><figcaption>El compose del portfolio en la VM 103.</figcaption></figure>
-  <p>Las dos líneas <code>map</code> del principio deciden cuánto tiempo guarda el navegador cada archivo. El CSS y el JS llevan <code>?v=FECHA</code> en la dirección: cuando los cambio, subo la fecha y el navegador los pide de nuevo, así que pueden guardarse un año. El HTML no lleva cabecera y se pide siempre, para que los cambios se vean al momento. Comprueba las cabeceras con <code>curl -sI https://tudominio.com/css/styles.css?v=FECHA</code>.</p>
+  <p>Las dos líneas <code>map</code> del principio deciden cuánto tiempo guarda el navegador cada archivo. El CSS y el JS llevan <code>?v=FECHA</code> en la dirección: cuando los cambio, subo la fecha y el navegador los pide de nuevo, así que pueden guardarse un año. El HTML lleva <code>no-cache</code>: el navegador lo guarda, pero pregunta siempre si ha cambiado. Al principio no llevaba ninguna cabecera, y el navegador seguía enseñando la página antigua después de publicar una nueva. Comprueba las cabeceras con <code>curl -sI https://tudominio.com/css/styles.css?v=FECHA</code>.</p>
   <p>La cabecera <code>Content-Security-Policy</code> (CSP) le dice al navegador de dónde puede cargar scripts, estilos, imágenes y fuentes. Si alguien consiguiera meter código en una página, el navegador no lo ejecutaría porque no viene de la propia web. Para que funcione sin excepciones, la web no lleva nada de JavaScript ni de CSS escrito dentro del HTML: todo está en sus archivos.</p>
   <p>Hay una sola carpeta con otra CSP: los ejemplos de la <a href="/guia-html/">guía de HTML</a>. Son mis soluciones de clase tal cual, con estilos y JavaScript dentro del HTML, PDF y un mapa de fuera, y con la CSP general se veían rotos. En nginx, un <code>location</code> con su propio <code>add_header</code> no hereda ninguna cabecera del <code>server</code>, así que hay que repetirlas todas. Para que esa CSP más abierta no ponga en riesgo el resto de la web, la guía enseña los ejemplos dentro de un <code>iframe</code> con <code>sandbox</code>, que no les deja tocar la página que los contiene, y no se indexan.</p>
   <div class="aviso consejo"><strong>Prueba la CSP antes de activarla</strong><p>Una CSP mal hecha rompe la web sin avisar: deja de cargar un script o una fuente y ya está. Por eso la puse primero como <code>Content-Security-Policy-Report-Only</code>, que no bloquea nada y solo apunta en la consola del navegador (F12) lo que habría bloqueado. Recorrí todas las páginas, probé el formulario y el botón del tema, y cuando no salió ningún aviso le quité el <code>-Report-Only</code>. Si usas Cloudflare, mira también lo que añade por su cuenta: aquí mete un script para ocultar el correo, pero va por <code>/cdn-cgi/</code>, que es la misma web, y no hace falta añadir nada.</p></div>
