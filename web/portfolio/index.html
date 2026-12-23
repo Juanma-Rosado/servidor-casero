@@ -21,10 +21,10 @@
   <meta property="og:title" content="Juanma Rosado · Estudiante de DAW en Málaga">
   <meta property="og:description" content="Soy Juanma Rosado, estudiante de DAW en Málaga. Tengo un servidor casero con Proxmox que sirve esta web y documento mis proyectos con guías paso a paso.">
   <meta property="og:url" content="https://juanmarosado.com/">
-  <meta property="og:image" content="https://juanmarosado.com/img/og.png?v=20261207c">
+  <meta property="og:image" content="https://juanmarosado.com/img/og.png?v=20261223">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Juanma Rosado, estudiante de DAW en Málaga que busca prácticas, con sus seis proyectos">
+  <meta property="og:image:alt" content="Juanma Rosado, estudiante de DAW en Málaga que busca prácticas, con sus siete proyectos">
   <meta name="twitter:card" content="summary_large_image">
   <!-- Datos para los buscadores: quién soy y qué es esta web -->
   <script type="application/ld+json">
@@ -68,6 +68,7 @@
             "JavaScript",
             "Java",
             "Python",
+            "Git",
             "Proxmox VE",
             "Linux",
             "Docker",
@@ -84,7 +85,7 @@
   <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
   <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/comun/css/fonts.css">
-  <link rel="stylesheet" href="/css/styles.css?v=20261217b">
+  <link rel="stylesheet" href="/css/styles.css?v=20261223">
   <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body>
@@ -117,7 +118,22 @@
     </p>
 
     <h2>Proyectos</h2>
+    <!-- Primero los dos que siguen en marcha y después el resto, del más nuevo al más antiguo -->
     <ul class="lista-fechas">
+      <li>
+        <time datetime="2026-10">Desde Oct 2026</time>
+        <div>
+          <a href="/servidor/">Mi servidor casero con Proxmox</a>
+          <p>ZFS en espejo, contenedores, Docker y Cloudflare Tunnel. Aloja esta web sin abrir puertos del router.</p>
+        </div>
+      </li>
+      <li>
+        <time datetime="2026-11">Desde Nov 2026</time>
+        <div>
+          <a href="/proyectos.html#esta-web">Esta web, mi portfolio personal</a>
+          <p>HTML, CSS y JavaScript sin librerías, con versión en inglés y modo oscuro.</p>
+        </div>
+      </li>
       <li>
         <time datetime="2026-12">Dic 2026</time>
         <div>
@@ -137,13 +153,6 @@
         <div>
           <a href="/guia-dual-w11-mint/">Windows 11 y Linux Mint en la misma máquina</a>
           <p>Práctica de clase: arranque dual con GRUB y Secure Boot, explicada con 32 capturas.</p>
-        </div>
-      </li>
-      <li>
-        <time datetime="2026-10">Oct 2026</time>
-        <div>
-          <a href="/servidor/">Mi servidor casero con Proxmox</a>
-          <p>ZFS en espejo, contenedores, Docker y Cloudflare Tunnel. Aloja esta web sin abrir puertos del router.</p>
         </div>
       </li>
       <li>
@@ -168,6 +177,10 @@
     <!-- La lista la escribo a mano: solo cambios que importan, sin detalles técnicos -->
     <ul class="lista-fechas">
       <li>
+        <time datetime="2026-12-23">23 Dic 2026</time>
+        <span>Esta web tiene ya su ficha en Proyectos: cómo está hecha y qué aprendí con ella</span>
+      </li>
+      <li>
         <time datetime="2026-12-22">22 Dic 2026</time>
         <span>El servidor me avisa si un disco empieza a fallar o si falta una copia, y la guía cuenta cómo</span>
       </li>
@@ -182,10 +195,6 @@
       <li>
         <time datetime="2026-12-07">7 Dic 2026</time>
         <span>Proyecto nuevo: el dominio de Windows Server que monté en SMR</span>
-      </li>
-      <li>
-        <time datetime="2026-11-27">27 Nov 2026</time>
-        <span>La guía cuenta cómo guardo cada noche una copia cifrada del servidor en un pendrive</span>
       </li>
     </ul>
     <p><a href="https://github.com/Juanma-Rosado/servidor-casero/blob/main/CAMBIOS.md">Todos los cambios, con su fecha</a></p>

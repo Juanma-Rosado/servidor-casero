@@ -4,7 +4,10 @@
 # /guia-html/ejemplos/. Así se puede probar en local si algo choca con la CSP antes de publicar.
 #
 # Uso (desde la raíz del repositorio):  python scripts/servidor-local.py
+# Si otro programa ya usa el puerto 8765, se elige otro con la variable PORT:
+#   PORT=8766 python scripts/servidor-local.py
 
+import os
 import re
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -36,7 +39,8 @@ class ManejadorConCabeceras(SimpleHTTPRequestHandler):
     super().end_headers()
 
 
+puerto = int(os.environ.get("PORT", "8765"))
 manejador = partial(ManejadorConCabeceras, directory=str(raiz / "web" / "portfolio"))
-servidor = ThreadingHTTPServer(("127.0.0.1", 8765), manejador)
-print("Sirviendo web/portfolio en http://127.0.0.1:8765 con las cabeceras de nginx")
+servidor = ThreadingHTTPServer(("127.0.0.1", puerto), manejador)
+print(f"Sirviendo web/portfolio en http://127.0.0.1:{puerto} con las cabeceras de nginx")
 servidor.serve_forever()

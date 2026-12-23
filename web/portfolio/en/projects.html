@@ -20,10 +20,10 @@
   <meta property="og:title" content="Projects | Juanma Rosado">
   <meta property="og:description" content="Java and HTML guides from scratch, a home server with Proxmox VE, Reserfy (online table bookings with WordPress and Flask), a dual boot and a Windows Server domain.">
   <meta property="og:url" content="https://juanmarosado.com/en/projects.html">
-  <meta property="og:image" content="https://juanmarosado.com/img/og.png?v=20261207c">
+  <meta property="og:image" content="https://juanmarosado.com/img/og.png?v=20261223">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Juanma Rosado, web development student in Málaga looking for an internship, with his six projects">
+  <meta property="og:image:alt" content="Juanma Rosado, web development student in Málaga looking for an internship, with his seven projects">
   <meta name="twitter:card" content="summary_large_image">
   <!-- Los mismos datos que Proyectos, con los textos en inglés -->
   <script type="application/ld+json">
@@ -41,36 +41,42 @@
           {
             "@type": "ListItem",
             "position": 1,
-            "url": "https://juanmarosado.com/guia-html/",
-            "name": "Learn HTML from scratch"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "url": "https://juanmarosado.com/guia-java/",
-            "name": "Learn Java from scratch"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "url": "https://juanmarosado.com/guia-dual-w11-mint/",
-            "name": "Windows 11 and Linux Mint on the same machine"
-          },
-          {
-            "@type": "ListItem",
-            "position": 4,
             "url": "https://juanmarosado.com/servidor/",
             "name": "My home server with Proxmox"
           },
           {
             "@type": "ListItem",
+            "position": 2,
+            "url": "https://juanmarosado.com/en/projects.html#this-website",
+            "name": "This website, my personal portfolio"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "url": "https://juanmarosado.com/guia-html/",
+            "name": "Learn HTML from scratch"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "url": "https://juanmarosado.com/guia-java/",
+            "name": "Learn Java from scratch"
+          },
+          {
+            "@type": "ListItem",
             "position": 5,
+            "url": "https://juanmarosado.com/guia-dual-w11-mint/",
+            "name": "Windows 11 and Linux Mint on the same machine"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
             "url": "https://juanmarosado.com/en/projects.html#reserfy",
             "name": "Reserfy, online table bookings for restaurants"
           },
           {
             "@type": "ListItem",
-            "position": 6,
+            "position": 7,
             "url": "https://juanmarosado.com/en/projects.html#windows-server",
             "name": "A Windows Server domain built from scratch"
           }
@@ -81,7 +87,7 @@
   <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
   <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/comun/css/fonts.css">
-  <link rel="stylesheet" href="/css/styles.css?v=20261217b">
+  <link rel="stylesheet" href="/css/styles.css?v=20261223">
   <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body>
@@ -102,8 +108,8 @@
 
   <main class="columna" id="contenido">
     <h1>Projects</h1>
-    <p class="dato">6 projects · Grouped by where I made them · The guides are in Spanish</p>
-    <p>There aren't many yet, but all of them really work and are documented. For each one I explain what I did, how, and what went wrong.</p>
+    <p class="dato">7 projects · Grouped by where I made them · The guides are in Spanish</p>
+    <p>They all really work and are documented. For each one I explain what I did, how, and what went wrong.</p>
 
     <section class="grupo-proyectos" id="personal" aria-labelledby="titulo-personal">
       <h2 id="titulo-personal">Personal projects</h2>
@@ -126,7 +132,7 @@
         <ul class="lista-guiones">
           <li>Proxmox VE on two disks in a ZFS mirror, with snapshots and daily backups.</li>
           <li>Two LXC containers: one with AdGuard Home and Tailscale for DNS and VPN, and another one with Nginx Proxy Manager.</li>
-          <li>Two virtual machines with Docker. One runs Nextcloud, Uptime Kuma and Homepage. The other one runs this site, kept apart from the home network by the firewall.</li>
+          <li>Two virtual machines with Docker. One runs Nextcloud, Jellyfin, Uptime Kuma and Homepage. The other one runs this site and Reserfy, kept apart from the home network by the firewall.</li>
           <li>The site reaches the Internet through Cloudflare Tunnel. Internal services use HTTPS with a wildcard certificate.</li>
           <li>If something goes down, a disk starts failing or a backup is missing, I get a message on Telegram.</li>
         </ul>
@@ -139,6 +145,36 @@
         </ul>
         <p class="tecnologias">Proxmox VE · ZFS · LXC · Docker · Nginx · Cloudflare Tunnel · AdGuard Home · Tailscale · Nextcloud · Linux</p>
         <p><a href="/servidor/" hreflang="es">Read the guide (Spanish)</a> · <a href="https://github.com/Juanma-Rosado/servidor-casero">See the configuration on GitHub</a></p>
+      </article>
+
+      <!-- Proyecto: esta web -->
+      <article class="proyecto" id="this-website">
+        <picture>
+          <source media="(max-width: 560px)" srcset="/img/portada-esta-web-800.webp">
+          <img class="portada" src="/img/portada-esta-web.webp" width="1200" height="675" alt="" loading="lazy">
+        </picture>
+        <p class="dato"><time datetime="2026-11">Nov 2026</time> · Personal project, still going</p>
+        <h3>This website, my personal portfolio</h3>
+        <p>The site you're looking at. It's made with HTML, CSS and JavaScript, no libraries or frameworks, and it runs on my own server. It comes in Spanish and English, with light and dark mode, and has four guides in the same style.</p>
+        <figure>
+          <img src="/img/proyecto-esta-web.webp" width="1200" height="675" alt="The home page of this site twice: in light mode on the left and in dark mode on the right" loading="lazy">
+          <figcaption>The home page in light and dark mode (in Spanish).</figcaption>
+        </figure>
+        <ul class="lista-guiones">
+          <li>Light or dark mode follows the system and can be changed with a button. The choice is saved and applied before the page is drawn, so it doesn't flicker while loading.</li>
+          <li>The contact form checks each field with JavaScript and writes the error below it, in the language of the page. If sending fails, it opens the email app with the message already written.</li>
+          <li>It's light: the home page is about 70 KB including the fonts, which come from my server and not from Google Fonts. It uses no cookies.</li>
+          <li>It works with the keyboard, and the colours have enough contrast (level AA) in both modes.</li>
+          <li>Every time I push a change to GitHub, a Python script checks every page: links, images and the data for search engines.</li>
+        </ul>
+        <h4>What I learned</h4>
+        <ul class="lista-guiones">
+          <li>Removing things is also improving. The first version had particles, text that typed itself and cards that tilted. Without them the CSS is less than half as long and the page is easier to read.</li>
+          <li>Browsers keep more than you'd think. After publishing changes the old page was still showing, because the HTML didn't say how long it could be stored. Now the browser always asks if it has changed.</li>
+          <li>A page that looks right isn't always written right. The W3C validator found mistakes in my form examples that browsers fix without telling you.</li>
+        </ul>
+        <p class="tecnologias">HTML · CSS · JavaScript · Python · Nginx · Git · GitHub Actions</p>
+        <p><a href="https://github.com/Juanma-Rosado/servidor-casero/tree/main/web/portfolio">See the code on GitHub</a></p>
       </article>
     </section>
 
@@ -174,8 +210,8 @@
       <!-- Proyecto: guía de Java -->
       <article class="proyecto" id="java-guide">
         <picture>
-          <source media="(max-width: 560px)" srcset="/img/portada-java-800.webp">
-          <img class="portada" src="/img/portada-java.webp" width="1200" height="675" alt="" loading="lazy">
+          <source media="(max-width: 560px)" srcset="/img/portada-java-800.webp?v=20261223">
+          <img class="portada" src="/img/portada-java.webp?v=20261223" width="1200" height="675" alt="" loading="lazy">
         </picture>
         <p class="dato"><time datetime="2026-12">Dec 2026</time> · Programming, 1st year, still growing</p>
         <h3>Learn Java from scratch</h3>
@@ -193,7 +229,7 @@
           <li>Readers don't have the classes our teacher gave us, so I redid the topic 2 exercises with classes that come with Java.</li>
         </ul>
         <p class="tecnologias">Java 25 · Eclipse · HTML · CSS · JavaScript</p>
-        <p><a href="/guia-java/" hreflang="es">Open the guide (Spanish), with 25 exercises</a></p>
+        <p><a href="/guia-java/" hreflang="es">Open the guide (Spanish), with 25 exercises</a> · <a href="https://github.com/Juanma-Rosado/programacion-1DAW" hreflang="es">See my class exercises on GitHub</a></p>
       </article>
 
       <!-- Proyecto: arranque dual -->
@@ -291,7 +327,7 @@
       </article>
     </section>
 
-    <p class="proyecto suave">I'm in my first year, so more projects are coming. I upload my code to <a href="https://github.com/Juanma-Rosado">GitHub</a>.</p>
+    <p class="proyecto suave">I'm in my first year, so more projects are coming. I upload my code to <a href="https://github.com/Juanma-Rosado">GitHub</a>, along with this year's <a href="https://github.com/Juanma-Rosado/programacion-1DAW" hreflang="es">Java</a> exercises and the <a href="https://github.com/Juanma-Rosado/python-2SMR" hreflang="es">Python</a> ones from my IT systems course.</p>
   </main>
 
   <footer class="pie columna">

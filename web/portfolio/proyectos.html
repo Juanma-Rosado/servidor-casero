@@ -20,10 +20,10 @@
   <meta property="og:title" content="Proyectos | Juanma Rosado">
   <meta property="og:description" content="Guías de Java y HTML desde cero, un servidor casero con Proxmox VE, Reserfy (reservas online con WordPress y Flask), un arranque dual y un dominio de Windows Server.">
   <meta property="og:url" content="https://juanmarosado.com/proyectos.html">
-  <meta property="og:image" content="https://juanmarosado.com/img/og.png?v=20261207c">
+  <meta property="og:image" content="https://juanmarosado.com/img/og.png?v=20261223">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Juanma Rosado, estudiante de DAW en Málaga que busca prácticas, con sus seis proyectos">
+  <meta property="og:image:alt" content="Juanma Rosado, estudiante de DAW en Málaga que busca prácticas, con sus siete proyectos">
   <meta name="twitter:card" content="summary_large_image">
   <!-- Datos para los buscadores: la lista de mis proyectos -->
   <script type="application/ld+json">
@@ -41,36 +41,42 @@
           {
             "@type": "ListItem",
             "position": 1,
-            "url": "https://juanmarosado.com/guia-html/",
-            "name": "Aprender HTML desde cero"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "url": "https://juanmarosado.com/guia-java/",
-            "name": "Aprender Java desde cero"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "url": "https://juanmarosado.com/guia-dual-w11-mint/",
-            "name": "Windows 11 y Linux Mint en la misma máquina"
-          },
-          {
-            "@type": "ListItem",
-            "position": 4,
             "url": "https://juanmarosado.com/servidor/",
             "name": "Mi servidor casero con Proxmox"
           },
           {
             "@type": "ListItem",
+            "position": 2,
+            "url": "https://juanmarosado.com/proyectos.html#esta-web",
+            "name": "Esta web, mi portfolio personal"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "url": "https://juanmarosado.com/guia-html/",
+            "name": "Aprender HTML desde cero"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "url": "https://juanmarosado.com/guia-java/",
+            "name": "Aprender Java desde cero"
+          },
+          {
+            "@type": "ListItem",
             "position": 5,
+            "url": "https://juanmarosado.com/guia-dual-w11-mint/",
+            "name": "Windows 11 y Linux Mint en la misma máquina"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
             "url": "https://juanmarosado.com/proyectos.html#reserfy",
             "name": "Reserfy, reservas online para restaurantes"
           },
           {
             "@type": "ListItem",
-            "position": 6,
+            "position": 7,
             "url": "https://juanmarosado.com/proyectos.html#windows-server",
             "name": "Un dominio de Windows Server montado desde cero"
           }
@@ -81,7 +87,7 @@
   <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
   <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/comun/css/fonts.css">
-  <link rel="stylesheet" href="/css/styles.css?v=20261217b">
+  <link rel="stylesheet" href="/css/styles.css?v=20261223">
   <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body>
@@ -102,8 +108,8 @@
 
   <main class="columna" id="contenido">
     <h1>Proyectos</h1>
-    <p class="dato">6 proyectos · Agrupados por dónde los hice</p>
-    <p>No son muchos todavía, pero todos funcionan de verdad y están explicados. En cada uno cuento qué hice, cómo y qué falló.</p>
+    <p class="dato">7 proyectos · Agrupados por dónde los hice</p>
+    <p>Todos funcionan de verdad y están explicados. En cada uno cuento qué hice, cómo y qué falló.</p>
 
     <section class="grupo-proyectos" id="personales" aria-labelledby="titulo-personales">
       <h2 id="titulo-personales">Proyectos personales</h2>
@@ -126,7 +132,7 @@
         <ul class="lista-guiones">
           <li>Proxmox VE sobre dos discos en espejo ZFS, con instantáneas y copias diarias.</li>
           <li>Dos contenedores LXC: uno con AdGuard Home y Tailscale para el DNS y la VPN, y otro con Nginx Proxy Manager.</li>
-          <li>Dos máquinas virtuales con Docker. En una, Nextcloud, Uptime Kuma y Homepage. En la otra, esta web, separada de la red de casa con el cortafuegos.</li>
+          <li>Dos máquinas virtuales con Docker. En una, Nextcloud, Jellyfin, Uptime Kuma y Homepage. En la otra, esta web y Reserfy, separadas de la red de casa con el cortafuegos.</li>
           <li>La web sale a Internet por Cloudflare Tunnel. Los servicios internos usan HTTPS con un certificado comodín.</li>
           <li>Si algo se cae, un disco falla o falta una copia, me avisa por Telegram.</li>
         </ul>
@@ -139,6 +145,36 @@
         </ul>
         <p class="tecnologias">Proxmox VE · ZFS · LXC · Docker · Nginx · Cloudflare Tunnel · AdGuard Home · Tailscale · Nextcloud · Linux</p>
         <p><a href="/servidor/">Leer la guía</a> · <a href="https://github.com/Juanma-Rosado/servidor-casero">Ver la configuración en GitHub</a></p>
+      </article>
+
+      <!-- Proyecto: esta web -->
+      <article class="proyecto" id="esta-web">
+        <picture>
+          <source media="(max-width: 560px)" srcset="/img/portada-esta-web-800.webp">
+          <img class="portada" src="/img/portada-esta-web.webp" width="1200" height="675" alt="" loading="lazy">
+        </picture>
+        <p class="dato"><time datetime="2026-11">Nov 2026</time> · Proyecto personal, sigue en marcha</p>
+        <h3>Esta web, mi portfolio personal</h3>
+        <p>La web que estás viendo. Está hecha con HTML, CSS y JavaScript, sin librerías ni frameworks, y la sirve mi propio servidor. Tiene versión en inglés, modo claro y oscuro, y cuatro guías con el mismo estilo.</p>
+        <figure>
+          <img src="/img/proyecto-esta-web.webp" width="1200" height="675" alt="La portada de esta web dos veces: a la izquierda en modo claro y a la derecha en modo oscuro" loading="lazy">
+          <figcaption>La portada, en modo claro y en modo oscuro.</figcaption>
+        </figure>
+        <ul class="lista-guiones">
+          <li>El modo claro u oscuro sigue al del sistema y se puede cambiar con un botón. La elección se guarda y se aplica antes de pintar la página, para que no parpadee al cargar.</li>
+          <li>El formulario de contacto comprueba cada campo con JavaScript y escribe el error debajo, en el idioma de la página. Si el envío falla, abre el programa de correo con el mensaje ya escrito.</li>
+          <li>Pesa poco: la portada son unos 70 KB con las letras incluidas, que salen de mi servidor y no de Google Fonts. No usa cookies.</li>
+          <li>Se puede usar con el teclado, y los colores tienen contraste suficiente (nivel AA) en los dos modos.</li>
+          <li>Cada vez que subo un cambio a GitHub, un script en Python comprueba todas las páginas: enlaces, imágenes y datos para los buscadores.</li>
+        </ul>
+        <h4>Lo que aprendí</h4>
+        <ul class="lista-guiones">
+          <li>Quitar también es mejorar. La primera versión tenía partículas, texto que se escribía solo y tarjetas que se inclinaban. Al quitarlo, el CSS se quedó en menos de la mitad y la página se lee mejor.</li>
+          <li>El navegador guarda más de lo que parece. Después de publicar cambios seguía saliendo la página antigua, porque el HTML no decía cuánto tiempo se podía guardar. Ahora pregunta siempre si ha cambiado.</li>
+          <li>Que una página se vea bien no quiere decir que esté bien escrita. El validador del W3C encontró fallos en mis ejemplos de formularios que el navegador arregla sin avisar.</li>
+        </ul>
+        <p class="tecnologias">HTML · CSS · JavaScript · Python · Nginx · Git · GitHub Actions</p>
+        <p><a href="https://github.com/Juanma-Rosado/servidor-casero/tree/main/web/portfolio">Ver el código en GitHub</a></p>
       </article>
     </section>
 
@@ -174,8 +210,8 @@
       <!-- Proyecto: guía de Java -->
       <article class="proyecto" id="guia-java">
         <picture>
-          <source media="(max-width: 560px)" srcset="/img/portada-java-800.webp">
-          <img class="portada" src="/img/portada-java.webp" width="1200" height="675" alt="" loading="lazy">
+          <source media="(max-width: 560px)" srcset="/img/portada-java-800.webp?v=20261223">
+          <img class="portada" src="/img/portada-java.webp?v=20261223" width="1200" height="675" alt="" loading="lazy">
         </picture>
         <p class="dato"><time datetime="2026-12">Dic 2026</time> · Programación de 1.º de DAW, sigue creciendo</p>
         <h3>Aprender Java desde cero</h3>
@@ -193,7 +229,7 @@
           <li>Quien lee la guía no tiene las clases que nos dio el profesor, así que rehíce los ejercicios del tema 2 con clases que ya trae Java.</li>
         </ul>
         <p class="tecnologias">Java 25 · Eclipse · HTML · CSS · JavaScript</p>
-        <p><a href="/guia-java/">Abrir la guía con los 25 ejercicios</a></p>
+        <p><a href="/guia-java/">Abrir la guía con los 25 ejercicios</a> · <a href="https://github.com/Juanma-Rosado/programacion-1DAW">Ver los ejercicios de clase en GitHub</a></p>
       </article>
 
       <!-- Proyecto: arranque dual -->
@@ -291,7 +327,7 @@
       </article>
     </section>
 
-    <p class="proyecto suave">Estoy en primero de DAW, así que irán saliendo más. El código lo subo a <a href="https://github.com/Juanma-Rosado">GitHub</a>.</p>
+    <p class="proyecto suave">Estoy en primero de DAW, así que irán saliendo más. El código lo subo a <a href="https://github.com/Juanma-Rosado">GitHub</a>, donde están también mis ejercicios de <a href="https://github.com/Juanma-Rosado/programacion-1DAW">Java</a> de este curso y los de <a href="https://github.com/Juanma-Rosado/python-2SMR">Python</a> que hice en SMR.</p>
   </main>
 
   <footer class="pie columna">

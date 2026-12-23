@@ -2,6 +2,11 @@
 
 Un resumen de lo que voy cambiando en el servidor y en la web. Cómo está montado cada paso lo explico en la guía: https://juanmarosado.com/servidor/
 
+## 2026-12-23 · Esta web, en Proyectos
+- Esta web tiene su propia ficha: cómo está hecha y qué aprendí con ella. En la portada van primero los dos proyectos que siguen en marcha.
+- La foto de la guía de Java enseñaba código PHP: ahora es Java de verdad. Proyectos enlaza también a mis ejercicios de Java y de Python.
+- El formulario de contacto avisa del servicio externo por el que pasa el mensaje.
+
 ## 2026-12-22 · Actualizaciones del nodo
 - Instaladas las actualizaciones de Proxmox y de seguridad. El kernel nuevo entra en el próximo reinicio.
 

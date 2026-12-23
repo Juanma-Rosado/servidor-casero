@@ -248,6 +248,11 @@ main {
   color: var(--suave);
 }
 
+/* El enlace que va debajo de una lista, separado de su última línea */
+.lista-fechas + p {
+  margin-top: 1rem;
+}
+
 /* Lista normal con guiones, como en un cuaderno */
 .lista-guiones {
   margin: 0 0 1rem;
@@ -381,6 +386,13 @@ main {
   min-height: 1.2em;
   font-size: .85rem;
   color: var(--acento);
+}
+
+/* Aviso encima del botón de enviar: por dónde pasa el mensaje */
+.nota {
+  margin: 0;
+  font-size: .9rem;
+  color: var(--suave);
 }
 
 .boton {

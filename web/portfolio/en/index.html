@@ -20,10 +20,10 @@
   <meta property="og:title" content="Juanma Rosado · Web development student in Málaga">
   <meta property="og:description" content="Web development student in Málaga, Spain. I run a home server with Proxmox that hosts this site.">
   <meta property="og:url" content="https://juanmarosado.com/en/">
-  <meta property="og:image" content="https://juanmarosado.com/img/og.png?v=20261207c">
+  <meta property="og:image" content="https://juanmarosado.com/img/og.png?v=20261223">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Juanma Rosado, web development student in Málaga looking for an internship, with his six projects">
+  <meta property="og:image:alt" content="Juanma Rosado, web development student in Málaga looking for an internship, with his seven projects">
   <meta name="twitter:card" content="summary_large_image">
   <!-- Los mismos datos para buscadores que la portada en español, con los textos en inglés -->
   <script type="application/ld+json">
@@ -67,6 +67,7 @@
             "JavaScript",
             "Java",
             "Python",
+            "Git",
             "Proxmox VE",
             "Linux",
             "Docker",
@@ -83,7 +84,7 @@
   <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
   <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/comun/css/fonts.css">
-  <link rel="stylesheet" href="/css/styles.css?v=20261217b">
+  <link rel="stylesheet" href="/css/styles.css?v=20261223">
   <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body>
@@ -115,7 +116,22 @@
     </p>
 
     <h2>Projects</h2>
+    <!-- Primero los dos que siguen en marcha y después el resto, del más nuevo al más antiguo -->
     <ul class="lista-fechas">
+      <li>
+        <time datetime="2026-10">Since Oct 2026</time>
+        <div>
+          <a href="/servidor/" hreflang="es">My home server with Proxmox</a>
+          <p>Mirrored ZFS, containers, Docker and Cloudflare Tunnel. It hosts this site without opening any router ports.</p>
+        </div>
+      </li>
+      <li>
+        <time datetime="2026-11">Since Nov 2026</time>
+        <div>
+          <a href="/en/projects.html#this-website">This website, my personal portfolio</a>
+          <p>HTML, CSS and JavaScript with no libraries, in Spanish and English, with dark mode.</p>
+        </div>
+      </li>
       <li>
         <time datetime="2026-12">Dec 2026</time>
         <div>
@@ -135,13 +151,6 @@
         <div>
           <a href="/guia-dual-w11-mint/" hreflang="es">Windows 11 and Linux Mint on the same machine</a>
           <p>Class assignment: dual boot with GRUB and Secure Boot, explained with 32 screenshots.</p>
-        </div>
-      </li>
-      <li>
-        <time datetime="2026-10">Oct 2026</time>
-        <div>
-          <a href="/servidor/" hreflang="es">My home server with Proxmox</a>
-          <p>Mirrored ZFS, containers, Docker and Cloudflare Tunnel. It hosts this site without opening any router ports.</p>
         </div>
       </li>
       <li>
@@ -166,6 +175,10 @@
     <!-- La lista la escribo a mano: solo cambios que importan, sin detalles técnicos -->
     <ul class="lista-fechas">
       <li>
+        <time datetime="2026-12-23">23 Dec 2026</time>
+        <span>This website now has its own entry in Projects: how it's made and what I learned from it</span>
+      </li>
+      <li>
         <time datetime="2026-12-22">22 Dec 2026</time>
         <span>The server now warns me when a disk starts failing or a backup is missing, and the guide explains how (in Spanish)</span>
       </li>
@@ -180,10 +193,6 @@
       <li>
         <time datetime="2026-12-07">7 Dec 2026</time>
         <span>New project: the Windows Server domain I built in my IT systems course</span>
-      </li>
-      <li>
-        <time datetime="2026-11-27">27 Nov 2026</time>
-        <span>The guide shows how I keep an encrypted copy of the server on a USB stick every night</span>
       </li>
     </ul>
     <p><a href="https://github.com/Juanma-Rosado/servidor-casero/blob/main/CAMBIOS.md" hreflang="es">Every change, with its date (in Spanish)</a></p>
