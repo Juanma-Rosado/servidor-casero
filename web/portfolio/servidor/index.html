@@ -1005,8 +1005,8 @@ OUT  DROP    destino 192.168.0.0/24               (resto de la red local)</code>
     </li>
     <li><strong>SSH solo con clave, sin contraseñas</strong>
       <p>Con contraseña, cualquiera en tu red puede intentar adivinarla. Con clave, hace falta el fichero que solo está en tu ordenador. Primero crea tu clave y cópiala a cada equipo, y <b>comprueba que entras con ella</b> antes de desactivar las contraseñas. En Windows, desde PowerShell:</p>
-<pre data-lenguaje="powershell"><code>ssh-keygen -t ed25519
-type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh root@192.168.0.254 "cat &gt;&gt; /root/.ssh/authorized_keys"</code></pre>
+<!--email_off--><pre data-lenguaje="powershell"><code>ssh-keygen -t ed25519
+type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh root@192.168.0.254 "cat &gt;&gt; /root/.ssh/authorized_keys"</code></pre><!--/email_off-->
       <p>Repite la copia en cada LXC y VM (en las VMs, en <code>/home/juanma/.ssh/authorized_keys</code>). Después, en cada equipo:</p>
 <pre data-lenguaje="bash"><code>printf '%s\n' 'PasswordAuthentication no' 'KbdInteractiveAuthentication no' 'PermitRootLogin prohibit-password' \
   &gt; /etc/ssh/sshd_config.d/00-solo-claves.conf
@@ -1016,7 +1016,7 @@ sshd -t &amp;&amp; systemctl reload ssh</code></pre>
     </li>
   </ol>
   <div class="aviso comprobacion"><strong>Comprueba que funciona</strong>
-<pre data-lenguaje="bash"><code># Desde tu PC: debe FALLAR (solo NPM puede llegar)
+<!--email_off--><pre data-lenguaje="bash"><code># Desde tu PC: debe FALLAR (solo NPM puede llegar)
 curl -m 5 http://192.168.0.251:8081
 # Desde la VM 103: debe FALLAR (no alcanza la VM personal)
 curl -m 5 http://192.168.0.250:8080
@@ -1028,7 +1028,7 @@ timeout 4 bash -c "&lt;/dev/tcp/192.168.0.254/22" || echo bloqueado
 # Desde tu PC, forzando contraseña: debe responder "Permission denied (publickey)"
 ssh -o PubkeyAuthentication=no root@192.168.0.254
 # La web pública sigue funcionando
-curl -I https://tudominio.com</code></pre></div>
+curl -I https://tudominio.com</code></pre><!--/email_off--></div>
 </article>
 
 <!-- Capítulo 11: Avisos -->

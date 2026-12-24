@@ -160,7 +160,7 @@ JRT.local        Primary</code></pre>
   <pre data-lenguaje="powershell"><code>New-ADOrganizationalUnit -Name "Alumnado"</code></pre>
 
   <h2>Un usuario con New-ADUser</h2>
-  <pre data-lenguaje="powershell"><code>$clave = Read-Host "Contraseña" -AsSecureString
+  <!--email_off--><pre data-lenguaje="powershell"><code>$clave = Read-Host "Contraseña" -AsSecureString
 
 New-ADUser -Name "Eduardo Peláez" `
   -GivenName "Eduardo" `
@@ -170,11 +170,11 @@ New-ADUser -Name "Eduardo Peláez" `
   -UserPrincipalName "eduardo@JRT.local" `
   -Path "OU=Alumnado,DC=JRT,DC=local" `
   -AccountPassword $clave `
-  -Enabled $true</code></pre>
+  -Enabled $true</code></pre><!--/email_off-->
   <div class="tabla"><table>
     <tr><th>Opción</th><th>Qué es</th></tr>
     <tr><td><code>-SamAccountName</code></td><td>El usuario con el que se entra: <code>JRT\eduardo</code>. Como mucho, 20 letras</td></tr>
-    <tr><td><code>-UserPrincipalName</code></td><td>El mismo usuario en forma de correo: <code>eduardo@JRT.local</code></td></tr>
+    <tr><td><code>-UserPrincipalName</code></td><td>El mismo usuario en forma de correo: <!--email_off--><code>eduardo@JRT.local</code><!--/email_off--></td></tr>
     <tr><td><code>-Path</code></td><td>Dónde se crea. Se lee del final al principio: dominio <code>JRT.local</code>, unidad <code>Alumnado</code></td></tr>
     <tr><td><code>-AccountPassword</code></td><td>La contraseña como texto seguro. No admite texto normal, por eso se pide con <code>Read-Host -AsSecureString</code></td></tr>
     <tr><td><code>-Enabled</code></td><td>Si no lo pones, la cuenta se crea deshabilitada</td></tr>
@@ -192,7 +192,7 @@ Lucía;Martín;lucia;Alumnado
 Íñigo;Núñez;inigo;Alumnado
 Carmen;Ortega;carmen;Alumnado</code></pre>
   <p>Este script los recorre y crea el que falte. Si lo ejecutas dos veces no pasa nada, porque se salta los que ya están:</p>
-  <pre data-lenguaje="powershell"><code># Crea en el dominio los usuarios de un CSV separado por punto y coma
+  <!--email_off--><pre data-lenguaje="powershell"><code># Crea en el dominio los usuarios de un CSV separado por punto y coma
 $rutaCsv = "C:\usuarios.csv"
 $claveInicial = Read-Host "Contraseña inicial para todos" -AsSecureString
 # Si algo falla, se para ahí y no sigue con los demás
@@ -219,7 +219,7 @@ foreach ($persona in Import-Csv -Path $rutaCsv -Delimiter ";" -Encoding UTF8) {
     -ChangePasswordAtLogon $true `
     -Enabled $true
   Write-Host "$usuario creado"
-}</code></pre>
+}</code></pre><!--/email_off-->
   <pre class="salida"><code>Contraseña inicial para todos: ********
 lucia creado
 inigo creado
