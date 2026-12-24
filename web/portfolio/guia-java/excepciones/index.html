@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excepciones en Java: try y catch, con 3 ejercicios</title>
+<meta name="description" content="Cómo leer el error que da Java, recoger excepciones con try y catch, pedir números sin que el programa se pare y depurar con Eclipse. Con 3 ejercicios.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-java/excepciones/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Excepciones en Java: try y catch, con 3 ejercicios">
+<meta property="og:description" content="Cómo leer el error que da Java, recoger excepciones con try y catch, pedir números sin que el programa se pare y depurar con Eclipse. Con 3 ejercicios.">
+<meta property="og:url" content="https://juanmarosado.com/guia-java/excepciones/">
+<meta property="og:image" content="https://juanmarosado.com/guia-java/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: aprender Java desde cero, con ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Excepciones en Java: try y catch, con 3 ejercicios",
+      "description": "Cómo leer el error que da Java, recoger excepciones con try y catch, pedir números sin que el programa se pare y depurar con Eclipse. Con 3 ejercicios.",
+      "image": "https://juanmarosado.com/guia-java/img/og.png",
+      "url": "https://juanmarosado.com/guia-java/excepciones/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-java/excepciones/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Java desde cero",
+          "item": "https://juanmarosado.com/guia-java/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Errores y excepciones",
+          "item": "https://juanmarosado.com/guia-java/excepciones/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Errores y excepciones</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Java desde cero</p>
+    <p class="lateral__subtitulo">Java 25 · 25 ejercicios resueltos</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-java/" data-antes="siguiente"><span class="numero">00</span><span>Cómo usar esta guía</span></a></li>
+      <li><a href="/guia-java/primer-programa/" data-antes="preparar"><span class="numero">01</span><span>El primer programa</span></a></li>
+      <li><a href="/guia-java/variables-y-operadores/" data-antes="datos"><span class="numero">02</span><span>Variables y operadores</span></a></li>
+      <li><a href="/guia-java/clases-y-objetos/" data-antes="objetos"><span class="numero">03</span><span>Clases y objetos</span></a></li>
+      <li><a href="/guia-java/condicionales/" data-antes="decisiones"><span class="numero">04</span><span>Condicionales</span></a></li>
+      <li><a href="/guia-java/bucles/" data-antes="bucles"><span class="numero">05</span><span>Bucles</span></a></li>
+      <li><a href="/guia-java/excepciones/" data-antes="errores" aria-current="page"><span class="numero">06</span><span>Errores y excepciones</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#tres-clases-de-fallo">Tres clases de fallo</a></li>
+          <li><a href="#leer-el-error">Leer el error</a></li>
+          <li><a href="#las-excepciones-mas-habituales">Las excepciones más habituales</a></li>
+          <li><a href="#recogerlas-con-try-y-catch">Recogerlas con try y catch</a></li>
+          <li><a href="#varios-catch-y-finally">Varios catch y finally</a></li>
+          <li><a href="#mejor-evitarla-que-recogerla">Mejor evitarla que recogerla</a></li>
+          <li><a href="#depurar-con-eclipse">Depurar con Eclipse</a></li>
+          <li><a href="#plan-de-pruebas">Plan de pruebas</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-numero-seguro">6.1 · Pedir un número sin que se rompa</a></li>
+          <li><a href="#ej-mayor-menor-seguro">6.2 · Mayor, menor y media, a prueba de errores</a></li>
+          <li><a href="#ej-caja">6.3 · Reto final: caja registradora</a></li>
+        </ol></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-java/">Java desde cero</a> › Errores y excepciones</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 6 · Tema 3</p>
+  <h1>Excepciones en Java: try y catch</h1>
+  <p class="entradilla">Si el usuario escribe «doce» donde se esperaba un número, <code>Integer.parseInt</code> no puede convertirlo y el programa se para. Este capítulo va de evitarlo y de encontrar los fallos del propio código.</p>
+
+  <h2 id="tres-clases-de-fallo">Tres clases de fallo</h2>
+  <div class="tabla"><table>
+    <tr><th>Fallo</th><th>Cuándo se ve</th><th>Ejemplo</th></tr>
+    <tr><td>De compilación</td><td>Antes de empezar. Java no llega a ejecutar nada</td><td>Falta un punto y coma</td></tr>
+    <tr><td>De ejecución</td><td>El programa arranca y se para a mitad. Es una excepción</td><td>Dividir entre cero</td></tr>
+    <tr><td>De lógica</td><td>No da ningún error, pero el resultado está mal</td><td>Un <code>&lt;</code> donde iba un <code>&lt;=</code></td></tr>
+  </table></div>
+  <p>Los de compilación los señala Java. Las excepciones se recogen con <code>try</code> y <code>catch</code>. Los de lógica son los peores, y para esos están el depurador y las pruebas.</p>
+
+  <h2 id="leer-el-error">Leer el error</h2>
+  <p>Este programa intenta convertir «doce» en un número desde un método aparte:</p>
+  <pre data-lenguaje="java"><code>void main() {
+  int edad = pedirEdad("doce");
+  IO.println(edad);
+}
+
+int pedirEdad(String texto) {
+  return Integer.parseInt(texto);
+}</code></pre>
+  <pre class="salida"><code>Exception in thread "main" java.lang.NumberFormatException: For input string: "doce"
+	at java.base/java.lang.NumberFormatException.forInputString(NumberFormatException.java:67)
+	at java.base/java.lang.Integer.parseInt(Integer.java:565)
+	at java.base/java.lang.Integer.parseInt(Integer.java:662)
+	at Excepciones.pedirEdad(Excepciones.java:7)
+	at Excepciones.main(Excepciones.java:2)</code></pre>
+  <p>Asusta, pero solo hay que mirar dos cosas. La primera línea dice qué ha pasado y con qué dato: «doce» no es un número. Después busca la primera línea que tenga el nombre de tu archivo, que aquí es <code>Excepciones.java:7</code>. Ahí está el fallo. Las que empiezan por <code>java.base</code> son de Java por dentro y se pueden saltar.</p>
+
+  <h2 id="las-excepciones-mas-habituales">Las excepciones más habituales</h2>
+  <div class="tabla"><table>
+    <tr><th>Excepción</th><th>Cuándo salta</th><th>Mensaje</th></tr>
+    <tr><td><code>NumberFormatException</code></td><td>Al convertir a número un texto que no lo es</td><td><code>For input string: "1,55"</code></td></tr>
+    <tr><td><code>ArithmeticException</code></td><td>Al dividir un entero entre cero</td><td><code>/ by zero</code></td></tr>
+    <tr><td><code>NullPointerException</code></td><td>Al usar una variable que vale <code>null</code></td><td><code>Cannot invoke "String.length()"…</code></td></tr>
+    <tr><td><code>StringIndexOutOfBoundsException</code></td><td>Al pedir una posición que no existe en un texto</td><td><code>Index 9 out of bounds for length 4</code></td></tr>
+  </table></div>
+  <p>Entre decimales, dividir entre cero no da error: <code>7.0 / 0</code> da <code>Infinity</code>.</p>
+
+  <h2 id="recogerlas-con-try-y-catch">Recogerlas con try y catch</h2>
+  <pre data-lenguaje="java"><code>try {
+  // Lo que puede fallar
+  int numero = Integer.parseInt(IO.readln("Número: "));
+  IO.println("Has escrito " + numero);
+} catch (NumberFormatException error) {
+  // Lo que se hace si falla
+  IO.println("Eso no es un número");
+}
+IO.println("El programa sigue");</code></pre>
+  <pre class="salida"><code>Número: <kbd>doce</kbd>
+Eso no es un número
+El programa sigue</code></pre>
+  <p>Si algo falla dentro del <code>try</code>, Java deja lo que estaba haciendo y salta al <code>catch</code> de esa excepción. Lo que quedaba por hacer en el <code>try</code> no se hace. Metido en un bucle, sirve para pedir un dato hasta que sea correcto: es el ejercicio 6.1.</p>
+
+  <h2 id="varios-catch-y-finally">Varios catch y finally</h2>
+  <pre data-lenguaje="java"><code>try {
+  int numero = Integer.parseInt("12");
+  IO.println(100 / (numero - 12));
+} catch (NumberFormatException error) {
+  IO.println("Eso no es un número");
+} catch (ArithmeticException error) {
+  IO.println("No se puede dividir entre cero: " + error.getMessage());
+} finally {
+  // Se ejecuta falle o no falle
+  IO.println("Esto sale siempre");
+}</code></pre>
+  <pre class="salida"><code>No se puede dividir entre cero: / by zero
+Esto sale siempre</code></pre>
+  <p>Solo entra en uno, el primero que encaja. Por eso los más generales van al final: si pones <code>catch (Exception error)</code> el primero, se lo queda todo y el siguiente no compila (<code>exception NumberFormatException has already been caught</code>).</p>
+
+  <h2 id="mejor-evitarla-que-recogerla">Mejor evitarla que recogerla</h2>
+  <p>Si puedes comprobarlo antes con un <code>if</code>, hazlo. Dividir entre cero se evita mirando si el divisor es cero, y un texto vacío, con <code>isEmpty()</code>. Las excepciones se quedan para lo que no se puede saber de antemano, como lo que va a escribir el usuario.</p>
+  <div class="aviso cuidado"><strong>No dejes un catch vacío</strong>
+    <p>Con <code>catch (Exception error) { }</code> el programa no se para, pero tampoco te dice que algo ha ido mal. El fallo sigue ahí y ya no lo ves.</p>
+  </div>
+  <p>Otra cosa que pasa mucho: una variable declarada dentro del <code>try</code> no existe fuera, y al usarla después sale <code>cannot find symbol</code>. Se declara antes del <code>try</code> y dentro solo se le da el valor.</p>
+
+  <h2 id="depurar-con-eclipse">Depurar con Eclipse</h2>
+  <p>Cuando el programa no da lo que esperas, el depurador permite verlo por dentro:</p>
+  <ol class="pasos">
+    <li><strong>Pon un punto de ruptura</strong>
+      <p>Haz doble clic en el margen izquierdo de la línea donde quieres que se pare.</p>
+    </li>
+    <li><strong>Ejecuta en modo depuración</strong>
+      <p>Con el botón del insecto, en vez del verde. El programa se para en esa línea.</p>
+    </li>
+    <li><strong>Mira las variables y avanza paso a paso</strong>
+      <p>La vista <b>Variables</b> enseña lo que vale cada una. Con <kbd>F6</kbd> avanzas una línea y ves cómo cambian. El fallo está donde un valor deja de ser el que esperabas.</p>
+    </li>
+  </ol>
+
+  <h2 id="plan-de-pruebas">Plan de pruebas</h2>
+  <p>Probar un programa con un solo dato no demuestra nada. Un plan de pruebas es una tabla con los casos que vas a probar y lo que debería salir, escrita antes de mirar el resultado. Para el <a href="/guia-java/bucles/#ej-mayor-menor">ejercicio 5.4</a> podría ser:</p>
+  <div class="tabla"><table>
+    <tr><th>Caso</th><th>Datos</th><th>Resultado esperado</th></tr>
+    <tr><td>Normal</td><td>4 números: 7, -2, 10.5, 3</td><td>Mayor 10.5, menor -2, media 4.625</td></tr>
+    <tr><td>Un solo número</td><td>1 número: 8</td><td>Mayor, menor y media 8</td></tr>
+    <tr><td>Todos negativos</td><td>3 números: -5, -1, -9</td><td>Mayor -1, menor -9</td></tr>
+    <tr><td>Cantidad no válida</td><td>0</td><td>Mensaje de error</td></tr>
+    <tr><td>Texto en vez de número</td><td>«cuatro»</td><td>Ahora se para; con el ejercicio 6.2, mensaje y se vuelve a pedir</td></tr>
+  </table></div>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+
+  <section class="ejercicio" id="ej-numero-seguro">
+    <h3>Ejercicio 6.1 · Pedir un número sin que se rompa</h3>
+    <p>Pide un número entero hasta que el usuario escriba uno válido. Cada vez que escriba otra cosa, avisa y vuelve a pedirlo.</p>
+    <pre class="salida"><code>INTRODUCCIÓN DE NÚMERO SEGURA CANSINA
+Introduce un número entero: <kbd>doce</kbd>
+El dato introducido no es un número válido
+Introduce un número entero: <kbd>12</kbd>
+El número introducido es 12</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>NumeroSeguroCansinoApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Imprimimos la cabecera
+  IO.println("INTRODUCCIÓN DE NÚMERO SEGURA CANSINA");
+
+  // Inicializamos la variable correcto
+  boolean correcto = false;
+
+  // Bucle while
+  while (!correcto) {
+    try {
+      int num = Integer.parseInt(IO.readln("Introduce un número entero: "));
+      IO.println("El número introducido es " + num);
+      correcto = true;
+    } catch (NumberFormatException e) {
+      IO.println("El dato introducido no es un número válido");
+    }
+  }
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-mayor-menor-seguro">
+    <h3>Ejercicio 6.2 · Mayor, menor y media, a prueba de errores</h3>
+    <p>Repite el ejercicio 5.4, pero sin que se pare nunca: la cantidad tiene que ser un entero mayor que cero y cada número un número real. Si no, avisa y vuelve a pedirlo.</p>
+    <pre class="salida"><code>MAYOR, MENOR Y MEDIA (A PRUEBA DE USUARIOS MALICIOSOS)
+¿Cuántos números deseas introducir?: <kbd>cero</kbd>
+El valor introducido no es un número entero correcto. Inténtelo de nuevo
+¿Cuántos números deseas introducir?: <kbd>0</kbd>
+El valor introducido no es un número superior a cero. Inténtelo de nuevo
+¿Cuántos números deseas introducir?: <kbd>3</kbd>
+Introduce el número 1: <kbd>8</kbd>
+Introduce el número 2: <kbd>nada</kbd>
+El valor introducido no es un número real correcto. Inténtelo de nuevo
+Introduce el número 2: <kbd>-4</kbd>
+Introduce el número 3: <kbd>2.5</kbd>
+El mayor de los números introducidos ha sido: 8.0
+El menor de los números introducidos ha sido: -4.0
+La media de todos los números vale: 2.1666666666666665</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>MayorMenorMediaExcepcionesApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Imprimimos la cabecera
+  IO.println("MAYOR, MENOR Y MEDIA (A PRUEBA DE USUARIOS MALICIOSOS)");
+
+  // Inicializamos las variables para pedir la cantidad de números
+  boolean cantidadCorrecta = false;
+  int cantidadNumeros = 0;
+
+  // Pedimos la cantidad hasta que sea un entero mayor que cero
+  while (!cantidadCorrecta) {
+    try {
+      cantidadNumeros = Integer.parseInt(IO.readln("¿Cuántos números deseas introducir?: "));
+      if (cantidadNumeros &lt;= 0) {
+        IO.println("El valor introducido no es un número superior a cero. Inténtelo de nuevo");
+      } else {
+        cantidadCorrecta = true;
+      }
+    } catch (NumberFormatException e) {
+      IO.println("El valor introducido no es un número entero correcto. Inténtelo de nuevo");
+    }
+  }
+
+  // Inicializamos las variables para los cálculos
+  double numero = 0;
+  double suma = 0;
+  double mayor = 0;
+  double menor = 0;
+
+  // Pedimos tantos números como se haya indicado
+  for (int i = 1; i &lt;= cantidadNumeros; i++) {
+    // Reiniciamos el control de validación para cada número
+    boolean numeroCorrecto = false;
+
+    // Pedimos el número hasta que sea un real válido
+    while (!numeroCorrecto) {
+      try {
+        numero = Double.parseDouble(IO.readln("Introduce el número " + i + ": "));
+        numeroCorrecto = true;
+      } catch (NumberFormatException e) {
+        IO.println("El valor introducido no es un número real correcto. Inténtelo de nuevo");
+      }
+    }
+
+    // Acumulamos el número para calcular la media
+    suma += numero;
+
+    // El primer número es, de momento, el mayor y el menor
+    if (i == 1 || numero &gt; mayor) {
+      mayor = numero;
+    }
+    if (i == 1 || numero &lt; menor) {
+      menor = numero;
+    }
+  }
+
+  // Mostramos los resultados
+  IO.println("El mayor de los números introducidos ha sido: " + mayor);
+  IO.println("El menor de los números introducidos ha sido: " + menor);
+  IO.println("La media de todos los números vale: " + (suma / cantidadNumeros));
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-caja">
+    <h3>Ejercicio 6.3 · Reto final: caja registradora</h3>
+    <p>Junta todo lo del tema. Pide cuántos productos se compran (de 1 a 10) y el precio de cada uno (mayor que cero), repitiendo si el dato no es válido. Suma el total y aplica un 5 % de descuento si llega a 20 € y un 10 % si llega a 100 €. Enseña el total, el descuento y lo que queda por pagar. Usa constantes para los límites y los porcentajes.</p>
+    <pre class="salida"><code>CAJA REGISTRADORA
+Introduzca la cantidad de productos a comprar (entero mayor que cero): <kbd>12</kbd>
+La cantidad de productos introducida debe estar entre 1 y 10.
+Inténtelo de nuevo
+Introduzca la cantidad de productos a comprar (entero mayor que cero): <kbd>3</kbd>
+Introduzca el precio del producto 1 (mayor que cero): <kbd>abc</kbd>
+El dato introducido no es un número válido. Inténtelo de nuevo
+Introduzca el precio del producto 1 (mayor que cero): <kbd>15.5</kbd>
+Introduzca el precio del producto 2 (mayor que cero): <kbd>-2</kbd>
+El precio introducido no es superior a cero. Inténtelo de nuevo
+Introduzca el precio del producto 2 (mayor que cero): <kbd>30</kbd>
+Introduzca el precio del producto 3 (mayor que cero): <kbd>60.25</kbd>
+El importe de la compra es de: 105.75
+La compra tiene un descuento del 10.0% que es de 10.575000000000001
+El importe total de la compra es de: 95.175</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>CajaRegistradoraApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Cantidad mínima y máxima de productos
+  final int MIN_PRODUCTOS = 1;
+  final int MAX_PRODUCTOS = 10;
+  // Límite del importe a partir del cual se aplica el descuento inferior
+  final double LIMITE_INFERIOR_DESCUENTO = 20;
+  // Límite del importe a partir del cual se aplica el descuento superior
+  final double LIMITE_SUPERIOR_DESCUENTO = 100;
+  // Porcentaje de descuento para la banda inferior
+  final double PORCENTAJE_DESCUENTO_INFERIOR = 0.05;
+  // Porcentaje de descuento para la banda superior
+  final double PORCENTAJE_DESCUENTO_SUPERIOR = 0.10;
+
+  // Imprimimos la cabecera
+  IO.println("CAJA REGISTRADORA");
+
+  // Solicitamos la cantidad de productos a comprar (entre 1 y 10)
+  // Se pide hasta que el dato sea un entero dentro del rango
+  int cantidadProductos = 0;
+  boolean valorCorrecto = false;
+  while (!valorCorrecto) {
+    try {
+      cantidadProductos = Integer
+          .parseInt(IO.readln("Introduzca la cantidad de productos a comprar (entero mayor que cero): "));
+      // Si está en rango terminamos. Si no, mensaje y volvemos a pedir
+      if (cantidadProductos &gt;= MIN_PRODUCTOS &amp;&amp; cantidadProductos &lt;= MAX_PRODUCTOS) {
+        valorCorrecto = true;
+      } else {
+        IO.println("La cantidad de productos introducida debe estar entre 1 y 10.");
+        IO.println("Inténtelo de nuevo");
+      }
+    } catch (NumberFormatException e) {
+      IO.println("El dato introducido no es un número válido. Inténtelo de nuevo");
+    }
+  }
+
+  // Iniciamos el total a cero
+  double total = 0.0;
+
+  // Para cada producto solicitamos su precio
+  for (int i = 1; i &lt;= cantidadProductos; i++) {
+    double precio = 0.0;
+    // Reiniciamos la bandera para cada producto
+    valorCorrecto = false;
+    while (!valorCorrecto) {
+      try {
+        precio = Double.parseDouble(IO.readln("Introduzca el precio del producto " + i + " (mayor que cero): "));
+        // Si el precio es mayor que cero terminamos. Si no, mensaje y volvemos a pedir
+        if (precio &gt; 0) {
+          valorCorrecto = true;
+        } else {
+          IO.println("El precio introducido no es superior a cero. Inténtelo de nuevo");
+        }
+      } catch (NumberFormatException e) {
+        IO.println("El dato introducido no es un número válido. Inténtelo de nuevo");
+      }
+    }
+    // Añadimos el precio al total
+    total += precio;
+  }
+
+  // Aquí ya tenemos el importe total de la compra
+  IO.println("El importe de la compra es de: " + total);
+
+  // Calculamos el porcentaje de descuento según el importe
+  double porcentaje = 0;
+  if (total &gt;= LIMITE_SUPERIOR_DESCUENTO) {
+    porcentaje = PORCENTAJE_DESCUENTO_SUPERIOR;
+  } else if (total &gt;= LIMITE_INFERIOR_DESCUENTO) {
+    porcentaje = PORCENTAJE_DESCUENTO_INFERIOR;
+  }
+
+  // Calculamos el descuento en euros. Inicialmente es cero (sin descuento)
+  double descuento = 0;
+  if (porcentaje == 0) {
+    // No se aplica descuento
+    IO.println("La compra no tiene descuento");
+  } else {
+    // Se aplica descuento: lo calculamos y lo mostramos
+    descuento = total * porcentaje;
+    IO.println("La compra tiene un descuento del " + (porcentaje * 100) + "% que es de " + descuento);
+  }
+
+  // Por último mostramos el importe final tras el posible descuento
+  IO.println("El importe total de la compra es de: " + (total - descuento));
+}</code></pre>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-java/bucles/"><small>← Anterior</small>Bucles</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Aprender Java desde cero</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. El código de las soluciones lo puedes copiar y usar como quieras.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

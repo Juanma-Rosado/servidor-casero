@@ -1,0 +1,14 @@
+{
+  "carpeta": "servidor/avisos-telegram",
+  "nombre": "Avisos de Proxmox por Telegram",
+  "nombreCorto": "Avisos por Telegram",
+  "subtitulo": "Proxmox VE 9 · Webhook",
+  "dentroDe": {
+    "ruta": "/servidor/",
+    "nombre": "Servidor casero"
+  },
+  "publicada": "2026-12-24",
+  "revisada": "2026-12-24",
+  "imagen": "/servidor/img/og.png",
+  "textoImagen": "Guía: servidor casero con Proxmox VE, paso a paso"
+}

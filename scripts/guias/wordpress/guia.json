@@ -1,0 +1,14 @@
+{
+  "carpeta": "servidor/wordpress-demasiadas-redirecciones",
+  "nombre": "WordPress con demasiadas redirecciones detrás de Cloudflare Tunnel",
+  "nombreCorto": "WordPress y las redirecciones",
+  "subtitulo": "Cloudflare Tunnel · NPM · Docker",
+  "dentroDe": {
+    "ruta": "/servidor/",
+    "nombre": "Servidor casero"
+  },
+  "publicada": "2026-12-24",
+  "revisada": "2026-12-24",
+  "imagen": "/servidor/img/og.png",
+  "textoImagen": "Guía: servidor casero con Proxmox VE, paso a paso"
+}

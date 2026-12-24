@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variables, tipos y operadores en Java (6 ejercicios)</title>
+<meta name="description" content="Variables y tipos en Java con ejemplos: int, double, boolean y String, leer datos con IO.readln o Scanner, operadores y conversiones, con 6 ejercicios.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-java/variables-y-operadores/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Variables, tipos y operadores en Java (6 ejercicios)">
+<meta property="og:description" content="Variables y tipos en Java con ejemplos: int, double, boolean y String, leer datos con IO.readln o Scanner, operadores y conversiones, con 6 ejercicios.">
+<meta property="og:url" content="https://juanmarosado.com/guia-java/variables-y-operadores/">
+<meta property="og:image" content="https://juanmarosado.com/guia-java/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: aprender Java desde cero, con ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Variables, tipos y operadores en Java (6 ejercicios)",
+      "description": "Variables y tipos en Java con ejemplos: int, double, boolean y String, leer datos con IO.readln o Scanner, operadores y conversiones, con 6 ejercicios.",
+      "image": "https://juanmarosado.com/guia-java/img/og.png",
+      "url": "https://juanmarosado.com/guia-java/variables-y-operadores/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-java/variables-y-operadores/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Java desde cero",
+          "item": "https://juanmarosado.com/guia-java/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Variables y operadores",
+          "item": "https://juanmarosado.com/guia-java/variables-y-operadores/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Variables y operadores</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Java desde cero</p>
+    <p class="lateral__subtitulo">Java 25 · 25 ejercicios resueltos</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-java/" data-antes="siguiente"><span class="numero">00</span><span>Cómo usar esta guía</span></a></li>
+      <li><a href="/guia-java/primer-programa/" data-antes="preparar"><span class="numero">01</span><span>El primer programa</span></a></li>
+      <li><a href="/guia-java/variables-y-operadores/" data-antes="datos" aria-current="page"><span class="numero">02</span><span>Variables y operadores</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#que-es-una-variable">Qué es una variable</a></li>
+          <li><a href="#los-tipos-que-mas-se-usan">Los tipos que más se usan</a></li>
+          <li><a href="#constantes">Constantes</a></li>
+          <li><a href="#pedir-datos-y-ensenarlos">Pedir datos y enseñarlos</a></li>
+          <li><a href="#leer-datos-con-scanner">Leer datos con Scanner</a></li>
+          <li><a href="#operadores">Operadores</a></li>
+          <li><a href="#convertir-de-un-tipo-a-otro">Convertir de un tipo a otro</a></li>
+          <li><a href="#ensenar-solo-dos-decimales">Enseñar solo dos decimales</a></li>
+          <li><a href="#errores-tipicos">Errores típicos</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-operaciones">2.1 · Las cinco operaciones</a></li>
+          <li><a href="#ej-inversion">2.2 · Reparto de una inversión</a></li>
+          <li><a href="#ej-piscina">2.3 · Llenar una piscina</a></li>
+          <li><a href="#ej-dos-cifras">2.4 · ¿No tiene dos cifras?</a></li>
+          <li><a href="#ej-temperaturas">2.5 · Grados Celsius a Fahrenheit y Kelvin</a></li>
+          <li><a href="#ej-viaje">2.6 · Reto del tema: calculadora de viajes</a></li>
+        </ol></li>
+      <li><a href="/guia-java/clases-y-objetos/" data-antes="objetos"><span class="numero">03</span><span>Clases y objetos</span></a></li>
+      <li><a href="/guia-java/condicionales/" data-antes="decisiones"><span class="numero">04</span><span>Condicionales</span></a></li>
+      <li><a href="/guia-java/bucles/" data-antes="bucles"><span class="numero">05</span><span>Bucles</span></a></li>
+      <li><a href="/guia-java/excepciones/" data-antes="errores"><span class="numero">06</span><span>Errores y excepciones</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-java/">Java desde cero</a> › Variables y operadores</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 2 · Tema 1</p>
+  <h1>Variables, tipos y operadores en Java</h1>
+  <p class="entradilla">Casi todos los programas hacen lo mismo: piden datos, los guardan, hacen cuentas con ellos y enseñan el resultado. Este capítulo va de esas cuatro cosas.</p>
+
+  <h2 id="que-es-una-variable">Qué es una variable</h2>
+  <p>Una variable es un hueco en la memoria con un nombre, donde se guarda un dato. En Java cada variable tiene un tipo, que dice qué clase de dato cabe en ella.</p>
+  <pre data-lenguaje="java"><code>// Se declara con su tipo y su nombre
+int edad;
+
+// Después se le da un valor
+edad = 19;
+
+// O las dos cosas en la misma línea
+double altura = 1.78;
+
+// El valor puede cambiar. El tipo, no
+edad = edad + 1;
+IO.println("El año que viene tendré " + edad);</code></pre>
+  <pre class="salida"><code>El año que viene tendré 20</code></pre>
+  <p>Los nombres empiezan en minúscula y, si son varias palabras, cada una nueva empieza en mayúscula: <code>precioLitroAgua</code>. Mejor un nombre largo que se entienda que una letra suelta.</p>
+
+  <h2 id="los-tipos-que-mas-se-usan">Los tipos que más se usan</h2>
+  <div class="tabla"><table>
+    <tr><th>Tipo</th><th>Guarda</th><th>Ejemplo</th></tr>
+    <tr><td><code>int</code></td><td>Números enteros, hasta unos 2.147 millones</td><td><code>int edad = 19;</code></td></tr>
+    <tr><td><code>long</code></td><td>Enteros más grandes. Llevan una L al final</td><td><code>long poblacion = 8_100_000_000L;</code></td></tr>
+    <tr><td><code>double</code></td><td>Números con decimales, con punto y no con coma</td><td><code>double precio = 1.55;</code></td></tr>
+    <tr><td><code>boolean</code></td><td>Verdadero o falso</td><td><code>boolean aprobado = true;</code></td></tr>
+    <tr><td><code>char</code></td><td>Un solo carácter, entre comillas simples</td><td><code>char letra = 'A';</code></td></tr>
+    <tr><td><code>String</code></td><td>Texto, entre comillas dobles. No es un tipo primitivo: es una clase</td><td><code>String nombre = "Juanma";</code></td></tr>
+  </table></div>
+  <p>Los guiones bajos de dentro de un número no hacen nada, están para leerlo mejor.</p>
+  <p>Si un <code>int</code> se pasa de su máximo no da error: da la vuelta y sigue por el número más pequeño. Este programa suma 1 al mayor <code>int</code> que existe:</p>
+  <pre data-lenguaje="java"><code>int maximo = 2_147_483_647;
+IO.println(maximo + 1);</code></pre>
+  <pre class="salida"><code>-2147483648</code></pre>
+  <p>Por eso, para cantidades que pueden crecer mucho se usa <code>long</code>.</p>
+
+  <h2 id="constantes">Constantes</h2>
+  <p>Una constante es una variable que no puede cambiar. Se marca con <code>final</code> y su nombre va en mayúsculas con guiones bajos. Sirve para no dejar números sueltos en el código: <code>HORAS_A_MINUTOS</code> explica más que un 60.</p>
+  <pre data-lenguaje="java"><code>final int HORAS_A_MINUTOS = 60;
+final double KELVIN_BASE = 273.15;</code></pre>
+
+  <h2 id="pedir-datos-y-ensenarlos">Pedir datos y enseñarlos</h2>
+  <p><code>IO.println(texto)</code> escribe en pantalla y salta de línea; <code>IO.print</code> escribe sin saltar. <code>IO.readln(pregunta)</code> enseña la pregunta y devuelve lo que escriba el usuario, siempre como texto. Para usarlo como número hay que convertirlo:</p>
+  <pre data-lenguaje="java"><code>void main() {
+  // Lo que escribe el usuario llega como texto: lo convierto a número
+  int edad = Integer.parseInt(IO.readln("¿Cuántos años tienes?: "));
+  double altura = Double.parseDouble(IO.readln("¿Cuánto mides (en metros)?: "));
+
+  // Con + se une texto con lo que haya en las variables
+  IO.println("Tienes " + edad + " años y mides " + altura + " m");
+}</code></pre>
+  <pre class="salida"><code>¿Cuántos años tienes?: <kbd>19</kbd>
+¿Cuánto mides (en metros)?: <kbd>1.78</kbd>
+Tienes 19 años y mides 1.78 m</code></pre>
+  <p>Si escribes letras donde va un número, el programa se para con <code>NumberFormatException</code>. Con una coma pasa igual: <code>1,78</code> no le vale, tiene que ser <code>1.78</code>. Cómo evitarlo está en el <a href="/guia-java/excepciones/">capítulo 6</a>.</p>
+
+  <h2 id="leer-datos-con-scanner">Leer datos con Scanner</h2>
+  <p>Antes de Java 25 los datos se leían con <code>Scanner</code>, y es lo que sale en casi todos los ejemplos de Internet. Tiene una trampa muy conocida: después de un <code>nextInt()</code>, el siguiente <code>nextLine()</code> se salta la pregunta.</p>
+  <pre data-lenguaje="java"><code>import java.util.Scanner;
+
+void main() {
+  Scanner teclado = new Scanner(System.in);
+  System.out.print("¿Cuántos años tienes?: ");
+  int edad = teclado.nextInt();
+  System.out.print("¿Cómo te llamas?: ");
+  String nombre = teclado.nextLine();
+  System.out.println("Hola, " + nombre + ". Tienes " + edad + " años");
+}</code></pre>
+  <pre class="salida"><code>¿Cuántos años tienes?: <kbd>19</kbd>
+¿Cómo te llamas?: Hola, . Tienes 19 años</code></pre>
+  <p><code>nextInt()</code> lee el 19 y deja el Intro sin leer. El <code>nextLine()</code> que viene después se encuentra ese Intro y cree que ya has contestado. Se arregla leyendo siempre la línea entera: <code>Integer.parseInt(teclado.nextLine())</code>. Con <code>IO.readln</code> no pasa.</p>
+
+  <h2 id="operadores">Operadores</h2>
+  <div class="tabla"><table>
+    <tr><th>Tipo</th><th>Operadores</th><th>Ojo con</th></tr>
+    <tr><td>Aritméticos</td><td><code>+ - * / %</code></td><td>Entre enteros, <code>/</code> quita los decimales. <code>%</code> es el resto de la división.</td></tr>
+    <tr><td>Abreviados</td><td><code>+= -= *= /= ++ --</code></td><td><code>suma += precio</code> es lo mismo que <code>suma = suma + precio</code>.</td></tr>
+    <tr><td>Comparación</td><td><code>== != &lt; &lt;= &gt; &gt;=</code></td><td>Dan un <code>boolean</code>. Una igualdad se compara con dos iguales.</td></tr>
+    <tr><td>Lógicos</td><td><code>&amp;&amp; || !</code></td><td>«y», «o» y «no». <code>&amp;&amp;</code> solo es cierto si los dos lados lo son.</td></tr>
+  </table></div>
+  <p>La división es lo que más despista:</p>
+  <pre data-lenguaje="java"><code>// Entre dos enteros se pierden los decimales
+IO.println(17 / 5);
+
+// Si uno de los dos es decimal, salen
+IO.println(17 / 5.0);
+
+// El resto de dividir 17 entre 5
+IO.println(17 % 5);</code></pre>
+  <pre class="salida"><code>3
+3.4
+2</code></pre>
+  <p>El resto se usa más de lo que parece. <code>numero % 2 == 0</code> dice si un número es par, y <code>numero % 10</code> da su última cifra.</p>
+  <p>Las multiplicaciones y las divisiones se hacen antes que las sumas, como en matemáticas: <code>2 + 3 * 4</code> da 14 y <code>(2 + 3) * 4</code> da 20.</p>
+
+  <h2 id="convertir-de-un-tipo-a-otro">Convertir de un tipo a otro</h2>
+  <div class="tabla"><table>
+    <tr><th>De</th><th>A</th><th>Cómo</th><th>Resultado</th></tr>
+    <tr><td>Texto</td><td>Entero</td><td><code>Integer.parseInt("19")</code></td><td>19</td></tr>
+    <tr><td>Texto</td><td>Decimal</td><td><code>Double.parseDouble("1.78")</code></td><td>1.78</td></tr>
+    <tr><td>Entero</td><td>Decimal</td><td><code>(double) 17 / 5</code></td><td>3.4</td></tr>
+    <tr><td>Decimal</td><td>Entero, cortando</td><td><code>(int) 70.7</code></td><td>70</td></tr>
+    <tr><td>Decimal</td><td>Entero, redondeando</td><td><code>Math.round(70.7)</code></td><td>71</td></tr>
+    <tr><td>Número</td><td>Texto</td><td><code>String.valueOf(19)</code></td><td>"19"</td></tr>
+  </table></div>
+  <p>De un tipo pequeño a uno grande Java convierte solo, porque un <code>int</code> cabe en un <code>double</code>. Al revés hay que pedirlo poniendo el tipo entre paréntesis. A eso se le llama hacer un <i>cast</i>, y pierde lo que no cabe.</p>
+  <p>En la fórmula de los grados Fahrenheit se escribe <code>9 / 5.0</code> por lo mismo: <code>9 / 5</code> daría 1.</p>
+
+  <h2 id="ensenar-solo-dos-decimales">Enseñar solo dos decimales</h2>
+  <p>Con <code>String.format</code>. El <code>%.2f</code> es el hueco donde va el número, con dos decimales:</p>
+  <pre data-lenguaje="java"><code>double precio = 17.463333333333335;
+IO.println(String.format("Total: %.2f €", precio));</code></pre>
+  <pre class="salida"><code>Total: 17,46 €</code></pre>
+  <p>Sale con coma porque usa el formato del ordenador, que en mi caso está en español.</p>
+
+  <h2 id="errores-tipicos">Errores típicos</h2>
+  <div class="tabla"><table>
+    <tr><th>Lo que sale</th><th>Qué pasa</th></tr>
+    <tr><td><code>possible lossy conversion from double to int</code></td><td>Guardas un decimal en un <code>int</code>. Usa <code>double</code> o conviértelo con <code>(int)</code>.</td></tr>
+    <tr><td><code>String cannot be converted to int</code></td><td>Falta convertir lo que ha escrito el usuario con <code>Integer.parseInt</code>.</td></tr>
+    <tr><td><code>variable total might not have been initialized</code></td><td>Usas una variable antes de darle un valor.</td></tr>
+    <tr><td><code>integer number too large</code></td><td>El número no cabe en un <code>int</code>. Ponle una L al final y guárdalo en un <code>long</code>.</td></tr>
+    <tr><td><code>cannot assign a value to final variable</code></td><td>Intentas cambiar una constante.</td></tr>
+    <tr><td><code>Suma: 23</code> en vez de <code>Suma: 5</code></td><td><code>"Suma: " + 2 + 3</code> va uniendo textos de izquierda a derecha. Pon la cuenta entre paréntesis: <code>"Suma: " + (2 + 3)</code>.</td></tr>
+  </table></div>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+
+  <section class="ejercicio" id="ej-operaciones">
+    <h3>Ejercicio 2.1 · Las cinco operaciones</h3>
+    <p>Pide dos números enteros y enseña su suma, su diferencia, su producto, el resultado de dividirlos y el resto de la división.</p>
+    <pre class="salida"><code>Introduce un número entero: <kbd>17</kbd>
+Introduce otro número entero: <kbd>5</kbd>
+La suma de 17 y 5 es 22
+La diferencia de 17 y 5 es 12
+El producto de 17 y 5 es 85
+La división de 17 y 5 es 3
+El módulo de 17 y 5 es 2</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>OperacionesTeclado.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Pedimos los 2 números enteros
+  int num1 = Integer.parseInt(IO.readln("Introduce un número entero: "));
+  int num2 = Integer.parseInt(IO.readln("Introduce otro número entero: "));
+
+  // Hago e imprimo las operaciones
+
+  // Suma
+  IO.println("La suma de " + num1 + " y " + num2 + " es " + (num1 + num2));
+
+  // Diferencia
+  IO.println("La diferencia de " + num1 + " y " + num2 + " es " + (num1 - num2));
+
+  // Producto
+  IO.println("El producto de " + num1 + " y " + num2 + " es " + (num1 * num2));
+
+  // División
+  IO.println("La división de " + num1 + " y " + num2 + " es " + (num1 / num2));
+
+  // Módulo
+  IO.println("El módulo de " + num1 + " y " + num2 + " es " + (num1 % num2));
+}</code></pre>
+    </details>
+    <div class="aviso error"><strong>Prueba a dividir entre cero</strong>
+      <p>Si el segundo número es 0, el programa se para con <code>ArithmeticException: / by zero</code>. Todavía no sabemos evitarlo; en el capítulo 4 se arregla con un <code>if</code>.</p>
+    </div>
+  </section>
+
+  <section class="ejercicio" id="ej-inversion">
+    <h3>Ejercicio 2.2 · Reparto de una inversión</h3>
+    <p>Tres personas ponen dinero en un negocio. Pide lo que ha puesto cada una y enseña qué porcentaje del total le corresponde a cada una.</p>
+    <pre class="salida"><code>¿Cuanto ha invertido la persona1?: <kbd>1000</kbd>
+¿Cuanto ha invertido la persona2?: <kbd>2500</kbd>
+¿Cuanto ha invertido la persona3?: <kbd>1500</kbd>
+El porcentaje de inversión de cada persona es:
+Persona 1: 20.0%
+Persona 2: 50.0%
+Persona 3: 30.0%</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>PorcentajeInversion.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Pido la cantidad invertida de la persona1
+  double inversionPersona1 = Double.parseDouble(IO.readln("¿Cuanto ha invertido la persona1?: "));
+
+  // Pido la cantidad invertida de la persona2
+  double inversionPersona2 = Double.parseDouble(IO.readln("¿Cuanto ha invertido la persona2?: "));
+
+  // Pido la cantidad invertida de la persona3
+  double inversionPersona3 = Double.parseDouble(IO.readln("¿Cuanto ha invertido la persona3?: "));
+
+  // Calculo la inversión total
+  double inversionTotal = inversionPersona1 + inversionPersona2 + inversionPersona3;
+
+  // Calculo el porcentaje de cada persona
+  double porcentajePersona1 = inversionPersona1 / inversionTotal * 100;
+  double porcentajePersona2 = inversionPersona2 / inversionTotal * 100;
+  double porcentajePersona3 = inversionPersona3 / inversionTotal * 100;
+
+  // Imprimo el resultado
+  IO.println("El porcentaje de inversión de cada persona es: ");
+  IO.println("Persona 1: " + porcentajePersona1 + "%");
+  IO.println("Persona 2: " + porcentajePersona2 + "%");
+  IO.println("Persona 3: " + porcentajePersona3 + "%");
+
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-piscina">
+    <h3>Ejercicio 2.3 · Llenar una piscina</h3>
+    <p>Pide el largo, el ancho y la altura de una piscina en metros y lo que cuesta un litro de agua. Calcula cuántos litros caben (un metro cúbico son 1000 litros) y cuánto cuesta llenarla.</p>
+    <pre class="salida"><code>Introduce el largo de tu piscina: <kbd>8</kbd>
+Introduce el ancho de tu piscina: <kbd>4</kbd>
+Introduce la altura de tu piscina: <kbd>1.5</kbd>
+Introduce el precio por litro de agua: <kbd>0.002</kbd>
+Tu piscina tiene un total de 48000.0L, y llenarla costará 96.0€</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>CosteLlenadoPiscina.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  /*
+   * Formulas: Volumen = largo * ancho * altura Litros = volumen * 1000
+   */
+
+  // Pedimos el largo de la piscina
+  double largo = Double.parseDouble(IO.readln("Introduce el largo de tu piscina: "));
+
+  // Pedimos el ancho de la piscina
+  double ancho = Double.parseDouble(IO.readln("Introduce el ancho de tu piscina: "));
+
+  // Pedimos la altura de la piscina
+  double altura = Double.parseDouble(IO.readln("Introduce la altura de tu piscina: "));
+
+  // Pedimos el precio por litro de agua
+  double precioLitroAgua = Double.parseDouble(IO.readln("Introduce el precio por litro de agua: "));
+
+  // Calculamos el volumen de la piscina (l3)
+  double volumen = largo * ancho * altura;
+
+  // Calculamos los litros de la piscina
+  double litros = volumen * 1000;
+
+  // Calculamos el precio del llenado de la piscina
+  double precioLlenado = litros * precioLitroAgua;
+
+  // Imprimimos el resultado
+  IO.println("Tu piscina tiene un total de " + litros + "L, y llenarla costará " + precioLlenado + "€");
+
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-dos-cifras">
+    <h3>Ejercicio 2.4 · ¿No tiene dos cifras?</h3>
+    <p>Pide un número entero y enseña <code>true</code> si <b>no</b> tiene exactamente dos cifras y <code>false</code> si las tiene. Sin <code>if</code>: solo con operadores de comparación y lógicos.</p>
+    <pre class="salida"><code>Introduce un número entero: <kbd>150</kbd>
+¿No tiene 2 digitos?: true</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>NoDosDigitos.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Pedimos un numero entero
+  int numero = Integer.parseInt(IO.readln("Introduce un número entero: "));
+
+  // Creamos una variable boleana para ver si no tiene 2 digitos
+  boolean noTiene2Digitos = !(numero &gt;= 10 &amp;&amp; numero &lt; 100);
+
+  // Imprimimos el resultado
+  IO.println("¿No tiene 2 digitos?: " + noTiene2Digitos);
+
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-temperaturas">
+    <h3>Ejercicio 2.5 · Grados Celsius a Fahrenheit y Kelvin</h3>
+    <p>Pide una temperatura en grados Celsius y enseña cuánto es en Fahrenheit (<code>C × 9/5 + 32</code>) y en Kelvin (<code>C + 273,15</code>), los dos sin decimales. Guarda el 273,15 en una constante.</p>
+    <pre class="salida"><code>CONVERSIÓN DE TEMPERATURAS
+Introduzca una temperatura en grados Celsius: <kbd>21.5</kbd>
+La temperatura 21.5 en grados Celsius equivale a 70 grados Fahrenheit y 294 grados Kelvin</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>ConversionTemperaturas.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Creamos la constante de la equivalencia entre celcius y kelvin
+  final double KELVIN_BASE = 273.15;
+
+  // Imprimimos el enunciado
+  IO.println("CONVERSIÓN DE TEMPERATURAS");
+
+  // Pedimos la temperatura en grados Celsius
+  double celsius = Double.parseDouble(IO.readln("Introduzca una temperatura en grados Celsius: "));
+
+  // Calculamos la temperatura en grados Fahrenheit
+  int fahrenheit = (int) ((celsius * (9 / 5.0)) + 32);
+
+  // Calculamos la temperatura en grados Kelvin
+  int kelvin = (int) (celsius + KELVIN_BASE);
+
+  // Imprimimos los resultados
+  IO.println("La temperatura " + celsius + " en grados Celsius equivale a " + fahrenheit + " grados Fahrenheit y " + kelvin + " grados Kelvin");
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-viaje">
+    <h3>Ejercicio 2.6 · Reto del tema: calculadora de viajes</h3>
+    <p>Este fue mi examen del tema 1. Pide la distancia del viaje en kilómetros, el precio del litro de combustible, lo que gasta el coche cada 100 km, la velocidad media y cuántas personas van (contando al conductor). Enseña:</p>
+    <ul>
+      <li>El tiempo del viaje en horas y minutos.</li>
+      <li>Los litros de combustible que hacen falta y lo que cuestan.</li>
+      <li>Lo que paga cada persona.</li>
+      <li>Si el viaje sale rentable: cada persona paga 15 € o menos.</li>
+      <li>Si es largo y caro: más de 4 horas y más de 20 € por persona.</li>
+    </ul>
+    <pre class="salida"><code>CALCULADORA DE VIAJES
+
+Introduzca la distancia total del viaje (km): <kbd>520</kbd>
+Introduzca el precio del combustible por litro (euros): <kbd>1.55</kbd>
+Introduzca el consumo del vehiculo (litros por cada 100 km): <kbd>6.5</kbd>
+Introduzca la velocidad media del vehiculo (km/h): <kbd>100</kbd>
+Introduzca el número de pasajeros del vehículo, incluyendo al conductor: <kbd>3</kbd>
+==================================================
+RESULTADOS
+==================================================
+Tiempo estimado: 5 horas y 12 minutos
+Combustible necesario: 33.800000000000004 litros
+Coste total del combustible: 52.39000000000001 euros
+Coste por pasajero: 17.463333333333335 euros
+¿Ha sido el viaje rentable?: false
+¿Ha sido el viaje largo y caro?: false
+FIN DEL PROGRAMA</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>CalculadoraViaje.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Creo una constante para pasar de horas a minutos (1 hora = 60 minutos)
+  final int HORAS_A_MINUTOS = 60;
+
+  // Imprimimos la cabecera
+  IO.println("CALCULADORA DE VIAJES");
+  IO.println();
+
+
+  // Pedimos la distancia total del viaje
+  double distanciaTotal = Double.parseDouble(IO.readln("Introduzca la distancia total del viaje (km): "));
+
+  // Pedimos el precio del combustible por litros
+  double precioCombustible = Double.parseDouble(IO.readln("Introduzca el precio del combustible por litro (euros): "));
+
+  // Pedimos el consumo del vehiculo en litros por cada 100 km
+  double consumoVehiculo = Double.parseDouble(IO.readln("Introduzca el consumo del vehiculo (litros por cada 100 km): "));
+
+  // Pedimos la velocidad media del vehiculo en km/h
+  int velocidadMedia = Integer.parseInt(IO.readln("Introduzca la velocidad media del vehiculo (km/h): "));
+
+  // Pedimos el número de pasajeros del vehículo, incluyendo al conductor
+  int numeroPasajeros = Integer.parseInt(IO.readln("Introduzca el número de pasajeros del vehículo, incluyendo al conductor: "));
+
+
+  // Calculamos el tiempo estimado de viaje en horas y minutos
+  double tiempoEstimadoViajeHorasYMinutos = distanciaTotal / velocidadMedia;
+  int tiempoEstimadoHoras = (int) (tiempoEstimadoViajeHorasYMinutos);
+  double tiempoEstimadoMinutos = (tiempoEstimadoViajeHorasYMinutos * HORAS_A_MINUTOS) - (tiempoEstimadoHoras * HORAS_A_MINUTOS);
+  int tiempoEstimadoMinutosInt = (int) (tiempoEstimadoMinutos);
+
+  // Calculamos el combustible necesario (en litros)
+  double combustibleNecesario = (distanciaTotal / 100) * consumoVehiculo;
+
+  // Calculamos el coste total del combustible, en euros
+  double costeTotalCombustible = combustibleNecesario * precioCombustible;
+
+  // Calculamos el coste por pasajero, en euros
+  double costePorPasajero = costeTotalCombustible / numeroPasajeros;
+
+  // Calculamos si ha sido rentable el viaje
+  boolean viajeRentable = costePorPasajero &lt;= 15;
+
+  // Calculamos si el viaje ha sido largo y caro
+  boolean viajeLargoYCaro = (tiempoEstimadoViajeHorasYMinutos &gt; 4) &amp;&amp; (costePorPasajero &gt; 20);
+
+
+  // Imprimimos la cabecera de resultados
+  IO.println("==================================================");
+  IO.println("RESULTADOS");
+  IO.println("==================================================");
+
+  // Imprimo el tiempo estimado
+  IO.println("Tiempo estimado: " + tiempoEstimadoHoras + " horas y " + tiempoEstimadoMinutosInt + " minutos");
+
+  // Imprimo el combustible necesario
+  IO.println("Combustible necesario: " + combustibleNecesario + " litros");
+
+  // Imprimo el total del combustible
+  IO.println("Coste total del combustible: " + costeTotalCombustible + " euros");
+
+  // Imprimo el coste por pasajero
+  IO.println("Coste por pasajero: " + costePorPasajero + " euros");
+
+  // Imprimo si el viaje ha sido rentable o no
+  IO.println("¿Ha sido el viaje rentable?: " + viajeRentable);
+
+  // Imprimo si el viaje ha sido largo y caro
+  IO.println("¿Ha sido el viaje largo y caro?: " + viajeLargoYCaro);
+
+  // Imprimo el fin del programa
+  IO.println("FIN DEL PROGRAMA");
+}</code></pre>
+    </details>
+    <div class="aviso"><strong>¿Por qué sale 33.800000000000004?</strong>
+      <p>El ordenador guarda los <code>double</code> en binario, y números como 0,1 no tienen una representación exacta, igual que 1/3 no la tiene en decimal. Por eso a veces aparece una cola de cifras. La cuenta está bien; para enseñarla bonita se usa <code>String.format("%.2f", numero)</code>, que deja dos decimales.</p>
+    </div>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-java/primer-programa/"><small>← Anterior</small>El primer programa</a>
+    <a class="siguiente" href="/guia-java/clases-y-objetos/"><small>Siguiente →</small>Clases y objetos</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Aprender Java desde cero</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. El código de las soluciones lo puedes copiar y usar como quieras.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

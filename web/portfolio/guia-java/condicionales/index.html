@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Condicionales en Java: if, switch y ternario (4 ejercicios)</title>
+<meta name="description" content="Cómo usar if, else if, switch y el operador ternario en Java, con ejemplos, los fallos más típicos y 4 ejercicios resueltos: bisiesto, meses, ecuación e IMC.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-java/condicionales/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Condicionales en Java: if, switch y ternario (4 ejercicios)">
+<meta property="og:description" content="Cómo usar if, else if, switch y el operador ternario en Java, con ejemplos, los fallos más típicos y 4 ejercicios resueltos: bisiesto, meses, ecuación e IMC.">
+<meta property="og:url" content="https://juanmarosado.com/guia-java/condicionales/">
+<meta property="og:image" content="https://juanmarosado.com/guia-java/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: aprender Java desde cero, con ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Condicionales en Java: if, switch y ternario (4 ejercicios)",
+      "description": "Cómo usar if, else if, switch y el operador ternario en Java, con ejemplos, los fallos más típicos y 4 ejercicios resueltos: bisiesto, meses, ecuación e IMC.",
+      "image": "https://juanmarosado.com/guia-java/img/og.png",
+      "url": "https://juanmarosado.com/guia-java/condicionales/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-java/condicionales/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Java desde cero",
+          "item": "https://juanmarosado.com/guia-java/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Condicionales",
+          "item": "https://juanmarosado.com/guia-java/condicionales/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Condicionales</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Java desde cero</p>
+    <p class="lateral__subtitulo">Java 25 · 25 ejercicios resueltos</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-java/" data-antes="siguiente"><span class="numero">00</span><span>Cómo usar esta guía</span></a></li>
+      <li><a href="/guia-java/primer-programa/" data-antes="preparar"><span class="numero">01</span><span>El primer programa</span></a></li>
+      <li><a href="/guia-java/variables-y-operadores/" data-antes="datos"><span class="numero">02</span><span>Variables y operadores</span></a></li>
+      <li><a href="/guia-java/clases-y-objetos/" data-antes="objetos"><span class="numero">03</span><span>Clases y objetos</span></a></li>
+      <li><a href="/guia-java/condicionales/" data-antes="decisiones" aria-current="page"><span class="numero">04</span><span>Condicionales</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#if-else-if-y-else">if, else if y else</a></li>
+          <li><a href="#juntar-condiciones">Juntar condiciones</a></li>
+          <li><a href="#el-operador-ternario">El operador ternario</a></li>
+          <li><a href="#switch">switch</a></li>
+          <li><a href="#switch-con-flechas">switch con flechas</a></li>
+          <li><a href="#cual-usar">Cuál usar</a></li>
+          <li><a href="#donde-vive-cada-variable">Dónde vive cada variable</a></li>
+          <li><a href="#errores-tipicos">Errores típicos</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-bisiesto">4.1 · ¿Año bisiesto?</a></li>
+          <li><a href="#ej-ecuacion">4.2 · Ecuación de segundo grado</a></li>
+          <li><a href="#ej-meses">4.3 · El nombre del mes</a></li>
+          <li><a href="#ej-imc">4.4 · Índice de masa corporal</a></li>
+        </ol></li>
+      <li><a href="/guia-java/bucles/" data-antes="bucles"><span class="numero">05</span><span>Bucles</span></a></li>
+      <li><a href="/guia-java/excepciones/" data-antes="errores"><span class="numero">06</span><span>Errores y excepciones</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-java/">Java desde cero</a> › Condicionales</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 4 · Tema 3</p>
+  <h1>Condicionales en Java: if, switch y ternario</h1>
+  <p class="entradilla">Hasta ahora los programas hacían siempre lo mismo. Con las estructuras de selección hacen una cosa u otra según los datos.</p>
+
+  <h2 id="if-else-if-y-else">if, else if y else</h2>
+  <pre data-lenguaje="java"><code>void main() {
+  double nota = Double.parseDouble(IO.readln("Nota: "));
+
+  if (nota &gt;= 5) {
+    IO.println("Aprobado");
+  } else if (nota &gt;= 4) {
+    IO.println("Casi, a recuperación");
+  } else {
+    IO.println("Suspenso");
+  }
+}</code></pre>
+  <pre class="salida"><code>Nota: <kbd>4.5</kbd>
+Casi, a recuperación</code></pre>
+  <p>La condición va entre paréntesis y tiene que dar un <code>boolean</code>. Se miran en orden y solo se ejecuta el primer bloque que se cumple, así que en el <code>else if</code> ya se sabe que la nota es menor que 5 y no hace falta volver a preguntarlo.</p>
+  <p>Pon siempre las llaves, aunque el bloque tenga una sola línea. Sin ellas, el día que añades otra línea se queda fuera del <code>if</code>.</p>
+
+  <h2 id="juntar-condiciones">Juntar condiciones</h2>
+  <pre data-lenguaje="java"><code>// «y»: tiene entre 18 y 65 años, los dos incluidos
+boolean enEdad = edad &gt;= 18 &amp;&amp; edad &lt;= 65;
+
+// «o»: basta con que se cumpla una
+boolean finDeSemana = dia.equals("sábado") || dia.equals("domingo");
+
+// «no»: lo contrario
+boolean laborable = !finDeSemana;</code></pre>
+  <p>No se puede escribir <code>18 &lt;= edad &lt;= 65</code> como en matemáticas. Sale <code>bad operand types for binary operator '&lt;='</code>, porque Java hace primero <code>18 &lt;= edad</code>, le da un <code>boolean</code> y no sabe compararlo con 65.</p>
+  <p>Java deja de mirar en cuanto sabe el resultado. En <code>divisor != 0 &amp;&amp; 10 / divisor &gt; 2</code>, si el divisor es 0 la segunda parte no llega a calcularse, y por eso no falla. El orden importa: al revés sí se pararía.</p>
+
+  <h2 id="el-operador-ternario">El operador ternario</h2>
+  <p>Para elegir entre dos valores en una sola línea: <code>condición ? siEsCierto : siEsFalso</code>.</p>
+  <pre data-lenguaje="java"><code>String resultado = nota &gt;= 5 ? "Aprobado" : "Suspenso";</code></pre>
+  <p>Con más de dos opciones se lee fatal. Ahí, mejor un <code>if</code>.</p>
+
+  <h2 id="switch">switch</h2>
+  <p>Cuando hay que comparar una variable con muchos valores concretos, se lee mejor que una fila de <code>else if</code>. Funciona con enteros, caracteres y <code>String</code>. <code>default</code> recoge cualquier otro valor.</p>
+  <pre data-lenguaje="java"><code>int opcion = 2;
+switch (opcion) {
+  case 1:
+    IO.println("Nueva partida");
+    break;
+  case 2:
+    IO.println("Cargar partida");
+    break;
+  default:
+    IO.println("Opción no válida");
+}</code></pre>
+  <pre class="salida"><code>Cargar partida</code></pre>
+  <div class="aviso cuidado"><strong>Si se te olvida el break, sigue con el siguiente</strong>
+    <p>Un <code>switch</code> de los días de la semana sin ningún <code>break</code>, con el día 2, escribe <code>Martes</code>, <code>Miércoles</code> y todo lo que venga detrás. No da ningún error, así que cuesta verlo.</p>
+  </div>
+
+  <h2 id="switch-con-flechas">switch con flechas</h2>
+  <p>La forma moderna no lleva <code>break</code>, deja juntar valores con comas y puede devolver el resultado directamente:</p>
+  <pre data-lenguaje="java"><code>int mes = 2;
+String estacion = switch (mes) {
+  case 12, 1, 2 -&gt; "Invierno";
+  case 3, 4, 5 -&gt; "Primavera";
+  case 6, 7, 8 -&gt; "Verano";
+  case 9, 10, 11 -&gt; "Otoño";
+  default -&gt; "Mes no válido";
+};
+IO.println(estacion);</code></pre>
+  <pre class="salida"><code>Invierno</code></pre>
+  <p>Fíjate en el punto y coma del final: es parte de la línea que empieza en <code>String estacion =</code>. Si quitas el <code>default</code>, no compila y sale <code>the switch expression does not cover all possible input values</code>.</p>
+
+  <h2 id="cual-usar">Cuál usar</h2>
+  <p>Con rangos, como notas o edades, <code>if</code>. Con valores sueltos, como meses o las opciones de un menú, <code>switch</code>. Para elegir entre dos valores, el ternario.</p>
+
+  <h2 id="donde-vive-cada-variable">Dónde vive cada variable</h2>
+  <p>Una variable solo existe dentro de las llaves donde se declara. A eso se le llama su ámbito. Si la necesitas después del <code>if</code>, declárala antes:</p>
+  <pre data-lenguaje="java"><code>// Declarada fuera: existe también después del if
+int precio = 10;
+if (esSocio) {
+  precio = 8;
+}
+IO.println("Pagas " + precio + " €");</code></pre>
+  <p>Si <code>int precio</code> estuviera dentro del <code>if</code>, la última línea daría <code>cannot find symbol</code>.</p>
+
+  <h2 id="errores-tipicos">Errores típicos</h2>
+  <div class="tabla"><table>
+    <tr><th>Lo que pasa</th><th>Por qué</th></tr>
+    <tr><td><code>int cannot be converted to boolean</code></td><td>Has puesto un solo igual: <code>if (x = 5)</code>. Un igual asigna y dos comparan.</td></tr>
+    <tr><td>El bloque se ejecuta siempre</td><td>Hay un punto y coma detrás del paréntesis: <code>if (nota &gt;= 5);</code>. El <code>if</code> termina ahí y lo que sigue ya no depende de él.</td></tr>
+    <tr><td><code>'else' without 'if'</code></td><td>Faltan las llaves del <code>if</code> y tiene más de una línea.</td></tr>
+    <tr><td>Un texto igual da <code>false</code></td><td>Lo has comparado con <code>==</code>. Va con <a href="/guia-java/clases-y-objetos/#por-que-falla-con-los-textos"><code>equals</code></a>.</td></tr>
+    <tr><td>Un valor justo del límite no entra en ningún rango</td><td>Hay un hueco entre dos condiciones. Me pasó en el ejercicio 4.4.</td></tr>
+  </table></div>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+
+  <section class="ejercicio" id="ej-bisiesto">
+    <h3>Ejercicio 4.1 · ¿Año bisiesto?</h3>
+    <p>Pide un año y di si es bisiesto. Lo es si se divide entre 4, salvo los que se dividen entre 100, que solo lo son si además se dividen entre 400. 2024 y 2000 lo son; 1900 no.</p>
+    <pre class="salida"><code>AÑOS BISIESTOS
+Introduce un año: <kbd>1900</kbd>
+El año 1900 NO es bisiesto</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>EsBisiestoApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Imprimimos la cabecera
+  IO.println("AÑOS BISIESTOS");
+
+  // Solicitamos el año
+  int ano = Integer.parseInt(IO.readln("Introduce un año: "));
+
+  // Calculamos si es bisiesto o no
+  if ((ano % 4 == 0) &amp;&amp; ((ano % 100 != 0) || (ano % 400 == 0))) {
+    IO.println("El año " + ano + " es bisiesto");
+  } else {
+    IO.println("El año " + ano + " NO es bisiesto");
+  }
+
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-ecuacion">
+    <h3>Ejercicio 4.2 · Ecuación de segundo grado</h3>
+    <p>Pide los coeficientes <code>a</code>, <code>b</code> y <code>c</code> de <code>ax² + bx + c = 0</code>. Calcula el discriminante (<code>b² − 4ac</code>): si es positivo hay dos soluciones, si es cero hay una y si es negativo no hay soluciones reales. La raíz cuadrada se hace con <code>Math.sqrt</code>.</p>
+    <pre class="salida"><code>PROGRAMA DE CÁLCULO DE ECUACIONES DE SEGUNDO GRADO
+Introduce el valor del coeficiente a: <kbd>1</kbd>
+Introduce el valor del coeficiente b: <kbd>-3</kbd>
+Introduce el valor del coeficiente c: <kbd>2</kbd>
+La ecuación tiene 2 soluciones: 2.0 y 1.0</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>EcuacionesSegundoGradoApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Imprimimos la cabecera
+  IO.println("PROGRAMA DE CÁLCULO DE ECUACIONES DE SEGUNDO GRADO");
+
+  // Solicitamos los valores del coeficiente
+  double a = Double.parseDouble(IO.readln("Introduce el valor del coeficiente a: "));
+  double b = Double.parseDouble(IO.readln("Introduce el valor del coeficiente b: "));
+  double c = Double.parseDouble(IO.readln("Introduce el valor del coeficiente c: "));
+
+  // Calculamos el discriminante
+  double discriminante = b * b - 4 * a * c;
+
+  // Programa principal
+  if (discriminante &gt; 0) {
+    double x1 = (-b + Math.sqrt(discriminante)) / (2 * a);
+    double x2 = (-b - Math.sqrt(discriminante)) / (2 * a);
+    IO.println("La ecuación tiene 2 soluciones: " + x1 + " y " + x2);
+  } else if (discriminante == 0) {
+    double x = -b / (2 * a);
+    IO.println("La ecuación tiene 1 solución: " + x);
+  } else {
+    IO.println("La ecuación no tiene soluciones reales");
+  }
+
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-meses">
+    <h3>Ejercicio 4.3 · El nombre del mes</h3>
+    <p>Pide un número del 1 al 12 y enseña el nombre del mes con un <code>switch</code>. Si el número no es válido, avisa. Truco: guarda el nombre en una variable y escribe el mensaje una sola vez, al final.</p>
+    <pre class="salida"><code>NOMBRES DE MES
+Introduce un número entero del 1 al 12 y te diré que mes ocupa esa posición: <kbd>10</kbd>
+El mes con posición 10 tiene el nombre "Octubre"</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>NombreMesesMejoradaApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Imprimimos la cabecera
+  IO.println("NOMBRES DE MES");
+
+  // Solicitamos la posición del mes
+  int mes = Integer
+      .parseInt(IO.readln("Introduce un número entero del 1 al 12 y te diré que mes ocupa esa posición: "));
+
+  // Programa principal con switch
+  String nombre;
+  switch (mes) {
+    case 1:
+      nombre = "Enero";
+      break;
+    case 2:
+      nombre = "Febrero";
+      break;
+    case 3:
+      nombre = "Marzo";
+      break;
+    case 4:
+      nombre = "Abril";
+      break;
+    case 5:
+      nombre = "Mayo";
+      break;
+    case 6:
+      nombre = "Junio";
+      break;
+    case 7:
+      nombre = "Julio";
+      break;
+    case 8:
+      nombre = "Agosto";
+      break;
+    case 9:
+      nombre = "Septiembre";
+      break;
+    case 10:
+      nombre = "Octubre";
+      break;
+    case 11:
+      nombre = "Noviembre";
+      break;
+    case 12:
+      nombre = "Diciembre";
+      break;
+    default:
+      nombre = null;
+  }
+
+  if (nombre == null) {
+    IO.println("Introdujiste una posición no válida. Debe ser un número entre 1 y 12, ambos inclusive");
+  } else {
+    IO.println("El mes con posición " + mes + " tiene el nombre \"" + nombre + "\"");
+  }
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-imc">
+    <h3>Ejercicio 4.4 · Índice de masa corporal</h3>
+    <p>Pide el peso en kilos y la altura en metros y calcula el IMC (<code>peso / altura²</code>). Según el valor, enseña su clasificación: menos de 16, ingreso por infrapeso; de 16 a 17, infrapeso; de 17 a 18, bajo peso; de 18 a 25, normal; de 25 a 30, obesidad de grado I; de 30 a 35, grado II; de 35 a 40, grado III, y más de 40, grado IV.</p>
+    <pre class="salida"><code>PROGRAMA DE CÁLCULO DE ÍNDICE DE MASA CORPORAL
+Introduce tu peso (en kg): <kbd>52</kbd>
+Introduce tu altura (en metros): <kbd>1.75</kbd>
+Su IMC es de 16.979591836734695, con un diagnóstico de infrapeso</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>CalculaIMCApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Imprimimos la cabecera
+  IO.println("PROGRAMA DE CÁLCULO DE ÍNDICE DE MASA CORPORAL");
+
+  // Solicitamos el peso en kg
+  double peso = Double.parseDouble(IO.readln("Introduce tu peso (en kg): "));
+
+  // Solicitamos la altura en metros
+  double altura = Double.parseDouble(IO.readln("Introduce tu altura (en metros): "));
+
+  // Calculamos el IMC
+  double imc = peso / (altura * altura);
+
+  // Como cada else if solo se mira si fallan los anteriores, basta con el límite de arriba
+  if (imc &lt; 16) {
+    IO.println("Su IMC es de " + imc + ", con un diagnóstico de ingreso en hospital por infrapeso");
+  } else if (imc &lt; 17) {
+    IO.println("Su IMC es de " + imc + ", con un diagnóstico de infrapeso");
+  } else if (imc &lt;= 18) {
+    IO.println("Su IMC es de " + imc + ", con un diagnóstico de bajo peso");
+  } else if (imc &lt;= 25) {
+    IO.println("Su IMC es de " + imc + ", con un diagnóstico de peso normal (saludable)");
+  } else if (imc &lt;= 30) {
+    IO.println("Su IMC es de " + imc + ", con un diagnóstico de sobrepeso (obesidad de grado I)");
+  } else if (imc &lt;= 35) {
+    IO.println("Su IMC es de " + imc + ", con un diagnóstico de sobrepeso crónico (obesidad de grado II)");
+  } else if (imc &lt;= 40) {
+    IO.println("Su IMC es de " + imc + ", con un diagnóstico de obesidad premórbida (obesidad de grado III)");
+  } else {
+    IO.println("Su IMC es de " + imc + ", con un diagnóstico de obesidad mórbida (obesidad de grado IV)");
+  }
+}</code></pre>
+    </details>
+    <div class="aviso error"><strong>Error real: el IMC de 17 daba error</strong>
+      <p>En mi primera versión cada rango tenía sus dos límites: <code>imc &gt;= 16 &amp;&amp; imc &lt; 17</code>, después <code>imc &gt; 17 &amp;&amp; imc &lt;= 18</code>… Un IMC de 17 justo no entraba en ninguno y el programa decía «Error». Como un <code>else if</code> solo se mira si los anteriores han fallado, basta con poner el límite de arriba y no queda ningún hueco.</p>
+    </div>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-java/clases-y-objetos/"><small>← Anterior</small>Clases y objetos</a>
+    <a class="siguiente" href="/guia-java/bucles/"><small>Siguiente →</small>Bucles</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Aprender Java desde cero</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. El código de las soluciones lo puedes copiar y usar como quieras.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

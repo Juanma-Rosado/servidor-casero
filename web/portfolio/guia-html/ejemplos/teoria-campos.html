@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <title>Los tipos de campo</title>
+    <style>
+      form {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 10px 16px;
+        align-items: center;
+        justify-items: start;
+        font-family: sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <form>
+      <label for="texto">text</label>
+      <input type="text" id="texto" name="texto" value="Juanma">
+      <label for="clave">password</label>
+      <input type="password" id="clave" name="clave" value="secreto">
+      <label for="correo">email</label>
+      <input type="email" id="correo" name="correo" placeholder="nombre@correo.com">
+      <label for="cantidad">number</label>
+      <input type="number" id="cantidad" name="cantidad" value="3">
+      <label for="volumen">range</label>
+      <input type="range" id="volumen" name="volumen">
+      <label for="dia">date</label>
+      <input type="date" id="dia" name="dia">
+      <label for="hora">time</label>
+      <input type="time" id="hora" name="hora">
+      <label for="tono">color</label>
+      <input type="color" id="tono" name="tono" value="#b0442a">
+      <label for="opcion">radio</label>
+      <input type="radio" id="opcion" name="opcion" value="a" checked>
+      <label for="casilla">checkbox</label>
+      <input type="checkbox" id="casilla" name="casilla" value="si" checked>
+      <label for="archivo">file</label>
+      <input type="file" id="archivo" name="archivo">
+    </form>
+  </body>
+</html>

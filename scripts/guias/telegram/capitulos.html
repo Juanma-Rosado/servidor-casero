@@ -1,0 +1,129 @@
+<!-- Avisos de Proxmox por Telegram. La monta scripts/guias/montar.py -->
+<article data-ruta="" data-nombre="Avisos de Proxmox por Telegram"
+  data-titulo="Avisos de Proxmox por Telegram, paso a paso"
+  data-descripcion="Cómo recibir en Telegram los avisos de Proxmox VE con un webhook: crear el bot, el destino y las reglas, y por qué el aviso de las copias da error 400.">
+  <h1>Avisos de Proxmox por Telegram</h1>
+  <p class="entradilla">Proxmox avisa por correo cuando falla una copia o un disco. Desde casa ese correo casi nunca llega. Yo los mando a un chat de Telegram, y aquí está cómo, con los fallos que me salieron por el camino.</p>
+  <ul class="ficha">
+    <li><b>Versión:</b> Proxmox VE 9.3. Vale desde la 8.3, que es la que trajo los webhooks</li>
+    <li><b>Última revisión:</b> {{REVISION}}</li>
+  </ul>
+
+  <h2>Por qué no llega el correo</h2>
+  <p>Proxmox manda los avisos al correo de root directamente desde tu conexión. Gmail ve un correo que sale de una IP de casa, sin SPF ni DKIM, y lo rechaza con un <code>550 5.7.26</code>. En mi servidor los avisos rebotaban y no se enteraba nadie.</p>
+  <p>Con Telegram no hay que montar un servidor de correo. Proxmox le manda el mensaje a la API de Telegram y te llega al móvil.</p>
+
+  <h2>1. Crea el bot</h2>
+  <ol class="pasos">
+    <li><strong>Habla con BotFather</strong>
+      <p>En Telegram, busca <b>@BotFather</b> (el que tiene la marca azul), envíale <code>/newbot</code> y ponle un nombre y un usuario que acabe en <code>bot</code>. Te contesta con un token, que es algo así: <code>123456789:AAF0…</code>.</p>
+    </li>
+    <li><strong>Escríbele algo a tu bot</strong>
+      <p>Abre el chat de tu bot y pulsa <b>Iniciar</b>. Un bot no puede escribirte si no le has escrito tú antes, y entonces sale <code>chat not found</code>.</p>
+    </li>
+    <li><strong>Busca tu chat ID</strong>
+      <p>Es el número de tu conversación con el bot. Abre esta dirección en el navegador, con tu token en su sitio:</p>
+      <pre data-lenguaje="url"><code>https://api.telegram.org/botTU_TOKEN/getUpdates</code></pre>
+      <p>Sale un texto con el mensaje que le acabas de mandar. El número que buscas es el <code>id</code> que va detrás de <code>chat</code>:</p>
+      <pre class="salida"><code>"chat":{"id":<kbd>123456789</kbd>,"first_name":"Juanma","type":"private"}</code></pre>
+      <p>Si solo sale <code>"result":[]</code>, escríbele otra vez y recarga la página.</p>
+    </li>
+  </ol>
+  <div class="aviso cuidado"><strong>El token es una contraseña</strong>
+    <p>Quien lo tenga puede escribir como si fuera tu bot. No lo pegues en capturas ni en repositorios. Si se te escapa, mándale <code>/revoke</code> a BotFather y te da otro.</p>
+  </div>
+
+  <h2>2. Crea el destino en Proxmox</h2>
+  <figure class="captura"><img src="/servidor/avisos-telegram/img/webhook.webp" width="700" height="660" alt="Formulario Agregar: Webhook de Proxmox con el nombre telegram, la URL de la API, la cabecera Content-Type, el cuerpo en JSON y el secreto token" loading="lazy"><figcaption>El destino con todos los campos puestos. El valor del secreto no se ve.</figcaption></figure>
+  <p>En la web de Proxmox: <b>Centro de datos → Notificaciones → Agregar → Webhook</b>. Los datos son estos:</p>
+  <div class="tabla"><table>
+    <tr><th>Campo</th><th>Valor</th></tr>
+    <tr><td>Nombre de punto de acceso</td><td><code>telegram</code></td></tr>
+    <tr><td>Método/URL</td><td><code>POST</code> y <code>https://api.telegram.org/bot{{ secrets.token }}/sendMessage</code></td></tr>
+    <tr><td>Encabezados</td><td><code>Content-Type</code> con el valor <code>application/json</code></td></tr>
+    <tr><td>Secretos</td><td><code>token</code>, y en el valor, tu token</td></tr>
+  </table></div>
+  <p>La URL se escribe tal cual, con <code>{{ secrets.token }}</code> y todo. Proxmox pone ahí el secreto al enviar, y así el token no queda a la vista. En <b>Cuerpo</b> va el mensaje:</p>
+  <pre data-lenguaje="json"><code>{
+  "chat_id": "TU_CHAT_ID",
+  "text": "{{#if (eq severity "error")}}🔴 {{/if}}{{ escape title }}\n\n{{ escape message }}"
+}</code></pre>
+  <p><code>title</code> y <code>message</code> son el título y el texto del aviso, y <code>severity</code> la gravedad: <code>info</code>, <code>notice</code>, <code>warning</code> o <code>error</code>. Con el <code>if</code>, los errores llegan con un punto rojo delante y se ven sin abrir el mensaje.</p>
+  <p>El <code>escape</code> hace falta. Los avisos traen comillas y saltos de línea, y sin él rompen el JSON y Telegram contesta con un error 400.</p>
+
+  <h2>3. Pruébalo</h2>
+  <p>Selecciona <code>telegram</code> en la lista, pulsa <b>Prueba</b> y di que sí. Tiene que llegarte este mensaje, en inglés:</p>
+  <pre class="salida"><code>Test notification
+
+This is a test of the notification target 'telegram'.</code></pre>
+  <p>Si no llega, el error sale en la misma ventana. Los más normales están <a href="#errores-y-que-significan">más abajo</a>.</p>
+
+  <h2>4. Di qué avisos van ahí</h2>
+  <p>Que la prueba llegue no quiere decir que lleguen los avisos. Eso lo deciden los comparadores, y el que trae Proxmox, <code>default-matcher</code>, los manda todos al correo de root.</p>
+  <p>Más abajo en la misma página, en <b>Comparador de notificaciones</b>, abre <code>default-matcher</code>. En la pestaña <b>Targets to Notify</b>, que sale sin traducir, marca <code>telegram</code> y desmarca <code>mail-to-root</code>.</p>
+  <figure class="captura"><img src="/servidor/avisos-telegram/img/comparador.webp" width="1000" height="255" alt="Editar el comparador default-matcher: telegram marcado y mail-to-root sin marcar" loading="lazy"><figcaption>Los destinos de <code>default-matcher</code>: <code>telegram</code> marcado y el correo no.</figcaption></figure>
+  <div class="aviso error"><strong>Error real: el destino creado y sin usar</strong>
+    <p>Yo tenía el webhook hecho y la prueba llegaba, pero <code>default-matcher</code> seguía mandando solo al correo. Un fallo de disco no habría avisado a nadie. Si dejas los dos, cada aviso llega también rebotado: Gmail lo devuelve a root, y el correo de root vuelve a Telegram.</p>
+  </div>
+
+  <h2>5. Las copias necesitan su propio destino</h2>
+  <p>Con lo anterior llegan todos los avisos menos los de las copias, que son los que más interesan. El aviso de <code>vzdump</code> lleva dentro el registro entero de la copia, y Telegram no admite más de 4.096 letras. En mi servidor, el de un contenedor son unas 1.000, pero el de una máquina virtual pasa de 4.500. Con una sola ya no cabe, y yo tengo cuatro máquinas.</p>
+  <p>La solución es un segundo destino con un mensaje corto y una regla que mande ahí solo las copias.</p>
+  <ol class="pasos">
+    <li><strong>Crea el destino <code>telegram-corto</code></strong>
+      <p>Igual que el primero, pero con este cuerpo:</p>
+      <pre data-lenguaje="json"><code>{
+  "chat_id": "TU_CHAT_ID",
+  "text": {{#if (eq severity "info")}}"✅ Copia de las máquinas hecha"{{else}}"❌ Ha fallado la copia de las máquinas. Míralo en Proxmox."{{/if}}
+}</code></pre>
+    </li>
+    <li><strong>Crea una regla para las copias</strong>
+      <p>Agrega un comparador, llámalo <code>vzdump</code> y márcale el destino <code>telegram-corto</code>. En <b>Reglas de coincidencias</b> viene puesto que lo recoja todo. Cambia <b>Rule Type</b> a <b>Coincidir campo</b>, en <b>Campo</b> elige <b>Tipo de notificación</b> y en <b>Valor</b>, <code>vzdump</code>.</p>
+    </li>
+    <li><strong>Quita las copias de la otra</strong>
+      <p>En <code>default-matcher</code> pon la misma regla y marca <b>Invertir regla</b>. Si no, cada copia va a los dos destinos, y en el largo da error.</p>
+      <figure class="captura"><img src="/servidor/avisos-telegram/img/regla.webp" width="1000" height="307" alt="Regla del comparador: Rule Type en Coincidir campo, Invertir regla marcado, campo Tipo de notificación y valor vzdump" loading="lazy"><figcaption>La regla de <code>default-matcher</code>, con <b>Invertir regla</b> marcado. A la izquierda se lee cómo queda.</figcaption></figure>
+    </li>
+  </ol>
+  <div class="aviso error"><strong>Error real: cinco noches sin aviso de las copias</strong>
+    <p>Las copias se hacían, pero el aviso daba <code>http status: 400</code> y eso solo se veía en <code>journalctl</code>. Cuando montes un aviso, provoca lo que tiene que avisar y espera a que llegue.</p>
+  </div>
+
+  <h2>6. Comprueba que llega de verdad</h2>
+  <p>El botón <b>Prueba</b> solo mira el destino, no las reglas. Para comprobar el camino entero, lanza una copia a mano de la máquina más pequeña: selecciónala y ve a <b>Respaldo → Respaldar ahora</b>. Si no llega, el motivo está en el registro del nodo:</p>
+  <pre data-lenguaje="bash"><code>journalctl -u pve-notify-worker --since "10 min ago"</code></pre>
+  <p>Si ha ido bien, dice qué regla lo ha recogido y a dónde lo ha mandado:</p>
+  <pre class="salida"><code>notification matched the following matchers: vzdump. The following targets will be notified: telegram-corto
+notified via target `telegram-corto`</code></pre>
+  <p>Y si ha fallado, sale esto. Es lo que se repetía cada noche en mi servidor:</p>
+  <pre class="salida"><code>could not notify via target `telegram`: HTTP request failed: http status: 400</code></pre>
+
+  <h2>Cómo queda en el fichero</h2>
+  <p>Todo lo de la web se guarda en <code>/etc/pve/notifications.cfg</code>. Los secretos van aparte, en <code>/etc/pve/priv/notifications.cfg</code>. Las reglas de mi servidor son estas. Si las haces desde la web de la 9.3, en vez de <code>match-field</code> sale una línea <code>expression</code>. Significa lo mismo y valen las dos.</p>
+  <pre data-lenguaje="cfg"><code>matcher: default-matcher
+	comment Todos los avisos a Telegram menos los de vzdump
+	invert-match true
+	match-field exact:type=vzdump
+	mode all
+	target telegram
+
+matcher: vzdump
+	comment Copias de vzdump: a Telegram solo con el título
+	match-field exact:type=vzdump
+	mode all
+	target telegram-corto</code></pre>
+
+  <h2>Errores y qué significan</h2>
+  <div class="tabla"><table>
+    <tr><th>Lo que sale</th><th>Qué pasa</th></tr>
+    <tr><td><code>invalid handlebars syntax</code></td><td>Has puesto el token dentro de las llaves de la URL. Ahí va <code>{{ secrets.token }}</code> escrito así, y el token solo en <b>Secretos</b>.</td></tr>
+    <tr><td><code>401</code></td><td>El token no existe: tiene algún carácter cambiado, o lo anulaste con <code>/revoke</code>.</td></tr>
+    <tr><td><code>404</code></td><td>Le falta el <code>bot</code> de delante en la URL, que es <code>/bot{{ secrets.token }}/</code> todo junto, o al token le falta un trozo.</td></tr>
+    <tr><td><code>400</code> al probar</td><td>El chat ID no es el tuyo, no le has escrito al bot o el JSON está mal cerrado.</td></tr>
+    <tr><td><code>400</code> solo en las copias</td><td>El mensaje pasa de 4.096 letras. Es el paso 5.</td></tr>
+    <tr><td>Llegan dos avisos de lo mismo</td><td>Dos comparadores recogen el mismo aviso. Falta invertir la regla en <code>default-matcher</code>.</td></tr>
+  </table></div>
+
+  <h2>Lo que Proxmox no avisa</h2>
+  <p>Proxmox avisa de las copias, las actualizaciones, la replicación y de los correos que manda el propio sistema, como los de los discos. Hay cosas que no mira nadie: que el espacio se esté acabando, que falte la copia de hoy o que un disco pierda la conexión y vuelva. En mi servidor un disco estuvo cinco días así sin que avisara nada. Para eso tengo un script aparte, que está en <a href="/servidor/#avisos">la guía del servidor</a>.</p>
+</article>

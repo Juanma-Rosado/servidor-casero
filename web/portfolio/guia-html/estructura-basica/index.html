@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estructura básica de una página HTML, línea a línea</title>
+<meta name="description" content="La plantilla básica de HTML5 para copiar, qué hace cada línea del head y del body, cómo abrirla en el navegador y los fallos más comunes al empezar.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-html/estructura-basica/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Estructura básica de una página HTML, línea a línea">
+<meta property="og:description" content="La plantilla básica de HTML5 para copiar, qué hace cada línea del head y del body, cómo abrirla en el navegador y los fallos más comunes al empezar.">
+<meta property="og:url" content="https://juanmarosado.com/guia-html/estructura-basica/">
+<meta property="og:image" content="https://juanmarosado.com/guia-html/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: aprender HTML desde cero, con ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Estructura básica de una página HTML, línea a línea",
+      "description": "La plantilla básica de HTML5 para copiar, qué hace cada línea del head y del body, cómo abrirla en el navegador y los fallos más comunes al empezar.",
+      "image": "https://juanmarosado.com/guia-html/img/og.png",
+      "url": "https://juanmarosado.com/guia-html/estructura-basica/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-html/estructura-basica/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "HTML desde cero",
+          "item": "https://juanmarosado.com/guia-html/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Estructura básica",
+          "item": "https://juanmarosado.com/guia-html/estructura-basica/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Estructura básica</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">HTML desde cero</p>
+    <p class="lateral__subtitulo">HTML5 · 35 ejercicios resueltos</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-html/" data-antes="siguiente"><span class="numero">00</span><span>Cómo usar esta guía</span></a></li>
+      <li><a href="/guia-html/estructura-basica/" data-antes="primera" aria-current="page"><span class="numero">01</span><span>Estructura básica</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#que-hace-cada-linea">Qué hace cada línea</a></li>
+          <li><a href="#etiquetas-y-atributos">Etiquetas y atributos</a></li>
+          <li><a href="#escribir-y-abrir-la-pagina">Escribir y abrir la página</a></li>
+          <li><a href="#bloque-y-linea">Bloque y línea</a></li>
+          <li><a href="#errores-tipicos">Errores típicos</a></li>
+        </ol></li>
+      <li><a href="/guia-html/etiquetas-de-bloque/" data-antes="bloque"><span class="numero">02</span><span>Etiquetas de bloque</span></a></li>
+      <li><a href="/guia-html/etiquetas-de-linea/" data-antes="linea"><span class="numero">03</span><span>Etiquetas de línea</span></a></li>
+      <li><a href="/guia-html/tablas/" data-antes="tablas"><span class="numero">04</span><span>Tablas</span></a></li>
+      <li><a href="/guia-html/formularios/" data-antes="formularios"><span class="numero">05</span><span>Formularios</span></a></li>
+      <li><a href="/guia-html/validar-formularios/" data-antes="validar"><span class="numero">06</span><span>Validar formularios</span></a></li>
+      <li><a href="/guia-html/iframe-embed-object/" data-antes="incrustado"><span class="numero">07</span><span>Contenido incrustado</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-html/">HTML desde cero</a> › Estructura básica</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 1 · Tema 2</p>
+  <h1>Estructura básica de una página HTML</h1>
+  <p class="entradilla">Todas las páginas empiezan igual. Esta es la plantilla de la que salen los ejercicios de la guía, y debajo está lo que hace cada línea.</p>
+
+  <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Título de la pestaña&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;!-- Aquí va lo que se ve en la página --&gt;
+    &lt;h1&gt;Mi primera página&lt;/h1&gt;
+    &lt;p&gt;Hola, mundo.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+  <h2 id="que-hace-cada-linea">Qué hace cada línea</h2>
+  <div class="tabla"><table>
+    <tr><th>Parte</th><th>Para qué sirve</th></tr>
+    <tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>Le dice al navegador que es HTML5. Va siempre en la primera línea.</td></tr>
+    <tr><td><code>&lt;html lang="es"&gt;</code></td><td>Envuelve todo. <code>lang</code> es el idioma. Lo usan los lectores de pantalla, para leer con el acento que toca, y el traductor del navegador.</td></tr>
+    <tr><td><code>&lt;head&gt;</code></td><td>Datos de la página que no se ven.</td></tr>
+    <tr><td><code>&lt;meta charset="UTF-8"&gt;</code></td><td>La codificación del texto. Sin ella, las tildes y la ñ pueden salir rotas.</td></tr>
+    <tr><td><code>&lt;meta name="viewport" …&gt;</code></td><td>Para el móvil. Sin ella, el móvil enseña la página en pequeño, como si fuera la pantalla de un ordenador, y hay que ampliar para leer.</td></tr>
+    <tr><td><code>&lt;title&gt;</code></td><td>El texto de la pestaña. Es también el título que sale en Google.</td></tr>
+    <tr><td><code>&lt;body&gt;</code></td><td>Todo lo que se ve en la página.</td></tr>
+  </table></div>
+  <p>Lo que hay entre <code>&lt;!--</code> y <code>--&gt;</code> es un comentario. El navegador no lo enseña, pero cualquiera puede leerlo en el código, así que ahí no se escribe nada privado.</p>
+
+  <h2 id="etiquetas-y-atributos">Etiquetas y atributos</h2>
+  <p>HTML es un lenguaje de marcas: se escribe el texto y se marca con etiquetas qué es cada trozo. Esto es un título, esto un párrafo, esto una lista.</p>
+  <figure>
+    <div class="diagrama">
+      <svg viewBox="0 0 720 150" role="img" aria-label="Partes de un elemento: etiqueta de apertura con el atributo href y su valor, contenido y etiqueta de cierre">
+        <!-- El elemento, con cada parte en su recuadro -->
+        <rect class="destacado" x="20" y="50" width="330" height="44"/>
+        <rect class="caja" x="350" y="50" width="210" height="44"/>
+        <rect class="destacado" x="560" y="50" width="70" height="44"/>
+        <text class="dato" x="34" y="77" style="font-size:15px">&lt;a href="https://juanmarosado.com"&gt;</text>
+        <text class="dato" x="455" y="77" text-anchor="middle" style="font-size:15px">Mi web</text>
+        <text class="dato" x="595" y="77" text-anchor="middle" style="font-size:15px">&lt;/a&gt;</text>
+        <!-- Lo que es cada parte -->
+        <text class="rotulo" x="185" y="36" text-anchor="middle">Etiqueta de apertura</text>
+        <text class="rotulo" x="455" y="36" text-anchor="middle">Contenido</text>
+        <text class="rotulo" x="595" y="36" text-anchor="middle">Cierre</text>
+        <path class="linea2" d="M70 98 V108 H335 V98"/>
+        <text class="detalle" x="202" y="126" text-anchor="middle">atributo href, con su valor entre comillas</text>
+      </svg>
+    </div>
+    <figcaption>Todo junto, de la apertura al cierre, es un elemento.</figcaption>
+  </figure>
+  <p>Casi todas las etiquetas tienen apertura y cierre. Algunas no llevan contenido y no se cierran, como <code>&lt;img&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;input&gt;</code> o <code>&lt;meta&gt;</code>.</p>
+  <p>Los elementos se meten unos dentro de otros, y se cierran en orden inverso: el último que se abre es el primero que se cierra.</p>
+  <pre data-lenguaje="html"><code>&lt;!-- Bien: strong se abre y se cierra dentro del párrafo --&gt;
+&lt;p&gt;Esto es &lt;strong&gt;importante&lt;/strong&gt;.&lt;/p&gt;
+
+&lt;!-- Mal: se cruzan --&gt;
+&lt;p&gt;Esto es &lt;strong&gt;importante.&lt;/p&gt;&lt;/strong&gt;</code></pre>
+
+  <h2 id="escribir-y-abrir-la-pagina">Escribir y abrir la página</h2>
+  <ol class="pasos">
+    <li><strong>Escribe el archivo</strong>
+      <p>Con cualquier editor de texto. Uno como Visual Studio Code ayuda, porque colorea las etiquetas y cierra las que abres. Guárdalo con la extensión <code>.html</code>. La página principal de una web se llama <code>index.html</code>.</p>
+    </li>
+    <li><strong>Ábrelo en el navegador</strong>
+      <p>Doble clic en el archivo. Cada vez que lo cambies, guarda y recarga la página con <kbd>F5</kbd>.</p>
+      <figure class="captura"><img src="/guia-html/img/primera-pagina.webp" width="1000" height="255" alt="Edge con la página index.html abierta: el título Mi primera página y el párrafo Hola, mundo" loading="lazy"><figcaption>La página de arriba, abierta en Edge. El título de la pestaña sale del <code>&lt;title&gt;</code>.</figcaption></figure>
+    </li>
+    <li><strong>Míralo por dentro</strong>
+      <p>Con <kbd>F12</kbd> se abren las herramientas del navegador. Edge pregunta la primera vez: pulsa <b>Abrir DevTools</b>. En la pestaña <b>Elementos</b> se ve cómo ha entendido tu HTML, y al pasar el ratón por cada etiqueta se ilumina el trozo de página que ocupa.</p>
+      <figure class="captura"><img src="/guia-html/img/herramientas-f12.webp" width="1000" height="571" alt="Herramientas de Edge en la pestaña Elementos: al señalar la etiqueta h1 se ilumina el título en la página" loading="lazy"><figcaption>Con el ratón encima de <code>&lt;h1&gt;</code>, se ilumina el título en la página.</figcaption></figure>
+    </li>
+  </ol>
+
+  <h2 id="bloque-y-linea">Bloque y línea</h2>
+  <p>Los elementos que se ven en la página son de dos tipos, y casi todo lo del tema sale de esta diferencia. Los de bloque empiezan en una línea nueva y ocupan todo el ancho, como un párrafo o un título. Los de línea van dentro del texto y ocupan solo lo que miden, como una palabra en negrita o un enlace.</p>
+  <p>Un elemento de bloque puede llevar dentro elementos de línea. Al revés no: dentro de un <code>&lt;span&gt;</code> no va un <code>&lt;div&gt;</code>. La excepción es el enlace, que sí puede envolver un bloque entero.</p>
+  <p>Los de bloque están en el <a href="/guia-html/etiquetas-de-bloque/">capítulo 2</a> y los de línea en el <a href="/guia-html/etiquetas-de-linea/">capítulo 3</a>.</p>
+
+  <h2 id="errores-tipicos">Errores típicos</h2>
+  <div class="tabla"><table>
+    <tr><th>Lo que pasa</th><th>Por qué</th></tr>
+    <tr><td>En vez de la página se ve el código</td><td>El archivo se ha guardado como <code>index.html.txt</code>. En el Bloc de notas, al guardar, elige <b>Todos los archivos</b>.</td></tr>
+    <tr><td>Sale <code>canciÃ³n</code> en vez de «canción»</td><td>Falta el <code>&lt;meta charset="UTF-8"&gt;</code> o el archivo se guardó con otra codificación.</td></tr>
+    <tr><td>Los cambios no se ven</td><td>No has guardado, o el navegador tiene abierto otro archivo. Mira la dirección de arriba.</td></tr>
+    <tr><td>Desde un punto todo sale en negrita o como enlace</td><td>Hay una etiqueta sin cerrar ahí.</td></tr>
+  </table></div>
+  <div class="aviso cuidado"><strong>El navegador perdona los errores, pero no los arregla bien</strong>
+    <p>Si te olvidas de cerrar una etiqueta, la página se ve casi igual, porque el navegador intenta adivinar lo que querías. A veces acierta y a veces no. Para salir de dudas, pasa tu archivo por el <a href="https://validator.w3.org/#validate_by_upload" target="_blank" rel="noopener">validador del W3C</a>, que te dice cada error y en qué línea está.</p>
+  </div>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-html/"><small>← Anterior</small>Cómo usar esta guía</a>
+    <a class="siguiente" href="/guia-html/etiquetas-de-bloque/"><small>Siguiente →</small>Etiquetas de bloque</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Aprender HTML desde cero</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. El código de las soluciones lo puedes copiar y usar como quieras.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

@@ -1,0 +1,528 @@
+<!-- Dual boot de Windows 11 y Linux Mint. La monta scripts/guias/montar.py -->
+
+<!-- Capítulo 1: en un PC que ya tiene Windows 11 -->
+<article data-ruta="" data-nombre="Dual boot, paso a paso" data-antes="inicio"
+  data-titulo="Cómo hacer dual boot de Windows 11 y Linux Mint, paso a paso"
+  data-descripcion="Cómo hacer dual boot en un PC con Windows 11 y añadir Linux Mint 27 sin borrar nada: BitLocker, particiones, USB con Rufus, GRUB y cómo quitarlo después.">
+  <h1>Cómo hacer dual boot de Windows 11 y Linux Mint</h1>
+  <p class="entradilla">Hacer dual boot es tener dos sistemas en el mismo PC y elegir uno al encenderlo. Esta guía parte de un PC que ya tiene Windows 11 y le añade Linux Mint sin borrar nada.</p>
+  <ul class="ficha">
+    <li><b>Probado con:</b> Windows 11 Pro 26H2 y Linux Mint 27 XFCE</li>
+    <li><b>Última revisión:</b> {{REVISION}}</li>
+  </ul>
+  <p>Lo he hecho en VirtualBox, para una práctica de clase, y también en un PC. Las capturas son de una máquina virtual, porque así salen también las del instalador. Si quieres practicar antes de tocar tu PC, tienes <a href="/guia-dual-w11-mint/virtualbox/">cómo hacerlo en VirtualBox</a>.</p>
+  <div class="aviso error"><strong>Linux Mint 27 ya no tiene «Instalar junto a Windows»</strong>
+    <p>El instalador es nuevo y solo da dos opciones: borrar el disco entero, que es la que viene marcada, o hacer las particiones a mano. Muchas guías son de la versión 22 y hablan de un botón que ya no está. Aquí se hacen a mano, <a href="#instala-linux-mint">en el paso 7</a>.</p>
+  </div>
+
+  <h2>Los pasos, en corto</h2>
+  <ol>
+    <li>Copia tus archivos en otro disco y guarda la clave de BitLocker.</li>
+    <li>Desactiva el inicio rápido de Windows.</li>
+    <li>Reduce la partición de Windows y deja el hueco sin asignar.</li>
+    <li>Graba Linux Mint en un USB con Rufus y arranca desde él.</li>
+    <li>Instala Mint en el hueco, sin formatear la partición EFI.</li>
+    <li>Al reiniciar sale GRUB, y ahí eliges el sistema.</li>
+  </ol>
+
+  <h2>Antes de empezar</h2>
+  <ul>
+    <li>Copia en otro disco lo que no quieras perder. Vas a cambiar el tamaño de las particiones, y si se corta la luz a la mitad se puede estropear todo.</li>
+    <li>Un USB de 4 GB o más. Se borra entero.</li>
+    <li>Sitio en el disco. Mint pide 20 GB como mínimo y recomienda 100. Con 50 vas bien para probarlo y programar.</li>
+    <li>Si es un portátil, enchúfalo.</li>
+  </ul>
+
+  <h2>1. Mira si arranca en UEFI</h2>
+  <p>Pulsa <kbd>Win</kbd> + <kbd>R</kbd>, escribe <code>msinfo32</code> y busca <b>Modo de BIOS</b>. Tiene que poner <b>UEFI</b>. Windows 11 lo exige, así que lo normal es que esté así.</p>
+  <figure class="captura"><img src="/guia-dual-w11-mint/img/pc-msinfo.webp" width="1000" height="532" alt="Información del sistema de Windows 11: Modo de BIOS, UEFI, y Estado de arranque seguro, activada" loading="lazy"><figcaption>Arranca en UEFI y con el arranque seguro activado.</figcaption></figure>
+  <p>Si pone <b>Heredado</b>, no sigas con esta guía: el disco tiene otra tabla de particiones y se instala de otra forma. Justo debajo sale <b>Estado de arranque seguro</b>. Si está activado, déjalo así, porque Linux Mint arranca con él.</p>
+
+  <h2>2. Guarda la clave de BitLocker</h2>
+  <p>Muchos PC con Windows 11 vienen con el disco cifrado aunque nadie lo haya pedido. Compruébalo en un Terminal como administrador:</p>
+  <pre data-lenguaje="powershell"><code>manage-bde -status C:</code></pre>
+  <figure class="captura"><img src="/guia-dual-w11-mint/img/pc-bitlocker.webp" width="1000" height="505" alt="Terminal con manage-bde -status C: y el resultado Cifrado en progreso, 93,8 %, con la protección desactivada" loading="lazy"><figcaption>Un Windows 11 recién instalado, con cuenta local. Nadie le ha pedido que cifre el disco.</figcaption></figure>
+  <p>Si en <b>Estado de conversión</b> pone <b>Totalmente descifrado</b>, pasa al siguiente punto. Si está cifrado, tienes dos opciones:</p>
+  <ul>
+    <li>Quitarlo. Es lo más cómodo si vas a cambiar mucho de sistema. En <b>Configuración → Privacidad y seguridad → Cifrado de dispositivo</b>, o con <code>manage-bde -off C:</code>. Tarda un rato.</li>
+    <li>Dejarlo y apuntar la clave de recuperación, porque Windows te la va a pedir. La enseña <code>manage-bde -protectors -get C:</code>, y si entras con una cuenta de Microsoft está también en <a href="https://account.microsoft.com/devices/recoverykey" target="_blank" rel="noopener">tu cuenta</a>.</li>
+  </ul>
+  <p>Si lo dejas, al entrar en Windows desde GRUB te pide la clave. Y no es solo la primera vez, la pide siempre:</p>
+  <figure class="captura"><img src="/guia-dual-w11-mint/img/bitlocker-recuperacion.webp" width="900" height="405" alt="Pantalla azul Recuperación de BitLocker, que pide la clave porque la directiva de arranque seguro ha cambiado de forma inesperada" loading="lazy"><figcaption>Lo que sale al entrar en Windows desde GRUB con BitLocker activado.</figcaption></figure>
+  <p>Para que deje de pedirla, escríbela, entra en Windows desde GRUB y, en un Terminal como administrador, apaga y enciende la protección. Así BitLocker da por bueno el arranque nuevo. No descifra nada y tarda un segundo:</p>
+  <pre data-lenguaje="powershell"><code>manage-bde -protectors -disable C:
+manage-bde -protectors -enable C:</code></pre>
+  <p>Desde ese momento es al revés: si un día arrancas Windows sin pasar por GRUB, la pide.</p>
+
+  <h2>3. Desactiva el inicio rápido</h2>
+  <p>Con el inicio rápido, Windows no se apaga del todo. Guarda una parte en el disco y deja la partición a medias. Desde Linux no podrías escribir en ella, y si lo fuerzas se pueden perder ficheros. En el mismo Terminal:</p>
+  <pre data-lenguaje="powershell"><code>powercfg /h off</code></pre>
+  <p>No responde nada, y es normal. También desactiva la hibernación y borra su fichero, que ocupa varios gigas.</p>
+
+  <h2>4. Haz sitio para Linux</h2>
+  <ol class="pasos">
+    <li><strong>Abre el Administrador de discos</strong>
+      <p>Clic derecho en el botón de Inicio y <b>Administración de discos</b>. En ese mismo menú está el <b>Terminal (Administrador)</b> que has usado antes.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/pc-menu-inicio.webp" width="266" height="240" alt="Menú del botón derecho en Inicio, con Administración de discos y Terminal (Administrador)" loading="lazy"><figcaption>Parte del menú que sale con el clic derecho en Inicio.</figcaption></figure>
+    </li>
+    <li><strong>Reduce C:</strong>
+      <p>Clic derecho sobre <b>C:</b> y <b>Reducir volumen</b>. Escribe cuánto quieres quitarle, en MB. Para 50 GB son <code>51200</code>. Ojo, que la casilla viene rellena con el máximo: si pulsas <b>Reducir</b> sin cambiarlo, dejas a Windows sin sitio.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/pc-reducir.webp" width="570" height="390" alt="Ventana Reducir C: con 51200 MB en Tamaño del espacio que desea reducir" loading="lazy"><figcaption>51200 MB son 50 GB. Debajo sale con cuánto se queda Windows.</figcaption></figure>
+    </li>
+    <li><strong>Déjalo sin asignar</strong>
+      <p>Queda un trozo negro que pone <b>No asignado</b>. No crees ahí un volumen nuevo: lo hace el instalador de Mint.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/pc-hueco.webp" width="940" height="730" alt="Administración de discos con 50 GB no asignados, en negro, entre C: y la partición de recuperación" loading="lazy"><figcaption>El hueco para Linux, entre C: y la partición de recuperación.</figcaption></figure>
+    </li>
+  </ol>
+  <div class="aviso cuidado"><strong>Si te deja reducir mucho menos de lo que tienes libre</strong>
+    <p>Hay ficheros de Windows que no se pueden mover y están al final del disco: la hibernación, la paginación y los puntos de restauración. Desactiva los tres, reinicia, reduce y vuelve a activarlos.</p>
+  </div>
+
+  <h2>5. Prepara el USB</h2>
+  <ol class="pasos">
+    <li><strong>Descarga Linux Mint</strong>
+      <p>De <a href="https://www.linuxmint.com/download.php" target="_blank" rel="noopener">linuxmint.com</a>. Hay tres ediciones que solo cambian el escritorio. Cinnamon es la más completa y XFCE la más ligera, que es la que usé.</p>
+    </li>
+    <li><strong>Comprueba la descarga</strong>
+      <p>Una ISO a medias da errores raros a mitad de la instalación. Saca su suma y compárala con la de <code>sha256sum.txt</code>, que está en la misma página:</p>
+      <pre data-lenguaje="powershell"><code>Get-FileHash .\linuxmint-27-xfce-64bit.iso</code></pre>
+    </li>
+    <li><strong>Grábala con Rufus</strong>
+      <p>Abre <a href="https://rufus.ie/es/" target="_blank" rel="noopener">Rufus</a>, elige el USB y la ISO y pulsa <b>Empezar</b>.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/pc-rufus.webp" width="600" height="740" alt="Rufus 4.16 con un USB de 8 GB y la ISO linuxmint-27-xfce-64bit.iso elegidos" loading="lazy"><figcaption>Arriba el USB y debajo la ISO. Lo demás se deja como sale.</figcaption></figure>
+      <p>Pregunta cómo escribir la imagen. Deja <b>modo Imagen ISO</b>. Si luego el USB no arranca, repítelo con el otro. También puede decir que necesita descargar unos ficheros de GRUB y de Syslinux: di que <b>Sí</b>. El último aviso es que se borra todo lo que haya en el USB.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/pc-rufus-iso.webp" width="624" height="375" alt="Aviso de Rufus: escribir en modo Imagen ISO, recomendado, o en modo Imagen DD" loading="lazy"><figcaption>Deja el modo recomendado.</figcaption></figure>
+    </li>
+  </ol>
+
+  <h2>6. Arranca desde el USB</h2>
+  <p>Desde el propio Windows: mantén pulsada <kbd>Mayús</kbd> mientras haces clic en <b>Reiniciar</b> y elige <b>Usar un dispositivo</b>. Ahí sale el USB.</p>
+  <figure class="captura"><img src="/guia-dual-w11-mint/img/pc-usar-dispositivo.webp" width="810" height="550" alt="Inicio avanzado de Windows 11 con las opciones Continuar, Usar un dispositivo, Solucionar problemas y Apagar el equipo" loading="lazy"><figcaption>Usar un dispositivo lleva a la lista de sitios desde los que se puede arrancar.</figcaption></figure>
+  <p>La otra forma es pulsar una tecla nada más encender. Cambia según la marca:</p>
+  <div class="tabla"><table>
+    <tr><th>Marca</th><th>Tecla</th></tr>
+    <tr><td>HP</td><td><kbd>F9</kbd> (o <kbd>Esc</kbd> y después <kbd>F9</kbd>)</td></tr>
+    <tr><td>Lenovo, Dell y Acer</td><td><kbd>F12</kbd></td></tr>
+    <tr><td>Asus</td><td><kbd>Esc</kbd> en portátiles, <kbd>F8</kbd> en placas base</td></tr>
+    <tr><td>MSI y ASRock</td><td><kbd>F11</kbd></td></tr>
+    <tr><td>Gigabyte</td><td><kbd>F12</kbd></td></tr>
+  </table></div>
+  <p>En el menú elige <b>Start Linux Mint</b>.</p>
+  <figure class="captura"><img src="/guia-dual-w11-mint/img/pc-mint-menu.webp" width="900" height="182" alt="Menú de arranque del USB, con Start Linux Mint 27 Xfce 64-bit elegido" loading="lazy"><figcaption>Menú del USB. Si no tocas nada, arranca solo la primera opción.</figcaption></figure>
+  <p>Se abre un escritorio que funciona desde el USB, sin instalar nada. Aprovecha para probar el wifi, el sonido y la pantalla: si algo no va aquí, tampoco irá después.</p>
+  <h2 id="instala-linux-mint">7. Instala Linux Mint</h2>
+  <p>En el escritorio, doble clic en <b>Install Linux Mint</b> y pulsa <b>Let's go!</b>. Está en inglés hasta que elijas el idioma.</p>
+  <ol class="pasos">
+    <li><strong>Idioma, zona horaria y teclado</strong>
+      <p>Haz clic en la lista y escribe <code>espa</code>, que es más rápido que bajar. Abajo, en <b>Formatos</b>, cambia Estados Unidos por <b>España</b>. Si no, las fechas y los números salen a la americana. En el mapa pulsa sobre España. El teclado español se pone solo.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/mint-idioma.webp" width="767" height="396" alt="Instalador de Linux Mint 27: Español elegido en la lista y España en Formatos" loading="lazy"><figcaption>Idioma y formatos. España se elige abajo, a mano.</figcaption></figure>
+    </li>
+    <li><strong>Tu usuario</strong>
+      <p>Tu nombre, el del equipo, el usuario y la contraseña. Esa contraseña te la va a pedir cada vez que instales algo.</p>
+    </li>
+    <li><strong>Tipo de instalación: Particionado manual</strong>
+      <p>Para aquí un momento, que es la pantalla importante. La <b>Instalación automática</b> viene marcada y borra el disco, con Windows dentro. Marca <b>Particionado manual</b>.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/mint-tipo.webp" width="767" height="367" alt="Tipo de instalación con dos opciones: Instalación automática, que borra un disco y viene marcada, y Particionado manual" loading="lazy"><figcaption>Así sale. La automática viene marcada y borra el disco entero.</figcaption></figure>
+    </li>
+    <li><strong>Crea la partición con GParted</strong>
+      <p>Sale la lista de particiones. El hueco que dejaste aparece como <b>Espacio libre</b>, pero al seleccionarlo no deja editarlo: el instalador no crea particiones. Pulsa <b>Ejecutar GParted</b>.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/mint-hueco.webp" width="767" height="695" alt="Pantalla Particionado con el espacio libre de 53.7 GB seleccionado y el botón Editar desactivado" loading="lazy"><figcaption>Con el hueco seleccionado, <b>Editar</b> no se puede pulsar. Hace falta GParted.</figcaption></figure>
+      <p>Selecciona <b>unallocated</b>, el que mide lo que dejaste libre, y pulsa el primer botón, el de la hoja con un <b>+</b>. Viene relleno con todo el hueco y <code>ext4</code>. Pulsa <b>Add</b>, después el tic verde de arriba y <b>Apply</b>.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/mint-gparted.webp" width="779" height="538" alt="GParted creando una partición ext4 de 51200 MiB en el espacio sin asignar" loading="lazy"><figcaption>La partición nueva ocupa todo el hueco, en ext4. Viene puesto así.</figcaption></figure>
+      <p>Cierra GParted y, en el instalador, pulsa <b>Recargar</b>. Si no, sigue enseñando lo de antes.</p>
+    </li>
+    <li><strong>Di que ahí va Linux</strong>
+      <p>Selecciona la partición nueva (en mi caso <code>sda6</code>), pulsa <b>Editar</b> y pon <code>/</code> en el punto de montaje y <code>ext4</code> en el formato.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/mint-raiz.webp" width="424" height="334" alt="Editar la partición sda6: punto de montaje / y formato ext4" loading="lazy"><figcaption>Punto de montaje <code>/</code> y formato ext4.</figcaption></figure>
+    </li>
+    <li><strong>No toques la partición EFI</strong>
+      <p>Es la pequeña, de tipo <code>fat32</code>. El instalador ya la pone en <code>/boot/efi</code>, que es lo que hace falta. La columna <b>Formato</b> tiene que estar vacía en esa fila, porque ahí está el arranque de Windows.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/mint-particiones.webp" width="767" height="695" alt="Tabla de particiones: sda2 en /boot/efi sin formato y sda6 en / con formato ext4" loading="lazy"><figcaption>Así tiene que quedar. En la columna Formato solo hay algo en la partición nueva.</figcaption></figure>
+      <p>Si C: está cifrada con BitLocker, sale como <b>Desconocido</b>. Es normal.</p>
+    </li>
+    <li><strong>Opciones avanzadas</strong>
+      <p>Déjalas como están: GRUB en el disco y un archivo de intercambio. No hace falta una partición de swap.</p>
+    </li>
+    <li><strong>Revisa el resumen y pulsa Instalar</strong>
+      <p>Hasta aquí el instalador no ha borrado nada. Mira que solo se formatee la partición nueva.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/mint-resumen.webp" width="767" height="695" alt="Resumen antes de instalar: formatear sda6 como ext4, montar sda2 en /boot/efi y sda6 en /" loading="lazy"><figcaption>Solo una línea dice <b>Formatear</b>, y es la partición nueva.</figcaption></figure>
+    </li>
+  </ol>
+  <p>Tarda un rato. Si se bloquea la pantalla mientras copia, pulsa <b>Log In</b>: la sesión del USB no tiene contraseña y la instalación sigue por detrás.</p>
+  <h2>8. Reinicia y prueba los dos</h2>
+  <p>Al encender sale el menú de GRUB, con Linux Mint arriba y <b>Windows Boot Manager</b> más abajo. Te da 10 segundos para elegir con las flechas.</p>
+  <figure class="captura"><img src="/guia-dual-w11-mint/img/grub-menu.webp" width="900" height="180" alt="Menú de GRUB con Linux Mint 27 Xfce, opciones avanzadas, Windows Boot Manager y UEFI Firmware Settings" loading="lazy"><figcaption>El menú de GRUB. Windows es la tercera línea.</figcaption></figure>
+  <p>Entra primero en Mint y después en Windows, y comprueba que los dos arrancan. Hazlo ahora, que tienes el USB a mano.</p>
+
+  <h2>9. Arregla la hora</h2>
+  <p>Al volver de Mint a Windows, el reloj va una hora atrasado, o dos en verano. Windows guarda en la placa la hora de España y Linux la universal, así que cada uno corrige al otro. Se arregla en Mint con una línea, que le dice que use la misma que Windows:</p>
+  <pre data-lenguaje="bash"><code>sudo timedatectl set-local-rtc 1</code></pre>
+  <p>Sale un aviso en inglés de que no es lo recomendable. Con Windows al lado es lo que toca. Para dejarlo como estaba, lo mismo con un <code>0</code>.</p>
+
+  <h2>10. Elige cuál arranca por defecto</h2>
+  <p>Si no tocas nada, arranca Mint. Para que arranque el último que hayas usado, abre en Mint el fichero de GRUB:</p>
+  <pre data-lenguaje="bash"><code>sudo nano /etc/default/grub</code></pre>
+  <p>Cambia la línea <code>GRUB_DEFAULT</code> y añade la otra debajo:</p>
+  <pre data-lenguaje="bash"><code>GRUB_DEFAULT=saved
+GRUB_SAVEDEFAULT=true</code></pre>
+  <p>Guarda y aplica los cambios:</p>
+  <pre data-lenguaje="bash"><code>sudo update-grub</code></pre>
+
+  <h2>Problemas que pueden salir</h2>
+  <h3>Entra directo a Windows y no sale GRUB</h3>
+  <p>El PC está arrancando el cargador de Windows en vez del de Linux. Suele pasar después de una actualización grande de Windows. Entra en la BIOS y pon <b>ubuntu</b> el primero en el orden de arranque. Se llama así porque Mint está hecho sobre Ubuntu.</p>
+  <h3>GRUB no enseña Windows</h3>
+  <p>Arranca Mint y haz que lo busque otra vez:</p>
+  <pre data-lenguaje="bash"><code>sudo os-prober
+sudo update-grub</code></pre>
+  <h3>El instalador no ve el disco</h3>
+  <p>Pasa en portátiles con Intel que tienen el disco en modo RAID (RST o VMD). Se cambia a AHCI en la BIOS, pero antes hay que preparar Windows o no arrancará. Busca los pasos para tu modelo.</p>
+  <h3>Windows pide la clave de BitLocker</h3>
+  <p>Es por entrar desde GRUB. Escribe la clave de recuperación que guardaste, y para que no la pida cada vez haz lo que pone en <a href="#2-guarda-la-clave-de-bitlocker">el paso 2</a>.</p>
+
+  <h2>Cómo quitar Linux y dejar solo Windows</h2>
+  <ol class="pasos">
+    <li><strong>Pon Windows el primero en el arranque</strong>
+      <p>Si borras Linux sin hacer esto, al encender te quedas en una pantalla negra de GRUB que no sabe qué arrancar. En Windows, en un Terminal como administrador:</p>
+      <pre data-lenguaje="powershell"><code>bcdedit /set "{fwbootmgr}" displayorder "{bootmgr}" /addfirst</code></pre>
+      <p>Las comillas hacen falta en PowerShell. Reinicia y comprueba que entra directo a Windows, sin pasar por GRUB. Si tienes BitLocker, ten la clave a mano.</p>
+    </li>
+    <li><strong>Borra la partición de Linux</strong>
+      <p>En <b>Administración de discos</b>, clic derecho sobre la de Linux y <b>Eliminar volumen</b>. Mira el tamaño antes, para no equivocarte con la de recuperación.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/pc-quitar-linux.webp" width="1000" height="648" alt="Administración de discos con el menú de la partición de Linux, de 50 GB, abierto en Eliminar volumen" loading="lazy"><figcaption>La partición de Linux es la que no tiene nombre ni letra. Aquí, la de 50 GB.</figcaption></figure>
+      <p>Windows avisa de que esa partición no la hizo él. Es la señal de que has elegido bien. Di que <b>Sí</b>.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/pc-quitar-aviso.webp" width="504" height="224" alt="Aviso de Administración de discos: Windows no creó la partición seleccionada, es posible que contenga datos reconocibles por otros sistemas operativos" loading="lazy"><figcaption>Este aviso sale solo con la partición de Linux.</figcaption></figure>
+    </li>
+    <li><strong>Devuelve el espacio a C:</strong>
+      <p>Clic derecho sobre <b>C:</b>, <b>Extender volumen</b> y <b>Siguiente</b> hasta el final. Ya viene puesto que coja todo el hueco.</p>
+    </li>
+  </ol>
+</article>
+<!-- Capítulo 2: la práctica de clase, en VirtualBox -->
+<article data-ruta="virtualbox" data-nombre="En VirtualBox, paso a paso" data-antes="windows preparar mint comprobaciones problemas"
+  data-titulo="Dual boot en VirtualBox: Windows 11 y Linux Mint"
+  data-descripcion="Cómo montar un dual boot de Windows 11 y Linux Mint en una máquina virtual de VirtualBox, con EFI, TPM y Secure Boot, para practicar sin riesgo. 28 capturas.">
+  <p class="antetitulo">Sistemas Informáticos · 1.º DAW · Unidad 2</p>
+  <h1>Dual boot en VirtualBox, con Windows 11 y Linux Mint</h1>
+  <p class="entradilla">Esta es la práctica que hice en clase: los dos sistemas en una misma máquina virtual. Sirve para ensayar antes de tocar tu PC, porque si algo sale mal vuelves a la instantánea y no has perdido nada.</p>
+  <ul class="ficha">
+    <li><b>Programa:</b> VirtualBox 7.2</li>
+    <li><b>Sistemas:</b> Windows 11 Pro 24H2 y Linux Mint 22.3 XFCE</li>
+    <li><b>Última revisión:</b> {{REVISION}}</li>
+  </ul>
+  <div class="aviso"><strong>Con Linux Mint 27 cambia el instalador</strong>
+    <p>Aquí usé la 22.3. Si tienes la 27, la parte de Mint está en la <a href="/guia-dual-w11-mint/#instala-linux-mint">guía principal</a>. Lo demás es igual.</p>
+  </div>
+
+  <h2>Qué hace falta</h2>
+  <p>Un procesador de 64 bits con la virtualización activada en la BIOS (VT-x en Intel, AMD-V en AMD), 16 GB de RAM y unos 40 GB libres. El disco virtual es de 100 GB, pero es dinámico y solo ocupa lo que se usa.</p>
+  <div class="tabla"><table>
+    <tr><th>La máquina virtual</th><th>Valor</th></tr>
+    <tr><td>RAM y procesador</td><td>4 GB y 2 núcleos, lo mínimo de Windows 11. Solo arranca un sistema a la vez</td></tr>
+    <tr><td>Disco</td><td>100 GB: 40 para Windows y 59,9 para Linux</td></tr>
+    <tr><td>Firmware</td><td>EFI, TPM 2.0 y Secure Boot, que los exige Windows 11</td></tr>
+    <tr><td>Red</td><td>NAT</td></tr>
+  </table></div>
+
+  <h2>Cómo queda el disco</h2>
+  <p>Primero va Windows y después Linux. Windows escribe su arranque sin preguntar. Linux Mint instala GRUB, detecta el Windows Boot Manager y lo pone en el menú, así que tiene que ir el segundo.</p>
+  <figure>
+    <div class="diagrama">
+      <svg viewBox="0 0 720 170" role="img" aria-label="Disco de 100 GB en GPT: EFI 100 MB, MSR 16 MB, C: NTFS 39,4 GB y recuperación 655 MB para Windows; raíz de Linux en ext4 de 59,9 GB">
+        <!-- Quién usa cada zona del disco -->
+        <path class="linea" d="M20 30 V22 H355 V30"/>
+        <text class="rotulo" x="188" y="16" text-anchor="middle">Windows 11 · unos 40 GB</text>
+        <path class="linea" d="M365 30 V22 H700 V30"/>
+        <text class="rotulo" x="532" y="16" text-anchor="middle">Linux Mint · 59,9 GB</text>
+
+        <!-- Particiones: el ancho es aproximado al tamaño; las pequeñas se ensanchan para leerlas -->
+        <rect class="destacado" x="20" y="40" width="50" height="60"/>
+        <text class="rotulo" x="45" y="75" text-anchor="middle">EFI</text>
+        <rect class="caja" x="70" y="40" width="44" height="60"/>
+        <text class="rotulo" x="92" y="75" text-anchor="middle">MSR</text>
+        <rect class="win" x="114" y="40" width="206" height="60"/>
+        <text class="rotulo" x="217" y="75" text-anchor="middle">C: NTFS</text>
+        <rect class="caja" x="320" y="40" width="40" height="60"/>
+        <text class="rotulo" x="340" y="75" text-anchor="middle">Rec.</text>
+        <rect class="lin" x="360" y="40" width="340" height="60"/>
+        <text class="rotulo" x="530" y="75" text-anchor="middle">/ ext4</text>
+
+        <!-- Nombre y tamaño de cada partición -->
+        <text class="dato" x="45" y="120" text-anchor="middle">sda1</text>
+        <text class="detalle" x="45" y="136" text-anchor="middle">100 MB</text>
+        <text class="dato" x="92" y="120" text-anchor="middle">sda2</text>
+        <text class="detalle" x="92" y="136" text-anchor="middle">16 MB</text>
+        <text class="dato" x="217" y="120" text-anchor="middle">sda3</text>
+        <text class="detalle" x="217" y="136" text-anchor="middle">39,4 GB</text>
+        <text class="dato" x="340" y="120" text-anchor="middle">sda4</text>
+        <text class="detalle" x="340" y="136" text-anchor="middle">655 MB</text>
+        <text class="dato" x="530" y="120" text-anchor="middle">sda5</text>
+        <text class="detalle" x="530" y="136" text-anchor="middle">59,9 GB</text>
+        <text class="detalle" x="20" y="162">La EFI (destacada) la comparten los dos sistemas: guarda el Windows Boot Manager y GRUB.</text>
+      </svg>
+    </div>
+    <figcaption>Reparto del disco virtual de 100 GB con tabla GPT.</figcaption>
+  </figure>
+
+  <h2>Instalar Windows 11 dejando hueco</h2>
+  <p>Al instalar desde cero, el hueco para Linux se deja en el propio instalador y no hay que reducir nada después.</p>
+  <h3>Crear la máquina virtual</h3>
+  <ol class="pasos">
+    <li><strong>Crea la máquina W11-Mint</strong>
+      <p>En VirtualBox, pulsa <b>Nueva</b>, llama a la máquina <code>W11-Mint</code>, elige la ISO de Windows 11 24H2 y desmarca la instalación desatendida para poder controlar el particionado.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-01.webp" width="800" height="614" alt="Asistente de VirtualBox creando la máquina W11-Mint con la instalación desatendida desmarcada" loading="lazy"><figcaption>Nueva máquina virtual W11-Mint.</figcaption></figure>
+    </li>
+    <li><strong>Asigna memoria, CPU, disco y firmware</strong>
+      <p>Asigna 4096 MB de RAM, 2 CPU y un disco VDI dinámico de 100 GB. En <b>Sistema</b>, comprueba que están activos EFI, TPM 2.0 y Arranque seguro.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-02.webp" width="1106" height="488" alt="Configuración de la máquina: 4096 MB de RAM, 2 CPU, disco de 100 GB y EFI, TPM 2.0 y arranque seguro activos" loading="lazy"><figcaption>Hardware, disco y firmware de la máquina.</figcaption></figure>
+    </li>
+  </ol>
+
+  <h3>Instalar el sistema</h3>
+  <ol class="pasos" start="3">
+    <li><strong>Elige idioma y edición</strong>
+      <p>Elige idioma y teclado español, pulsa <b>No tengo clave de producto</b> y selecciona <b>Windows 11 Pro</b>.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-03.webp" width="1106" height="426" alt="Instalador de Windows con idioma español, sin clave de producto y la edición Windows 11 Pro" loading="lazy"><figcaption>Idioma, clave de producto y edición.</figcaption></figure>
+    </li>
+    <li><strong>Crea una partición de 40 GB</strong>
+      <p>Acepta la licencia y, sobre el espacio sin asignar, pulsa <b>Create Partition</b> con <code>40960</code> MB. Windows crea automáticamente las particiones EFI, MSR y la principal, y quedan 59,9 GB libres para Linux.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-04.webp" width="1106" height="426" alt="Particionado del instalador de Windows con las particiones creadas y 59,9 GB sin asignar" loading="lazy"><figcaption>Partición de 40 GB para Windows y espacio libre para Linux.</figcaption></figure>
+      <div class="aviso error"><strong>Error real: «no se puede instalar en el disco 0 partición 3»</strong>
+        <p>Es una advertencia del instalador nuevo de la 24H2. Se puede ignorar: al pulsar Siguiente, la instalación continuó.</p>
+      </div>
+    </li>
+    <li><strong>Instala sin volver a arrancar la ISO</strong>
+      <p>Pulsa <b>Instalar</b> y, cuando reinicie, no pulses ninguna tecla para no volver a arrancar la ISO.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-05.webp" width="1105" height="416" alt="Progreso de la instalación de Windows 11" loading="lazy"><figcaption>Instalación en curso.</figcaption></figure>
+    </li>
+  </ol>
+
+  <h3>Primer arranque y cuenta local</h3>
+  <ol class="pasos" start="6">
+    <li><strong>Desconecta la red</strong>
+      <p>Elige región y teclado y, en «Vamos a conectarte a una red», desconecta el adaptador de red de VirtualBox.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-06.webp" width="800" height="600" alt="Asistente de Windows pidiendo red, con el adaptador de VirtualBox desconectado" loading="lazy"><figcaption>Red desconectada en el asistente inicial.</figcaption></figure>
+    </li>
+    <li><strong>Salta el requisito de Internet</strong>
+      <p>Pulsa <code>Shift</code> + <code>F10</code> y ejecuta estos comandos. La máquina se reinicia y vuelve al principio del asistente.</p>
+<pre data-lenguaje="cmd"><code>cd oobe
+bypassnro</code></pre>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-07.webp" width="800" height="426" alt="Símbolo del sistema sobre el asistente de Windows ejecutando cd oobe y bypassnro" loading="lazy"><figcaption>Comando bypassnro desde Shift + F10.</figcaption></figure>
+      <div class="aviso error"><strong>Error real: Windows pide Internet y cuenta de Microsoft</strong>
+        <p>El asistente de configuración inicial de Windows 11 lo exige por defecto. Con la red desconectada y <code>bypassnro</code> aparece la opción de cuenta local.</p>
+      </div>
+    </li>
+    <li><strong>Crea la cuenta local</strong>
+      <p>Pulsa <b>No tengo Internet</b>, crea la cuenta local <code>usuario</code> con su contraseña y tres preguntas de seguridad, y desactiva las opciones de privacidad.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-08.webp" width="1106" height="407" alt="Opción No tengo Internet y preguntas de seguridad de la cuenta local" loading="lazy"><figcaption>Cuenta local y privacidad.</figcaption></figure>
+    </li>
+  </ol>
+
+  <h3>Post-instalación</h3>
+  <ol class="pasos" start="9">
+    <li><strong>Instala las Guest Additions</strong>
+      <p>Vuelve a conectar la red, inserta el CD de las Guest Additions, ejecuta <code>VBoxWindowsAdditions.exe</code> y reinicia.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-09.webp" width="1106" height="407" alt="Instalador de las Guest Additions de VirtualBox en Windows 11" loading="lazy"><figcaption>Guest Additions en Windows.</figcaption></figure>
+    </li>
+  </ol>
+
+  <h2>Preparar Windows</h2>
+  <h3>Inicio rápido y BitLocker</h3>
+  <ol class="pasos" start="10">
+    <li><strong>Desactiva la hibernación y el Inicio rápido</strong>
+      <p>En un Terminal de administrador. El Inicio rápido deja la partición NTFS bloqueada.</p>
+<pre data-lenguaje="powershell"><code>powercfg -h off</code></pre>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-10.webp" width="800" height="600" alt="Opciones de energía: el Inicio rápido ya no aparece tras ejecutar powercfg -h off" loading="lazy"><figcaption>Hibernación e Inicio rápido desactivados.</figcaption></figure>
+    </li>
+    <li><strong>Comprueba el cifrado y desactívalo</strong>
+      <p>Windows había empezado a cifrar C: por su cuenta, así que se desactivó.</p>
+<pre data-lenguaje="powershell"><code>manage-bde -status
+manage-bde -off C:</code></pre>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-11.webp" width="800" height="600" alt="manage-bde -status: el volumen C: está descifrado y sin protección" loading="lazy"><figcaption>BitLocker desactivado en C:.</figcaption></figure>
+      <div class="aviso error"><strong>Error real: Windows estaba cifrando C: con BitLocker</strong>
+        <p>Es el cifrado de dispositivo automático de Windows 11 24H2. Hay que quitarlo con <code>manage-bde -off C:</code> antes de tocar las particiones.</p>
+      </div>
+    </li>
+  </ol>
+
+  <h3>Espacio libre e instantánea</h3>
+  <ol class="pasos" start="12">
+    <li><strong>Comprueba el espacio libre</strong>
+      <p>En el Administrador de discos se ven los 59,89 GB <b>No asignados</b> al final del disco. Como se dejaron libres al instalar, no hizo falta <b>Reducir volumen</b>.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-12.webp" width="800" height="600" alt="Administrador de discos de Windows con 59,89 GB no asignados al final del disco" loading="lazy"><figcaption>Espacio libre para Linux.</figcaption></figure>
+    </li>
+    <li><strong>Toma una instantánea</strong>
+      <p>Apaga Windows y toma la instantánea <code>W11-antes-de-Mint</code> antes de tocar el particionado.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-13.webp" width="640" height="693" alt="VirtualBox tomando la instantánea W11-antes-de-Mint" loading="lazy"><figcaption>Instantánea antes de instalar Mint.</figcaption></figure>
+    </li>
+  </ol>
+
+  <div class="aviso comprobacion"><strong>Comprueba que está listo</strong>
+    <p>Hibernación desactivada, C: sin cifrar, 59,9 GB sin asignar y la instantánea <code>W11-antes-de-Mint</code> creada.</p>
+  </div>
+
+  <h2>Instalar Linux Mint 22.3</h2>
+  <h3>Arranque en modo Live</h3>
+  <ol class="pasos" start="14">
+    <li><strong>Arranca la ISO de Linux Mint</strong>
+      <p>Carga la ISO de Linux Mint 22.3 XFCE y elige <b>Start Linux Mint</b>. Arranca con Secure Boot activo porque el cargador está firmado.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-14.webp" width="1105" height="370" alt="Menú de arranque de la ISO de Linux Mint con Start Linux Mint" loading="lazy"><figcaption>Arranque de Linux Mint en modo Live.</figcaption></figure>
+    </li>
+    <li><strong>Revisa el disco</strong>
+      <p>Debe verse la tabla GPT con las cuatro particiones de Windows y el espacio libre al final.</p>
+<pre data-lenguaje="bash"><code>sudo fdisk -l /dev/sda</code></pre>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-15.webp" width="880" height="550" alt="Salida de fdisk con la tabla GPT, las cuatro particiones de Windows y espacio libre" loading="lazy"><figcaption>Particiones vistas desde Linux.</figcaption></figure>
+    </li>
+  </ol>
+
+  <h3>Asistente de instalación</h3>
+  <ol class="pasos" start="16">
+    <li><strong>Elige idioma y teclado</strong>
+      <p>Abre <b>Install Linux Mint</b> y elige Español y teclado <b>Spanish</b>, sin pulsar <code>Intro</code> en la lista.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-16.webp" width="880" height="550" alt="Instalador de Linux Mint con la distribución de teclado Spanish" loading="lazy"><figcaption>Idioma y teclado.</figcaption></figure>
+      <div class="aviso error"><strong>Error real: el teclado volvía a English (US)</strong>
+        <p>Se pulsó Intro en la lista y el instalador avanzó sin guardar la elección. Solución: volver <b>Atrás</b>, elegir Spanish y pulsar el botón <b>Continuar</b>.</p>
+      </div>
+    </li>
+    <li><strong>Elige «Más opciones»</strong>
+      <p>Deja sin marcar los códecs y, en <b>Tipo de instalación</b>, donde ya detecta Windows Boot Manager, elige <b>Más opciones</b>.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-17.webp" width="1104" height="339" alt="Tipo de instalación de Linux Mint detectando Windows Boot Manager, con Más opciones" loading="lazy"><figcaption>Tipo de instalación: Más opciones.</figcaption></figure>
+    </li>
+  </ol>
+
+  <h3>Particionado manual</h3>
+  <ol class="pasos" start="18">
+    <li><strong>Crea la partición raíz</strong>
+      <p>Deja <code>sda1</code> (efi) sin formatear y, en el espacio libre, crea con <b>+</b> una partición ext4 con punto de montaje <code>/</code>. No hace falta swap: Mint crea un swapfile.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-18.webp" width="1104" height="339" alt="Particionado manual creando una partición ext4 montada en / en el espacio libre" loading="lazy"><figcaption>Partición raíz ext4.</figcaption></figure>
+      <div class="aviso cuidado"><strong>No formatees la partición EFI</strong>
+        <p>Contiene el cargador de Windows. Si se formatea, Windows deja de arrancar.</p>
+      </div>
+    </li>
+    <li><strong>Elige dónde va el cargador</strong>
+      <p>Instala el cargador de arranque en <code>/dev/sda</code> y pulsa <b>Instalar ahora</b>. En la confirmación solo se formatea la partición 5.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-19.webp" width="1104" height="339" alt="Cargador de arranque en /dev/sda y confirmación que solo formatea la partición 5" loading="lazy"><figcaption>Cargador de arranque y confirmación.</figcaption></figure>
+    </li>
+  </ol>
+
+  <h3>Usuario y finalización</h3>
+  <ol class="pasos" start="20">
+    <li><strong>Crea el usuario</strong>
+      <p>Elige la zona horaria Madrid y crea el usuario <code>usuario</code> en el equipo <code>mint-dual</code>.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-20.webp" width="880" height="550" alt="Creación del usuario llamado «usuario» en el equipo mint-dual, con la contraseña oculta" loading="lazy"><figcaption>Zona horaria y usuario.</figcaption></figure>
+    </li>
+    <li><strong>Reinicia</strong>
+      <p>Al terminar la copia, pulsa <b>Reiniciar ahora</b>, expulsa la ISO y pulsa <code>Enter</code>.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-21.webp" width="1104" height="339" alt="Instalación de Linux Mint terminada con el botón Reiniciar ahora" loading="lazy"><figcaption>Fin de la instalación.</figcaption></figure>
+    </li>
+  </ol>
+
+  <h2>Arrancar los dos</h2>
+  <h3>Menú GRUB</h3>
+  <ol class="pasos" start="22">
+    <li><strong>Comprueba el menú de GRUB</strong>
+      <p>Al arrancar aparece GRUB con Linux Mint y Windows Boot Manager: el arranque dual funciona.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-22.webp" width="800" height="600" alt="Menú de GRUB con las entradas Linux Mint y Windows Boot Manager" loading="lazy"><figcaption>Menú GRUB con los dos sistemas.</figcaption></figure>
+    </li>
+    <li><strong>Arranca Linux Mint</strong>
+      <p>Inicia sesión con el usuario creado.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-23.webp" width="1104" height="339" alt="Escritorio de Linux Mint XFCE tras iniciar sesión" loading="lazy"><figcaption>Linux Mint arrancado.</figcaption></figure>
+    </li>
+    <li><strong>Arranca Windows</strong>
+      <p>Reinicia, elige <b>Windows Boot Manager</b> y comprueba que Windows 11 arranca igual que antes.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-24.webp" width="1106" height="407" alt="Windows 11 arrancado desde la entrada Windows Boot Manager de GRUB" loading="lazy"><figcaption>Windows 11 arrancado desde GRUB.</figcaption></figure>
+    </li>
+  </ol>
+
+  <h2>Comprobar cómo ha quedado</h2>
+  <ol class="pasos" start="25">
+    <li><strong>Revisa las particiones</strong>
+      <p>Se ve la partición EFI compartida en <code>/boot/efi</code>, las particiones de Windows y <code>sda5</code> (ext4) en <code>/</code>.</p>
+<pre data-lenguaje="bash"><code>lsblk -f
+sudo fdisk -l</code></pre>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-29.webp" width="1104" height="339" alt="Salida de lsblk -f y fdisk -l con la EFI en /boot/efi y sda5 en /" loading="lazy"><figcaption>Particiones del arranque dual.</figcaption></figure>
+    </li>
+    <li><strong>Revisa la entrada de arranque y la partición EFI</strong>
+      <p>El firmware arranca el shim de GRUB (<code>shimx64.efi</code>), y la partición EFI contiene las carpetas <code>Boot</code>, <code>Microsoft</code> y <code>ubuntu</code>.</p>
+<pre data-lenguaje="bash"><code>efibootmgr -v
+sudo ls /boot/efi/EFI</code></pre>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-30.webp" width="1104" height="339" alt="Salida de efibootmgr con shimx64.efi y carpetas Boot, Microsoft y ubuntu en la partición EFI" loading="lazy"><figcaption>Entrada de arranque y contenido de la partición EFI.</figcaption></figure>
+      <div class="aviso consejo"><strong>efibootmgr no muestra una entrada de Windows</strong>
+        <p>Es normal: VirtualBox solo guarda en la NVRAM la entrada de GRUB, y GRUB arranca Windows desde <code>bootmgfw.efi</code>.</p>
+      </div>
+    </li>
+    <li><strong>Comprueba que GRUB conoce Windows</strong>
+      <p><code>os-prober</code> detecta el Windows Boot Manager y el fichero <code>grub.cfg</code> tiene las dos entradas.</p>
+<pre data-lenguaje="bash"><code>sudo os-prober</code></pre>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-31.webp" width="880" height="550" alt="Salida de os-prober detectando Windows Boot Manager y entradas de grub.cfg" loading="lazy"><figcaption>os-prober y grub.cfg.</figcaption></figure>
+    </li>
+    <li><strong>Míralo desde Windows y guarda la instantánea final</strong>
+      <p>En el Administrador de discos de Windows, la partición de Linux aparece sin letra, porque Windows no lee ext4. Por último, toma la instantánea <code>Dual-boot-OK</code>.</p>
+      <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-32.webp" width="1105" height="481" alt="Administrador de discos de Windows con la partición de Linux sin letra e instantánea Dual-boot-OK" loading="lazy"><figcaption>Vista desde Windows e instantánea final.</figcaption></figure>
+    </li>
+  </ol>
+  <p>Para que la pantalla se adapte al tamaño de la ventana y funcione el portapapeles faltan las Guest Additions. En Linux, con Secure Boot, tienen un paso de más: está en <a href="/guia-dual-w11-mint/guest-additions-secure-boot/">Guest Additions con Secure Boot</a>.</p>
+
+  <h2>Problemas que me salieron</h2>
+  <div class="tabla"><table>
+    <tr><th>Problema</th><th>Causa</th><th>Solución</th></tr>
+    <tr><td>Windows pide Internet y cuenta de Microsoft</td><td>El asistente de configuración inicial de Windows 11 lo exige por defecto</td><td>Desconectar la red, pulsar <code>Shift</code> + <code>F10</code> y ejecutar <code>cd oobe</code> y después <code>bypassnro</code></td></tr>
+    <tr><td>Aviso «no se puede instalar en el disco 0 partición 3»</td><td>Advertencia del instalador nuevo de la 24H2</td><td>Pulsar Siguiente igualmente: la instalación continuó</td></tr>
+    <tr><td>Windows estaba cifrando C: con BitLocker</td><td>Cifrado de dispositivo automático de Windows 11 24H2</td><td><code>manage-bde -off C:</code> antes de tocar las particiones</td></tr>
+    <tr><td>El teclado de Mint volvía a English (US)</td><td>Se pulsó Intro en la lista y el instalador avanzó sin guardar</td><td>Volver Atrás, elegir Spanish y pulsar el botón Continuar</td></tr>
+    <tr><td>Guest Additions de Linux compiladas pero sin cargar</td><td>Con Secure Boot activo solo se cargan módulos firmados</td><td>Registrar la clave MOK en MokManager al reiniciar</td></tr>
+    <tr><td>efibootmgr no muestra una entrada de Windows</td><td>VirtualBox solo guarda en la NVRAM la entrada de GRUB</td><td>Normal: GRUB arranca Windows desde <code>bootmgfw.efi</code></td></tr>
+  </table></div>
+
+  <h2>Fuentes</h2>
+  <ul>
+    <li>Material de clase: Unidad 2, Sistemas Operativos (DAW/DAM), IES Belén.</li>
+    <li>Consejos de clase: <i>Virtualización de Windows 11 (24H2) en VirtualBox</i>, <i>Arranque Dual (Windows 11 + Linux Mint XFCE)</i> y <i>Estructura de Particiones y Tabla GPT en Sistemas Modernos</i>, IES Belén.</li>
+    <li>Documentación oficial de <a href="https://www.virtualbox.org" target="_blank" rel="noopener">VirtualBox</a> y de <a href="https://linuxmint.com" target="_blank" rel="noopener">Linux Mint</a>.</li>
+  </ul>
+</article>
+<!-- Capítulo 3: los módulos sin firmar no cargan con Secure Boot -->
+<article data-ruta="guest-additions-secure-boot" data-nombre="Guest Additions con Secure Boot" data-antes="arranque"
+  data-titulo="Guest Additions en Linux con Secure Boot (clave MOK)"
+  data-descripcion="Las Guest Additions de VirtualBox se instalan en Linux pero no cargan con Secure Boot. Por qué pasa, cómo registrar la clave MOK y cómo comprobarlo.">
+  <p class="antetitulo">VirtualBox · Linux Mint</p>
+  <h1>Guest Additions en Linux con Secure Boot</h1>
+  <p class="entradilla">En la <a href="/guia-dual-w11-mint/virtualbox/">práctica de dual boot</a> instalé las Guest Additions en Linux, el instalador terminó bien y la pantalla siguió pequeña. Con Secure Boot, Linux solo carga módulos firmados con una clave que conozca, y la del CD de VirtualBox no la conoce.</p>
+
+  <h2>En Linux Mint 27, sin el CD</h2>
+  <p>Es lo más fácil. Mint 27 ya trae los módulos de VirtualBox, firmados, así que funcionan con Secure Boot. Solo falta el programa que ajusta la pantalla y comparte el portapapeles:</p>
+  <pre data-lenguaje="bash"><code>sudo apt install virtualbox-guest-x11</code></pre>
+  <p>Reinicia y mira que el módulo está cargado:</p>
+  <pre data-lenguaje="bash"><code>mokutil --sb-state
+lsmod | grep vbox</code></pre>
+  <pre class="salida"><code>SecureBoot enabled
+vboxsf                 45056  0
+vboxguest              57344  3 vboxsf</code></pre>
+  <p>Si cambias el tamaño de la ventana y el escritorio XFCE no se ajusta, dile que coja la resolución nueva:</p>
+  <pre data-lenguaje="bash"><code>xrandr --output Virtual-1 --auto</code></pre>
+
+  <h2>Con el CD de VirtualBox</h2>
+  <p>Es como lo hice en la práctica, y sirve para otras distribuciones. Se compilan los módulos en tu máquina, y como no vienen firmados hay que registrar una clave propia. Si después de instalarlas <code>lsmod | grep vbox</code> no enseña nada y <code>mokutil --sb-state</code> dice <code>SecureBoot enabled</code>, es que falta ese registro.</p>
+
+  <h3>1. Instala lo que hace falta para compilar</h3>
+  <pre data-lenguaje="bash"><code>sudo apt install build-essential dkms linux-headers-$(uname -r)</code></pre>
+
+  <h3>2. Ejecuta el instalador</h3>
+  <p>En la ventana de VirtualBox, <b>Dispositivos → Insertar imagen de CD de las Guest Additions</b>. Abre una terminal en la carpeta del CD y ejecuta:</p>
+  <pre data-lenguaje="bash"><code>sudo sh VBoxLinuxAdditions.run</code></pre>
+  <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-25.webp" width="880" height="550" alt="CD de las Guest Additions 7.2.2 montado en Linux Mint" loading="lazy"><figcaption>El CD de las Guest Additions en Linux Mint.</figcaption></figure>
+  <p>Con Secure Boot activo, el instalador firma los módulos con una clave MOK (Machine Owner Key, la clave del dueño del equipo) y pide una contraseña. Es de un solo uso: la vas a escribir una vez en el siguiente arranque.</p>
+  <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-26.webp" width="880" height="550" alt="El instalador pide una contraseña temporal para registrar la clave MOK" loading="lazy"><figcaption>La contraseña temporal para registrar la clave.</figcaption></figure>
+
+  <h3>3. Registra la clave al reiniciar</h3>
+  <p>Reinicia. Antes de GRUB sale una pantalla azul, MokManager. Elige <b>Enroll MOK → Continue → Yes</b>, escribe la contraseña y pulsa <b>Reboot</b>.</p>
+  <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-27.webp" width="1106" height="407" alt="Pantallas de MokManager para registrar la clave MOK" loading="lazy"><figcaption>Los pasos en MokManager.</figcaption></figure>
+  <div class="aviso cuidado"><strong>La pantalla azul dura diez segundos</strong>
+    <p>Si no pulsas una tecla, sigue arrancando y hay que volver a pedir el registro. Y el teclado ahí es el americano, así que pon una contraseña solo con letras.</p>
+  </div>
+
+  <h3>4. Comprueba que cargan</h3>
+  <pre data-lenguaje="bash"><code>mokutil --sb-state
+lsmod | grep vbox</code></pre>
+  <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-28.webp" width="880" height="550" alt="Salida de mokutil con Secure Boot activo y lsmod mostrando vboxguest" loading="lazy"><figcaption>Secure Boot activo y el módulo <code>vboxguest</code> cargado.</figcaption></figure>
+</article>

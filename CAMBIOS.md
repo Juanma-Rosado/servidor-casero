@@ -2,6 +2,14 @@
 
 Un resumen de lo que voy cambiando en el servidor y en la web. Cómo está montado cada paso lo explico en la guía: https://juanmarosado.com/servidor/
 
+## 2026-12-24 · Guías nuevas y más completas
+- Guía nueva de Active Directory: las prácticas que hice en SMR, repetidas con Windows Server 2025.
+- La guía de dual boot sirve ya para un PC con Windows instalado, con Linux Mint 27. La práctica en VirtualBox tiene su página.
+- Las guías de Java y HTML tienen una página por tema, con más teoría y más ejemplos.
+- Dos páginas nuevas de la guía del servidor: los avisos de Proxmox por Telegram y WordPress con demasiadas redirecciones.
+- En la guía del servidor se puede buscar con Ctrl + F en todos los capítulos a la vez.
+- La web avisa a Bing cuando publico algo.
+
 ## 2026-12-23 · Esta web, en Proyectos
 - Esta web tiene su propia ficha: cómo está hecha y qué aprendí con ella. En la portada van primero los dos proyectos que siguen en marcha.
 - La foto de la guía de Java enseñaba código PHP: ahora es Java de verdad. Proyectos enlaza también a mis ejercicios de Java y de Python.

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfiles móviles y obligatorios en Windows Server 2025</title>
+<meta name="description" content="Configura perfiles móviles para que el escritorio te siga a otro PC, y conviértelos en obligatorios con NTUSER.MAN. Con los permisos y los errores típicos.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-active-directory/perfiles-moviles/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Perfiles móviles y obligatorios en Windows Server 2025">
+<meta property="og:description" content="Configura perfiles móviles para que el escritorio te siga a otro PC, y conviértelos en obligatorios con NTUSER.MAN. Con los permisos y los errores típicos.">
+<meta property="og:url" content="https://juanmarosado.com/guia-active-directory/perfiles-moviles/">
+<meta property="og:image" content="https://juanmarosado.com/guia-active-directory/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: Active Directory en Windows Server 2025, paso a paso">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Perfiles móviles y obligatorios en Windows Server 2025",
+      "description": "Configura perfiles móviles para que el escritorio te siga a otro PC, y conviértelos en obligatorios con NTUSER.MAN. Con los permisos y los errores típicos.",
+      "image": "https://juanmarosado.com/guia-active-directory/img/og.png",
+      "url": "https://juanmarosado.com/guia-active-directory/perfiles-moviles/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-active-directory/perfiles-moviles/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Active Directory",
+          "item": "https://juanmarosado.com/guia-active-directory/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Perfiles móviles y obligatorios",
+          "item": "https://juanmarosado.com/guia-active-directory/perfiles-moviles/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Perfiles móviles y obligatorios</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Active Directory</p>
+    <p class="lateral__subtitulo">Windows Server 2025 · Windows 11</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-active-directory/"><span class="numero">00</span><span>Qué vas a montar</span></a></li>
+      <li><a href="/guia-active-directory/promocionar-servidor/"><span class="numero">01</span><span>Promocionar el servidor</span></a></li>
+      <li><a href="/guia-active-directory/usuarios-con-powershell/"><span class="numero">02</span><span>Usuarios y grupos con PowerShell</span></a></li>
+      <li><a href="/guia-active-directory/unir-windows-11/"><span class="numero">03</span><span>Unir Windows 11 al dominio</span></a></li>
+      <li><a href="/guia-active-directory/perfiles-moviles/" aria-current="page"><span class="numero">04</span><span>Perfiles móviles y obligatorios</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#1-comparte-la-carpeta-de-los-perfiles">1. Comparte la carpeta de los perfiles</a></li>
+          <li><a href="#2-dile-al-usuario-donde-esta-su-perfil">2. Dile al usuario dónde está su perfil</a></li>
+          <li><a href="#3-pruebalo">3. Pruébalo</a></li>
+          <li><a href="#4-hazlo-obligatorio">4. Hazlo obligatorio</a></li>
+          <li><a href="#lo-malo-de-los-perfiles-moviles">Lo malo de los perfiles móviles</a></li>
+        </ol></li>
+      <li><a href="/guia-active-directory/redirigir-carpetas-gpo/"><span class="numero">05</span><span>Redirigir carpetas con una GPO</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-active-directory/">Active Directory</a> › Perfiles móviles y obligatorios</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 4</p>
+  <h1>Perfiles móviles y obligatorios</h1>
+  <p class="entradilla">Con un perfil móvil, tu escritorio y tus documentos se guardan en el servidor y aparecen en cualquier equipo donde entres. Con uno obligatorio puedes tocar lo que quieras, pero al cerrar la sesión vuelve todo a como estaba.</p>
+
+  <h2 id="1-comparte-la-carpeta-de-los-perfiles">1. Comparte la carpeta de los perfiles</h2>
+  <ol class="pasos">
+    <li><strong>Crea la carpeta en el servidor</strong>
+      <p>Una carpeta <code>Perfiles</code> en <code>C:</code>.</p>
+    </li>
+    <li><strong>Compártela</strong>
+      <p>Clic derecho, <b>Propiedades → Compartir → Uso compartido avanzado</b>, marca <b>Compartir esta carpeta</b> y en <b>Permisos</b> dale control total a <b>Todos</b>.</p>
+      <figure class="captura"><img src="/guia-active-directory/img/compartir.webp" width="361" height="450" alt="Permisos del recurso compartido Perfiles con Control total para Todos" loading="lazy"><figcaption>Los permisos del recurso. Los de verdad se ponen en Seguridad.</figcaption></figure>
+    </li>
+    <li><strong>Ajusta la pestaña Seguridad</strong>
+      <p>En la práctica le di control total a todos. Funciona, pero cualquiera puede abrir el perfil de otro. Mejor así: los usuarios solo pueden crear su carpeta, y de lo que crean son dueños ellos.</p>
+      <pre data-lenguaje="powershell"><code>icacls C:\Perfiles /inheritance:r
+icacls C:\Perfiles /grant "SYSTEM:(OI)(CI)F" "Administradores:(OI)(CI)F" "CREATOR OWNER:(OI)(CI)(IO)F"
+icacls C:\Perfiles /grant "Usuarios del dominio:(S,RD,AD,X,RA,REA,RC)"</code></pre>
+    </li>
+    <li><strong>Deja entrar también al administrador</strong>
+      <p>Windows le da la carpeta del perfil solo a su usuario. Si la abres desde el servidor, aunque seas el administrador, sale <b>Acceso denegado</b>. Se arregla con una directiva:</p>
+      <pre data-lenguaje="powershell"><code>New-GPO -Name "Perfiles móviles" | New-GPLink -Target "DC=JRT,DC=local"
+Set-GPRegistryValue -Name "Perfiles móviles" -Key "HKLM\Software\Policies\Microsoft\Windows\System" -ValueName "AddAdminGroupToRUP" -Type DWord -Value 1</code></pre>
+      <p>Si prefieres las ventanas, está en <b>Configuración del equipo → Directivas → Plantillas administrativas → Sistema → Perfiles de usuario</b> y se llama <b>Agregar el grupo de seguridad de administradores a los perfiles de usuarios móviles</b>.</p>
+      <p>Después ejecuta <code>gpupdate /force</code> en el cliente. Hazlo antes de que el usuario entre por primera vez, porque en las carpetas que ya existen no cambia nada.</p>
+    </li>
+  </ol>
+
+  <h2 id="2-dile-al-usuario-donde-esta-su-perfil">2. Dile al usuario dónde está su perfil</h2>
+  <p>En <b>Usuarios y equipos de Active Directory</b>, abre las propiedades del usuario y ve a la pestaña <b>Perfil</b>. En <b>Ruta de acceso al perfil</b> escribe:</p>
+  <pre data-lenguaje="ruta"><code>\\SERVIDORJRT\Perfiles\%username%</code></pre>
+  <p>Al aplicar, <code>%username%</code> se cambia solo por el nombre del usuario.</p>
+  <figure class="captura"><img src="/guia-active-directory/img/ruta-perfil.webp" width="449" height="536" alt="Pestaña Perfil de un usuario de Active Directory con la ruta \\SERVIDORJRT\Perfiles\%username%" loading="lazy"><figcaption>Pestaña <b>Perfil</b>, antes de aplicar.</figcaption></figure>
+  <p>Para una unidad organizativa entera:</p>
+  <pre data-lenguaje="powershell"><code>Get-ADUser -Filter * -SearchBase "OU=Alumnado,DC=JRT,DC=local" | ForEach-Object {
+  Set-ADUser -Identity $_ -ProfilePath "\\SERVIDORJRT\Perfiles\$($_.SamAccountName)"
+}</code></pre>
+
+  <h2 id="3-pruebalo">3. Pruébalo</h2>
+  <ol class="pasos">
+    <li><strong>Entra en el cliente y cierra la sesión</strong>
+      <p>El perfil no se sube mientras trabajas, se sube al cerrar la sesión. En el servidor aparece una carpeta que se llama como el usuario y acaba en <code>.V6</code>. Es la versión del perfil, la que usan Windows 10 y 11.</p>
+      <figure class="captura"><img src="/guia-active-directory/img/perfil-v6.webp" width="784" height="591" alt="Carpeta eduardo.V6 en el servidor con el escritorio, los documentos y el resto del perfil" loading="lazy"><figcaption>El perfil de <code>eduardo</code> en el servidor, después de cerrar la sesión.</figcaption></figure>
+    </li>
+    <li><strong>Deja un fichero desde el servidor</strong>
+      <p>Con la sesión cerrada, crea un fichero de texto en el <b>Escritorio</b> de esa carpeta. Al volver a entrar en el cliente, ahí está, y se puede modificar.</p>
+    </li>
+  </ol>
+  <div class="aviso cuidado"><strong>¿Y si el servidor está apagado?</strong>
+    <p>Al cerrar la sesión tarda más de un minuto y avisa: «Su perfil de usuario móvil no se sincronizó completamente». Puedes volver a entrar con la copia que queda en el equipo, pero lo que hagas se queda solo en ese PC. Se sube cuando entras y sales otra vez con el servidor encendido.</p>
+  </div>
+  <div class="aviso error"><strong>No tomes posesión de la carpeta de un usuario</strong>
+    <p>Es lo primero que se te ocurre cuando sale <b>Acceso denegado</b>, y es peor. Si cambias el propietario y los permisos, el usuario ya no puede usar su perfil del servidor. Entra con la copia del equipo y no se guarda nada. En el <b>Visor de eventos → Registros de Windows → Aplicación</b> aparece el suceso 1521: «Windows no encuentra la copia del servidor de su perfil móvil».</p>
+  </div>
+
+  <h2 id="4-hazlo-obligatorio">4. Hazlo obligatorio</h2>
+  <p>Sirve para equipos que usa mucha gente, como los de un aula. Preparas un perfil a tu gusto y nadie puede cambiarlo.</p>
+  <ol class="pasos">
+    <li><strong>Prepara el perfil</strong>
+      <p>Entra con el usuario (el mío se llama <code>preconfigurado</code>), pon el fondo y los accesos directos que quieras y cierra la sesión.</p>
+    </li>
+    <li><strong>Cambia NTUSER.DAT por NTUSER.MAN</strong>
+      <p>En el servidor, abre su carpeta y en <b>Ver → Mostrar</b> activa <b>Elementos ocultos</b> y <b>Extensiones de nombre de archivo</b>. Cambia el nombre de <code>NTUSER.DAT</code> a <code>NTUSER.MAN</code>.</p>
+      <figure class="captura"><img src="/guia-active-directory/img/ntuser-man.webp" width="784" height="591" alt="Carpeta del perfil preconfigurado.V6 con el fichero NTUSER.MAN" loading="lazy"><figcaption>Con los ocultos y las extensiones a la vista, <code>NTUSER.MAN</code> sale el último.</figcaption></figure>
+    </li>
+    <li><strong>Comprueba qué pasa</strong>
+      <p>Entra otra vez, cambia el fondo y crea una carpeta en el escritorio. Se puede. Cierra la sesión, vuelve a entrar, y no queda nada de lo que hiciste.</p>
+    </li>
+  </ol>
+  <p>En la práctica dejé además un fichero en una carpeta compartida. Ese sí conservó los cambios, porque no forma parte del perfil. Si los usuarios tienen que guardar algo, dales una carpeta de red.</p>
+
+  <h3>Si al entrar se queda la pantalla en negro</h3>
+  <p>Pasa con Windows 11 26H2 y un perfil obligatorio. El explorador se abre antes de que Windows registre unos paquetes que necesita, y se cierra. Para salir del paso, pulsa <kbd>Ctrl</kbd> + <kbd>Mayús</kbd> + <kbd>Esc</kbd>, elige <b>Ejecutar nueva tarea</b> y escribe <code>explorer</code>.</p>
+  <p>Para que no vuelva a pasar hay que registrar esos paquetes en cada inicio de sesión, antes del escritorio. Es lo que recomienda Microsoft en <a href="https://support.microsoft.com/help/5072911" target="_blank" rel="noopener">KB5072911</a>. Ahí dicen que ya está arreglado, pero con el perfil obligatorio sigue fallando. Guarda esto como <code>escritorio.cmd</code> en <code>\\SERVIDORJRT\NETLOGON</code>:</p>
+  <pre data-lenguaje="cmd"><code>@echo off
+powershell -ExecutionPolicy Bypass -Command "Add-AppxPackage -Register -Path 'C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\appxmanifest.xml' -DisableDevelopmentMode"
+powershell -ExecutionPolicy Bypass -Command "Add-AppxPackage -Register -Path 'C:\Windows\SystemApps\Microsoft.UI.Xaml.CBS_8wekyb3d8bbwe\appxmanifest.xml' -DisableDevelopmentMode"
+powershell -ExecutionPolicy Bypass -Command "Add-AppxPackage -Register -Path 'C:\Windows\SystemApps\MicrosoftWindows.Client.Core_cw5n1h2txyewy\appxmanifest.xml' -DisableDevelopmentMode"</code></pre>
+  <p>Luego asígnaselo al usuario y dile a Windows que espere a que termine:</p>
+  <pre data-lenguaje="powershell"><code>Set-ADUser preconfigurado -ScriptPath "escritorio.cmd"
+Set-GPRegistryValue -Name "Perfiles móviles" -Key "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System" -ValueName "RunLogonScriptSync" -Type DWord -Value 1</code></pre>
+  <p>Haz otro <code>gpupdate /force</code> en el cliente. Tarda cerca de un minuto en entrar, pero el escritorio sale solo.</p>
+
+  <h2 id="lo-malo-de-los-perfiles-moviles">Lo malo de los perfiles móviles</h2>
+  <p>Todo lo que haya en el escritorio y en documentos se copia entero al entrar y al salir. Si alguien guarda ahí un vídeo de 4 GB, tardará cada vez. Para eso está la redirección de carpetas del <a href="/guia-active-directory/redirigir-carpetas-gpo/">capítulo siguiente</a>, que deja los ficheros en el servidor sin copiarlos.</p>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-active-directory/unir-windows-11/"><small>← Anterior</small>Unir Windows 11 al dominio</a>
+    <a class="siguiente" href="/guia-active-directory/redirigir-carpetas-gpo/"><small>Siguiente →</small>Redirigir carpetas con una GPO</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Active Directory en Windows Server 2025</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

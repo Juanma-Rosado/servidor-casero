@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promocionar Windows Server 2025 a controlador de dominio</title>
+<meta name="description" content="Cómo instalar Active Directory en Windows Server 2025: IP fija, rol AD DS, crear el bosque y comprobar SYSVOL, NETLOGON y el DNS. También con PowerShell.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-active-directory/promocionar-servidor/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Promocionar Windows Server 2025 a controlador de dominio">
+<meta property="og:description" content="Cómo instalar Active Directory en Windows Server 2025: IP fija, rol AD DS, crear el bosque y comprobar SYSVOL, NETLOGON y el DNS. También con PowerShell.">
+<meta property="og:url" content="https://juanmarosado.com/guia-active-directory/promocionar-servidor/">
+<meta property="og:image" content="https://juanmarosado.com/guia-active-directory/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: Active Directory en Windows Server 2025, paso a paso">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Promocionar Windows Server 2025 a controlador de dominio",
+      "description": "Cómo instalar Active Directory en Windows Server 2025: IP fija, rol AD DS, crear el bosque y comprobar SYSVOL, NETLOGON y el DNS. También con PowerShell.",
+      "image": "https://juanmarosado.com/guia-active-directory/img/og.png",
+      "url": "https://juanmarosado.com/guia-active-directory/promocionar-servidor/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-active-directory/promocionar-servidor/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Active Directory",
+          "item": "https://juanmarosado.com/guia-active-directory/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Promocionar el servidor",
+          "item": "https://juanmarosado.com/guia-active-directory/promocionar-servidor/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Promocionar el servidor</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Active Directory</p>
+    <p class="lateral__subtitulo">Windows Server 2025 · Windows 11</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-active-directory/"><span class="numero">00</span><span>Qué vas a montar</span></a></li>
+      <li><a href="/guia-active-directory/promocionar-servidor/" aria-current="page"><span class="numero">01</span><span>Promocionar el servidor</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#instalar-windows-server">Instalar Windows Server</a></li>
+          <li><a href="#ponle-nombre-y-una-ip-fija">Ponle nombre y una IP fija</a></li>
+          <li><a href="#instala-el-rol">Instala el rol</a></li>
+          <li><a href="#crea-el-dominio">Crea el dominio</a></li>
+          <li><a href="#comprueba-que-ha-salido-bien">Comprueba que ha salido bien</a></li>
+          <li><a href="#y-los-usuarios-que-habia-antes">¿Y los usuarios que había antes?</a></li>
+        </ol></li>
+      <li><a href="/guia-active-directory/usuarios-con-powershell/"><span class="numero">02</span><span>Usuarios y grupos con PowerShell</span></a></li>
+      <li><a href="/guia-active-directory/unir-windows-11/"><span class="numero">03</span><span>Unir Windows 11 al dominio</span></a></li>
+      <li><a href="/guia-active-directory/perfiles-moviles/"><span class="numero">04</span><span>Perfiles móviles y obligatorios</span></a></li>
+      <li><a href="/guia-active-directory/redirigir-carpetas-gpo/"><span class="numero">05</span><span>Redirigir carpetas con una GPO</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-active-directory/">Active Directory</a> › Promocionar el servidor</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 1</p>
+  <h1>Promocionar Windows Server 2025 a controlador de dominio</h1>
+  <p class="entradilla">Promocionar es convertir un servidor normal en el que manda en el dominio. Son dos partes: instalar el rol de Active Directory y crear el dominio.</p>
+
+  <h2 id="instalar-windows-server">Instalar Windows Server</h2>
+  <p>Se instala igual que Windows 11. Lo único que hay que mirar es la edición. Elige <b>Windows Server 2025 Standard Evaluation (experiencia de escritorio)</b>. La que viene marcada no lleva eso entre paréntesis y no tiene ventanas, solo consola. Es la que instalé en mi primera práctica, y para empezar es más difícil.</p>
+  <figure class="captura"><img src="/guia-active-directory/img/edicion.webp" width="714" height="560" alt="Instalador de Windows Server 2025 con las cuatro ediciones y Standard Evaluation (experiencia de escritorio) elegida" loading="lazy"><figcaption>La segunda es la que tiene ventanas. Viene marcada la primera.</figcaption></figure>
+
+  <h2 id="ponle-nombre-y-una-ip-fija">Ponle nombre y una IP fija</h2>
+  <p>El nombre se cambia antes de promocionar, porque después es más lío. Y la IP tiene que ser fija: los clientes van a buscar al servidor por ella. En PowerShell, como administrador:</p>
+  <pre data-lenguaje="powershell"><code>Rename-Computer -NewName "SERVIDORJRT"
+New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 192.168.50.10 -PrefixLength 24 -DefaultGateway 192.168.50.1
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 192.168.50.1
+Restart-Computer</code></pre>
+  <p>De momento el DNS es el del router. Al promocionar, Windows lo cambia solo por el del propio servidor y se queda con el del router para preguntarle las páginas de Internet.</p>
+
+  <h2 id="instala-el-rol">Instala el rol</h2>
+  <ol class="pasos">
+    <li><strong>Abre el asistente</strong>
+      <p>En el <b>Administrador del servidor</b>, pulsa <b>Administrar → Agregar roles y características</b>. Deja <b>Instalación basada en características o en roles</b> y elige tu servidor.</p>
+    </li>
+    <li><strong>Marca Servicios de dominio de Active Directory</strong>
+      <p>Sale una ventana con las herramientas que necesita. Pulsa <b>Agregar características</b> y después <b>Siguiente</b> hasta <b>Instalar</b>. La lista de roles puede tardar en aparecer.</p>
+      <figure class="captura"><img src="/guia-active-directory/img/rol.webp" width="785" height="559" alt="Asistente para agregar roles con Servicios de dominio de Active Directory marcado" loading="lazy"><figcaption>Es <b>Servicios de dominio</b>. Los otros que dicen Active Directory son para otras cosas.</figcaption></figure>
+    </li>
+  </ol>
+  <p>Con PowerShell es una línea:</p>
+  <pre data-lenguaje="powershell"><code>Install-WindowsFeature AD-Domain-Services -IncludeManagementTools</code></pre>
+
+  <h2 id="crea-el-dominio">Crea el dominio</h2>
+  <ol class="pasos">
+    <li><strong>Empieza la promoción</strong>
+      <p>Al terminar sale una bandera con un aviso amarillo arriba a la derecha. Ábrela y pulsa <b>Promover este servidor a controlador de dominio</b>.</p>
+      <figure class="captura"><img src="/guia-active-directory/img/bandera.webp" width="720" height="250" alt="Aviso del Administrador del servidor con el enlace Promover este servidor a controlador de dominio" loading="lazy"><figcaption>El enlace sale al pulsar la bandera.</figcaption></figure>
+    </li>
+    <li><strong>Agrega un bosque nuevo</strong>
+      <p>Marca <b>Agregar un nuevo bosque</b> y escribe el nombre del dominio. El mío es <code>JRT.local</code>.</p>
+      <figure class="captura"><img src="/guia-active-directory/img/bosque.webp" width="760" height="559" alt="Asistente de promoción con Agregar un nuevo bosque marcado y JRT.local como nombre de dominio raíz" loading="lazy"><figcaption>Las otras dos opciones son para cuando ya hay un dominio.</figcaption></figure>
+      <div class="aviso consejo"><strong>.local está bien para practicar</strong>
+        <p>Para una empresa, Microsoft recomienda un subdominio de un dominio tuyo, como <code>ad.tuempresa.com</code>. Con <code>.local</code> no puedes sacar certificados públicos y choca con cómo se buscan los equipos en macOS y Linux.</p>
+      </div>
+    </li>
+    <li><strong>Pon la contraseña de restauración</strong>
+      <p>Es la del modo DSRM, que se usa para arreglar Active Directory cuando no arranca. No es la del administrador. Apúntala.</p>
+    </li>
+    <li><strong>Sigue con lo que viene puesto</strong>
+      <p>Sale un aviso amarillo de que no se puede crear una delegación para el servidor DNS. Es normal en el primer dominio, porque no hay ningún DNS por encima. Deja el nombre NetBIOS (<code>JRT</code>) y las rutas como están.</p>
+    </li>
+    <li><strong>Instala</strong>
+      <p>Comprueba los requisitos y, si sale el tic verde, pulsa <b>Instalar</b>. Los avisos amarillos no impiden seguir. El servidor se reinicia solo.</p>
+      <figure class="captura"><img src="/guia-active-directory/img/requisitos.webp" width="760" height="559" alt="Comprobación de requisitos previos superada, con un aviso amarillo sobre la delegación DNS" loading="lazy"><figcaption>El aviso amarillo de arriba es el de la delegación. Con el tic verde de abajo se puede instalar.</figcaption></figure>
+    </li>
+  </ol>
+  <p>Lo mismo con PowerShell. Pide la contraseña DSRM y reinicia al acabar:</p>
+  <pre data-lenguaje="powershell"><code>Install-ADDSForest -DomainName "JRT.local" -DomainNetbiosName "JRT" -InstallDns</code></pre>
+
+  <h2 id="comprueba-que-ha-salido-bien">Comprueba que ha salido bien</h2>
+  <p>En la pantalla de inicio de sesión ahora pone <code>JRT\Administrador</code>. Es la misma contraseña de antes, pero la cuenta ya es del dominio.</p>
+  <ol class="pasos">
+    <li><strong>Las carpetas compartidas</strong>
+      <p>Pulsa <kbd>Win</kbd> + <kbd>R</kbd> y escribe <code>\\localhost</code>. Tienen que estar <code>NETLOGON</code> y <code>SYSVOL</code>, que es donde se guardan los scripts de inicio y las directivas.</p>
+      <figure class="captura"><img src="/guia-active-directory/img/sysvol.webp" width="786" height="314" alt="Explorador en localhost con las carpetas NETLOGON y SYSVOL" loading="lazy"><figcaption>Si falta alguna, el dominio no se ha terminado de crear.</figcaption></figure>
+    </li>
+    <li><strong>Las zonas del DNS</strong>
+      <p>Tienen que salir <code>JRT.local</code> y <code>_msdcs.JRT.local</code>:</p>
+      <pre data-lenguaje="powershell"><code>Get-DnsServerZone | Select-Object ZoneName, ZoneType</code></pre>
+      <pre class="salida"><code>ZoneName         ZoneType
+--------         --------
+_msdcs.JRT.local Primary
+0.in-addr.arpa   Primary
+127.in-addr.arpa Primary
+255.in-addr.arpa Primary
+JRT.local        Primary</code></pre>
+    </li>
+    <li><strong>Todo lo demás de golpe</strong>
+      <p><code>dcdiag</code> hace todas las pruebas. Con <code>/q</code> solo enseña lo que falla, así que si no sale nada, está bien:</p>
+      <pre data-lenguaje="cmd"><code>dcdiag /q /skip:DFSREvent /skip:SystemLog</code></pre>
+      <p>Las dos que se salta leen el registro de eventos. El primer día siempre fallan, por avisos de cuando se estaba creando el dominio. Más adelante pruébalo sin saltarte ninguna.</p>
+    </li>
+  </ol>
+
+  <h2 id="y-los-usuarios-que-habia-antes">¿Y los usuarios que había antes?</h2>
+  <p>Un controlador de dominio no tiene usuarios locales. Si abres <b>Usuarios y grupos locales</b> te dice que ese complemento no se puede usar en un controlador de dominio, y hay que ir a <b>Usuarios y equipos de Active Directory</b>.</p>
+  <p>En la práctica quité el dominio después para ver qué pasaba. Los usuarios locales de antes volvieron a aparecer y los del dominio desaparecieron con él.</p>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-active-directory/"><small>← Anterior</small>Qué vas a montar</a>
+    <a class="siguiente" href="/guia-active-directory/usuarios-con-powershell/"><small>Siguiente →</small>Usuarios y grupos con PowerShell</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Active Directory en Windows Server 2025</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

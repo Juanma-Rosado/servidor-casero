@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validar formularios HTML sin JavaScript (7 ejercicios)</title>
+<meta name="description" content="required, min, max, pattern y title para validar un formulario solo con HTML. Patrones para copiar de DNI, NIE, teléfono, código postal y contraseña.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-html/validar-formularios/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Validar formularios HTML sin JavaScript (7 ejercicios)">
+<meta property="og:description" content="required, min, max, pattern y title para validar un formulario solo con HTML. Patrones para copiar de DNI, NIE, teléfono, código postal y contraseña.">
+<meta property="og:url" content="https://juanmarosado.com/guia-html/validar-formularios/">
+<meta property="og:image" content="https://juanmarosado.com/guia-html/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: aprender HTML desde cero, con ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Validar formularios HTML sin JavaScript (7 ejercicios)",
+      "description": "required, min, max, pattern y title para validar un formulario solo con HTML. Patrones para copiar de DNI, NIE, teléfono, código postal y contraseña.",
+      "image": "https://juanmarosado.com/guia-html/img/og.png",
+      "url": "https://juanmarosado.com/guia-html/validar-formularios/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-html/validar-formularios/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "HTML desde cero",
+          "item": "https://juanmarosado.com/guia-html/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Validar formularios",
+          "item": "https://juanmarosado.com/guia-html/validar-formularios/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Validar formularios</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">HTML desde cero</p>
+    <p class="lateral__subtitulo">HTML5 · 35 ejercicios resueltos</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-html/" data-antes="siguiente"><span class="numero">00</span><span>Cómo usar esta guía</span></a></li>
+      <li><a href="/guia-html/estructura-basica/" data-antes="primera"><span class="numero">01</span><span>Estructura básica</span></a></li>
+      <li><a href="/guia-html/etiquetas-de-bloque/" data-antes="bloque"><span class="numero">02</span><span>Etiquetas de bloque</span></a></li>
+      <li><a href="/guia-html/etiquetas-de-linea/" data-antes="linea"><span class="numero">03</span><span>Etiquetas de línea</span></a></li>
+      <li><a href="/guia-html/tablas/" data-antes="tablas"><span class="numero">04</span><span>Tablas</span></a></li>
+      <li><a href="/guia-html/formularios/" data-antes="formularios"><span class="numero">05</span><span>Formularios</span></a></li>
+      <li><a href="/guia-html/validar-formularios/" data-antes="validar" aria-current="page"><span class="numero">06</span><span>Validar formularios</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#los-atributos-que-validan">Los atributos que validan</a></li>
+          <li><a href="#patrones-para-copiar">Patrones para copiar</a></li>
+          <li><a href="#leer-una-expresion-regular">Leer una expresión regular</a></li>
+          <li><a href="#el-mensaje-de-error">El mensaje de error</a></li>
+          <li><a href="#archivos-y-valores-que-cambian">Archivos y valores que cambian</a></li>
+          <li><a href="#errores-tipicos">Errores típicos</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-contacto">6.1 · Contacto profesional</a></li>
+          <li><a href="#ej-preferencias">6.2 · Preferencias del ordenador</a></li>
+          <li><a href="#ej-cita">6.3 · Cita en secretaría</a></li>
+          <li><a href="#ej-entrega">6.4 · Entregar una práctica</a></li>
+          <li><a href="#ej-alta">6.5 · Alta de usuario</a></li>
+          <li><a href="#ej-encuesta">6.6 · Encuesta de calidad</a></li>
+          <li><a href="#ej-matricula">6.7 · Matrícula completa</a></li>
+        </ol></li>
+      <li><a href="/guia-html/iframe-embed-object/" data-antes="incrustado"><span class="numero">07</span><span>Contenido incrustado</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-html/">HTML desde cero</a> › Validar formularios</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 6 · Tema 2</p>
+  <h1>Validar formularios HTML sin JavaScript</h1>
+  <p class="entradilla">El navegador puede comprobar los datos antes de enviarlos: que no falte nada, que el correo tenga forma de correo o que un número esté entre dos valores. Solo hay que poner unos atributos.</p>
+
+  <pre data-lenguaje="html"><code>&lt;form&gt;
+  &lt;label for="correo"&gt;Correo&lt;/label&gt;
+  &lt;input type="email" id="correo" name="correo" required&gt;
+
+  &lt;label for="edad"&gt;Edad&lt;/label&gt;
+  &lt;input type="number" id="edad" name="edad" min="18" max="99" required&gt;
+
+  &lt;label for="postal"&gt;Código postal&lt;/label&gt;
+  &lt;input type="text" id="postal" name="postal"
+    pattern="[0-9]{5}" title="Cinco números, como 29010" required&gt;
+
+  &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+  <p>Pruébalo. Envíalo vacío, pon 12 años o un código postal con letras:</p>
+  <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/teoria-validar.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/teoria-validar.html" title="Resultado de teoria-validar.html" height="175" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+  <p>El navegador se para en el primer campo que falla y enseña el mensaje en el idioma del usuario.</p>
+
+  <h2 id="los-atributos-que-validan">Los atributos que validan</h2>
+  <div class="tabla"><table>
+    <tr><th>Atributo</th><th>Qué comprueba</th></tr>
+    <tr><td><code>required</code></td><td>Que el campo no esté vacío. En un grupo de <code>radio</code>, que se haya elegido uno</td></tr>
+    <tr><td><code>type="email"</code>, <code>type="url"</code></td><td>Que tenga forma de correo o de dirección web</td></tr>
+    <tr><td><code>min</code>, <code>max</code></td><td>El valor más pequeño y el más grande, en números, fechas y horas</td></tr>
+    <tr><td><code>step</code></td><td>De cuánto en cuánto se puede elegir. En una hora va en segundos: <code>step="900"</code> son 15 minutos</td></tr>
+    <tr><td><code>minlength</code>, <code>maxlength</code></td><td>Cuántas letras como mínimo y como máximo</td></tr>
+    <tr><td><code>pattern</code></td><td>Que el texto siga una expresión regular, como 8 números y una letra</td></tr>
+    <tr><td><code>accept</code></td><td>Qué tipos de archivo se ofrecen al elegir. Solo es una ayuda: el usuario puede cambiarlo y elegir otro</td></tr>
+  </table></div>
+  <p>El navegador solo mira la forma del correo, no si existe. De hecho <code>juanma@casa</code>, sin punto, le parece bien.</p>
+
+  <h2 id="patrones-para-copiar">Patrones para copiar</h2>
+  <p>Van en el atributo <code>pattern</code>. Los he probado todos con casos buenos y malos:</p>
+  <div class="tabla"><table>
+    <tr><th>Dato</th><th><code>pattern</code></th><th>Vale</th><th>No vale</th></tr>
+    <tr><td>DNI</td><td><code>[0-9]{8}[A-Za-z]</code></td><td>12345678Z</td><td>1234567Z</td></tr>
+    <tr><td>DNI o NIE</td><td><code>([0-9]{8}|[XYZxyz][0-9]{7})[A-Za-z]</code></td><td>X1234567L</td><td>A1234567L</td></tr>
+    <tr><td>Código postal</td><td><code>(0[1-9]|[1-4][0-9]|5[0-2])[0-9]{3}</code></td><td>29010</td><td>53001</td></tr>
+    <tr><td>Teléfono</td><td><code>[6789][0-9]{8}</code></td><td>600123456</td><td>600 123 456</td></tr>
+    <tr><td>Matrícula</td><td><code>[0-9]{4}[BCDFGHJKLMNPRSTVWXYZ]{3}</code></td><td>1234BCD</td><td>1234ABC</td></tr>
+    <tr><td>Usuario</td><td><code>[a-z0-9_]{3,15}</code></td><td>juanma_01</td><td>Juan Ma</td></tr>
+    <tr><td>Contraseña con número, minúscula y mayúscula</td><td><code>(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z]).{8,16}</code></td><td>Abcdefg1</td><td>abcdefg1</td></tr>
+  </table></div>
+  <p>El del DNI comprueba la forma, no que la letra sea la que toca. Esa cuenta (el resto de dividir el número entre 23) ya necesita JavaScript o el servidor. Las matrículas no llevan vocales, ni la Ñ ni la Q, y los códigos postales de España van del 01 al 52.</p>
+
+  <h2 id="leer-una-expresion-regular">Leer una expresión regular</h2>
+  <ul>
+    <li><code>[0-9]</code> es un número y <code>[A-Za-z]</code> una letra, mayúscula o minúscula.</li>
+    <li><code>{8}</code> repite lo de antes 8 veces, <code>{3,15}</code> entre 3 y 15, y <code>{8,}</code> 8 o más.</li>
+    <li><code>(a|b)</code> es una cosa o la otra, y el punto es cualquier carácter.</li>
+    <li><code>(?=.*[0-9])</code> comprueba que en algún sitio hay un número, sin gastar caracteres. Se pone uno de estos por cada condición de la contraseña.</li>
+  </ul>
+  <p>El patrón tiene que encajar con el texto entero. Se escribe sin las barras de JavaScript: <code>pattern="/[0-9]{5}/"</code> solo daría por bueno algo que lleve las barras escritas.</p>
+
+  <h2 id="el-mensaje-de-error">El mensaje de error</h2>
+  <p>Con <code>pattern</code>, el mensaje del navegador no dice qué esperaba. Lo que escribas en <code>title</code> sale junto al error, así que ahí va el formato: <code>title="8 números y una letra"</code>. Aun así, mejor si el formato está también en el <code>&lt;label&gt;</code> y el usuario no tiene que equivocarse para verlo.</p>
+  <p>Con CSS se puede marcar en rojo el campo que está mal, después de que el usuario lo haya tocado:</p>
+  <pre data-lenguaje="css"><code>input:user-invalid {
+  border: 2px solid #a32a22;
+}</code></pre>
+
+  <h2 id="archivos-y-valores-que-cambian">Archivos y valores que cambian</h2>
+  <p>Para subir archivos, el <code>&lt;form&gt;</code> tiene que usar <code>method="post"</code> y <code>enctype="multipart/form-data"</code>; si no, solo se envía el nombre del archivo. Con <code>multiple</code> se pueden elegir varios a la vez.</p>
+  <p><code>&lt;output&gt;</code> enseña un resultado que cambia, como el número que marca una barra deslizante. Se actualiza con una línea de JavaScript en el atributo <code>oninput</code> del formulario, que se ejecuta cada vez que cambia un campo.</p>
+
+  <h2 id="errores-tipicos">Errores típicos</h2>
+  <div class="tabla"><table>
+    <tr><th>Lo que pasa</th><th>Por qué</th></tr>
+    <tr><td>El campo vacío pasa aunque tenga <code>pattern</code></td><td>El patrón solo se mira si hay algo escrito. Añade <code>required</code>.</td></tr>
+    <tr><td><code>maxlength</code> no hace nada en un <code>number</code></td><td>Es para textos. En los números se usa <code>max</code>.</td></tr>
+    <tr><td>No valida nada</td><td>El <code>&lt;form&gt;</code> tiene <code>novalidate</code>, o el botón no es de tipo <code>submit</code>.</td></tr>
+    <tr><td>No deja escribir 1,5 en un <code>number</code></td><td>Por defecto solo admite enteros. Con <code>step="0.1"</code> o <code>step="any"</code> admite decimales.</td></tr>
+  </table></div>
+  <div class="aviso cuidado"><strong>La validación del navegador no protege el servidor</strong>
+    <p>Sirve para avisar al usuario sin esperar, pero cualquiera puede quitar un <code>required</code> con <kbd>F12</kbd> o mandar los datos sin pasar por el formulario. El servidor tiene que volver a comprobarlo todo. En <a href="/proyectos.html#reserfy">Reserfy</a> lo hace un plugin en PHP.</p>
+  </div>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+
+  <section class="ejercicio" id="ej-contacto">
+    <h3>Ejercicio 6.1 · Contacto profesional</h3>
+    <p>Haz un formulario de contacto dentro de un grupo, que no se pueda enviar si falta algún dato obligatorio o si el correo o la página web no tienen la forma correcta.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/form-contacto.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/form-contacto.html" title="Resultado de form-contacto.html" height="375" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>form-contacto.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Contacto profesional&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;form method="post"&gt;
+      &lt;fieldset&gt;
+        &lt;legend&gt;Contacto profesional&lt;/legend&gt;
+        &lt;p&gt;&lt;label for="nombre"&gt;Nombre&lt;/label&gt; &lt;input type="text" id="nombre" name="nombre" required&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;label for="correo"&gt;Correo electrónico&lt;/label&gt; &lt;input type="email" id="correo" name="correo" required&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;label for="web"&gt;Sitio web&lt;/label&gt; &lt;input type="url" id="web" name="web" required&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;label for="asunto"&gt;Asunto&lt;/label&gt; &lt;input type="text" id="asunto" name="asunto" required&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;label for="mensaje"&gt;Mensaje&lt;/label&gt;&lt;br&gt;&lt;textarea id="mensaje" name="mensaje" rows="5" cols="40" required&gt;&lt;/textarea&gt;&lt;/p&gt;
+        &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+      &lt;/fieldset&gt;
+    &lt;/form&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-preferencias">
+    <h3>Ejercicio 6.2 · Preferencias del ordenador</h3>
+    <p>Para configurar el puesto de un alumno: el número de monitores, obligatorio y de 1 a 4; el brillo, con una barra de 0 a 100 que avance de 5 en 5, empiece en 50 y enseñe su valor al moverla; y el color del editor, que empiece en <code>#1e1e1e</code>.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/form-preferencias.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/form-preferencias.html" title="Resultado de form-preferencias.html" height="180" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>form-preferencias.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Preferencias del entorno&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;form method="post" oninput="valor.value = brillo.value"&gt;
+      &lt;p&gt;&lt;label for="monitores"&gt;Número de monitores&lt;/label&gt;
+        &lt;input type="number" id="monitores" name="monitores" min="1" max="4" required&gt;&lt;/p&gt;
+      &lt;p&gt;&lt;label for="brillo"&gt;Brillo de la pantalla&lt;/label&gt;
+        &lt;input type="range" id="brillo" name="brillo" min="0" max="100" step="5" value="50"&gt;
+        &lt;output name="valor" for="brillo"&gt;50&lt;/output&gt;&lt;/p&gt;
+      &lt;p&gt;&lt;label for="tema"&gt;Color del tema del IDE&lt;/label&gt;
+        &lt;input type="color" id="tema" name="tema" value="#1e1e1e"&gt;&lt;/p&gt;
+      &lt;button type="submit"&gt;Guardar preferencias&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-cita">
+    <h3>Ejercicio 6.3 · Cita en secretaría</h3>
+    <p>Dentro de un grupo titulado «Reserva de Citas - Secretaría», pide el nombre (entre 3 y 50 letras), una fecha dentro del curso, del 15 de septiembre de 2026 al 22 de junio de 2027, y una hora de 9:00 a 13:30 en tramos de 15 minutos. Todo obligatorio.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/form-cita.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/form-cita.html" title="Resultado de form-cita.html" height="220" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>form-cita.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Cita en secretaría&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;form method="post"&gt;
+      &lt;fieldset&gt;
+        &lt;legend&gt;Reserva de Citas - Secretaría&lt;/legend&gt;
+        &lt;p&gt;&lt;label for="nombre"&gt;Nombre completo&lt;/label&gt;
+          &lt;input type="text" id="nombre" name="nombre" required minlength="3" maxlength="50"&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;label for="fecha"&gt;Fecha de la cita&lt;/label&gt;
+          &lt;input type="date" id="fecha" name="fecha" required min="2026-09-15" max="2027-06-22"&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;label for="hora"&gt;Hora de la cita&lt;/label&gt;
+          &lt;input type="time" id="hora" name="hora" required min="09:00" max="13:30" step="900"&gt;&lt;/p&gt;
+        &lt;button type="submit"&gt;Solicitar cita&lt;/button&gt;
+      &lt;/fieldset&gt;
+    &lt;/form&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-entrega">
+    <h3>Ejercicio 6.4 · Entregar una práctica</h3>
+    <p>Haz el formulario para entregar prácticas de la asignatura: el título del trabajo y los archivos, los dos obligatorios. Se tienen que poder subir varios archivos a la vez, solo PDF, ZIP o RAR.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/form-entrega.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/form-entrega.html" title="Resultado de form-entrega.html" height="180" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>form-entrega.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Entrega de prácticas&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;form method="post" enctype="multipart/form-data"&gt;
+      &lt;fieldset&gt;
+        &lt;legend&gt;Entrega de Prácticas de LMSGI&lt;/legend&gt;
+        &lt;p&gt;&lt;label for="titulo"&gt;Título del trabajo&lt;/label&gt;
+          &lt;input type="text" id="titulo" name="titulo" required&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;label for="archivos"&gt;Archivos adjuntos&lt;/label&gt;
+          &lt;input type="file" id="archivos" name="archivos" required multiple accept=".pdf, .zip, .rar"&gt;&lt;/p&gt;
+        &lt;button type="submit"&gt;Entregar&lt;/button&gt;
+      &lt;/fieldset&gt;
+    &lt;/form&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-alta">
+    <h3>Ejercicio 6.5 · Alta de usuario</h3>
+    <p>Pide el DNI (8 números y una letra), el código postal (5 números) y una contraseña de 8 a 16 caracteres con al menos un número, una minúscula y una mayúscula. Todo obligatorio, y que el error explique qué formato se espera.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/form-alta.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/form-alta.html" title="Resultado de form-alta.html" height="175" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>form-alta.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Alta de usuario&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;form method="post"&gt;
+      &lt;p&gt;&lt;label for="dni"&gt;DNI/NIE&lt;/label&gt;
+        &lt;input type="text" id="dni" name="dni" required pattern="[0-9]{8}[A-Za-z]" title="8 números seguidos de una letra"&gt;&lt;/p&gt;
+      &lt;p&gt;&lt;label for="cp"&gt;Código Postal&lt;/label&gt;
+        &lt;input type="text" id="cp" name="cp" required pattern="[0-9]{5}" title="5 números"&gt;&lt;/p&gt;
+      &lt;p&gt;&lt;label for="clave"&gt;Contraseña&lt;/label&gt;
+        &lt;input type="password" id="clave" name="clave" required minlength="8" maxlength="16"
+            pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+            title="Entre 8 y 16 caracteres, con al menos un número, una minúscula y una mayúscula"&gt;&lt;/p&gt;
+      &lt;button type="submit"&gt;Registrarse&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-encuesta">
+    <h3>Ejercicio 6.6 · Encuesta de calidad</h3>
+    <p>Haz una encuesta del instituto: valorar las instalaciones entre deficiente, aceptable y excelente; elegir el curso en un desplegable; puntuar la enseñanza del 1 al 10 con una barra que enseñe su valor; y unas observaciones de 20 a 250 letras. Todo obligatorio. Añade un medidor con la nota media del departamento y una barra de avance completa.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/form-encuesta.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/form-encuesta.html" title="Resultado de form-encuesta.html" height="415" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>form-encuesta.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Encuesta de calidad&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+  &lt;form method="post" oninput="valor.value = nivel.value"&gt;
+    &lt;h2&gt;Valore las instalaciones del centro&lt;/h2&gt;
+    &lt;input type="radio" id="def" name="instalaciones" value="deficiente" required&gt;&lt;label
+      for="def"&gt;Deficiente&lt;/label&gt;
+    &lt;input type="radio" id="ace" name="instalaciones" value="aceptable" required&gt;
+    &lt;label for="ace"&gt;Aceptable&lt;/label&gt;
+    &lt;input type="radio" id="exc" name="instalaciones" value="excelente" required&gt;
+    &lt;label for="exc"&gt;Excelente&lt;/label&gt;
+
+    &lt;p&gt;
+      &lt;label for="curso"&gt;Curso matriculado&lt;/label&gt;
+      &lt;select id="curso" name="curso" required&gt;
+        &lt;option value=""&gt;Elija un curso&lt;/option&gt;
+        &lt;option value="1smr"&gt;1º SMR&lt;/option&gt;
+        &lt;option value="2smr"&gt;2º SMR&lt;/option&gt;
+        &lt;option value="1daw"&gt;1º DAW&lt;/option&gt;
+        &lt;option value="2daw"&gt;2º DAW&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/p&gt;
+
+    &lt;p&gt;
+      &lt;label for="nivel"&gt;Valore la enseñanza del 1 al 10&lt;/label&gt;
+      &lt;input type="range" id="nivel" name="nivel" min="1" max="10" step="1" value="5" list="marcas"&gt;
+      &lt;datalist id="marcas"&gt;
+        &lt;option value="1"&gt;&lt;/option&gt;
+        &lt;option value="2"&gt;&lt;/option&gt;
+        &lt;option value="3"&gt;&lt;/option&gt;
+        &lt;option value="4"&gt;&lt;/option&gt;
+        &lt;option value="5"&gt;&lt;/option&gt;
+        &lt;option value="6"&gt;&lt;/option&gt;
+        &lt;option value="7"&gt;&lt;/option&gt;
+        &lt;option value="8"&gt;&lt;/option&gt;
+        &lt;option value="9"&gt;&lt;/option&gt;
+        &lt;option value="10"&gt;&lt;/option&gt;
+      &lt;/datalist&gt;
+      &lt;output name="valor" for="nivel"&gt;5&lt;/output&gt;
+    &lt;/p&gt;
+
+    &lt;p&gt;&lt;label for="obs"&gt;Observaciones&lt;/label&gt;&lt;br&gt;
+      &lt;textarea id="obs" name="observaciones" rows="5" cols="40" required minlength="20"
+        maxlength="250"&gt;&lt;/textarea&gt;
+    &lt;/p&gt;
+
+    &lt;p&gt;&lt;label for="media"&gt;Nota media histórica del departamento&lt;/label&gt;
+      &lt;meter id="media" min="0" max="10" value="7.5"&gt;7.5&lt;/meter&gt;
+    &lt;/p&gt;
+    &lt;p&gt;&lt;label for="fin"&gt;Cuestionario completado&lt;/label&gt;
+      &lt;progress id="fin" max="100" value="100"&gt;100%&lt;/progress&gt;
+    &lt;/p&gt;
+
+    &lt;button type="submit"&gt;Enviar encuesta&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-matricula">
+    <h3>Ejercicio 6.7 · Matrícula completa</h3>
+    <p>El ejercicio final junta casi todo. Una matrícula en cuatro grupos:</p>
+    <ol>
+      <li><b>Datos personales</b>, todos obligatorios: nombre y apellidos (5 letras o más), DNI, correo, teléfono de 9 números, fecha de nacimiento con un máximo y foto de carné (solo imágenes).</li>
+      <li><b>Datos académicos</b>: el ciclo en un desplegable agrupado en grado medio y superior, optativas con sugerencias y la modalidad, ordinaria o con beca, obligatoria.</li>
+      <li><b>Documentación y preferencias</b>: el expediente en PDF, el color del carné, el nivel de informática del 1 al 10 con su valor, un medidor con las plazas ocupadas y una barra de avance al 80 %.</li>
+      <li><b>Observaciones y confirmación</b>: observaciones de hasta 500 letras, aceptar la protección de datos (obligatorio) y los botones de borrar y enviar.</li>
+    </ol>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/form-matricula.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/form-matricula.html" title="Resultado de form-matricula.html" height="935" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>form-matricula.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Matrícula&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+  &lt;form method="post" enctype="multipart/form-data" oninput="valorNivel.value = nivel.value"&gt;
+    &lt;fieldset&gt;
+      &lt;legend&gt;Datos Personales&lt;/legend&gt;
+      &lt;p&gt;&lt;label for="nombre"&gt;Nombre y Apellidos&lt;/label&gt;
+        &lt;input type="text" id="nombre" name="nombre" required minlength="5"&gt;
+      &lt;/p&gt;
+      &lt;p&gt;&lt;label for="dni"&gt;DNI/NIE&lt;/label&gt;
+        &lt;input type="text" id="dni" name="dni" required pattern="[0-9]{8}[A-Za-z]" title="8 números y una letra"&gt;
+      &lt;/p&gt;
+      &lt;p&gt;&lt;label for="correo"&gt;Correo electrónico&lt;/label&gt;
+        &lt;input type="email" id="correo" name="correo" required&gt;
+      &lt;/p&gt;
+      &lt;p&gt;&lt;label for="tel"&gt;Teléfono&lt;/label&gt;
+        &lt;input type="text" id="tel" name="telefono" required pattern="[0-9]{9}" title="9 números"&gt;
+      &lt;/p&gt;
+      &lt;p&gt;&lt;label for="nac"&gt;Fecha de nacimiento&lt;/label&gt;
+        &lt;input type="date" id="nac" name="nacimiento" required max="2011-12-31"&gt;
+      &lt;/p&gt;
+      &lt;p&gt;&lt;label for="foto"&gt;Foto de carné&lt;/label&gt;
+        &lt;input type="file" id="foto" name="foto" required accept="image/*"&gt;
+      &lt;/p&gt;
+    &lt;/fieldset&gt;
+
+    &lt;fieldset&gt;
+      &lt;legend&gt;Datos Académicos&lt;/legend&gt;
+      &lt;p&gt;&lt;label for="titulacion"&gt;Titulación&lt;/label&gt;
+        &lt;select id="titulacion" name="titulacion" required&gt;
+          &lt;option value=""&gt;Elige una titulación&lt;/option&gt;
+          &lt;optgroup label="Grado Medio"&gt;
+            &lt;option value="smr"&gt;Sistemas Microinformáticos y Redes&lt;/option&gt;
+            &lt;option value="ga"&gt;Gestión Administrativa&lt;/option&gt;
+          &lt;/optgroup&gt;
+          &lt;optgroup label="Grado Superior"&gt;
+            &lt;option value="daw"&gt;Desarrollo de Aplicaciones Web&lt;/option&gt;
+            &lt;option value="asir"&gt;Administración de Sistemas Informáticos en Red&lt;/option&gt;
+          &lt;/optgroup&gt;
+        &lt;/select&gt;
+      &lt;/p&gt;
+      &lt;p&gt;&lt;label for="optativa"&gt;Optativas&lt;/label&gt;
+        &lt;input type="search" id="optativa" name="optativa" list="optativas"&gt;
+        &lt;datalist id="optativas"&gt;
+          &lt;option value="Inglés Técnico"&gt;&lt;/option&gt;
+          &lt;option value="Programación Avanzada"&gt;&lt;/option&gt;
+          &lt;option value="Seguridad Informática"&gt;&lt;/option&gt;
+        &lt;/datalist&gt;
+      &lt;/p&gt;
+      &lt;p&gt;Modalidad de matrícula:
+        &lt;input type="radio" id="ord" name="modalidad" value="ordinaria" required&gt;&lt;label for="ord"&gt;Ordinaria&lt;/label&gt;
+        &lt;input type="radio" id="beca" name="modalidad" value="beca" required&gt;&lt;label for="beca"&gt;Beca&lt;/label&gt;
+      &lt;/p&gt;
+    &lt;/fieldset&gt;
+
+    &lt;fieldset&gt;
+      &lt;legend&gt;Documentación y Preferencias&lt;/legend&gt;
+      &lt;p&gt;&lt;label for="exp"&gt;Expediente académico anterior&lt;/label&gt;
+        &lt;input type="file" id="exp" name="expediente" accept=".pdf"&gt;
+      &lt;/p&gt;
+      &lt;p&gt;&lt;label for="color"&gt;Color del carnet estudiantil&lt;/label&gt;
+        &lt;input type="color" id="color" name="color" value="#3366cc"&gt;
+      &lt;/p&gt;
+      &lt;p&gt;&lt;label for="nivel"&gt;Nivel inicial de informática (1 al 10)&lt;/label&gt;
+        &lt;input type="range" id="nivel" name="nivel" min="1" max="10" value="5"&gt;
+        &lt;output name="valorNivel" for="nivel"&gt;5&lt;/output&gt;
+      &lt;/p&gt;
+      &lt;p&gt;&lt;label for="plazas"&gt;Ocupación actual de plazas del ciclo&lt;/label&gt;
+        &lt;meter id="plazas" min="0" max="30" value="24"&gt;24&lt;/meter&gt;
+      &lt;/p&gt;
+      &lt;p&gt;&lt;label for="avance"&gt;Cumplimentación de la solicitud&lt;/label&gt;
+        &lt;progress id="avance" max="100" value="80"&gt;80%&lt;/progress&gt;
+      &lt;/p&gt;
+    &lt;/fieldset&gt;
+
+    &lt;fieldset&gt;
+      &lt;legend&gt;Observaciones y Confirmación&lt;/legend&gt;
+      &lt;p&gt;&lt;label for="obs"&gt;Observaciones médicas o dietéticas&lt;/label&gt;&lt;br&gt;
+        &lt;textarea id="obs" name="observaciones" rows="5" cols="40" maxlength="500"&gt;&lt;/textarea&gt;
+      &lt;/p&gt;
+      &lt;p&gt;&lt;input type="checkbox" id="rgpd" name="rgpd" required&gt;
+        &lt;label for="rgpd"&gt;Acepto la política de protección de datos&lt;/label&gt;
+      &lt;/p&gt;
+      &lt;input type="reset" value="Borrar"&gt;
+      &lt;button type="submit"&gt;Enviar matrícula&lt;/button&gt;
+    &lt;/fieldset&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-html/formularios/"><small>← Anterior</small>Formularios</a>
+    <a class="siguiente" href="/guia-html/iframe-embed-object/"><small>Siguiente →</small>Contenido incrustado</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Aprender HTML desde cero</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. El código de las soluciones lo puedes copiar y usar como quieras.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

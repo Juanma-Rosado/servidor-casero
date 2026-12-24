@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Active Directory en Windows Server 2025, paso a paso</title>
+<meta name="description" content="Monta un dominio con Windows Server 2025 y Windows 11 en VirtualBox: promocionar el servidor, usuarios con PowerShell, unir equipos, perfiles y GPO.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-active-directory/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Active Directory en Windows Server 2025, paso a paso">
+<meta property="og:description" content="Monta un dominio con Windows Server 2025 y Windows 11 en VirtualBox: promocionar el servidor, usuarios con PowerShell, unir equipos, perfiles y GPO.">
+<meta property="og:url" content="https://juanmarosado.com/guia-active-directory/">
+<meta property="og:image" content="https://juanmarosado.com/guia-active-directory/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: Active Directory en Windows Server 2025, paso a paso">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Active Directory en Windows Server 2025, paso a paso",
+      "description": "Monta un dominio con Windows Server 2025 y Windows 11 en VirtualBox: promocionar el servidor, usuarios con PowerShell, unir equipos, perfiles y GPO.",
+      "image": "https://juanmarosado.com/guia-active-directory/img/og.png",
+      "url": "https://juanmarosado.com/guia-active-directory/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-active-directory/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Active Directory",
+          "item": "https://juanmarosado.com/guia-active-directory/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Qué vas a montar</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Active Directory</p>
+    <p class="lateral__subtitulo">Windows Server 2025 · Windows 11</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-active-directory/" aria-current="page"><span class="numero">00</span><span>Qué vas a montar</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#para-que-sirve-un-dominio">Para qué sirve un dominio</a></li>
+          <li><a href="#palabras-que-salen-todo-el-rato">Palabras que salen todo el rato</a></li>
+          <li><a href="#las-dos-maquinas">Las dos máquinas</a></li>
+          <li><a href="#capitulos">Capítulos</a></li>
+          <li><a href="#fuentes">Fuentes</a></li>
+        </ol></li>
+      <li><a href="/guia-active-directory/promocionar-servidor/"><span class="numero">01</span><span>Promocionar el servidor</span></a></li>
+      <li><a href="/guia-active-directory/usuarios-con-powershell/"><span class="numero">02</span><span>Usuarios y grupos con PowerShell</span></a></li>
+      <li><a href="/guia-active-directory/unir-windows-11/"><span class="numero">03</span><span>Unir Windows 11 al dominio</span></a></li>
+      <li><a href="/guia-active-directory/perfiles-moviles/"><span class="numero">04</span><span>Perfiles móviles y obligatorios</span></a></li>
+      <li><a href="/guia-active-directory/redirigir-carpetas-gpo/"><span class="numero">05</span><span>Redirigir carpetas con una GPO</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › Active Directory</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Sistemas Operativos en Red · 2.º SMR</p>
+  <h1>Active Directory en Windows Server 2025, paso a paso</h1>
+  <p class="entradilla">En 2.º de SMR monté un dominio de Windows desde cero: el servidor, los usuarios, los equipos y las directivas. Aquí están esas prácticas en orden, repetidas con Windows Server 2025 y Windows 11 para que las capturas sean de las versiones de ahora.</p>
+  <ul class="ficha">
+    <li><b>Servidor:</b> Windows Server 2025 Standard, versión de evaluación</li>
+    <li><b>Cliente:</b> Windows 11 Pro 26H2</li>
+    <li><b>Última revisión:</b> 24 de diciembre de 2026</li>
+  </ul>
+
+  <h2 id="para-que-sirve-un-dominio">Para qué sirve un dominio</h2>
+  <p>Sin dominio, cada PC tiene sus propios usuarios. En una clase con 30 equipos, si llega un alumno nuevo hay que crearle la cuenta en los 30. Con un dominio la creas una vez en el servidor y entra en cualquiera con el mismo usuario y la misma contraseña.</p>
+  <p>El servidor que lo manda se llama <b>controlador de dominio</b>, y la base de datos donde guarda usuarios, equipos y grupos es <b>Active Directory</b>.</p>
+
+  <h2 id="palabras-que-salen-todo-el-rato">Palabras que salen todo el rato</h2>
+  <div class="tabla"><table>
+    <tr><th>Palabra</th><th>Qué es</th></tr>
+    <tr><td>Dominio</td><td>El conjunto de equipos y usuarios que dependen del servidor. El de la guía es <code>JRT.local</code></td></tr>
+    <tr><td>Bosque</td><td>Uno o varios dominios relacionados. Al montar el primero creas también el bosque</td></tr>
+    <tr><td>Unidad organizativa (OU)</td><td>Una carpeta para ordenar usuarios y equipos, y para aplicarles directivas</td></tr>
+    <tr><td>GPO</td><td>Una directiva de grupo: una configuración que el servidor aplica a los usuarios o a los equipos</td></tr>
+    <tr><td>DNS</td><td>El servicio con el que los equipos encuentran al servidor. Si algo no funciona, suele ser esto</td></tr>
+  </table></div>
+
+  <h2 id="las-dos-maquinas">Las dos máquinas</h2>
+  <div class="tabla"><table>
+    <tr><th></th><th>Servidor</th><th>Cliente</th></tr>
+    <tr><td>Nombre</td><td><code>SERVIDORJRT</code></td><td><code>CLIENTE1</code></td></tr>
+    <tr><td>Sistema</td><td>Windows Server 2025 (experiencia de escritorio)</td><td>Windows 11 Pro. La edición Home no puede unirse a un dominio</td></tr>
+    <tr><td>RAM y disco</td><td>4 GB y 50 GB</td><td>4 GB y 64 GB</td></tr>
+    <tr><td>IP</td><td><code>192.168.50.10</code>, fija</td><td>La que le toque</td></tr>
+    <tr><td>DNS</td><td>Él mismo</td><td><code>192.168.50.10</code></td></tr>
+  </table></div>
+  <p>Las dos van en la misma <b>red NAT</b> de VirtualBox. Se crea en <b>Archivo → Herramientas → Administrador de red → Redes NAT</b>, con el rango <code>192.168.50.0/24</code>. Las máquinas se ven entre ellas, tienen Internet y no se mezclan con los equipos de tu casa. En clase usé <b>adaptador puente</b>, porque los servidores tenían que verse con otros equipos de la red.</p>
+  <p>La ISO del servidor se descarga del <a href="https://www.microsoft.com/es-es/evalcenter/evaluate-windows-server-2025" target="_blank" rel="noopener">Centro de evaluación de Microsoft</a>. Es gratis y dura 180 días.</p>
+
+  <h2 id="capitulos">Capítulos</h2>
+  <div class="tabla"><table>
+    <tr><th>Capítulo</th><th>Qué se hace</th></tr>
+    <tr><td><a href="/guia-active-directory/promocionar-servidor/">1. Promocionar el servidor</a></td><td>IP fija, instalar el rol y crear el dominio</td></tr>
+    <tr><td><a href="/guia-active-directory/usuarios-con-powershell/">2. Usuarios y grupos con PowerShell</a></td><td>Uno a uno, desde un CSV, y permisos por grupos</td></tr>
+    <tr><td><a href="/guia-active-directory/unir-windows-11/">3. Unir Windows 11 al dominio</a></td><td>El DNS, unir el equipo y entrar con un usuario del dominio</td></tr>
+    <tr><td><a href="/guia-active-directory/perfiles-moviles/">4. Perfiles móviles y obligatorios</a></td><td>Que el escritorio te siga a otro PC, o que no se pueda cambiar</td></tr>
+    <tr><td><a href="/guia-active-directory/redirigir-carpetas-gpo/">5. Redirigir carpetas con una GPO</a></td><td>Guardar el escritorio de los usuarios en el servidor</td></tr>
+  </table></div>
+
+  <h2 id="fuentes">Fuentes</h2>
+  <ul>
+    <li>Mis prácticas de Sistemas Operativos en Red, 2.º SMR, IES Belén (Málaga).</li>
+    <li>Documentación de Microsoft: <a href="https://learn.microsoft.com/es-es/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview" target="_blank" rel="noopener">Servicios de dominio de Active Directory</a>, <a href="https://learn.microsoft.com/es-es/windows/client-management/client-tools/mandatory-user-profile" target="_blank" rel="noopener">perfiles obligatorios</a> y el <a href="https://learn.microsoft.com/es-es/powershell/module/activedirectory/" target="_blank" rel="noopener">módulo de PowerShell</a>.</li>
+  </ul>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <span></span>
+    <a class="siguiente" href="/guia-active-directory/promocionar-servidor/"><small>Siguiente →</small>Promocionar el servidor</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Active Directory en Windows Server 2025</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

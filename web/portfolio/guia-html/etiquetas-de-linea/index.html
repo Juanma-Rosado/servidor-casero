@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etiquetas de línea en HTML: a, strong, em, abbr, time</title>
+<meta name="description" content="Enlaces, strong, em, abbr, time, code y el resto de etiquetas de línea de HTML: para qué es cada una, cómo se ve y 5 ejercicios con mi solución.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-html/etiquetas-de-linea/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Etiquetas de línea en HTML: a, strong, em, abbr, time">
+<meta property="og:description" content="Enlaces, strong, em, abbr, time, code y el resto de etiquetas de línea de HTML: para qué es cada una, cómo se ve y 5 ejercicios con mi solución.">
+<meta property="og:url" content="https://juanmarosado.com/guia-html/etiquetas-de-linea/">
+<meta property="og:image" content="https://juanmarosado.com/guia-html/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: aprender HTML desde cero, con ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Etiquetas de línea en HTML: a, strong, em, abbr, time",
+      "description": "Enlaces, strong, em, abbr, time, code y el resto de etiquetas de línea de HTML: para qué es cada una, cómo se ve y 5 ejercicios con mi solución.",
+      "image": "https://juanmarosado.com/guia-html/img/og.png",
+      "url": "https://juanmarosado.com/guia-html/etiquetas-de-linea/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-html/etiquetas-de-linea/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "HTML desde cero",
+          "item": "https://juanmarosado.com/guia-html/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Etiquetas de línea",
+          "item": "https://juanmarosado.com/guia-html/etiquetas-de-linea/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Etiquetas de línea</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">HTML desde cero</p>
+    <p class="lateral__subtitulo">HTML5 · 35 ejercicios resueltos</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-html/" data-antes="siguiente"><span class="numero">00</span><span>Cómo usar esta guía</span></a></li>
+      <li><a href="/guia-html/estructura-basica/" data-antes="primera"><span class="numero">01</span><span>Estructura básica</span></a></li>
+      <li><a href="/guia-html/etiquetas-de-bloque/" data-antes="bloque"><span class="numero">02</span><span>Etiquetas de bloque</span></a></li>
+      <li><a href="/guia-html/etiquetas-de-linea/" data-antes="linea" aria-current="page"><span class="numero">03</span><span>Etiquetas de línea</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#las-que-mas-se-usan">Las que más se usan</a></li>
+          <li><a href="#enlaces">Enlaces</a></li>
+          <li><a href="#strong-o-b-em-o-i">strong o b, em o i</a></li>
+          <li><a href="#texto-tecnico-fechas-y-correcciones">Texto técnico, fechas y correcciones</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-semantica">3.1 · Dar significado a un texto</a></li>
+          <li><a href="#ej-tecnico">3.2 · Instrucciones técnicas</a></li>
+          <li><a href="#ej-formulas">3.3 · Fórmulas, avisos y rebajas</a></li>
+          <li><a href="#ej-anidar">3.4 · ¿Válido o no? (teoría)</a></li>
+          <li><a href="#ej-caja">3.5 · El tamaño de un elemento de línea (teoría)</a></li>
+        </ol></li>
+      <li><a href="/guia-html/tablas/" data-antes="tablas"><span class="numero">04</span><span>Tablas</span></a></li>
+      <li><a href="/guia-html/formularios/" data-antes="formularios"><span class="numero">05</span><span>Formularios</span></a></li>
+      <li><a href="/guia-html/validar-formularios/" data-antes="validar"><span class="numero">06</span><span>Validar formularios</span></a></li>
+      <li><a href="/guia-html/iframe-embed-object/" data-antes="incrustado"><span class="numero">07</span><span>Contenido incrustado</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-html/">HTML desde cero</a> › Etiquetas de línea</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 3 · Tema 2</p>
+  <h1>Etiquetas de línea en HTML</h1>
+  <p class="entradilla">Van dentro de un párrafo y le dan significado a un trozo de texto: que es un enlace, que es importante, que es una abreviatura, una fecha o código.</p>
+
+  <h2 id="las-que-mas-se-usan">Las que más se usan</h2>
+  <div class="tabla"><table>
+    <tr><th>Etiqueta</th><th>Para qué</th><th>Cómo se ve</th></tr>
+    <tr><td><code>&lt;a href="…"&gt;</code></td><td>Un enlace</td><td><a href="#enlaces">subrayado</a></td></tr>
+    <tr><td><code>&lt;strong&gt;</code></td><td>Algo importante</td><td><strong>negrita</strong></td></tr>
+    <tr><td><code>&lt;em&gt;</code></td><td>Énfasis: lo que se diría con otro tono</td><td><em>cursiva</em></td></tr>
+    <tr><td><code>&lt;abbr title="…"&gt;</code></td><td>Una abreviatura; en <code>title</code>, lo que significa</td><td><abbr title="Desarrollo de Aplicaciones Web">DAW</abbr>, y al pasar el ratón sale el significado</td></tr>
+    <tr><td><code>&lt;dfn&gt;</code></td><td>La palabra que se está definiendo</td><td><i>cursiva</i></td></tr>
+    <tr><td><code>&lt;cite&gt;</code></td><td>El título de una obra</td><td><i>cursiva</i></td></tr>
+    <tr><td><code>&lt;q&gt;</code></td><td>Una cita corta dentro de una frase</td><td><q>le pone comillas solo</q></td></tr>
+    <tr><td><code>&lt;span&gt;</code></td><td>Nada: es el <code>&lt;div&gt;</code> de las de línea, para dar estilo</td><td>igual que el texto</td></tr>
+  </table></div>
+
+  <h2 id="enlaces">Enlaces</h2>
+  <div class="tabla"><table>
+    <tr><th>El enlace va a…</th><th>Se escribe</th></tr>
+    <tr><td>Otra web</td><td><code>&lt;a href="https://juanmarosado.com"&gt;Mi web&lt;/a&gt;</code></td></tr>
+    <tr><td>Otra página de la misma carpeta</td><td><code>&lt;a href="contacto.html"&gt;Contacto&lt;/a&gt;</code></td></tr>
+    <tr><td>Una página de la carpeta de arriba</td><td><code>&lt;a href="../index.html"&gt;Inicio&lt;/a&gt;</code></td></tr>
+    <tr><td>Un punto de la misma página</td><td><code>&lt;a href="#precios"&gt;Precios&lt;/a&gt;</code>, y en el destino, <code>id="precios"</code></td></tr>
+    <tr><td>Un correo o un teléfono</td><td><code>href="mailto:…"</code> y <code>href="tel:…"</code></td></tr>
+  </table></div>
+  <p>Con <code>target="_blank"</code> se abre en otra pestaña. No hace falta casi nunca, y al que la quiere aparte le basta con la rueda del ratón.</p>
+  <div class="aviso cuidado"><strong>Un enlace a otra web lleva https:// delante</strong>
+    <p>Con <code>href="www.google.com"</code> el navegador cree que es un archivo de tu carpeta que se llama así, y sale que la página no existe.</p>
+  </div>
+  <p>El texto del enlace tiene que decir a dónde lleva. Quien usa un lector de pantalla puede pedir una lista con todos los enlaces de la página, y diez «haz clic aquí» seguidos no le dicen nada.</p>
+
+  <h2 id="strong-o-b-em-o-i">strong o b, em o i</h2>
+  <p><code>&lt;b&gt;</code> e <code>&lt;i&gt;</code> también ponen negrita y cursiva, pero sin decir por qué. Si el texto es importante o va enfatizado, mejor <code>&lt;strong&gt;</code> y <code>&lt;em&gt;</code>. <code>&lt;b&gt;</code> queda para destacar una palabra sin que sea más importante que el resto, como el nombre de un botón en unas instrucciones.</p>
+
+  <h2 id="texto-tecnico-fechas-y-correcciones">Texto técnico, fechas y correcciones</h2>
+  <div class="tabla"><table>
+    <tr><th>Etiqueta</th><th>Para qué</th><th>Ejemplo</th></tr>
+    <tr><td><code>&lt;code&gt;</code></td><td>Código</td><td><code>IO.println()</code></td></tr>
+    <tr><td><code>&lt;kbd&gt;</code></td><td>Una tecla</td><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td></tr>
+    <tr><td><code>&lt;var&gt;</code></td><td>El nombre de una variable</td><td><var>edad</var></td></tr>
+    <tr><td><code>&lt;samp&gt;</code></td><td>Lo que responde un programa</td><td><samp>404 Not Found</samp></td></tr>
+    <tr><td><code>&lt;sub&gt;</code> y <code>&lt;sup&gt;</code></td><td>Subíndice y superíndice</td><td>H<sub>2</sub>O, x<sup>2</sup></td></tr>
+    <tr><td><code>&lt;del&gt;</code> e <code>&lt;ins&gt;</code></td><td>Lo que se quita y lo que se pone</td><td><del>50 €</del> <ins>40 €</ins></td></tr>
+    <tr><td><code>&lt;mark&gt;</code></td><td>Texto resaltado</td><td><mark>resaltado</mark></td></tr>
+    <tr><td><code>&lt;small&gt;</code></td><td>La letra pequeña</td><td><small>IVA incluido</small></td></tr>
+  </table></div>
+  <p>Las fechas van en <code>&lt;time&gt;</code>. El texto se escribe como se quiera, y en <code>datetime</code> va en el formato año-mes-día, que es el que entiende un programa:</p>
+  <pre data-lenguaje="html"><code>&lt;p&gt;Publicado el &lt;time datetime="2026-10-26"&gt;26 de octubre&lt;/time&gt;.&lt;/p&gt;</code></pre>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+
+  <section class="ejercicio" id="ej-semantica">
+    <h3>Ejercicio 3.1 · Dar significado a un texto</h3>
+    <p>Escribe un párrafo que hable de la teoría de la relatividad y de quién la formuló, que defina la palabra <i>física</i> según la RAE y que cite una frase de don Quijote nombrando el libro. Marca cada cosa con su etiqueta de línea: lo importante, la abreviatura, la definición, la obra y la cita. Sin <code>&lt;span&gt;</code> y sin etiquetas de bloque dentro del párrafo.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/linea-semantica.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/linea-semantica.html" title="Resultado de linea-semantica.html" height="120" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>linea-semantica.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Etiquetado semántico de texto descriptivo&lt;/title&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;
+    &lt;p&gt;La &lt;strong&gt;teoría de la relatividad&lt;/strong&gt; fue formulada por &lt;em&gt;Albert Einstein&lt;/em&gt;.
+    Según la &lt;abbr title="Real Academia Española"&gt;RAE&lt;/abbr&gt; (Real Academia Española), el término
+    &lt;dfn&gt;física&lt;/dfn&gt; define a la ciencia que estudia las propiedades de la materia y la energía.
+    En la obra &lt;cite&gt;Don Quijote de la Mancha&lt;/cite&gt;, el protagonista pronuncia la frase:
+    &lt;q&gt;Cambiar el mundo, amigo Sancho, que no es locura ni utopía, sino justicia&lt;/q&gt;.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-tecnico">
+    <h3>Ejercicio 3.2 · Instrucciones técnicas</h3>
+    <p>Escribe cuatro frases de un manual: el atajo para guardar en Windows, el nombre de una variable y un comando para ejecutar, el mensaje que sale cuando una página no existe, y la fecha en la que se publicó el manual, que puedan leer los buscadores.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/linea-tecnico.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/linea-tecnico.html" title="Resultado de linea-tecnico.html" height="170" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>linea-tecnico.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Marcado técnico, de teclado y referencias temporales&lt;/title&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;
+    &lt;p&gt;Para guardar un documento en Windows, presiona &lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;S&lt;/kbd&gt;.&lt;/p&gt;
+    &lt;p&gt;Define el valor de &lt;var&gt;limite_memoria&lt;/var&gt; y ejecuta &lt;code&gt;npm run build&lt;/code&gt;.&lt;/p&gt;
+    &lt;p&gt;Si algo falla, el sistema mostrará: &lt;samp&gt;Error 404: Not Found&lt;/samp&gt;&lt;/p&gt;
+    &lt;p&gt;Publicado el &lt;time datetime="2026-10-26"&gt;26 de octubre de 2026&lt;/time&gt;&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-formulas">
+    <h3>Ejercicio 3.3 · Fórmulas, avisos y rebajas</h3>
+    <p>Escribe la fórmula del agua y el cuadrado de un número, una frase con una parte resaltada, una nota legal en letra pequeña y un producto rebajado de 50 € a 40 €, con el precio viejo tachado.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/linea-formulas.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/linea-formulas.html" title="Resultado de linea-formulas.html" height="235" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>linea-formulas.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Fórmulas, notas y modificaciones de texto&lt;/title&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;
+    &lt;p&gt;El agua tiene la fórmula química H&lt;sub&gt;2&lt;/sub&gt;O. En matemáticas, el área de un cuadrado de lado x se calcula con la expresión x&lt;sup&gt;2&lt;/sup&gt;.&lt;/p&gt;
+    &lt;p&gt;Durante la reunión se acordó que la fecha límite de entrega del informe será &lt;mark&gt;el viernes 13 de noviembre&lt;/mark&gt;, sin posibilidad de prórroga.&lt;/p&gt;
+    &lt;p&gt;&lt;small&gt;Las imágenes mostradas son meramente ilustrativas. Oferta válida hasta fin de existencias. Consulta las condiciones completas en nuestra tienda.&lt;/small&gt;&lt;/p&gt;
+    &lt;p&gt;Auriculares inalámbricos: &lt;del&gt;50 €&lt;/del&gt; &lt;ins&gt;40 €&lt;/ins&gt;&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-anidar">
+    <h3>Ejercicio 3.4 · ¿Válido o no? (teoría)</h3>
+    <p>Di cuáles de estos cinco trozos de HTML son correctos y por qué:</p>
+    <pre data-lenguaje="html"><code>&lt;!-- A --&gt;
+&lt;p&gt;Visita nuestro &lt;a href="#"&gt;&lt;span&gt;sitio web&lt;/span&gt;&lt;/a&gt; para más información.&lt;/p&gt;
+&lt;!-- B --&gt;
+&lt;span&gt;El contenido incluye &lt;div&gt;un bloque de texto&lt;/div&gt; dentro de una línea.&lt;/span&gt;
+&lt;!-- C --&gt;
+&lt;strong&gt;&lt;a href="#"&gt;Enlace destacado&lt;/a&gt;&lt;/strong&gt;
+&lt;!-- D --&gt;
+&lt;code&gt;&lt;pre&gt;function init() {}&lt;/pre&gt;&lt;/code&gt;
+&lt;!-- E --&gt;
+&lt;em&gt;Texto con &lt;strong&gt;algo importante&lt;/strong&gt; en la misma frase.&lt;/em&gt;</code></pre>
+    <details class="solucion">
+      <summary>Ver mi respuesta</summary>
+      <div class="respuesta">
+        <p><b>A, válido.</b> <code>a</code> y <code>span</code> son de línea, y un párrafo puede llevar elementos de línea. Un <code>span</code> dentro de un <code>a</code> es correcto.</p>
+        <p><b>B, no válido.</b> <code>span</code> es de línea y solo puede llevar texto y otros elementos de línea. <code>div</code> es de bloque, y uno de bloque no puede ir dentro de uno de línea.</p>
+        <p><b>C, válido.</b> <code>strong</code> puede llevar otros elementos de línea, y <code>a</code> lo es.</p>
+        <p><b>D, no válido.</b> <code>code</code> es de línea y no puede llevar dentro un <code>pre</code>, que es de bloque. El orden correcto es al revés: <code>pre</code> por fuera y <code>code</code> por dentro.</p>
+        <p><b>E, válido.</b> <code>em</code> y <code>strong</code> son de línea y se pueden meter uno dentro del otro.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-caja">
+    <h3>Ejercicio 3.5 · El tamaño de un elemento de línea (teoría)</h3>
+    <p>A un <code>&lt;span&gt;</code> le damos este estilo con CSS. Explica qué propiedades tienen efecto y cuáles no:</p>
+    <pre data-lenguaje="css"><code>span.etiqueta {
+  width: 150px;
+  height: 40px;
+  margin-top: 25px;
+  margin-left: 15px;
+  padding: 10px;
+  background-color: #e0e0e0;
+}</code></pre>
+    <ol>
+      <li>¿Cambian su tamaño <code>width</code> y <code>height</code>?</li>
+      <li>¿Qué hacen el margen de la izquierda y el de arriba?</li>
+      <li>¿Qué pasa con el relleno de arriba y de abajo respecto a las líneas de texto de alrededor?</li>
+      <li>¿Qué valor de <code>display</code> le deja tener ancho, alto y márgenes verticales sin saltar de línea?</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi respuesta</summary>
+      <div class="respuesta">
+        <p><b>1.</b> No. En un elemento de línea, el tamaño lo marca su contenido dentro de la línea de texto, y el navegador no hace caso de <code>width</code> ni de <code>height</code>.</p>
+        <p><b>2.</b> <code>margin-left</code> sí funciona y lo separa a los lados. <code>margin-top</code> no hace nada: los márgenes verticales no se aplican a los elementos de línea.</p>
+        <p><b>3.</b> El relleno de arriba y de abajo sí se ve, porque el fondo gris crece, pero no hace más alta la línea ni aparta el texto de alrededor. Por eso el fondo se monta encima de las líneas de arriba y de abajo.</p>
+        <p><b>4.</b> <code>inline-block</code>. Sigue en la misma línea que el texto, pero acepta ancho, alto y márgenes verticales como uno de bloque.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-html/etiquetas-de-bloque/"><small>← Anterior</small>Etiquetas de bloque</a>
+    <a class="siguiente" href="/guia-html/tablas/"><small>Siguiente →</small>Tablas</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Aprender HTML desde cero</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. El código de las soluciones lo puedes copiar y usar como quieras.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

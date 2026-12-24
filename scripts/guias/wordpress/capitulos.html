@@ -1,0 +1,120 @@
+<!-- WordPress en bucle de redirecciones. La monta scripts/guias/montar.py -->
+<article data-ruta="" data-nombre="WordPress y las redirecciones"
+  data-titulo="WordPress: demasiadas redirecciones con Cloudflare Tunnel"
+  data-descripcion="Por qué WordPress da ERR_TOO_MANY_REDIRECTS detrás de Cloudflare Tunnel y Nginx Proxy Manager, cómo saber quién hace el bucle y cómo arreglar cada caso.">
+  <h1>WordPress con demasiadas redirecciones detrás de Cloudflare Tunnel</h1>
+  <p class="entradilla">La web va bien en casa, la publicas con Cloudflare Tunnel y el navegador dice que te ha redirigido demasiadas veces. WordPress no está roto. No sabe que el visitante ha entrado por https, y lo manda a https una y otra vez.</p>
+  <figure class="captura"><img src="/servidor/wordpress-demasiadas-redirecciones/img/error-navegador.webp" width="700" height="380" alt="Página de error de Edge: tudominio.com te redirigió demasiadas veces, ERR_TOO_MANY_REDIRECTS" loading="lazy"><figcaption>Así sale en Edge. En Chrome cambia el dibujo, pero el código del final es el mismo.</figcaption></figure>
+
+  <h2>Qué está pasando</h2>
+  <figure>
+    <div class="diagrama">
+      <svg viewBox="0 0 720 190" role="img" aria-label="El visitante entra por https a Cloudflare, el túnel llega a Nginx Proxy Manager por http, de ahí pasa a WordPress por http y WordPress responde con una redirección a https">
+        <!-- Los cuatro equipos por los que pasa la petición -->
+        <rect class="caja" x="10" y="40" width="130" height="54"/>
+        <text class="rotulo" x="75" y="72" text-anchor="middle">Visitante</text>
+        <rect class="caja" x="200" y="40" width="130" height="54"/>
+        <text class="rotulo" x="265" y="72" text-anchor="middle">Cloudflare</text>
+        <rect class="caja" x="390" y="40" width="130" height="54"/>
+        <text class="rotulo" x="455" y="72" text-anchor="middle">NPM</text>
+        <rect class="destacado" x="580" y="40" width="130" height="54"/>
+        <text class="rotulo" x="645" y="72" text-anchor="middle">WordPress</text>
+        <!-- El camino de ida -->
+        <path class="linea" d="M140 67 H194"/>
+        <path class="flecha" d="M200 67 l-9 -5 v10 z"/>
+        <text class="dato" x="170" y="56" text-anchor="middle">https</text>
+        <path class="linea" d="M330 67 H384"/>
+        <path class="flecha" d="M390 67 l-9 -5 v10 z"/>
+        <text class="dato" x="360" y="56" text-anchor="middle">http</text>
+        <path class="linea" d="M520 67 H574"/>
+        <path class="flecha" d="M580 67 l-9 -5 v10 z"/>
+        <text class="dato" x="550" y="56" text-anchor="middle">http</text>
+        <!-- La respuesta: vuelve a pedir https -->
+        <path class="linea2" d="M645 94 V140 H75 V100"/>
+        <path class="flecha2" d="M75 94 l-5 9 h10 z"/>
+        <text class="detalle" x="360" y="160" text-anchor="middle">301: ve a la misma dirección, pero por https</text>
+      </svg>
+    </div>
+    <figcaption>El visitante ya estaba en https, así que vuelve a pedir lo mismo y no se acaba nunca.</figcaption>
+  </figure>
+  <p>El visitante entra por https, pero solo hasta Cloudflare. De ahí a tu casa y dentro de tu red va por http, y no pasa nada porque el túnel ya va cifrado.</p>
+  <p>Para que la web se entere, Cloudflare añade una cabecera que dice cómo entró el visitante: <code>X-Forwarded-Proto: https</code>. El bucle sale cuando alguien del camino la ignora o la cambia.</p>
+  <p>No siempre falla la web entera. Si la portada enseña las últimas entradas, se ve bien y el bucle solo sale al entrar en <code>/wp-admin</code>. Si la portada es una página fija, falla también la portada.</p>
+
+  <h2>Mira quién hace la redirección</h2>
+  <pre data-lenguaje="bash"><code>curl -sI https://tudominio.com | grep -iE "^HTTP|^location|^x-redirect"</code></pre>
+  <pre class="salida"><code>HTTP/2 301
+location: https://tudominio.com/
+x-redirect-by: WordPress</code></pre>
+  <p>Si la portada te da un <code>200</code>, repítelo con <code>https://tudominio.com/wp-admin/</code>. Ahí sale un <code>302</code> en vez de un <code>301</code>.</p>
+  <p>Si <code>location</code> es la misma dirección que has pedido, es un bucle. La última línea dice quién lo hace:</p>
+  <div class="tabla"><table>
+    <tr><th>Lo que sale</th><th>Quién</th><th>Por qué</th></tr>
+    <tr><td>Con <code>x-redirect-by: WordPress</code></td><td>WordPress</td><td><a href="#si-es-wordpress">No lee la cabecera</a>, o <a href="#si-tienes-un-npm-antiguo">NPM se la ha cambiado</a></td></tr>
+    <tr><td>Sin esa línea</td><td>Nginx Proxy Manager</td><td>Tiene activado <a href="#si-es-nginx-proxy-manager">Forzar SSL</a></td></tr>
+  </table></div>
+
+  <h2>Si es WordPress</h2>
+  <p>WordPress no mira <code>X-Forwarded-Proto</code>. Solo mira si la conexión que le llega a él es https, y no lo es. Se arregla en <code>wp-config.php</code>, antes de la línea que dice que dejes de editar:</p>
+  <pre data-lenguaje="php"><code>// Si el visitante entró por https, WordPress lo tiene que saber
+if (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https') {
+  $_SERVER['HTTPS'] = 'on';
+}</code></pre>
+  <p>La imagen oficial de Docker ya trae esto en su <code>wp-config.php</code>. Si usas esa imagen y aun así hay bucle, es que la cabecera llega cambiada.</p>
+
+  <h2>Si tienes un NPM antiguo</h2>
+  <p>Hasta la versión 2.13, Nginx Proxy Manager ponía en <code>X-Forwarded-Proto</code> cómo le había llegado la petición a él, que es http. WordPress lee http y redirige, aunque lo tengas bien configurado. Desde la <b>2.14</b>, de febrero de 2026, respeta lo que manda Cloudflare.</p>
+  <p>Lo más fácil es actualizar NPM. Si no puedes, hay otra cabecera de Cloudflare que NPM nunca ha tocado, <code>CF-Visitor</code>:</p>
+  <pre data-lenguaje="php"><code>if (strpos($_SERVER['HTTP_CF_VISITOR'] ?? '', 'https') !== false) {
+  $_SERVER['HTTPS'] = 'on';
+}</code></pre>
+  <p>Con Docker no hace falta tocar el fichero, se pone en el compose:</p>
+  <pre data-lenguaje="yaml"><code>    environment:
+      WORDPRESS_CONFIG_EXTRA: |
+        if (strpos($$_SERVER['HTTP_CF_VISITOR'] ?? '', 'https') !== false) {
+          $$_SERVER['HTTPS'] = 'on';
+        }</code></pre>
+  <p>Los dos símbolos de dólar no son una errata. Compose usa <code>$</code> para sus variables, y con <code>$$</code> pasa uno normal.</p>
+
+  <h2>Si es Nginx Proxy Manager</h2>
+  <p>Con <b>Forzar SSL</b> activado en el host proxy, NPM manda a https todo lo que le llega por http. Por el túnel le llega todo por http, así que hace el mismo bucle él solo, y WordPress ni se entera. Desactívalo: de pasar a https ya se encarga Cloudflare, con <b>Usar siempre HTTPS</b>.</p>
+  <p>Si lo necesitas porque también entras desde casa, despliega <b>Advanced</b> en esa misma pestaña y activa <b>Trust Upstream Forwarded Proto Headers</b>, que está desde la 2.14. Así NPM mira lo que dice Cloudflare antes de redirigir.</p>
+  <figure class="captura"><img src="/servidor/wordpress-demasiadas-redirecciones/img/npm-forzar-ssl.webp" width="534" height="429" alt="Pestaña SSL de un host proxy en Nginx Proxy Manager, con Forzar SSL activado y, dentro de Advanced, Trust Upstream Forwarded Proto Headers también" loading="lazy"><figcaption>La opción está escondida dentro de <b>Advanced</b>, y sale en inglés aunque el panel esté en español.</figcaption></figure>
+
+  <h2>Cómo lo tengo yo</h2>
+  <p>Reserfy, mi proyecto final de SMR, son dos WordPress y una aplicación en Flask. Al prepararlos para publicarlos vi que pedirles la página por http daba un 301 a sí misma, y en vez de tocar cada uno puse un nginx en el mismo compose que corrige la cabecera para los tres:</p>
+  <pre data-lenguaje="nginx"><code># El esquema que dice Cloudflare
+map $http_cf_visitor $esquema_cloudflare {
+  "~\"scheme\":\"https\"" https;
+  default "";
+}
+
+# Si no viene de Cloudflare (en casa, por ejemplo), vale lo que diga NPM
+map $esquema_cloudflare $esquema_visitante {
+  https https;
+  default $http_x_forwarded_proto;
+}
+
+server {
+  listen 80;
+  server_name tudominio.com;
+
+  location / {
+    proxy_pass http://wordpress;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $esquema_visitante;
+  }
+}</code></pre>
+  <p>Funciona con cualquier versión de NPM. El fichero completo está en <a href="https://github.com/Juanma-Rosado/servidor-casero/blob/main/vm103-profesional/stacks/reserfy/nginx/default.conf.template" target="_blank" rel="noopener">mi repositorio</a>.</p>
+
+  <h2>Si sigue igual después de arreglarlo</h2>
+  <ul>
+    <li>Prueba en una ventana de incógnito. El navegador guarda las redirecciones 301 y puede seguir haciendo la de antes.</li>
+    <li>Mira la dirección que tiene guardada WordPress: <code>wp option get home</code>. Tiene que ser la misma que escribes en el navegador, con <code>https://</code> y con <code>www</code> o sin él.</li>
+    <li>Mira qué cabeceras le llegan de verdad. En la máquina de WordPress, con su puerto en vez del 8080: <code>sudo tcpdump -i any -A 'tcp port 8080' | grep -i x-forwarded</code>, y recarga la web.</li>
+  </ul>
+
+  <h2>¿Se puede fiar uno de esas cabeceras?</h2>
+  <p>Una cabecera la puede escribir cualquiera que llegue a tu NPM sin pasar por Cloudflare. Con el túnel no hay ningún puerto abierto en el router, así que desde fuera solo se llega pasando por ellos. Y lo peor que podría conseguir alguien desde tu red es ver la web sin que le redirija.</p>
+</article>

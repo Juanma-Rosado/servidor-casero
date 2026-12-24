@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crear usuarios en Active Directory con PowerShell y CSV</title>
+<meta name="description" content="Crea usuarios en Active Directory con New-ADUser, de uno en uno o desde un CSV, mételos en grupos y dales permisos. Con los errores que salen y su motivo.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-active-directory/usuarios-con-powershell/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Crear usuarios en Active Directory con PowerShell y CSV">
+<meta property="og:description" content="Crea usuarios en Active Directory con New-ADUser, de uno en uno o desde un CSV, mételos en grupos y dales permisos. Con los errores que salen y su motivo.">
+<meta property="og:url" content="https://juanmarosado.com/guia-active-directory/usuarios-con-powershell/">
+<meta property="og:image" content="https://juanmarosado.com/guia-active-directory/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: Active Directory en Windows Server 2025, paso a paso">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Crear usuarios en Active Directory con PowerShell y CSV",
+      "description": "Crea usuarios en Active Directory con New-ADUser, de uno en uno o desde un CSV, mételos en grupos y dales permisos. Con los errores que salen y su motivo.",
+      "image": "https://juanmarosado.com/guia-active-directory/img/og.png",
+      "url": "https://juanmarosado.com/guia-active-directory/usuarios-con-powershell/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-active-directory/usuarios-con-powershell/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Active Directory",
+          "item": "https://juanmarosado.com/guia-active-directory/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Usuarios y grupos con PowerShell",
+          "item": "https://juanmarosado.com/guia-active-directory/usuarios-con-powershell/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Usuarios y grupos con PowerShell</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Active Directory</p>
+    <p class="lateral__subtitulo">Windows Server 2025 · Windows 11</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-active-directory/"><span class="numero">00</span><span>Qué vas a montar</span></a></li>
+      <li><a href="/guia-active-directory/promocionar-servidor/"><span class="numero">01</span><span>Promocionar el servidor</span></a></li>
+      <li><a href="/guia-active-directory/usuarios-con-powershell/" aria-current="page"><span class="numero">02</span><span>Usuarios y grupos con PowerShell</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#primero-una-unidad-organizativa">Primero, una unidad organizativa</a></li>
+          <li><a href="#un-usuario-con-new-aduser">Un usuario con New-ADUser</a></li>
+          <li><a href="#muchos-a-la-vez-desde-un-csv">Muchos a la vez, desde un CSV</a></li>
+          <li><a href="#consultar-cambiar-y-borrar">Consultar, cambiar y borrar</a></li>
+          <li><a href="#grupos-globales-y-locales">Grupos globales y locales</a></li>
+          <li><a href="#si-estas-en-dos-grupos-los-permisos-se-suman">Si estás en dos grupos, los permisos se suman</a></li>
+        </ol></li>
+      <li><a href="/guia-active-directory/unir-windows-11/"><span class="numero">03</span><span>Unir Windows 11 al dominio</span></a></li>
+      <li><a href="/guia-active-directory/perfiles-moviles/"><span class="numero">04</span><span>Perfiles móviles y obligatorios</span></a></li>
+      <li><a href="/guia-active-directory/redirigir-carpetas-gpo/"><span class="numero">05</span><span>Redirigir carpetas con una GPO</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-active-directory/">Active Directory</a> › Usuarios y grupos con PowerShell</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 2</p>
+  <h1>Crear usuarios en Active Directory con PowerShell y CSV</h1>
+  <p class="entradilla">Para un usuario suelto vale el ratón. Para una clase entera, haces una hoja de cálculo, la guardas como CSV y PowerShell los crea todos de una vez.</p>
+  <p>Todo esto se ejecuta en el servidor, en PowerShell como administrador.</p>
+
+  <h2 id="primero-una-unidad-organizativa">Primero, una unidad organizativa</h2>
+  <p>Si no dices dónde, los usuarios van a la carpeta <b>Users</b>. A esa carpeta no se le pueden vincular directivas, así que conviene crear una unidad organizativa (OU) desde el principio:</p>
+  <pre data-lenguaje="powershell"><code>New-ADOrganizationalUnit -Name "Alumnado"</code></pre>
+
+  <h2 id="un-usuario-con-new-aduser">Un usuario con New-ADUser</h2>
+  <pre data-lenguaje="powershell"><code>$clave = Read-Host "Contraseña" -AsSecureString
+
+New-ADUser -Name "Eduardo Peláez" `
+  -GivenName "Eduardo" `
+  -Surname "Peláez" `
+  -DisplayName "Eduardo Peláez" `
+  -SamAccountName "eduardo" `
+  -UserPrincipalName "eduardo@JRT.local" `
+  -Path "OU=Alumnado,DC=JRT,DC=local" `
+  -AccountPassword $clave `
+  -Enabled $true</code></pre>
+  <div class="tabla"><table>
+    <tr><th>Opción</th><th>Qué es</th></tr>
+    <tr><td><code>-SamAccountName</code></td><td>El usuario con el que se entra: <code>JRT\eduardo</code>. Como mucho, 20 letras</td></tr>
+    <tr><td><code>-UserPrincipalName</code></td><td>El mismo usuario en forma de correo: <code>eduardo@JRT.local</code></td></tr>
+    <tr><td><code>-Path</code></td><td>Dónde se crea. Se lee del final al principio: dominio <code>JRT.local</code>, unidad <code>Alumnado</code></td></tr>
+    <tr><td><code>-AccountPassword</code></td><td>La contraseña como texto seguro. No admite texto normal, por eso se pide con <code>Read-Host -AsSecureString</code></td></tr>
+    <tr><td><code>-Enabled</code></td><td>Si no lo pones, la cuenta se crea deshabilitada</td></tr>
+  </table></div>
+  <div class="aviso cuidado"><strong>«La contraseña no cumple los requisitos»</strong>
+    <p>Por defecto pide tres de estos cuatro tipos: mayúsculas, minúsculas, números y símbolos. Tampoco puede llevar el nombre del usuario. Ojo, porque aunque salga el error la cuenta se queda creada, pero deshabilitada y sin contraseña. Si repites el comando dice <b>La cuenta especificada ya existe</b>. Se arregla así:</p>
+    <pre data-lenguaje="powershell"><code>Set-ADAccountPassword -Identity eduardo -Reset -NewPassword (Read-Host "Nueva" -AsSecureString)
+Enable-ADAccount -Identity eduardo</code></pre>
+  </div>
+
+  <h2 id="muchos-a-la-vez-desde-un-csv">Muchos a la vez, desde un CSV</h2>
+  <p>Haz la lista en una hoja de cálculo y guárdala como <b>CSV UTF-8</b>, para que no se estropeen las tildes. Con Excel en español las columnas quedan separadas por punto y coma:</p>
+  <pre data-lenguaje="csv"><code>Nombre;Apellido;Usuario;Unidad
+Lucía;Martín;lucia;Alumnado
+Íñigo;Núñez;inigo;Alumnado
+Carmen;Ortega;carmen;Alumnado</code></pre>
+  <p>Este script los recorre y crea el que falte. Si lo ejecutas dos veces no pasa nada, porque se salta los que ya están:</p>
+  <pre data-lenguaje="powershell"><code># Crea en el dominio los usuarios de un CSV separado por punto y coma
+$rutaCsv = "C:\usuarios.csv"
+$claveInicial = Read-Host "Contraseña inicial para todos" -AsSecureString
+# Si algo falla, se para ahí y no sigue con los demás
+$ErrorActionPreference = "Stop"
+
+foreach ($persona in Import-Csv -Path $rutaCsv -Delimiter ";" -Encoding UTF8) {
+  $usuario = $persona.Usuario
+  $nombreCompleto = "$($persona.Nombre) $($persona.Apellido)"
+
+  if (Get-ADUser -Filter "SamAccountName -eq '$usuario'") {
+    Write-Host "$usuario ya existe"
+    continue
+  }
+
+  # La primera vez que entren tendrán que cambiar la contraseña
+  New-ADUser -Name $nombreCompleto `
+    -GivenName $persona.Nombre `
+    -Surname $persona.Apellido `
+    -DisplayName $nombreCompleto `
+    -SamAccountName $usuario `
+    -UserPrincipalName "$usuario@JRT.local" `
+    -Path "OU=$($persona.Unidad),DC=JRT,DC=local" `
+    -AccountPassword $claveInicial `
+    -ChangePasswordAtLogon $true `
+    -Enabled $true
+  Write-Host "$usuario creado"
+}</code></pre>
+  <pre class="salida"><code>Contraseña inicial para todos: ********
+lucia creado
+inigo creado
+carmen creado</code></pre>
+  <div class="aviso cuidado"><strong>Si salen todos en una columna, es el separador</strong>
+    <p>Sin <code>-Delimiter ";"</code>, PowerShell busca comas y lee cada línea como un solo dato. <code>$persona.Usuario</code> queda vacío y sale <b>No se reconoce el filtro de búsqueda</b>. Para comprobarlo antes, ejecuta solo <code>Import-Csv C:\usuarios.csv -Delimiter ";"</code> y mira que salga una columna por dato.</p>
+  </div>
+
+  <h2 id="consultar-cambiar-y-borrar">Consultar, cambiar y borrar</h2>
+  <pre data-lenguaje="powershell"><code># Los usuarios de una unidad organizativa
+Get-ADUser -Filter * -SearchBase "OU=Alumnado,DC=JRT,DC=local" | Select-Object Name, SamAccountName, Enabled
+
+# Cambiar un dato
+Set-ADUser -Identity eduardo -DisplayName "Eduardo P."
+
+# Poner otra contraseña
+Set-ADAccountPassword -Identity eduardo -Reset -NewPassword (Read-Host "Nueva" -AsSecureString)
+
+# Deshabilitar la cuenta sin borrarla
+Disable-ADAccount -Identity eduardo
+
+# Borrarla del todo. Pide confirmación
+Remove-ADUser -Identity eduardo</code></pre>
+  <p>Si alguien se va, primero deshabilita. Una cuenta borrada no se recupera creando otra con el mismo nombre: por dentro es distinta y ha perdido sus permisos.</p>
+
+  <h2 id="grupos-globales-y-locales">Grupos globales y locales</h2>
+  <p>Hay dos tipos que se usan todo el rato, y la diferencia es para qué son:</p>
+  <ul>
+    <li>En un grupo <b>global</b> se mete a personas: Directiva, Contabilidad, Técnicos.</li>
+    <li>A un grupo <b>local de dominio</b> se le da permiso sobre algo: una impresora, una carpeta.</li>
+  </ul>
+  <p>El global se mete dentro del local. Así, cuando entra alguien nuevo en Contabilidad, lo añades a un solo grupo y ya puede entrar en todas las carpetas que le tocan.</p>
+  <pre data-lenguaje="powershell"><code># Las personas
+New-ADGroup -Name "Contabilidad" -GroupScope Global -GroupCategory Security
+Add-ADGroupMember -Identity "Contabilidad" -Members "lucia", "carmen"
+
+# El permiso
+New-ADGroup -Name "Facturas_Modificar" -GroupScope DomainLocal -GroupCategory Security
+Add-ADGroupMember -Identity "Facturas_Modificar" -Members "Contabilidad"
+
+# Quién acaba teniendo ese permiso
+Get-ADGroupMember -Identity "Facturas_Modificar" -Recursive | Select-Object Name</code></pre>
+  <pre class="salida"><code>Name
+----
+Carmen Ortega
+Lucía Martín</code></pre>
+
+  <h2 id="si-estas-en-dos-grupos-los-permisos-se-suman">Si estás en dos grupos, los permisos se suman</h2>
+  <p>En la práctica de permisos, Miguel estaba en un grupo que solo podía leer la carpeta Administración y en otro que tenía control total. ¿Qué podía hacer? De todo. Windows junta los permisos de todos tus grupos y te quedas con el más amplio.</p>
+  <p>La excepción es <b>Denegar</b>: si está puesto en esa misma carpeta, gana. Por eso casi nunca se usa. Es más fácil no dar un permiso que darlo y luego denegarlo.</p>
+  <p>Al entrar por la red cuentan dos permisos, el del recurso compartido y el de la pestaña <b>Seguridad</b>, y ahí gana el más estrecho. Lo normal es dejar control total en el compartido y afinar en <b>Seguridad</b>.</p>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-active-directory/promocionar-servidor/"><small>← Anterior</small>Promocionar el servidor</a>
+    <a class="siguiente" href="/guia-active-directory/unir-windows-11/"><small>Siguiente →</small>Unir Windows 11 al dominio</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Active Directory en Windows Server 2025</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

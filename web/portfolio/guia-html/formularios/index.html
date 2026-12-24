@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formularios en HTML, campo a campo (8 ejercicios)</title>
+<meta name="description" content="Cómo hacer un formulario en HTML: todos los tipos de input, label, select, datalist, radio y checkbox, get o post, con ejemplos en vivo y 8 ejercicios.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-html/formularios/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Formularios en HTML, campo a campo (8 ejercicios)">
+<meta property="og:description" content="Cómo hacer un formulario en HTML: todos los tipos de input, label, select, datalist, radio y checkbox, get o post, con ejemplos en vivo y 8 ejercicios.">
+<meta property="og:url" content="https://juanmarosado.com/guia-html/formularios/">
+<meta property="og:image" content="https://juanmarosado.com/guia-html/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: aprender HTML desde cero, con ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Formularios en HTML, campo a campo (8 ejercicios)",
+      "description": "Cómo hacer un formulario en HTML: todos los tipos de input, label, select, datalist, radio y checkbox, get o post, con ejemplos en vivo y 8 ejercicios.",
+      "image": "https://juanmarosado.com/guia-html/img/og.png",
+      "url": "https://juanmarosado.com/guia-html/formularios/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-html/formularios/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "HTML desde cero",
+          "item": "https://juanmarosado.com/guia-html/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Formularios",
+          "item": "https://juanmarosado.com/guia-html/formularios/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Formularios</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">HTML desde cero</p>
+    <p class="lateral__subtitulo">HTML5 · 35 ejercicios resueltos</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-html/" data-antes="siguiente"><span class="numero">00</span><span>Cómo usar esta guía</span></a></li>
+      <li><a href="/guia-html/estructura-basica/" data-antes="primera"><span class="numero">01</span><span>Estructura básica</span></a></li>
+      <li><a href="/guia-html/etiquetas-de-bloque/" data-antes="bloque"><span class="numero">02</span><span>Etiquetas de bloque</span></a></li>
+      <li><a href="/guia-html/etiquetas-de-linea/" data-antes="linea"><span class="numero">03</span><span>Etiquetas de línea</span></a></li>
+      <li><a href="/guia-html/tablas/" data-antes="tablas"><span class="numero">04</span><span>Tablas</span></a></li>
+      <li><a href="/guia-html/formularios/" data-antes="formularios" aria-current="page"><span class="numero">05</span><span>Formularios</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#un-formulario-completo">Un formulario completo</a></li>
+          <li><a href="#name-id-y-for">name, id y for</a></li>
+          <li><a href="#los-tipos-de-campo">Los tipos de campo</a></li>
+          <li><a href="#radio-y-checkbox">radio y checkbox</a></li>
+          <li><a href="#desplegables-y-sugerencias">Desplegables y sugerencias</a></li>
+          <li><a href="#textos-largos-botones-y-grupos">Textos largos, botones y grupos</a></li>
+          <li><a href="#get-o-post">get o post</a></li>
+          <li><a href="#errores-tipicos">Errores típicos</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-sesion">5.1 · Iniciar sesión</a></li>
+          <li><a href="#ej-hardware">5.2 · Elegir el equipo</a></li>
+          <li><a href="#ej-tutoria">5.3 · Pedir una tutoría</a></li>
+          <li><a href="#ej-consulta">5.4 · Una consulta</a></li>
+          <li><a href="#ej-datos">5.5 · Datos personales</a></li>
+          <li><a href="#ej-modulo">5.6 · Elegir un módulo</a></li>
+          <li><a href="#ej-buscador">5.7 · Buscador de aulas</a></li>
+          <li><a href="#ej-estado">5.8 · Estado del curso</a></li>
+        </ol></li>
+      <li><a href="/guia-html/validar-formularios/" data-antes="validar"><span class="numero">06</span><span>Validar formularios</span></a></li>
+      <li><a href="/guia-html/iframe-embed-object/" data-antes="incrustado"><span class="numero">07</span><span>Contenido incrustado</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-html/">HTML desde cero</a> › Formularios</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 5 · Tema 2</p>
+  <h1>Formularios en HTML</h1>
+  <p class="entradilla">Un formulario recoge lo que escribe el usuario y lo manda a un servidor. HTML trae campos para casi todo: texto, fechas, colores, archivos…</p>
+
+  <h2 id="un-formulario-completo">Un formulario completo</h2>
+  <pre data-lenguaje="html"><code>&lt;form method="get"&gt;
+  &lt;p&gt;
+    &lt;label for="nombre"&gt;Nombre&lt;/label&gt;
+    &lt;input type="text" id="nombre" name="nombre"&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for="curso"&gt;Curso&lt;/label&gt;
+    &lt;select id="curso" name="curso"&gt;
+      &lt;option value="1"&gt;Primero&lt;/option&gt;
+      &lt;option value="2"&gt;Segundo&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;input type="checkbox" id="avisos" name="avisos" value="si"&gt;
+    &lt;label for="avisos"&gt;Quiero recibir avisos&lt;/label&gt;
+  &lt;/p&gt;
+  &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+  <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/teoria-formulario.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/teoria-formulario.html" title="Resultado de teoria-formulario.html" height="170" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+  <p>Ábrelo en otra pestaña, rellénalo y envíalo. En la dirección aparece algo como <code>?nombre=Juanma&amp;curso=1&amp;avisos=si</code>. Eso es lo que recibe el servidor: el <code>name</code> de cada campo y su valor. Si no marcas la casilla, <code>avisos</code> no se envía.</p>
+
+  <h2 id="name-id-y-for">name, id y for</h2>
+  <p>Se parecen y se confunden mucho. <code>name</code> es el nombre con el que llega el dato al servidor, y sin él no se envía. <code>id</code> es el nombre del campo dentro de la página, y no se puede repetir. <code>for</code> va en el <code>&lt;label&gt;</code> y lleva el mismo valor que el <code>id</code>, para unir el texto con su campo.</p>
+  <p>Con el <code>&lt;label&gt;</code> bien puesto, al pulsar el texto se activa el campo, y un lector de pantalla sabe qué se pide en cada uno.</p>
+
+  <h2 id="los-tipos-de-campo">Los tipos de campo</h2>
+  <p>Casi todos son un <code>&lt;input&gt;</code> con un <code>type</code> distinto:</p>
+  <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/teoria-campos.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/teoria-campos.html" title="Resultado de teoria-campos.html" height="370" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+  <div class="tabla"><table>
+    <tr><th><code>type</code></th><th>Qué pide</th></tr>
+    <tr><td><code>text</code>, <code>password</code></td><td>Texto, o texto oculto con puntos</td></tr>
+    <tr><td><code>email</code>, <code>url</code>, <code>tel</code>, <code>search</code></td><td>Texto con esa forma. En el móvil cambian el teclado: el de <code>tel</code> es el de marcar</td></tr>
+    <tr><td><code>number</code>, <code>range</code></td><td>Un número escrito, o elegido con una barra deslizante</td></tr>
+    <tr><td><code>date</code>, <code>time</code></td><td>Una fecha o una hora, con su selector</td></tr>
+    <tr><td><code>radio</code></td><td>Una sola opción de varias</td></tr>
+    <tr><td><code>checkbox</code></td><td>Casillas que se marcan o no, cada una por su cuenta</td></tr>
+    <tr><td><code>color</code>, <code>file</code></td><td>Un color de una paleta, o archivos del ordenador</td></tr>
+    <tr><td><code>hidden</code></td><td>Un dato que se envía sin que el usuario lo vea</td></tr>
+  </table></div>
+  <p>El código postal y el teléfono van en <code>text</code> o <code>tel</code>, no en <code>number</code>. No se hacen cuentas con ellos, y <code>number</code> pone unas flechas para subir y bajar: si alguien las toca, un <code>01001</code> se convierte en 1002.</p>
+
+  <h2 id="radio-y-checkbox">radio y checkbox</h2>
+  <pre data-lenguaje="html"><code>&lt;!-- El mismo name: solo se puede elegir uno --&gt;
+&lt;input type="radio" id="manana" name="turno" value="manana" checked&gt;
+&lt;label for="manana"&gt;Mañana&lt;/label&gt;
+&lt;input type="radio" id="tarde" name="turno" value="tarde"&gt;
+&lt;label for="tarde"&gt;Tarde&lt;/label&gt;</code></pre>
+  <p>Los <code>radio</code> de un mismo grupo comparten <code>name</code>. Si no, se pueden marcar todos a la vez. Llevan también <code>value</code>, que es lo que se envía; sin él llega <code>on</code> y no sabes cuál se ha elegido. <code>checked</code> es el que sale marcado al principio.</p>
+
+  <h2 id="desplegables-y-sugerencias">Desplegables y sugerencias</h2>
+  <p><code>&lt;select&gt;</code> es un desplegable con una <code>&lt;option&gt;</code> por opción. Con <code>&lt;optgroup label="…"&gt;</code> se agrupan, y <code>selected</code> marca la que sale elegida.</p>
+  <p><code>&lt;datalist&gt;</code> es una lista de sugerencias para un campo de texto, que se une a él con el atributo <code>list</code>. A diferencia del desplegable, el usuario puede escribir otra cosa.</p>
+
+  <h2 id="textos-largos-botones-y-grupos">Textos largos, botones y grupos</h2>
+  <p><code>&lt;textarea&gt;</code> es un texto de varias líneas; <code>rows</code> y <code>cols</code> dicen cuántas líneas y cuántas letras de ancho mide. <code>placeholder</code> es un texto de ejemplo dentro del campo, que desaparece al escribir, y por eso no sustituye al <code>&lt;label&gt;</code>.</p>
+  <p><code>&lt;button type="submit"&gt;</code> envía el formulario y <code>type="reset"</code> lo deja como estaba. Si no pones <code>type</code>, un botón dentro de un formulario lo envía. Para uno que haga otra cosa con JavaScript, <code>type="button"</code>.</p>
+  <p><code>&lt;fieldset&gt;</code> agrupa campos que van juntos, con un recuadro, y <code>&lt;legend&gt;</code> le pone título. <code>&lt;progress&gt;</code> es una barra de avance, como la de una descarga, y <code>&lt;meter&gt;</code> una medida dentro de un rango conocido, como el espacio ocupado de un disco. Los dos llevan <code>value</code> y <code>max</code>.</p>
+
+  <h2 id="get-o-post">get o post</h2>
+  <p>En <code>&lt;form&gt;</code>, <code>action</code> dice a qué dirección se mandan los datos y <code>method</code> cómo. Con <code>get</code> van en la dirección, a la vista. Sirve para un buscador, porque el resultado se puede guardar o compartir. Con <code>post</code> van dentro de la petición, y es lo que se usa para contraseñas, datos personales o cualquier cosa que cambie algo en el servidor.</p>
+  <p><code>post</code> no cifra nada, solo quita los datos de la dirección. Lo que los protege por el camino es que la web vaya por <code>https</code>.</p>
+  <p>Si no pones <code>action</code>, los datos van a la misma página. Así están los ejemplos de esta guía, que no tienen un servidor detrás. No lo dejes vacío (<code>action=""</code>): parece lo mismo, pero no es HTML válido.</p>
+
+  <h2 id="errores-tipicos">Errores típicos</h2>
+  <div class="tabla"><table>
+    <tr><th>Lo que pasa</th><th>Por qué</th></tr>
+    <tr><td>Un dato no llega al servidor</td><td>El campo no tiene <code>name</code>.</td></tr>
+    <tr><td>Se pueden marcar todos los <code>radio</code></td><td>Tienen <code>name</code> distintos.</td></tr>
+    <tr><td>Al pulsar el texto no se activa el campo</td><td>El <code>for</code> no coincide con el <code>id</code>, o el <code>id</code> está repetido.</td></tr>
+    <tr><td>La página se recarga al pulsar un botón cualquiera</td><td>Le falta <code>type="button"</code>.</td></tr>
+    <tr><td>De un archivo solo llega el nombre</td><td>Al formulario le falta <code>enctype="multipart/form-data"</code>. Está en el <a href="/guia-html/validar-formularios/">capítulo 6</a>.</td></tr>
+  </table></div>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <p>En los resultados se puede escribir y pulsar el botón de enviar. El navegador comprueba los datos, pero no los manda a ningún sitio.</p>
+
+  <section class="ejercicio" id="ej-sesion">
+    <h3>Ejercicio 5.1 · Iniciar sesión</h3>
+    <p>Haz el formulario de entrada al aula virtual del instituto: usuario y contraseña, cada uno con su etiqueta unida al campo, y un botón para entrar.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/form-sesion.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/form-sesion.html" title="Resultado de form-sesion.html" height="145" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>form-sesion.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Iniciar sesión&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;form method="post"&gt;
+      &lt;p&gt;
+        &lt;label for="usuario"&gt;Usuario:&lt;/label&gt;
+        &lt;input type="text" id="usuario" name="usuario"&gt;
+      &lt;/p&gt;
+      &lt;p&gt;
+        &lt;label for="contraseña"&gt;Contraseña:&lt;/label&gt;
+        &lt;input type="password" id="contraseña" name="contraseña"&gt;
+      &lt;/p&gt;
+      &lt;p&gt;
+        &lt;button type="submit"&gt;Iniciar sesión&lt;/button&gt;
+      &lt;/p&gt;
+    &lt;/form&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-hardware">
+    <h3>Ejercicio 5.2 · Elegir el equipo</h3>
+    <p>Para el aula de informática, deja elegir un solo monitor entre uno de 24 y uno de 27 pulgadas, y marcar los periféricos que se quieran de entre teclado ergonómico, ratón y auriculares con micro.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/form-hardware.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/form-hardware.html" title="Resultado de form-hardware.html" height="230" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>form-hardware.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Elegir hardware&lt;/title&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;
+    &lt;form method="post"&gt;
+      &lt;h3&gt;Monitor&lt;/h3&gt;
+      &lt;p&gt;
+        &lt;input type="radio" name="monitor" value="24" id="monitor24"&gt;
+        &lt;label for="monitor24"&gt;Monitor 24"&lt;/label&gt;
+        &lt;input type="radio" name="monitor" value="27" id="monitor27"&gt;
+        &lt;label for="monitor27"&gt;Monitor 27"&lt;/label&gt;
+      &lt;/p&gt;
+      &lt;h3&gt;Periféricos&lt;/h3&gt;
+      &lt;p&gt;
+        &lt;input type="checkbox" name="perifericos" value="teclado" id="teclado"&gt;
+        &lt;label for="teclado"&gt;Teclado ergonómico&lt;/label&gt;
+        &lt;input type="checkbox" name="perifericos" value="raton" id="raton"&gt;
+        &lt;label for="raton"&gt;Ratón&lt;/label&gt;
+        &lt;input type="checkbox" name="perifericos" value="auriculares" id="auriculares"&gt;
+        &lt;label for="auriculares"&gt;Auriculares con micro&lt;/label&gt;
+      &lt;/p&gt;
+      &lt;p&gt;
+        &lt;input type="submit" value="Enviar"&gt;
+      &lt;/p&gt;
+    &lt;/form&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-tutoria">
+    <h3>Ejercicio 5.3 · Pedir una tutoría</h3>
+    <p>Pide la fecha y la hora para una tutoría, con un botón para borrar lo escrito y otro para pedirla.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/form-tutoria.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/form-tutoria.html" title="Resultado de form-tutoria.html" height="140" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>form-tutoria.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Solicitar una tutoría&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;form method="post"&gt;
+      &lt;p&gt;&lt;label for="fecha"&gt;Fecha deseada&lt;/label&gt; &lt;input type="date" id="fecha" name="fecha"&gt;&lt;/p&gt;
+      &lt;p&gt;&lt;label for="hora"&gt;Hora&lt;/label&gt; &lt;input type="time" id="hora" name="hora"&gt;&lt;/p&gt;
+      &lt;input type="reset" value="Borrar"&gt;
+      &lt;button type="submit"&gt;Solicitar tutoría&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-consulta">
+    <h3>Ejercicio 5.4 · Una consulta</h3>
+    <p>Haz un formulario de consulta con un asunto y un texto largo de cinco líneas por cuarenta letras, con un texto de ejemplo que invite a escribir.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/form-consulta.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/form-consulta.html" title="Resultado de form-consulta.html" height="220" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>form-consulta.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Consulta general&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;form method="post"&gt;
+      &lt;p&gt;&lt;label for="asunto"&gt;Asunto&lt;/label&gt; &lt;input type="text" id="asunto" name="asunto"&gt;&lt;/p&gt;
+      &lt;p&gt;
+        &lt;label for="consulta"&gt;Consulta&lt;/label&gt;&lt;br&gt;
+        &lt;textarea id="consulta" name="consulta" rows="5" cols="40" placeholder="Escriba aquí su consulta..."&gt;&lt;/textarea&gt;
+      &lt;/p&gt;
+      &lt;button type="submit"&gt;Enviar consulta&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-datos">
+    <h3>Ejercicio 5.5 · Datos personales</h3>
+    <p>Pide el nombre y los dos apellidos en un grupo titulado «Datos identificativos», y la dirección, la localidad y el código postal en otro titulado «Lugar de residencia».</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/form-datos.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/form-datos.html" title="Resultado de form-datos.html" height="360" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>form-datos.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Datos personales&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;form method="post"&gt;
+      &lt;fieldset&gt;
+        &lt;legend&gt;Datos Identificativos&lt;/legend&gt;
+        &lt;p&gt;&lt;label for="nombre"&gt;Nombre&lt;/label&gt; &lt;input type="text" id="nombre" name="nombre"&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;label for="ap1"&gt;Primer Apellido&lt;/label&gt; &lt;input type="text" id="ap1" name="apellido1"&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;label for="ap2"&gt;Segundo Apellido&lt;/label&gt; &lt;input type="text" id="ap2" name="apellido2"&gt;&lt;/p&gt;
+      &lt;/fieldset&gt;
+      &lt;fieldset&gt;
+        &lt;legend&gt;Lugar de Residencia&lt;/legend&gt;
+        &lt;p&gt;&lt;label for="dir"&gt;Dirección&lt;/label&gt; &lt;input type="text" id="dir" name="direccion"&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;label for="loc"&gt;Localidad&lt;/label&gt; &lt;input type="text" id="loc" name="localidad"&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;label for="cp"&gt;Código Postal&lt;/label&gt; &lt;input type="text" id="cp" name="cp"&gt;&lt;/p&gt;
+      &lt;/fieldset&gt;
+    &lt;/form&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-modulo">
+    <h3>Ejercicio 5.6 · Elegir un módulo</h3>
+    <p>Haz un desplegable para elegir un módulo del instituto, con las opciones agrupadas por familia: en Informática, Lenguajes de Marcas, Sistemas Informáticos y Bases de Datos; en Administración, Gestión Financiera y Recursos Humanos. Una de ellas tiene que salir elegida al principio.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/form-modulo.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/form-modulo.html" title="Resultado de form-modulo.html" height="70" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>form-modulo.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Elegir módulo&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;form method="post"&gt;
+      &lt;label for="modulo"&gt;Módulo profesional&lt;/label&gt;
+      &lt;select id="modulo" name="modulo"&gt;
+        &lt;optgroup label="Familia Profesional de Informática"&gt;
+          &lt;option value="lmsgi" selected&gt;Lenguajes de Marcas&lt;/option&gt;
+          &lt;option value="si"&gt;Sistemas Informáticos&lt;/option&gt;
+          &lt;option value="bd"&gt;Bases de Datos&lt;/option&gt;
+        &lt;/optgroup&gt;
+        &lt;optgroup label="Familia Profesional de Administración"&gt;
+          &lt;option value="gf"&gt;Gestión Financiera&lt;/option&gt;
+          &lt;option value="rrhh"&gt;Recursos Humanos&lt;/option&gt;
+        &lt;/optgroup&gt;
+      &lt;/select&gt;
+    &lt;/form&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-buscador">
+    <h3>Ejercicio 5.7 · Buscador de aulas</h3>
+    <p>Haz un buscador de aulas y talleres que sugiera al menos cinco lugares del instituto mientras se escribe.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/form-buscador.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/form-buscador.html" title="Resultado de form-buscador.html" height="70" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>form-buscador.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Buscador de aulas&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;form method="get"&gt;
+      &lt;label for="buscar"&gt;Buscar&lt;/label&gt;
+      &lt;input type="search" id="buscar" name="q" list="lugares"&gt;
+      &lt;datalist id="lugares"&gt;
+        &lt;option value="Aula 102 - SMR"&gt;&lt;/option&gt;
+        &lt;option value="Taller de Hardware"&gt;&lt;/option&gt;
+        &lt;option value="Laboratorio DAW"&gt;&lt;/option&gt;
+        &lt;option value="Biblioteca"&gt;&lt;/option&gt;
+        &lt;option value="Salón de Actos"&gt;&lt;/option&gt;
+      &lt;/datalist&gt;
+      &lt;button type="submit"&gt;Buscar&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+    <p class="nota">Pulsa en el campo o escribe una letra para ver las sugerencias.</p>
+  </section>
+
+  <section class="ejercicio" id="ej-estado">
+    <h3>Ejercicio 5.8 · Estado del curso</h3>
+    <p>Sin formulario, enseña cuánto temario se ha dado (un 60 %) con una barra de avance, y con medidores el espacio ocupado del servidor (85 de 100), la asistencia (95 de 100) y la nota media (7,5 de 10).</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/form-estado.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/form-estado.html" title="Resultado de form-estado.html" height="170" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>form-estado.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Estado del curso&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;p&gt;
+      &lt;label for="avance"&gt;Avance del temario&lt;/label&gt;
+      &lt;progress id="avance" max="100" value="60"&gt;60%&lt;/progress&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+      &lt;label for="espacio"&gt;Espacio ocupado en el servidor del instituto&lt;/label&gt;
+      &lt;meter id="espacio" min="0" max="100" value="85"&gt;85&lt;/meter&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+      &lt;label for="asistencia"&gt;Asistencia a clase&lt;/label&gt;
+      &lt;meter id="asistencia" min="0" max="100" value="95"&gt;95&lt;/meter&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+      &lt;label for="nota"&gt;Nota media ponderada actual&lt;/label&gt;
+      &lt;meter id="nota" min="0" max="10" value="7.5"&gt;7.5&lt;/meter&gt;
+    &lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-html/tablas/"><small>← Anterior</small>Tablas</a>
+    <a class="siguiente" href="/guia-html/validar-formularios/"><small>Siguiente →</small>Validar formularios</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Aprender HTML desde cero</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. El código de las soluciones lo puedes copiar y usar como quieras.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

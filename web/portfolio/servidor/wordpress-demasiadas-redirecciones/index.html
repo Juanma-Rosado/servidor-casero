@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress: demasiadas redirecciones con Cloudflare Tunnel</title>
+<meta name="description" content="Por qué WordPress da ERR_TOO_MANY_REDIRECTS detrás de Cloudflare Tunnel y Nginx Proxy Manager, cómo saber quién hace el bucle y cómo arreglar cada caso.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/servidor/wordpress-demasiadas-redirecciones/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="WordPress: demasiadas redirecciones con Cloudflare Tunnel">
+<meta property="og:description" content="Por qué WordPress da ERR_TOO_MANY_REDIRECTS detrás de Cloudflare Tunnel y Nginx Proxy Manager, cómo saber quién hace el bucle y cómo arreglar cada caso.">
+<meta property="og:url" content="https://juanmarosado.com/servidor/wordpress-demasiadas-redirecciones/">
+<meta property="og:image" content="https://juanmarosado.com/servidor/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: servidor casero con Proxmox VE, paso a paso">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "WordPress: demasiadas redirecciones con Cloudflare Tunnel",
+      "description": "Por qué WordPress da ERR_TOO_MANY_REDIRECTS detrás de Cloudflare Tunnel y Nginx Proxy Manager, cómo saber quién hace el bucle y cómo arreglar cada caso.",
+      "image": "https://juanmarosado.com/servidor/img/og.png",
+      "url": "https://juanmarosado.com/servidor/wordpress-demasiadas-redirecciones/",
+      "mainEntityOfPage": "https://juanmarosado.com/servidor/wordpress-demasiadas-redirecciones/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Servidor casero",
+          "item": "https://juanmarosado.com/servidor/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "WordPress y las redirecciones",
+          "item": "https://juanmarosado.com/servidor/wordpress-demasiadas-redirecciones/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">WordPress y las redirecciones</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">WordPress y las redirecciones</p>
+    <p class="lateral__subtitulo">Cloudflare Tunnel · NPM · Docker</p>
+    <ol class="indice" id="indice">
+      <li><a href="/servidor/wordpress-demasiadas-redirecciones/" aria-current="page"><span class="numero">00</span><span>WordPress y las redirecciones</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#que-esta-pasando">Qué está pasando</a></li>
+          <li><a href="#mira-quien-hace-la-redireccion">Mira quién hace la redirección</a></li>
+          <li><a href="#si-es-wordpress">Si es WordPress</a></li>
+          <li><a href="#si-tienes-un-npm-antiguo">Si tienes un NPM antiguo</a></li>
+          <li><a href="#si-es-nginx-proxy-manager">Si es Nginx Proxy Manager</a></li>
+          <li><a href="#como-lo-tengo-yo">Cómo lo tengo yo</a></li>
+          <li><a href="#si-sigue-igual-despues-de-arreglarlo">Si sigue igual después de arreglarlo</a></li>
+          <li><a href="#se-puede-fiar-uno-de-esas-cabeceras">¿Se puede fiar uno de esas cabeceras?</a></li>
+        </ol></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/servidor/">Servidor casero</a> › WordPress y las redirecciones</nav>
+<article class="capitulo visible">
+  <h1>WordPress con demasiadas redirecciones detrás de Cloudflare Tunnel</h1>
+  <p class="entradilla">La web va bien en casa, la publicas con Cloudflare Tunnel y el navegador dice que te ha redirigido demasiadas veces. WordPress no está roto. No sabe que el visitante ha entrado por https, y lo manda a https una y otra vez.</p>
+  <figure class="captura"><img src="/servidor/wordpress-demasiadas-redirecciones/img/error-navegador.webp" width="700" height="380" alt="Página de error de Edge: tudominio.com te redirigió demasiadas veces, ERR_TOO_MANY_REDIRECTS" loading="lazy"><figcaption>Así sale en Edge. En Chrome cambia el dibujo, pero el código del final es el mismo.</figcaption></figure>
+
+  <h2 id="que-esta-pasando">Qué está pasando</h2>
+  <figure>
+    <div class="diagrama">
+      <svg viewBox="0 0 720 190" role="img" aria-label="El visitante entra por https a Cloudflare, el túnel llega a Nginx Proxy Manager por http, de ahí pasa a WordPress por http y WordPress responde con una redirección a https">
+        <!-- Los cuatro equipos por los que pasa la petición -->
+        <rect class="caja" x="10" y="40" width="130" height="54"/>
+        <text class="rotulo" x="75" y="72" text-anchor="middle">Visitante</text>
+        <rect class="caja" x="200" y="40" width="130" height="54"/>
+        <text class="rotulo" x="265" y="72" text-anchor="middle">Cloudflare</text>
+        <rect class="caja" x="390" y="40" width="130" height="54"/>
+        <text class="rotulo" x="455" y="72" text-anchor="middle">NPM</text>
+        <rect class="destacado" x="580" y="40" width="130" height="54"/>
+        <text class="rotulo" x="645" y="72" text-anchor="middle">WordPress</text>
+        <!-- El camino de ida -->
+        <path class="linea" d="M140 67 H194"/>
+        <path class="flecha" d="M200 67 l-9 -5 v10 z"/>
+        <text class="dato" x="170" y="56" text-anchor="middle">https</text>
+        <path class="linea" d="M330 67 H384"/>
+        <path class="flecha" d="M390 67 l-9 -5 v10 z"/>
+        <text class="dato" x="360" y="56" text-anchor="middle">http</text>
+        <path class="linea" d="M520 67 H574"/>
+        <path class="flecha" d="M580 67 l-9 -5 v10 z"/>
+        <text class="dato" x="550" y="56" text-anchor="middle">http</text>
+        <!-- La respuesta: vuelve a pedir https -->
+        <path class="linea2" d="M645 94 V140 H75 V100"/>
+        <path class="flecha2" d="M75 94 l-5 9 h10 z"/>
+        <text class="detalle" x="360" y="160" text-anchor="middle">301: ve a la misma dirección, pero por https</text>
+      </svg>
+    </div>
+    <figcaption>El visitante ya estaba en https, así que vuelve a pedir lo mismo y no se acaba nunca.</figcaption>
+  </figure>
+  <p>El visitante entra por https, pero solo hasta Cloudflare. De ahí a tu casa y dentro de tu red va por http, y no pasa nada porque el túnel ya va cifrado.</p>
+  <p>Para que la web se entere, Cloudflare añade una cabecera que dice cómo entró el visitante: <code>X-Forwarded-Proto: https</code>. El bucle sale cuando alguien del camino la ignora o la cambia.</p>
+  <p>No siempre falla la web entera. Si la portada enseña las últimas entradas, se ve bien y el bucle solo sale al entrar en <code>/wp-admin</code>. Si la portada es una página fija, falla también la portada.</p>
+
+  <h2 id="mira-quien-hace-la-redireccion">Mira quién hace la redirección</h2>
+  <pre data-lenguaje="bash"><code>curl -sI https://tudominio.com | grep -iE "^HTTP|^location|^x-redirect"</code></pre>
+  <pre class="salida"><code>HTTP/2 301
+location: https://tudominio.com/
+x-redirect-by: WordPress</code></pre>
+  <p>Si la portada te da un <code>200</code>, repítelo con <code>https://tudominio.com/wp-admin/</code>. Ahí sale un <code>302</code> en vez de un <code>301</code>.</p>
+  <p>Si <code>location</code> es la misma dirección que has pedido, es un bucle. La última línea dice quién lo hace:</p>
+  <div class="tabla"><table>
+    <tr><th>Lo que sale</th><th>Quién</th><th>Por qué</th></tr>
+    <tr><td>Con <code>x-redirect-by: WordPress</code></td><td>WordPress</td><td><a href="#si-es-wordpress">No lee la cabecera</a>, o <a href="#si-tienes-un-npm-antiguo">NPM se la ha cambiado</a></td></tr>
+    <tr><td>Sin esa línea</td><td>Nginx Proxy Manager</td><td>Tiene activado <a href="#si-es-nginx-proxy-manager">Forzar SSL</a></td></tr>
+  </table></div>
+
+  <h2 id="si-es-wordpress">Si es WordPress</h2>
+  <p>WordPress no mira <code>X-Forwarded-Proto</code>. Solo mira si la conexión que le llega a él es https, y no lo es. Se arregla en <code>wp-config.php</code>, antes de la línea que dice que dejes de editar:</p>
+  <pre data-lenguaje="php"><code>// Si el visitante entró por https, WordPress lo tiene que saber
+if (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https') {
+  $_SERVER['HTTPS'] = 'on';
+}</code></pre>
+  <p>La imagen oficial de Docker ya trae esto en su <code>wp-config.php</code>. Si usas esa imagen y aun así hay bucle, es que la cabecera llega cambiada.</p>
+
+  <h2 id="si-tienes-un-npm-antiguo">Si tienes un NPM antiguo</h2>
+  <p>Hasta la versión 2.13, Nginx Proxy Manager ponía en <code>X-Forwarded-Proto</code> cómo le había llegado la petición a él, que es http. WordPress lee http y redirige, aunque lo tengas bien configurado. Desde la <b>2.14</b>, de febrero de 2026, respeta lo que manda Cloudflare.</p>
+  <p>Lo más fácil es actualizar NPM. Si no puedes, hay otra cabecera de Cloudflare que NPM nunca ha tocado, <code>CF-Visitor</code>:</p>
+  <pre data-lenguaje="php"><code>if (strpos($_SERVER['HTTP_CF_VISITOR'] ?? '', 'https') !== false) {
+  $_SERVER['HTTPS'] = 'on';
+}</code></pre>
+  <p>Con Docker no hace falta tocar el fichero, se pone en el compose:</p>
+  <pre data-lenguaje="yaml"><code>    environment:
+      WORDPRESS_CONFIG_EXTRA: |
+        if (strpos($$_SERVER['HTTP_CF_VISITOR'] ?? '', 'https') !== false) {
+          $$_SERVER['HTTPS'] = 'on';
+        }</code></pre>
+  <p>Los dos símbolos de dólar no son una errata. Compose usa <code>$</code> para sus variables, y con <code>$$</code> pasa uno normal.</p>
+
+  <h2 id="si-es-nginx-proxy-manager">Si es Nginx Proxy Manager</h2>
+  <p>Con <b>Forzar SSL</b> activado en el host proxy, NPM manda a https todo lo que le llega por http. Por el túnel le llega todo por http, así que hace el mismo bucle él solo, y WordPress ni se entera. Desactívalo: de pasar a https ya se encarga Cloudflare, con <b>Usar siempre HTTPS</b>.</p>
+  <p>Si lo necesitas porque también entras desde casa, despliega <b>Advanced</b> en esa misma pestaña y activa <b>Trust Upstream Forwarded Proto Headers</b>, que está desde la 2.14. Así NPM mira lo que dice Cloudflare antes de redirigir.</p>
+  <figure class="captura"><img src="/servidor/wordpress-demasiadas-redirecciones/img/npm-forzar-ssl.webp" width="534" height="429" alt="Pestaña SSL de un host proxy en Nginx Proxy Manager, con Forzar SSL activado y, dentro de Advanced, Trust Upstream Forwarded Proto Headers también" loading="lazy"><figcaption>La opción está escondida dentro de <b>Advanced</b>, y sale en inglés aunque el panel esté en español.</figcaption></figure>
+
+  <h2 id="como-lo-tengo-yo">Cómo lo tengo yo</h2>
+  <p>Reserfy, mi proyecto final de SMR, son dos WordPress y una aplicación en Flask. Al prepararlos para publicarlos vi que pedirles la página por http daba un 301 a sí misma, y en vez de tocar cada uno puse un nginx en el mismo compose que corrige la cabecera para los tres:</p>
+  <pre data-lenguaje="nginx"><code># El esquema que dice Cloudflare
+map $http_cf_visitor $esquema_cloudflare {
+  "~\"scheme\":\"https\"" https;
+  default "";
+}
+
+# Si no viene de Cloudflare (en casa, por ejemplo), vale lo que diga NPM
+map $esquema_cloudflare $esquema_visitante {
+  https https;
+  default $http_x_forwarded_proto;
+}
+
+server {
+  listen 80;
+  server_name tudominio.com;
+
+  location / {
+    proxy_pass http://wordpress;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $esquema_visitante;
+  }
+}</code></pre>
+  <p>Funciona con cualquier versión de NPM. El fichero completo está en <a href="https://github.com/Juanma-Rosado/servidor-casero/blob/main/vm103-profesional/stacks/reserfy/nginx/default.conf.template" target="_blank" rel="noopener">mi repositorio</a>.</p>
+
+  <h2 id="si-sigue-igual-despues-de-arreglarlo">Si sigue igual después de arreglarlo</h2>
+  <ul>
+    <li>Prueba en una ventana de incógnito. El navegador guarda las redirecciones 301 y puede seguir haciendo la de antes.</li>
+    <li>Mira la dirección que tiene guardada WordPress: <code>wp option get home</code>. Tiene que ser la misma que escribes en el navegador, con <code>https://</code> y con <code>www</code> o sin él.</li>
+    <li>Mira qué cabeceras le llegan de verdad. En la máquina de WordPress, con su puerto en vez del 8080: <code>sudo tcpdump -i any -A 'tcp port 8080' | grep -i x-forwarded</code>, y recarga la web.</li>
+  </ul>
+
+  <h2 id="se-puede-fiar-uno-de-esas-cabeceras">¿Se puede fiar uno de esas cabeceras?</h2>
+  <p>Una cabecera la puede escribir cualquiera que llegue a tu NPM sin pasar por Cloudflare. Con el túnel no hay ningún puerto abierto en el router, así que desde fuera solo se llega pasando por ellos. Y lo peor que podría conseguir alguien desde tu red es ver la web sin que le redirija.</p>
+</article>
+
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>WordPress con demasiadas redirecciones detrás de Cloudflare Tunnel</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

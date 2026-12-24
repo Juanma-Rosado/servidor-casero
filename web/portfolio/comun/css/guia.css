@@ -1,5 +1,5 @@
-/* guia.css: estilos comunes de las guías (servidor y arranque dual).
-   Lo propio de cada guía va en su carpeta, en css/propio.css.
+/* guia.css: estilos comunes de todas las guías.
+   Si una guía necesita algo que no usa ninguna otra, va en su carpeta, en css/propio.css.
    Los colores son los mismos que los del portfolio (css/styles.css). */
 
 /* 1. COLORES Y FUENTES
@@ -176,7 +176,7 @@ a {
   font-size: .82rem;
 }
 
-/* Índice de capítulos (lo rellena guia.js) */
+/* Índice de capítulos. En la guía del servidor lo rellena guia.js; en las demás viene en el HTML */
 .indice {
   margin: 0;
   padding: 0;
@@ -211,6 +211,27 @@ a {
   color: var(--suave);
 }
 
+/* Los apartados de la página en la que estás, debajo de su capítulo */
+.indice__apartados {
+  margin: 4px 0 10px 17px;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--linea);
+}
+
+.indice__apartados a {
+  display: block;
+  padding: 4px 8px 4px 14px;
+  font-size: .82rem;
+  color: var(--suave);
+  border-left: 0;
+}
+
+.indice__apartados a[aria-current="true"] {
+  color: var(--texto);
+  font-weight: 600;
+}
+
 /* La barra de arriba solo se ve en el móvil */
 .barra-movil {
   display: none;
@@ -233,6 +254,22 @@ a {
 
 .capitulo.visible {
   display: block;
+}
+
+/* Los capítulos cerrados ocupan cero, pero el navegador puede buscar dentro.
+   Los que no conocen until-found los siguen ocultando con la regla de arriba. */
+@supports (content-visibility: hidden) {
+  .capitulo[hidden="until-found"] {
+    display: block;
+    content-visibility: hidden;
+  }
+}
+
+/* Inicio › Guía › Capítulo, arriba del todo */
+.migas {
+  margin: 0 0 22px;
+  font-size: .85rem;
+  color: var(--suave);
 }
 
 /* Línea pequeña encima del título: «Capítulo 3», «Guía completa»... */
@@ -451,6 +488,11 @@ pre[data-lenguaje]::before {
   color: var(--mal);
 }
 
+/* El rojo de los enlaces se lee mal sobre el fondo rojo: van del color del texto */
+.aviso.error a {
+  color: inherit;
+}
+
 /* 8. CAPTURAS Y DIAGRAMAS */
 figure {
   margin: 1.6em 0;
@@ -478,9 +520,10 @@ figcaption {
   height: auto;
 }
 
+/* Las pequeñas se quedan a su tamaño: estiradas se ven borrosas */
 .captura img {
   display: block;
-  width: 100%;
+  max-width: 100%;
   height: auto;
   border: 1px solid var(--linea);
   cursor: zoom-in;
@@ -681,7 +724,129 @@ svg .flecha2 {
   border-top: 1px solid var(--linea);
 }
 
-/* 13. MÓVIL: el índice pasa a ser un menú que se abre con un botón */
+/* Licencia del pie */
+.licencia {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.licencia svg {
+  flex: none;
+  width: 88px;
+  height: 31px;
+}
+
+/* 13. EJERCICIOS */
+/* Cada ejercicio, separado del anterior con una línea */
+.ejercicio {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--linea);
+}
+
+/* Al llegar a un apartado desde el índice, que no quede pegado al borde */
+h2[id], .ejercicio {
+  scroll-margin-top: 20px;
+}
+
+/* Lo que sale por pantalla: bloque claro, para no confundirlo con el código */
+pre.salida {
+  color: var(--texto);
+  background: var(--caja);
+  border: 1px solid var(--linea);
+}
+
+pre.salida code {
+  padding-top: 14px;
+}
+
+/* Teclas, y lo que escribe el usuario en la consola */
+kbd {
+  padding: 0 .3em;
+  font-family: var(--mono);
+  font-size: .95em;
+  font-weight: 600;
+  color: var(--acento);
+  background: var(--acento-suave);
+  border-radius: 3px;
+}
+
+/* La solución, cerrada hasta que se pulsa */
+.solucion {
+  margin: 1.1em 0;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: 4px;
+}
+
+.solucion summary {
+  padding: 10px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.solucion summary span {
+  margin-left: 8px;
+  font: .8rem var(--mono);
+  font-weight: 400;
+  color: var(--suave);
+}
+
+.solucion[open] summary {
+  border-bottom: 1px solid var(--linea);
+}
+
+.solucion pre {
+  margin: 0;
+  border-radius: 0 0 3px 3px;
+}
+
+/* Respuesta de los ejercicios de teoría, dentro del mismo desplegable */
+.respuesta {
+  padding: 4px 14px;
+}
+
+/* El resultado en vivo de un ejemplo de HTML, dentro de un iframe */
+.resultado {
+  margin: 1.1em 0;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.resultado figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 8px 14px;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--texto);
+  background: var(--caja);
+  border-left: 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.resultado figcaption a {
+  font-weight: 400;
+}
+
+/* Fondo blanco, como el de una página sin estilos, también en modo oscuro */
+.resultado iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: #fff;
+}
+
+/* Nota pequeña bajo un ejercicio */
+.nota {
+  font-size: .88rem;
+  color: var(--suave);
+}
+
+/* 14. MÓVIL: el índice pasa a ser un menú que se abre con un botón */
 @media (max-width: 900px) {
   .maqueta {
     grid-template-columns: minmax(0, 1fr);
@@ -743,6 +908,11 @@ svg .flecha2 {
 
   .contenido {
     padding-top: 28px;
+  }
+
+  /* La barra de arriba es fija: los apartados tienen que quedar por debajo */
+  h2[id], .ejercicio {
+    scroll-margin-top: 70px;
   }
 
   .pasos > li {

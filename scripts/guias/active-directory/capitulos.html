@@ -1,0 +1,491 @@
+<!-- Capítulos de la guía de Active Directory, uno por página. Los monta scripts/guias/montar.py -->
+
+<!-- Página principal: qué se monta y con qué -->
+<article data-ruta="" data-nombre="Qué vas a montar"
+  data-titulo="Active Directory en Windows Server 2025, paso a paso"
+  data-descripcion="Monta un dominio con Windows Server 2025 y Windows 11 en VirtualBox: promocionar el servidor, usuarios con PowerShell, unir equipos, perfiles y GPO.">
+  <p class="antetitulo">Sistemas Operativos en Red · 2.º SMR</p>
+  <h1>Active Directory en Windows Server 2025, paso a paso</h1>
+  <p class="entradilla">En 2.º de SMR monté un dominio de Windows desde cero: el servidor, los usuarios, los equipos y las directivas. Aquí están esas prácticas en orden, repetidas con Windows Server 2025 y Windows 11 para que las capturas sean de las versiones de ahora.</p>
+  <ul class="ficha">
+    <li><b>Servidor:</b> Windows Server 2025 Standard, versión de evaluación</li>
+    <li><b>Cliente:</b> Windows 11 Pro 26H2</li>
+    <li><b>Última revisión:</b> {{REVISION}}</li>
+  </ul>
+
+  <h2>Para qué sirve un dominio</h2>
+  <p>Sin dominio, cada PC tiene sus propios usuarios. En una clase con 30 equipos, si llega un alumno nuevo hay que crearle la cuenta en los 30. Con un dominio la creas una vez en el servidor y entra en cualquiera con el mismo usuario y la misma contraseña.</p>
+  <p>El servidor que lo manda se llama <b>controlador de dominio</b>, y la base de datos donde guarda usuarios, equipos y grupos es <b>Active Directory</b>.</p>
+
+  <h2>Palabras que salen todo el rato</h2>
+  <div class="tabla"><table>
+    <tr><th>Palabra</th><th>Qué es</th></tr>
+    <tr><td>Dominio</td><td>El conjunto de equipos y usuarios que dependen del servidor. El de la guía es <code>JRT.local</code></td></tr>
+    <tr><td>Bosque</td><td>Uno o varios dominios relacionados. Al montar el primero creas también el bosque</td></tr>
+    <tr><td>Unidad organizativa (OU)</td><td>Una carpeta para ordenar usuarios y equipos, y para aplicarles directivas</td></tr>
+    <tr><td>GPO</td><td>Una directiva de grupo: una configuración que el servidor aplica a los usuarios o a los equipos</td></tr>
+    <tr><td>DNS</td><td>El servicio con el que los equipos encuentran al servidor. Si algo no funciona, suele ser esto</td></tr>
+  </table></div>
+
+  <h2>Las dos máquinas</h2>
+  <div class="tabla"><table>
+    <tr><th></th><th>Servidor</th><th>Cliente</th></tr>
+    <tr><td>Nombre</td><td><code>SERVIDORJRT</code></td><td><code>CLIENTE1</code></td></tr>
+    <tr><td>Sistema</td><td>Windows Server 2025 (experiencia de escritorio)</td><td>Windows 11 Pro. La edición Home no puede unirse a un dominio</td></tr>
+    <tr><td>RAM y disco</td><td>4 GB y 50 GB</td><td>4 GB y 64 GB</td></tr>
+    <tr><td>IP</td><td><code>192.168.50.10</code>, fija</td><td>La que le toque</td></tr>
+    <tr><td>DNS</td><td>Él mismo</td><td><code>192.168.50.10</code></td></tr>
+  </table></div>
+  <p>Las dos van en la misma <b>red NAT</b> de VirtualBox. Se crea en <b>Archivo → Herramientas → Administrador de red → Redes NAT</b>, con el rango <code>192.168.50.0/24</code>. Las máquinas se ven entre ellas, tienen Internet y no se mezclan con los equipos de tu casa. En clase usé <b>adaptador puente</b>, porque los servidores tenían que verse con otros equipos de la red.</p>
+  <p>La ISO del servidor se descarga del <a href="https://www.microsoft.com/es-es/evalcenter/evaluate-windows-server-2025" target="_blank" rel="noopener">Centro de evaluación de Microsoft</a>. Es gratis y dura 180 días.</p>
+
+  <h2>Capítulos</h2>
+  <div class="tabla"><table>
+    <tr><th>Capítulo</th><th>Qué se hace</th></tr>
+    <tr><td><a href="/guia-active-directory/promocionar-servidor/">1. Promocionar el servidor</a></td><td>IP fija, instalar el rol y crear el dominio</td></tr>
+    <tr><td><a href="/guia-active-directory/usuarios-con-powershell/">2. Usuarios y grupos con PowerShell</a></td><td>Uno a uno, desde un CSV, y permisos por grupos</td></tr>
+    <tr><td><a href="/guia-active-directory/unir-windows-11/">3. Unir Windows 11 al dominio</a></td><td>El DNS, unir el equipo y entrar con un usuario del dominio</td></tr>
+    <tr><td><a href="/guia-active-directory/perfiles-moviles/">4. Perfiles móviles y obligatorios</a></td><td>Que el escritorio te siga a otro PC, o que no se pueda cambiar</td></tr>
+    <tr><td><a href="/guia-active-directory/redirigir-carpetas-gpo/">5. Redirigir carpetas con una GPO</a></td><td>Guardar el escritorio de los usuarios en el servidor</td></tr>
+  </table></div>
+
+  <h2>Fuentes</h2>
+  <ul>
+    <li>Mis prácticas de Sistemas Operativos en Red, 2.º SMR, IES Belén (Málaga).</li>
+    <li>Documentación de Microsoft: <a href="https://learn.microsoft.com/es-es/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview" target="_blank" rel="noopener">Servicios de dominio de Active Directory</a>, <a href="https://learn.microsoft.com/es-es/windows/client-management/client-tools/mandatory-user-profile" target="_blank" rel="noopener">perfiles obligatorios</a> y el <a href="https://learn.microsoft.com/es-es/powershell/module/activedirectory/" target="_blank" rel="noopener">módulo de PowerShell</a>.</li>
+  </ul>
+</article>
+
+<!-- Capítulo 1: del servidor recién instalado al dominio -->
+<article data-ruta="promocionar-servidor" data-nombre="Promocionar el servidor"
+  data-titulo="Promocionar Windows Server 2025 a controlador de dominio"
+  data-descripcion="Cómo instalar Active Directory en Windows Server 2025: IP fija, rol AD DS, crear el bosque y comprobar SYSVOL, NETLOGON y el DNS. También con PowerShell.">
+  <p class="antetitulo">Capítulo 1</p>
+  <h1>Promocionar Windows Server 2025 a controlador de dominio</h1>
+  <p class="entradilla">Promocionar es convertir un servidor normal en el que manda en el dominio. Son dos partes: instalar el rol de Active Directory y crear el dominio.</p>
+
+  <h2>Instalar Windows Server</h2>
+  <p>Se instala igual que Windows 11. Lo único que hay que mirar es la edición. Elige <b>Windows Server 2025 Standard Evaluation (experiencia de escritorio)</b>. La que viene marcada no lleva eso entre paréntesis y no tiene ventanas, solo consola. Es la que instalé en mi primera práctica, y para empezar es más difícil.</p>
+  <figure class="captura"><img src="/guia-active-directory/img/edicion.webp" width="714" height="560" alt="Instalador de Windows Server 2025 con las cuatro ediciones y Standard Evaluation (experiencia de escritorio) elegida" loading="lazy"><figcaption>La segunda es la que tiene ventanas. Viene marcada la primera.</figcaption></figure>
+
+  <h2>Ponle nombre y una IP fija</h2>
+  <p>El nombre se cambia antes de promocionar, porque después es más lío. Y la IP tiene que ser fija: los clientes van a buscar al servidor por ella. En PowerShell, como administrador:</p>
+  <pre data-lenguaje="powershell"><code>Rename-Computer -NewName "SERVIDORJRT"
+New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 192.168.50.10 -PrefixLength 24 -DefaultGateway 192.168.50.1
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 192.168.50.1
+Restart-Computer</code></pre>
+  <p>De momento el DNS es el del router. Al promocionar, Windows lo cambia solo por el del propio servidor y se queda con el del router para preguntarle las páginas de Internet.</p>
+
+  <h2>Instala el rol</h2>
+  <ol class="pasos">
+    <li><strong>Abre el asistente</strong>
+      <p>En el <b>Administrador del servidor</b>, pulsa <b>Administrar → Agregar roles y características</b>. Deja <b>Instalación basada en características o en roles</b> y elige tu servidor.</p>
+    </li>
+    <li><strong>Marca Servicios de dominio de Active Directory</strong>
+      <p>Sale una ventana con las herramientas que necesita. Pulsa <b>Agregar características</b> y después <b>Siguiente</b> hasta <b>Instalar</b>. La lista de roles puede tardar en aparecer.</p>
+      <figure class="captura"><img src="/guia-active-directory/img/rol.webp" width="785" height="559" alt="Asistente para agregar roles con Servicios de dominio de Active Directory marcado" loading="lazy"><figcaption>Es <b>Servicios de dominio</b>. Los otros que dicen Active Directory son para otras cosas.</figcaption></figure>
+    </li>
+  </ol>
+  <p>Con PowerShell es una línea:</p>
+  <pre data-lenguaje="powershell"><code>Install-WindowsFeature AD-Domain-Services -IncludeManagementTools</code></pre>
+
+  <h2>Crea el dominio</h2>
+  <ol class="pasos">
+    <li><strong>Empieza la promoción</strong>
+      <p>Al terminar sale una bandera con un aviso amarillo arriba a la derecha. Ábrela y pulsa <b>Promover este servidor a controlador de dominio</b>.</p>
+      <figure class="captura"><img src="/guia-active-directory/img/bandera.webp" width="720" height="250" alt="Aviso del Administrador del servidor con el enlace Promover este servidor a controlador de dominio" loading="lazy"><figcaption>El enlace sale al pulsar la bandera.</figcaption></figure>
+    </li>
+    <li><strong>Agrega un bosque nuevo</strong>
+      <p>Marca <b>Agregar un nuevo bosque</b> y escribe el nombre del dominio. El mío es <code>JRT.local</code>.</p>
+      <figure class="captura"><img src="/guia-active-directory/img/bosque.webp" width="760" height="559" alt="Asistente de promoción con Agregar un nuevo bosque marcado y JRT.local como nombre de dominio raíz" loading="lazy"><figcaption>Las otras dos opciones son para cuando ya hay un dominio.</figcaption></figure>
+      <div class="aviso consejo"><strong>.local está bien para practicar</strong>
+        <p>Para una empresa, Microsoft recomienda un subdominio de un dominio tuyo, como <code>ad.tuempresa.com</code>. Con <code>.local</code> no puedes sacar certificados públicos y choca con cómo se buscan los equipos en macOS y Linux.</p>
+      </div>
+    </li>
+    <li><strong>Pon la contraseña de restauración</strong>
+      <p>Es la del modo DSRM, que se usa para arreglar Active Directory cuando no arranca. No es la del administrador. Apúntala.</p>
+    </li>
+    <li><strong>Sigue con lo que viene puesto</strong>
+      <p>Sale un aviso amarillo de que no se puede crear una delegación para el servidor DNS. Es normal en el primer dominio, porque no hay ningún DNS por encima. Deja el nombre NetBIOS (<code>JRT</code>) y las rutas como están.</p>
+    </li>
+    <li><strong>Instala</strong>
+      <p>Comprueba los requisitos y, si sale el tic verde, pulsa <b>Instalar</b>. Los avisos amarillos no impiden seguir. El servidor se reinicia solo.</p>
+      <figure class="captura"><img src="/guia-active-directory/img/requisitos.webp" width="760" height="559" alt="Comprobación de requisitos previos superada, con un aviso amarillo sobre la delegación DNS" loading="lazy"><figcaption>El aviso amarillo de arriba es el de la delegación. Con el tic verde de abajo se puede instalar.</figcaption></figure>
+    </li>
+  </ol>
+  <p>Lo mismo con PowerShell. Pide la contraseña DSRM y reinicia al acabar:</p>
+  <pre data-lenguaje="powershell"><code>Install-ADDSForest -DomainName "JRT.local" -DomainNetbiosName "JRT" -InstallDns</code></pre>
+
+  <h2>Comprueba que ha salido bien</h2>
+  <p>En la pantalla de inicio de sesión ahora pone <code>JRT\Administrador</code>. Es la misma contraseña de antes, pero la cuenta ya es del dominio.</p>
+  <ol class="pasos">
+    <li><strong>Las carpetas compartidas</strong>
+      <p>Pulsa <kbd>Win</kbd> + <kbd>R</kbd> y escribe <code>\\localhost</code>. Tienen que estar <code>NETLOGON</code> y <code>SYSVOL</code>, que es donde se guardan los scripts de inicio y las directivas.</p>
+      <figure class="captura"><img src="/guia-active-directory/img/sysvol.webp" width="786" height="314" alt="Explorador en localhost con las carpetas NETLOGON y SYSVOL" loading="lazy"><figcaption>Si falta alguna, el dominio no se ha terminado de crear.</figcaption></figure>
+    </li>
+    <li><strong>Las zonas del DNS</strong>
+      <p>Tienen que salir <code>JRT.local</code> y <code>_msdcs.JRT.local</code>:</p>
+      <pre data-lenguaje="powershell"><code>Get-DnsServerZone | Select-Object ZoneName, ZoneType</code></pre>
+      <pre class="salida"><code>ZoneName         ZoneType
+--------         --------
+_msdcs.JRT.local Primary
+0.in-addr.arpa   Primary
+127.in-addr.arpa Primary
+255.in-addr.arpa Primary
+JRT.local        Primary</code></pre>
+    </li>
+    <li><strong>Todo lo demás de golpe</strong>
+      <p><code>dcdiag</code> hace todas las pruebas. Con <code>/q</code> solo enseña lo que falla, así que si no sale nada, está bien:</p>
+      <pre data-lenguaje="cmd"><code>dcdiag /q /skip:DFSREvent /skip:SystemLog</code></pre>
+      <p>Las dos que se salta leen el registro de eventos. El primer día siempre fallan, por avisos de cuando se estaba creando el dominio. Más adelante pruébalo sin saltarte ninguna.</p>
+    </li>
+  </ol>
+
+  <h2>¿Y los usuarios que había antes?</h2>
+  <p>Un controlador de dominio no tiene usuarios locales. Si abres <b>Usuarios y grupos locales</b> te dice que ese complemento no se puede usar en un controlador de dominio, y hay que ir a <b>Usuarios y equipos de Active Directory</b>.</p>
+  <p>En la práctica quité el dominio después para ver qué pasaba. Los usuarios locales de antes volvieron a aparecer y los del dominio desaparecieron con él.</p>
+</article>
+
+<!-- Capítulo 2: usuarios, CSV, grupos y permisos -->
+<article data-ruta="usuarios-con-powershell" data-nombre="Usuarios y grupos con PowerShell"
+  data-titulo="Crear usuarios en Active Directory con PowerShell y CSV"
+  data-descripcion="Crea usuarios en Active Directory con New-ADUser, de uno en uno o desde un CSV, mételos en grupos y dales permisos. Con los errores que salen y su motivo.">
+  <p class="antetitulo">Capítulo 2</p>
+  <h1>Crear usuarios en Active Directory con PowerShell y CSV</h1>
+  <p class="entradilla">Para un usuario suelto vale el ratón. Para una clase entera, haces una hoja de cálculo, la guardas como CSV y PowerShell los crea todos de una vez.</p>
+  <p>Todo esto se ejecuta en el servidor, en PowerShell como administrador.</p>
+
+  <h2>Primero, una unidad organizativa</h2>
+  <p>Si no dices dónde, los usuarios van a la carpeta <b>Users</b>. A esa carpeta no se le pueden vincular directivas, así que conviene crear una unidad organizativa (OU) desde el principio:</p>
+  <pre data-lenguaje="powershell"><code>New-ADOrganizationalUnit -Name "Alumnado"</code></pre>
+
+  <h2>Un usuario con New-ADUser</h2>
+  <pre data-lenguaje="powershell"><code>$clave = Read-Host "Contraseña" -AsSecureString
+
+New-ADUser -Name "Eduardo Peláez" `
+  -GivenName "Eduardo" `
+  -Surname "Peláez" `
+  -DisplayName "Eduardo Peláez" `
+  -SamAccountName "eduardo" `
+  -UserPrincipalName "eduardo@JRT.local" `
+  -Path "OU=Alumnado,DC=JRT,DC=local" `
+  -AccountPassword $clave `
+  -Enabled $true</code></pre>
+  <div class="tabla"><table>
+    <tr><th>Opción</th><th>Qué es</th></tr>
+    <tr><td><code>-SamAccountName</code></td><td>El usuario con el que se entra: <code>JRT\eduardo</code>. Como mucho, 20 letras</td></tr>
+    <tr><td><code>-UserPrincipalName</code></td><td>El mismo usuario en forma de correo: <code>eduardo@JRT.local</code></td></tr>
+    <tr><td><code>-Path</code></td><td>Dónde se crea. Se lee del final al principio: dominio <code>JRT.local</code>, unidad <code>Alumnado</code></td></tr>
+    <tr><td><code>-AccountPassword</code></td><td>La contraseña como texto seguro. No admite texto normal, por eso se pide con <code>Read-Host -AsSecureString</code></td></tr>
+    <tr><td><code>-Enabled</code></td><td>Si no lo pones, la cuenta se crea deshabilitada</td></tr>
+  </table></div>
+  <div class="aviso cuidado"><strong>«La contraseña no cumple los requisitos»</strong>
+    <p>Por defecto pide tres de estos cuatro tipos: mayúsculas, minúsculas, números y símbolos. Tampoco puede llevar el nombre del usuario. Ojo, porque aunque salga el error la cuenta se queda creada, pero deshabilitada y sin contraseña. Si repites el comando dice <b>La cuenta especificada ya existe</b>. Se arregla así:</p>
+    <pre data-lenguaje="powershell"><code>Set-ADAccountPassword -Identity eduardo -Reset -NewPassword (Read-Host "Nueva" -AsSecureString)
+Enable-ADAccount -Identity eduardo</code></pre>
+  </div>
+
+  <h2>Muchos a la vez, desde un CSV</h2>
+  <p>Haz la lista en una hoja de cálculo y guárdala como <b>CSV UTF-8</b>, para que no se estropeen las tildes. Con Excel en español las columnas quedan separadas por punto y coma:</p>
+  <pre data-lenguaje="csv"><code>Nombre;Apellido;Usuario;Unidad
+Lucía;Martín;lucia;Alumnado
+Íñigo;Núñez;inigo;Alumnado
+Carmen;Ortega;carmen;Alumnado</code></pre>
+  <p>Este script los recorre y crea el que falte. Si lo ejecutas dos veces no pasa nada, porque se salta los que ya están:</p>
+  <pre data-lenguaje="powershell"><code># Crea en el dominio los usuarios de un CSV separado por punto y coma
+$rutaCsv = "C:\usuarios.csv"
+$claveInicial = Read-Host "Contraseña inicial para todos" -AsSecureString
+# Si algo falla, se para ahí y no sigue con los demás
+$ErrorActionPreference = "Stop"
+
+foreach ($persona in Import-Csv -Path $rutaCsv -Delimiter ";" -Encoding UTF8) {
+  $usuario = $persona.Usuario
+  $nombreCompleto = "$($persona.Nombre) $($persona.Apellido)"
+
+  if (Get-ADUser -Filter "SamAccountName -eq '$usuario'") {
+    Write-Host "$usuario ya existe"
+    continue
+  }
+
+  # La primera vez que entren tendrán que cambiar la contraseña
+  New-ADUser -Name $nombreCompleto `
+    -GivenName $persona.Nombre `
+    -Surname $persona.Apellido `
+    -DisplayName $nombreCompleto `
+    -SamAccountName $usuario `
+    -UserPrincipalName "$usuario@JRT.local" `
+    -Path "OU=$($persona.Unidad),DC=JRT,DC=local" `
+    -AccountPassword $claveInicial `
+    -ChangePasswordAtLogon $true `
+    -Enabled $true
+  Write-Host "$usuario creado"
+}</code></pre>
+  <pre class="salida"><code>Contraseña inicial para todos: ********
+lucia creado
+inigo creado
+carmen creado</code></pre>
+  <div class="aviso cuidado"><strong>Si salen todos en una columna, es el separador</strong>
+    <p>Sin <code>-Delimiter ";"</code>, PowerShell busca comas y lee cada línea como un solo dato. <code>$persona.Usuario</code> queda vacío y sale <b>No se reconoce el filtro de búsqueda</b>. Para comprobarlo antes, ejecuta solo <code>Import-Csv C:\usuarios.csv -Delimiter ";"</code> y mira que salga una columna por dato.</p>
+  </div>
+
+  <h2>Consultar, cambiar y borrar</h2>
+  <pre data-lenguaje="powershell"><code># Los usuarios de una unidad organizativa
+Get-ADUser -Filter * -SearchBase "OU=Alumnado,DC=JRT,DC=local" | Select-Object Name, SamAccountName, Enabled
+
+# Cambiar un dato
+Set-ADUser -Identity eduardo -DisplayName "Eduardo P."
+
+# Poner otra contraseña
+Set-ADAccountPassword -Identity eduardo -Reset -NewPassword (Read-Host "Nueva" -AsSecureString)
+
+# Deshabilitar la cuenta sin borrarla
+Disable-ADAccount -Identity eduardo
+
+# Borrarla del todo. Pide confirmación
+Remove-ADUser -Identity eduardo</code></pre>
+  <p>Si alguien se va, primero deshabilita. Una cuenta borrada no se recupera creando otra con el mismo nombre: por dentro es distinta y ha perdido sus permisos.</p>
+
+  <h2>Grupos globales y locales</h2>
+  <p>Hay dos tipos que se usan todo el rato, y la diferencia es para qué son:</p>
+  <ul>
+    <li>En un grupo <b>global</b> se mete a personas: Directiva, Contabilidad, Técnicos.</li>
+    <li>A un grupo <b>local de dominio</b> se le da permiso sobre algo: una impresora, una carpeta.</li>
+  </ul>
+  <p>El global se mete dentro del local. Así, cuando entra alguien nuevo en Contabilidad, lo añades a un solo grupo y ya puede entrar en todas las carpetas que le tocan.</p>
+  <pre data-lenguaje="powershell"><code># Las personas
+New-ADGroup -Name "Contabilidad" -GroupScope Global -GroupCategory Security
+Add-ADGroupMember -Identity "Contabilidad" -Members "lucia", "carmen"
+
+# El permiso
+New-ADGroup -Name "Facturas_Modificar" -GroupScope DomainLocal -GroupCategory Security
+Add-ADGroupMember -Identity "Facturas_Modificar" -Members "Contabilidad"
+
+# Quién acaba teniendo ese permiso
+Get-ADGroupMember -Identity "Facturas_Modificar" -Recursive | Select-Object Name</code></pre>
+  <pre class="salida"><code>Name
+----
+Carmen Ortega
+Lucía Martín</code></pre>
+
+  <h2>Si estás en dos grupos, los permisos se suman</h2>
+  <p>En la práctica de permisos, Miguel estaba en un grupo que solo podía leer la carpeta Administración y en otro que tenía control total. ¿Qué podía hacer? De todo. Windows junta los permisos de todos tus grupos y te quedas con el más amplio.</p>
+  <p>La excepción es <b>Denegar</b>: si está puesto en esa misma carpeta, gana. Por eso casi nunca se usa. Es más fácil no dar un permiso que darlo y luego denegarlo.</p>
+  <p>Al entrar por la red cuentan dos permisos, el del recurso compartido y el de la pestaña <b>Seguridad</b>, y ahí gana el más estrecho. Lo normal es dejar control total en el compartido y afinar en <b>Seguridad</b>.</p>
+</article>
+
+<!-- Capítulo 3: meter un cliente en el dominio -->
+<article data-ruta="unir-windows-11" data-nombre="Unir Windows 11 al dominio"
+  data-titulo="Unir Windows 11 a un dominio de Active Directory"
+  data-descripcion="Cómo unir Windows 11 a un dominio: poner el servidor como DNS, meter el equipo y entrar con un usuario. Y qué hacer si no encuentra el controlador.">
+  <p class="antetitulo">Capítulo 3</p>
+  <h1>Unir Windows 11 a un dominio</h1>
+  <p class="entradilla">Con el DNS bien puesto son dos minutos. Sin él sale que no se puede contactar con el controlador de dominio, y ahí se atasca casi todo el mundo.</p>
+
+  <h2>Qué hace falta</h2>
+  <ul>
+    <li>Windows 11 Pro, Enterprise o Education. En la Home no existe la opción.</li>
+    <li>Que el equipo y el servidor se vean en la red. Pruébalo con <code>ping 192.168.50.10</code>.</li>
+    <li>El usuario y la contraseña del administrador del dominio.</li>
+  </ul>
+
+  <h2>1. Pon el servidor como DNS</h2>
+  <p>El equipo busca el dominio preguntando al DNS. Si le pregunta al router, el router no sabe qué es <code>JRT.local</code>.</p>
+  <p>En <b>Configuración → Red e Internet → Ethernet</b>, busca <b>Asignación de servidor DNS</b> y pulsa <b>Editar</b>. Elige <b>Manual</b>, activa <b>IPv4</b> y pon la IP del servidor en <b>DNS preferido</b>. El alternativo déjalo vacío: si pones el de Google, Windows a veces pregunta a ese y no encuentra el dominio.</p>
+  <figure class="captura"><img src="/guia-active-directory/img/dns-cliente.webp" width="620" height="739" alt="Configuración DNS de Windows 11 en Manual, con IPv4 activado y 192.168.50.10 como DNS preferido" loading="lazy"><figcaption>El alternativo, vacío.</figcaption></figure>
+  <p>Comprueba que responde con la IP del servidor:</p>
+  <pre data-lenguaje="powershell"><code>nslookup JRT.local</code></pre>
+  <pre class="salida"><code>Servidor:  UnKnown
+Address:  192.168.50.10
+
+Nombre:  JRT.local
+Address:  192.168.50.10</code></pre>
+  <p>Lo de <code>UnKnown</code> es normal. Solo quiere decir que el servidor no tiene zona inversa, la que pasa de IP a nombre.</p>
+
+  <h2>2. Une el equipo</h2>
+  <ol class="pasos">
+    <li><strong>Abre el cambio de dominio</strong>
+      <p>Ve a <b>Configuración → Sistema → Información</b>, pulsa <b>Dominio o grupo de trabajo</b> y después <b>Cambiar</b>. Aprovecha para ponerle un nombre que se entienda, como <code>CLIENTE1</code>.</p>
+    </li>
+    <li><strong>Escribe el dominio</strong>
+      <p>Marca <b>Dominio</b>, escribe <code>JRT.local</code> y acepta. Pide un usuario: es <code>JRT\Administrador</code> con su contraseña.</p>
+      <figure class="captura"><img src="/guia-active-directory/img/unir.webp" width="428" height="479" alt="Ventana de cambio de nombre y dominio con CLIENTE1 y JRT.local" loading="lazy"><figcaption>Se puede cambiar el nombre y el dominio a la vez, y así se reinicia una sola vez.</figcaption></figure>
+    </li>
+    <li><strong>Reinicia</strong>
+      <p>Tiene que salir <b>Se unió correctamente al dominio JRT.local</b>. Hasta que no reinicies no puedes entrar con usuarios del dominio.</p>
+    </li>
+  </ol>
+  <p>Con PowerShell se hace todo en una línea, incluido el nombre y el reinicio:</p>
+  <pre data-lenguaje="powershell"><code>Add-Computer -DomainName "JRT.local" -NewName "CLIENTE1" -Credential "JRT\Administrador" -Restart</code></pre>
+
+  <h2>3. Entra con un usuario del dominio</h2>
+  <p>En la pantalla de inicio pulsa <b>Otro usuario</b>, abajo a la izquierda, y escribe el usuario del dominio. Debajo tiene que poner <b>Iniciar sesión en JRT</b>. La primera vez tarda más, porque crea el perfil en ese equipo.</p>
+  <figure class="captura"><img src="/guia-active-directory/img/inicio-sesion.webp" width="1000" height="625" alt="Pantalla de inicio de Windows 11 con Otro usuario elegido, el usuario eduardo e Iniciar sesión en JRT" loading="lazy"><figcaption>Si pone el nombre del equipo en vez de JRT, vas a entrar con una cuenta local.</figcaption></figure>
+  <p>Para volver a entrar con la cuenta local del equipo, pon un punto y una barra delante: <code>.\usuario</code>.</p>
+  <p>Una vez dentro, <code>whoami</code> dice el dominio y el usuario, y en <code>C:\Users</code> está su carpeta. En el servidor, el equipo sale en <b>Usuarios y equipos de Active Directory → Computers</b>.</p>
+  <figure class="captura"><img src="/guia-active-directory/img/computers.webp" width="754" height="529" alt="Usuarios y equipos de Active Directory con CLIENTE1 dentro de Computers" loading="lazy"><figcaption>El equipo recién unido, visto desde el servidor.</figcaption></figure>
+
+  <h2>Si algo falla</h2>
+  <h3>No se puede poner en contacto con un controlador de dominio (0x0000232B)</h3>
+  <figure class="captura"><img src="/guia-active-directory/img/error-dns.webp" width="610" height="457" alt="Error de Windows 11 al unirse al dominio: no se puede poner en contacto con un controlador de dominio, con el código 0x0000232B en los detalles" loading="lazy"><figcaption>En <b>Detalles</b> está el motivo: «El nombre DNS no existe».</figcaption></figure>
+  <p>Es el DNS. Mira cuál tiene puesto el equipo con <code>ipconfig /all</code>. Si no es el servidor, vuelve al paso 1. Si lo es, comprueba el <code>ping</code>: las dos máquinas tienen que estar en la misma red de VirtualBox.</p>
+  <h3>La relación de confianza ha fallado</h3>
+  <p>El equipo también tiene su contraseña en el dominio, y se cambia sola cada cierto tiempo. Si restauras una instantánea antigua, la del equipo y la del servidor dejan de coincidir. Entra con la cuenta local y arréglalo sin sacarlo del dominio:</p>
+  <pre data-lenguaje="powershell"><code>Test-ComputerSecureChannel -Repair -Credential "JRT\Administrador"</code></pre>
+  <h3>La hora no coincide</h3>
+  <p>El inicio de sesión del dominio no admite más de cinco minutos de diferencia entre el equipo y el servidor. Pasa mucho en máquinas virtuales que se han quedado en pausa.</p>
+
+  <h2>¿Y un Ubuntu?</h2>
+  <p>También lo uní, con <code>realmd</code> y <code>sssd</code>. Entra con los usuarios del dominio, pero hay que tocar dos cosas: en <code>sssd.conf</code>, para no tener que escribir el dominio detrás del usuario, y en PAM, para que cree la carpeta personal.</p>
+  <p>Lo que no funciona son los perfiles móviles ni la redirección de carpetas de los dos capítulos siguientes. Son cosas de Windows y Linux no les hace caso.</p>
+</article>
+
+<!-- Capítulo 4: perfiles móviles y obligatorios -->
+<article data-ruta="perfiles-moviles" data-nombre="Perfiles móviles y obligatorios"
+  data-titulo="Perfiles móviles y obligatorios en Windows Server 2025"
+  data-descripcion="Configura perfiles móviles para que el escritorio te siga a otro PC, y conviértelos en obligatorios con NTUSER.MAN. Con los permisos y los errores típicos.">
+  <p class="antetitulo">Capítulo 4</p>
+  <h1>Perfiles móviles y obligatorios</h1>
+  <p class="entradilla">Con un perfil móvil, tu escritorio y tus documentos se guardan en el servidor y aparecen en cualquier equipo donde entres. Con uno obligatorio puedes tocar lo que quieras, pero al cerrar la sesión vuelve todo a como estaba.</p>
+
+  <h2>1. Comparte la carpeta de los perfiles</h2>
+  <ol class="pasos">
+    <li><strong>Crea la carpeta en el servidor</strong>
+      <p>Una carpeta <code>Perfiles</code> en <code>C:</code>.</p>
+    </li>
+    <li><strong>Compártela</strong>
+      <p>Clic derecho, <b>Propiedades → Compartir → Uso compartido avanzado</b>, marca <b>Compartir esta carpeta</b> y en <b>Permisos</b> dale control total a <b>Todos</b>.</p>
+      <figure class="captura"><img src="/guia-active-directory/img/compartir.webp" width="361" height="450" alt="Permisos del recurso compartido Perfiles con Control total para Todos" loading="lazy"><figcaption>Los permisos del recurso. Los de verdad se ponen en Seguridad.</figcaption></figure>
+    </li>
+    <li><strong>Ajusta la pestaña Seguridad</strong>
+      <p>En la práctica le di control total a todos. Funciona, pero cualquiera puede abrir el perfil de otro. Mejor así: los usuarios solo pueden crear su carpeta, y de lo que crean son dueños ellos.</p>
+      <pre data-lenguaje="powershell"><code>icacls C:\Perfiles /inheritance:r
+icacls C:\Perfiles /grant "SYSTEM:(OI)(CI)F" "Administradores:(OI)(CI)F" "CREATOR OWNER:(OI)(CI)(IO)F"
+icacls C:\Perfiles /grant "Usuarios del dominio:(S,RD,AD,X,RA,REA,RC)"</code></pre>
+    </li>
+    <li><strong>Deja entrar también al administrador</strong>
+      <p>Windows le da la carpeta del perfil solo a su usuario. Si la abres desde el servidor, aunque seas el administrador, sale <b>Acceso denegado</b>. Se arregla con una directiva:</p>
+      <pre data-lenguaje="powershell"><code>New-GPO -Name "Perfiles móviles" | New-GPLink -Target "DC=JRT,DC=local"
+Set-GPRegistryValue -Name "Perfiles móviles" -Key "HKLM\Software\Policies\Microsoft\Windows\System" -ValueName "AddAdminGroupToRUP" -Type DWord -Value 1</code></pre>
+      <p>Si prefieres las ventanas, está en <b>Configuración del equipo → Directivas → Plantillas administrativas → Sistema → Perfiles de usuario</b> y se llama <b>Agregar el grupo de seguridad de administradores a los perfiles de usuarios móviles</b>.</p>
+      <p>Después ejecuta <code>gpupdate /force</code> en el cliente. Hazlo antes de que el usuario entre por primera vez, porque en las carpetas que ya existen no cambia nada.</p>
+    </li>
+  </ol>
+
+  <h2>2. Dile al usuario dónde está su perfil</h2>
+  <p>En <b>Usuarios y equipos de Active Directory</b>, abre las propiedades del usuario y ve a la pestaña <b>Perfil</b>. En <b>Ruta de acceso al perfil</b> escribe:</p>
+  <pre data-lenguaje="ruta"><code>\\SERVIDORJRT\Perfiles\%username%</code></pre>
+  <p>Al aplicar, <code>%username%</code> se cambia solo por el nombre del usuario.</p>
+  <figure class="captura"><img src="/guia-active-directory/img/ruta-perfil.webp" width="449" height="536" alt="Pestaña Perfil de un usuario de Active Directory con la ruta \\SERVIDORJRT\Perfiles\%username%" loading="lazy"><figcaption>Pestaña <b>Perfil</b>, antes de aplicar.</figcaption></figure>
+  <p>Para una unidad organizativa entera:</p>
+  <pre data-lenguaje="powershell"><code>Get-ADUser -Filter * -SearchBase "OU=Alumnado,DC=JRT,DC=local" | ForEach-Object {
+  Set-ADUser -Identity $_ -ProfilePath "\\SERVIDORJRT\Perfiles\$($_.SamAccountName)"
+}</code></pre>
+
+  <h2>3. Pruébalo</h2>
+  <ol class="pasos">
+    <li><strong>Entra en el cliente y cierra la sesión</strong>
+      <p>El perfil no se sube mientras trabajas, se sube al cerrar la sesión. En el servidor aparece una carpeta que se llama como el usuario y acaba en <code>.V6</code>. Es la versión del perfil, la que usan Windows 10 y 11.</p>
+      <figure class="captura"><img src="/guia-active-directory/img/perfil-v6.webp" width="784" height="591" alt="Carpeta eduardo.V6 en el servidor con el escritorio, los documentos y el resto del perfil" loading="lazy"><figcaption>El perfil de <code>eduardo</code> en el servidor, después de cerrar la sesión.</figcaption></figure>
+    </li>
+    <li><strong>Deja un fichero desde el servidor</strong>
+      <p>Con la sesión cerrada, crea un fichero de texto en el <b>Escritorio</b> de esa carpeta. Al volver a entrar en el cliente, ahí está, y se puede modificar.</p>
+    </li>
+  </ol>
+  <div class="aviso cuidado"><strong>¿Y si el servidor está apagado?</strong>
+    <p>Al cerrar la sesión tarda más de un minuto y avisa: «Su perfil de usuario móvil no se sincronizó completamente». Puedes volver a entrar con la copia que queda en el equipo, pero lo que hagas se queda solo en ese PC. Se sube cuando entras y sales otra vez con el servidor encendido.</p>
+  </div>
+  <div class="aviso error"><strong>No tomes posesión de la carpeta de un usuario</strong>
+    <p>Es lo primero que se te ocurre cuando sale <b>Acceso denegado</b>, y es peor. Si cambias el propietario y los permisos, el usuario ya no puede usar su perfil del servidor. Entra con la copia del equipo y no se guarda nada. En el <b>Visor de eventos → Registros de Windows → Aplicación</b> aparece el suceso 1521: «Windows no encuentra la copia del servidor de su perfil móvil».</p>
+  </div>
+
+  <h2>4. Hazlo obligatorio</h2>
+  <p>Sirve para equipos que usa mucha gente, como los de un aula. Preparas un perfil a tu gusto y nadie puede cambiarlo.</p>
+  <ol class="pasos">
+    <li><strong>Prepara el perfil</strong>
+      <p>Entra con el usuario (el mío se llama <code>preconfigurado</code>), pon el fondo y los accesos directos que quieras y cierra la sesión.</p>
+    </li>
+    <li><strong>Cambia NTUSER.DAT por NTUSER.MAN</strong>
+      <p>En el servidor, abre su carpeta y en <b>Ver → Mostrar</b> activa <b>Elementos ocultos</b> y <b>Extensiones de nombre de archivo</b>. Cambia el nombre de <code>NTUSER.DAT</code> a <code>NTUSER.MAN</code>.</p>
+      <figure class="captura"><img src="/guia-active-directory/img/ntuser-man.webp" width="784" height="591" alt="Carpeta del perfil preconfigurado.V6 con el fichero NTUSER.MAN" loading="lazy"><figcaption>Con los ocultos y las extensiones a la vista, <code>NTUSER.MAN</code> sale el último.</figcaption></figure>
+    </li>
+    <li><strong>Comprueba qué pasa</strong>
+      <p>Entra otra vez, cambia el fondo y crea una carpeta en el escritorio. Se puede. Cierra la sesión, vuelve a entrar, y no queda nada de lo que hiciste.</p>
+    </li>
+  </ol>
+  <p>En la práctica dejé además un fichero en una carpeta compartida. Ese sí conservó los cambios, porque no forma parte del perfil. Si los usuarios tienen que guardar algo, dales una carpeta de red.</p>
+
+  <h3>Si al entrar se queda la pantalla en negro</h3>
+  <p>Pasa con Windows 11 26H2 y un perfil obligatorio. El explorador se abre antes de que Windows registre unos paquetes que necesita, y se cierra. Para salir del paso, pulsa <kbd>Ctrl</kbd> + <kbd>Mayús</kbd> + <kbd>Esc</kbd>, elige <b>Ejecutar nueva tarea</b> y escribe <code>explorer</code>.</p>
+  <p>Para que no vuelva a pasar hay que registrar esos paquetes en cada inicio de sesión, antes del escritorio. Es lo que recomienda Microsoft en <a href="https://support.microsoft.com/help/5072911" target="_blank" rel="noopener">KB5072911</a>. Ahí dicen que ya está arreglado, pero con el perfil obligatorio sigue fallando. Guarda esto como <code>escritorio.cmd</code> en <code>\\SERVIDORJRT\NETLOGON</code>:</p>
+  <pre data-lenguaje="cmd"><code>@echo off
+powershell -ExecutionPolicy Bypass -Command "Add-AppxPackage -Register -Path 'C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\appxmanifest.xml' -DisableDevelopmentMode"
+powershell -ExecutionPolicy Bypass -Command "Add-AppxPackage -Register -Path 'C:\Windows\SystemApps\Microsoft.UI.Xaml.CBS_8wekyb3d8bbwe\appxmanifest.xml' -DisableDevelopmentMode"
+powershell -ExecutionPolicy Bypass -Command "Add-AppxPackage -Register -Path 'C:\Windows\SystemApps\MicrosoftWindows.Client.Core_cw5n1h2txyewy\appxmanifest.xml' -DisableDevelopmentMode"</code></pre>
+  <p>Luego asígnaselo al usuario y dile a Windows que espere a que termine:</p>
+  <pre data-lenguaje="powershell"><code>Set-ADUser preconfigurado -ScriptPath "escritorio.cmd"
+Set-GPRegistryValue -Name "Perfiles móviles" -Key "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System" -ValueName "RunLogonScriptSync" -Type DWord -Value 1</code></pre>
+  <p>Haz otro <code>gpupdate /force</code> en el cliente. Tarda cerca de un minuto en entrar, pero el escritorio sale solo.</p>
+
+  <h2>Lo malo de los perfiles móviles</h2>
+  <p>Todo lo que haya en el escritorio y en documentos se copia entero al entrar y al salir. Si alguien guarda ahí un vídeo de 4 GB, tardará cada vez. Para eso está la redirección de carpetas del <a href="/guia-active-directory/redirigir-carpetas-gpo/">capítulo siguiente</a>, que deja los ficheros en el servidor sin copiarlos.</p>
+</article>
+
+<!-- Capítulo 5: una directiva que lleva el escritorio al servidor -->
+<article data-ruta="redirigir-carpetas-gpo" data-nombre="Redirigir carpetas con una GPO"
+  data-titulo="Redirigir el escritorio con una GPO en Windows Server 2025"
+  data-descripcion="Crea una directiva de grupo que guarde el escritorio de los usuarios en el servidor, aplícala solo a una unidad organizativa y comprueba que funciona.">
+  <p class="antetitulo">Capítulo 5</p>
+  <h1>Redirigir el escritorio con una GPO</h1>
+  <p class="entradilla">Una GPO es una configuración que pones una vez en el servidor y se aplica a quien tú digas. Esta hace que el escritorio de los alumnos se guarde en el servidor y no en el equipo.</p>
+
+  <h2>1. Crea y comparte la carpeta</h2>
+  <p>En el servidor, una carpeta <code>Escritorios</code> en <code>C:</code>, compartida igual que la de los <a href="/guia-active-directory/perfiles-moviles/">perfiles móviles</a>.</p>
+
+  <h2>2. Crea la directiva</h2>
+  <ol class="pasos">
+    <li><strong>Crea la GPO en la unidad organizativa</strong>
+      <p>Abre <b>Administrador del servidor → Herramientas → Administración de directivas de grupo</b>. Clic derecho sobre la OU <code>Alumnado</code> y <b>Crear un GPO en este dominio y vincularlo aquí</b>. La mía se llama <code>Redirección Escritorio</code>.</p>
+      <figure class="captura"><img src="/guia-active-directory/img/gpo-crear.webp" width="753" height="527" alt="Menú de la unidad organizativa Alumnado con la opción Crear un GPO en este dominio y vincularlo aquí" loading="lazy"><figcaption>Clic derecho sobre <code>Alumnado</code>.</figcaption></figure>
+    </li>
+    <li><strong>Edítala</strong>
+      <p>Clic derecho y <b>Editar</b>. Ve a <b>Configuración de usuario → Directivas → Configuración de Windows → Redirección de carpetas</b>, y en <b>Escritorio</b>, <b>Propiedades</b>.</p>
+    </li>
+    <li><strong>Di dónde va el escritorio</strong>
+      <p>Elige <b>Básico: redirigir la carpeta de todos a la misma ubicación</b> y <b>Crear una carpeta para cada usuario en la ruta raíz</b>. En la ruta pon <code>\\SERVIDORJRT\Escritorios</code>. Tiene que ser la de red. Con <code>C:\Escritorios</code> cada equipo lo buscaría en su propio disco.</p>
+      <figure class="captura"><img src="/guia-active-directory/img/gpo-redireccion.webp" width="455" height="454" alt="Propiedades de Escritorio en la redirección de carpetas, con la opción Básico y la ruta \\SERVIDORJRT\Escritorios" loading="lazy"><figcaption>Abajo enseña cómo quedará la ruta para cada usuario.</figcaption></figure>
+    </li>
+    <li><strong>Mira la pestaña Configuración antes de aceptar</strong>
+      <p>Hay dos opciones que conviene cambiar:</p>
+      <ul>
+        <li>Desmarca <b>Otorgar al usuario derechos exclusivos en Escritorio</b>. Si la dejas, el administrador no puede abrir la carpeta.</li>
+        <li>Marca <b>Devolver la carpeta a la ubicación local de perfil de usuario cuando la directiva se haya quitado</b>. Si no, el escritorio se queda en el servidor aunque quites la GPO.</li>
+      </ul>
+      <figure class="captura"><img src="/guia-active-directory/img/gpo-opciones.webp" width="455" height="454" alt="Pestaña Configuración de la redirección, sin derechos exclusivos y con la opción de devolver la carpeta" loading="lazy"><figcaption>Así quedan las dos opciones.</figcaption></figure>
+      <p>Al aceptar sale un aviso sobre Windows XP y Windows 2000. Dile que sí.</p>
+    </li>
+  </ol>
+  <div class="aviso error"><strong>Error real: la GPO en el sitio equivocado</strong>
+    <p>En la práctica la creé dentro de <b>Domain Controllers</b>, y ahí no le llega a nadie: esta configuración es de usuario, y en esa unidad solo está el servidor. Tuve que vincularla después al dominio. Vincúlala donde estén los usuarios.</p>
+  </div>
+
+  <h2>3. Compruébalo en el cliente</h2>
+  <p>Entra con un usuario de <code>Alumnado</code> y ejecuta:</p>
+  <pre data-lenguaje="cmd"><code>gpupdate /force</code></pre>
+  <p>Avisa de que la redirección de carpetas solo se puede hacer al iniciar sesión y pregunta <b>¿Desea cerrar sesión? (S/N)</b>. Dile que sí y vuelve a entrar. Lo que hubiera en el escritorio se mueve solo al servidor, a <code>C:\Escritorios</code>, en una carpeta con el nombre del usuario.</p>
+  <figure class="captura"><img src="/guia-active-directory/img/gpo-resultado.webp" width="784" height="591" alt="Escritorio de eduardo guardado en la carpeta Escritorios del servidor, con sus dos ficheros" loading="lazy"><figcaption>El escritorio de <code>eduardo</code>, visto desde el servidor.</figcaption></figure>
+  <p>Entra también con un usuario que no esté en esa unidad. A ese no se le crea nada.</p>
+  <p>Si no se aplica, mira qué directivas le llegan al usuario:</p>
+  <pre data-lenguaje="cmd"><code>gpresult /r</code></pre>
+  <pre class="salida"><code>CONFIGURACIÓN DE USUARIO
+-------------------------
+    CN=Eduardo Peláez,OU=Alumnado,DC=JRT,DC=local
+
+    Objetos de directiva de grupo aplicados
+    ----------------------------------------
+        Redirección Escritorio</code></pre>
+  <p>Si la tuya no está en esa lista, lo más normal es que el usuario no esté en la unidad donde la has vinculado.</p>
+
+  <h2>Para quitarla sin borrarla</h2>
+  <p>En la GPO, clic derecho y desmarca <b>Vínculo habilitado</b>. Deja de aplicarse en esa unidad y la configuración sigue ahí para otra vez. Si marcaste la opción de devolver la carpeta, la próxima vez que entre el usuario tendrá los ficheros otra vez en su equipo. En el servidor queda una copia, que puedes borrar cuando veas que está todo.</p>
+  <p>También puedes usar la misma GPO en otra unidad con <b>Vincular un GPO existente</b>.</p>
+</article>

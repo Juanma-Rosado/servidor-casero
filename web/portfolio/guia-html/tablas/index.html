@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablas en HTML: colspan y rowspan (5 ejercicios)</title>
+<meta name="description" content="Cómo hacer tablas en HTML con thead, tbody y caption, y cómo juntar celdas con colspan y rowspan sin que se descuadre. Con ejemplos en vivo y 5 ejercicios.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-html/tablas/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Tablas en HTML: colspan y rowspan (5 ejercicios)">
+<meta property="og:description" content="Cómo hacer tablas en HTML con thead, tbody y caption, y cómo juntar celdas con colspan y rowspan sin que se descuadre. Con ejemplos en vivo y 5 ejercicios.">
+<meta property="og:url" content="https://juanmarosado.com/guia-html/tablas/">
+<meta property="og:image" content="https://juanmarosado.com/guia-html/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: aprender HTML desde cero, con ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Tablas en HTML: colspan y rowspan (5 ejercicios)",
+      "description": "Cómo hacer tablas en HTML con thead, tbody y caption, y cómo juntar celdas con colspan y rowspan sin que se descuadre. Con ejemplos en vivo y 5 ejercicios.",
+      "image": "https://juanmarosado.com/guia-html/img/og.png",
+      "url": "https://juanmarosado.com/guia-html/tablas/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-html/tablas/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "HTML desde cero",
+          "item": "https://juanmarosado.com/guia-html/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tablas",
+          "item": "https://juanmarosado.com/guia-html/tablas/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Tablas</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">HTML desde cero</p>
+    <p class="lateral__subtitulo">HTML5 · 35 ejercicios resueltos</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-html/" data-antes="siguiente"><span class="numero">00</span><span>Cómo usar esta guía</span></a></li>
+      <li><a href="/guia-html/estructura-basica/" data-antes="primera"><span class="numero">01</span><span>Estructura básica</span></a></li>
+      <li><a href="/guia-html/etiquetas-de-bloque/" data-antes="bloque"><span class="numero">02</span><span>Etiquetas de bloque</span></a></li>
+      <li><a href="/guia-html/etiquetas-de-linea/" data-antes="linea"><span class="numero">03</span><span>Etiquetas de línea</span></a></li>
+      <li><a href="/guia-html/tablas/" data-antes="tablas" aria-current="page"><span class="numero">04</span><span>Tablas</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#filas-y-celdas">Filas y celdas</a></li>
+          <li><a href="#poner-bordes">Poner bordes</a></li>
+          <li><a href="#colspan-juntar-columnas">colspan: juntar columnas</a></li>
+          <li><a href="#rowspan-juntar-filas">rowspan: juntar filas</a></li>
+          <li><a href="#por-que-se-descuadra">Por qué se descuadra</a></li>
+          <li><a href="#cabecera-cuerpo-y-pie">Cabecera, cuerpo y pie</a></li>
+          <li><a href="#dar-estilo-a-una-columna">Dar estilo a una columna</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-productos">4.1 · Catálogo de productos</a></li>
+          <li><a href="#ej-gastos">4.2 · Gastos del mes</a></li>
+          <li><a href="#ej-inventario">4.3 · Inventario de almacén</a></li>
+          <li><a href="#ej-horario">4.4 · Horario de clase</a></li>
+          <li><a href="#ej-ventas">4.5 · Ventas por región</a></li>
+        </ol></li>
+      <li><a href="/guia-html/formularios/" data-antes="formularios"><span class="numero">05</span><span>Formularios</span></a></li>
+      <li><a href="/guia-html/validar-formularios/" data-antes="validar"><span class="numero">06</span><span>Validar formularios</span></a></li>
+      <li><a href="/guia-html/iframe-embed-object/" data-antes="incrustado"><span class="numero">07</span><span>Contenido incrustado</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-html/">HTML desde cero</a> › Tablas</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 4 · Tema 2</p>
+  <h1>Tablas en HTML: colspan y rowspan</h1>
+  <p class="entradilla">Una tabla sirve para datos que se leen en filas y columnas, como un horario o una lista de precios. Para colocar cosas en la página está CSS.</p>
+
+  <h2 id="filas-y-celdas">Filas y celdas</h2>
+  <p>La tabla va en <code>&lt;table&gt;</code> y se escribe fila a fila. Cada fila es un <code>&lt;tr&gt;</code>. Dentro van sus celdas: <code>&lt;th&gt;</code> para las de cabecera, que salen en negrita y centradas, y <code>&lt;td&gt;</code> para las de datos. El título va en <code>&lt;caption&gt;</code>, justo después de abrir la tabla.</p>
+  <pre data-lenguaje="html"><code>&lt;table&gt;
+  &lt;caption&gt;Precios&lt;/caption&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Producto&lt;/th&gt;
+    &lt;th&gt;Precio&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Ratón&lt;/td&gt;
+    &lt;td&gt;15 €&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Teclado&lt;/td&gt;
+    &lt;td&gt;30 €&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+  <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/teoria-tabla.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/teoria-tabla.html" title="Resultado de teoria-tabla.html" height="145" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+
+  <h2 id="poner-bordes">Poner bordes</h2>
+  <p>Sin CSS, una tabla no tiene rayas. Las del ejemplo de arriba salen con estas líneas dentro de un <code>&lt;style&gt;</code>, en el <code>&lt;head&gt;</code>. Sin <code>border-collapse</code>, cada celda tendría su propio borde y se verían dobles:</p>
+  <pre data-lenguaje="css"><code>table {
+  border-collapse: collapse;
+}
+th, td {
+  padding: 6px 12px;
+  border: 1px solid #888;
+}</code></pre>
+  <p>Los ejercicios de abajo están sin CSS, como los hice en clase. Por eso se ven los datos colocados pero sin rayas.</p>
+
+  <h2 id="colspan-juntar-columnas">colspan: juntar columnas</h2>
+  <p><code>colspan="3"</code> hace que una celda ocupe tres columnas. En esa fila hay que escribir solo esa celda, porque ya ocupa las tres:</p>
+  <pre data-lenguaje="html"><code>&lt;tr&gt;
+  &lt;td&gt;Programación&lt;/td&gt;
+  &lt;td&gt;Bases de Datos&lt;/td&gt;
+  &lt;td&gt;Sistemas&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+  &lt;td colspan="3"&gt;Recreo&lt;/td&gt;
+&lt;/tr&gt;</code></pre>
+  <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/teoria-colspan.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/teoria-colspan.html" title="Resultado de teoria-colspan.html" height="135" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+
+  <h2 id="rowspan-juntar-filas">rowspan: juntar filas</h2>
+  <p><code>rowspan="2"</code> hace que ocupe dos filas. Aquí la celda grande invade la fila de abajo, y en esa fila hay que quitar la que ya está ocupada. La fila de las 9:15 tiene dos celdas en vez de tres:</p>
+  <pre data-lenguaje="html"><code>&lt;tr&gt;
+  &lt;td&gt;8:15&lt;/td&gt;
+  &lt;td rowspan="2"&gt;Programación&lt;/td&gt;
+  &lt;td&gt;Bases de Datos&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+  &lt;td&gt;9:15&lt;/td&gt;
+  &lt;!-- Aquí no va nada: el lunes sigue Programación --&gt;
+  &lt;td&gt;Sistemas&lt;/td&gt;
+&lt;/tr&gt;</code></pre>
+  <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/teoria-rowspan.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/teoria-rowspan.html" title="Resultado de teoria-rowspan.html" height="125" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+
+  <h2 id="por-que-se-descuadra">Por qué se descuadra</h2>
+  <p>Si no quitas esa celda, la fila tiene una de más y se sale por la derecha. Es el fallo más común con <code>rowspan</code>:</p>
+  <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/teoria-rowspan-mal.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/teoria-rowspan-mal.html" title="Resultado de teoria-rowspan-mal.html" height="135" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+  <p>Ayuda dibujar la tabla en papel, en una cuadrícula, y tachar las casillas que ocupa cada celda grande. Después solo hay que escribir, fila a fila, las que quedan sin tachar. Si está bien, en cada fila la suma de lo que ocupan sus celdas, más lo que viene de arriba, da siempre el mismo número de columnas.</p>
+
+  <h2 id="cabecera-cuerpo-y-pie">Cabecera, cuerpo y pie</h2>
+  <p>Las filas se agrupan en tres partes: <code>&lt;thead&gt;</code> para la de títulos, <code>&lt;tbody&gt;</code> para los datos y <code>&lt;tfoot&gt;</code> para los totales. El navegador lo usa, por ejemplo, para repetir la cabecera en cada hoja al imprimir una tabla larga.</p>
+  <pre data-lenguaje="html"><code>&lt;table&gt;
+  &lt;caption&gt;Gastos&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;Concepto&lt;/th&gt;
+      &lt;th scope="col"&gt;Importe&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Luz&lt;/td&gt;
+      &lt;td&gt;45 €&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;Total&lt;/th&gt;
+      &lt;td&gt;45 €&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+  <p><code>scope</code> dice si ese <code>&lt;th&gt;</code> es el título de una columna o de una fila. Un lector de pantalla lo usa para leer «Importe, 45 euros» en vez de un número suelto.</p>
+
+  <h2 id="dar-estilo-a-una-columna">Dar estilo a una columna</h2>
+  <p>Como la tabla se escribe por filas, para dar estilo a una columna entera hay que nombrarla aparte: <code>&lt;colgroup&gt;</code>, después del <code>&lt;caption&gt;</code>, con un <code>&lt;col&gt;</code> por columna. Con <code>span="3"</code>, un mismo <code>&lt;col&gt;</code> vale para tres seguidas. A una columna solo se le puede cambiar el fondo, el ancho y el borde.</p>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+
+  <section class="ejercicio" id="ej-productos">
+    <h3>Ejercicio 4.1 · Catálogo de productos</h3>
+    <p>Haz una tabla con tres productos de informática y tres columnas: nombre, categoría y precio. Ponle un título y una primera fila con el nombre de cada columna.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/tabla-productos.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/tabla-productos.html" title="Resultado de tabla-productos.html" height="140" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>tabla-productos.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Catálogo de productos&lt;/title&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;
+    &lt;table&gt;
+      &lt;caption&gt;Catálogo productos informáticos&lt;/caption&gt;
+      &lt;tr&gt;
+        &lt;th&gt;Nombre&lt;/th&gt;
+        &lt;th&gt;Categoría&lt;/th&gt;
+        &lt;th&gt;Precio&lt;/th&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;Teclado Mecánico RGB&lt;/td&gt;
+        &lt;td&gt;Periféricos&lt;/td&gt;
+        &lt;td&gt;49,99 €&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;Monitor 27" Full HD&lt;/td&gt;
+        &lt;td&gt;Pantallas&lt;/td&gt;
+        &lt;td&gt;159,99 €&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;Disco Duro SSD 1TB&lt;/td&gt;
+        &lt;td&gt;Almacenamiento&lt;/td&gt;
+        &lt;td&gt;75,50 €&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/table&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-gastos">
+    <h3>Ejercicio 4.2 · Gastos del mes</h3>
+    <p>Apunta en una tabla tres gastos del mes con la fecha, el concepto y el importe. Separa la cabecera, el cuerpo y el pie, y en el pie pon el total.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/tabla-gastos.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/tabla-gastos.html" title="Resultado de tabla-gastos.html" height="165" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>tabla-gastos.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Gastos del mes&lt;/title&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;
+    &lt;table&gt;
+      &lt;caption&gt;Registro Mensual de Gastos Personales&lt;/caption&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;
+          &lt;th&gt;Fecha&lt;/th&gt;
+          &lt;th&gt;Concepto&lt;/th&gt;
+          &lt;th&gt;Importe&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;
+          &lt;td&gt;02/11/2026&lt;/td&gt;
+          &lt;td&gt;Subscripción Internet&lt;/td&gt;
+          &lt;td&gt;35,00 €&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td&gt;05/11/2026&lt;/td&gt;
+          &lt;td&gt;Compra de Supermercado&lt;/td&gt;
+          &lt;td&gt;82,40 €&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td&gt;07/11/2026&lt;/td&gt;
+          &lt;td&gt;Bonobús / Transporte&lt;/td&gt;
+          &lt;td&gt;15,00 €&lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+      &lt;tfoot&gt;
+        &lt;tr&gt;
+          &lt;td&gt;&lt;/td&gt;
+          &lt;td&gt;Gasto Total&lt;/td&gt;
+          &lt;td&gt;132,40 €&lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tfoot&gt;
+    &lt;/table&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-inventario">
+    <h3>Ejercicio 4.3 · Inventario de almacén</h3>
+    <p>Haz el inventario de un almacén con código, descripción, ubicación y unidades. Sin tocar las celdas, pon de otro color la primera columna y la última.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/tabla-inventario.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/tabla-inventario.html" title="Resultado de tabla-inventario.html" height="140" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>tabla-inventario.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Inventario de almacén&lt;/title&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;
+    &lt;table&gt;
+      &lt;caption&gt;Inventario de Almacén&lt;/caption&gt;
+      &lt;colgroup&gt;
+        &lt;col style="background-color: cadetblue;"&gt;
+        &lt;col&gt;
+        &lt;col&gt;
+        &lt;col style="background-color: cadetblue;"&gt;
+      &lt;/colgroup&gt;
+      &lt;tr&gt;
+        &lt;th&gt;Código&lt;/th&gt;
+        &lt;th&gt;Descripción&lt;/th&gt;
+        &lt;th&gt;Ubicación&lt;/th&gt;
+        &lt;th&gt;Stock&lt;/th&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;PRD-001&lt;/td&gt;
+        &lt;td&gt;Cable HDMI 2m&lt;/td&gt;
+        &lt;td&gt;Estantería A1&lt;/td&gt;
+        &lt;td&gt;45&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;PRD-002&lt;/td&gt;
+        &lt;td&gt;Hub USB-C 4 Puertos&lt;/td&gt;
+        &lt;td&gt;Estantería B3&lt;/td&gt;
+        &lt;td&gt;12&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;PRD-003&lt;/td&gt;
+        &lt;td&gt;Alfombrilla XL&lt;/td&gt;
+        &lt;td&gt;Estantería A2&lt;/td&gt;
+        &lt;td&gt;80&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/table&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-horario">
+    <h3>Ejercicio 4.4 · Horario de clase</h3>
+    <p>Haz el horario de lunes a miércoles. Una asignatura tiene que durar dos horas seguidas en una sola celda, el recreo tiene que ocupar toda la fila y las columnas de los días tienen que medir lo mismo.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/tabla-horario.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/tabla-horario.html" title="Resultado de tabla-horario.html" height="235" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>tabla-horario.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Horario semanal&lt;/title&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;
+    &lt;table&gt;
+      &lt;caption&gt;Horario Semanal Escolar&lt;/caption&gt;
+
+      &lt;colgroup&gt;
+        &lt;col&gt;
+        &lt;col span="3" style="width: 30%;"&gt;
+      &lt;/colgroup&gt;
+
+      &lt;thead&gt;
+        &lt;tr&gt;
+          &lt;th&gt;&lt;/th&gt;
+          &lt;th&gt;Lunes&lt;/th&gt;
+          &lt;th&gt;Martes&lt;/th&gt;
+          &lt;th&gt;Miércoles&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+
+      &lt;tbody&gt;
+        &lt;tr&gt;
+          &lt;th&gt;08:15 - 09:15&lt;/th&gt;
+          &lt;td rowspan="2"&gt;Sistemas Informáticos&lt;/td&gt;
+          &lt;td&gt;Sistemas Informáticos&lt;/td&gt;
+          &lt;td rowspan="3"&gt;Entornos de Desarrollo&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;th&gt;09:15 - 10:15&lt;/th&gt;
+          &lt;td rowspan="2"&gt;Lenguajes de Marcas&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;th&gt;10:15 - 11:15&lt;/th&gt;
+          &lt;td&gt;Lenguajes de Marcas&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;th&gt;11:15 - 11:45&lt;/th&gt;
+          &lt;td colspan="3"&gt;Descanso / Recreo&lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-ventas">
+    <h3>Ejercicio 4.5 · Ventas por región</h3>
+    <p>Haz el informe de ventas de un año con dos regiones y dos tipos de producto en cada una. La cabecera tiene dos filas: en la primera, «Ventas por trimestre» encima de los cuatro trimestres. Cada región ocupa una sola celda para sus dos filas, el pie lleva los totales de cada trimestre y las columnas de las regiones tienen otro color que las de las cifras.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/tabla-ventas.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/tabla-ventas.html" title="Resultado de tabla-ventas.html" height="210" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>tabla-ventas.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Ventas trimestrales por región&lt;/title&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;
+    &lt;table&gt;
+      &lt;caption&gt;Reporte Corporativo de Ventas Trimestrales por Región&lt;/caption&gt;
+
+      &lt;colgroup&gt;
+        &lt;col span="2" style="background-color: aqua;"&gt;
+        &lt;col span="4" style="background-color: aquamarine;"&gt;
+      &lt;/colgroup&gt;
+
+      &lt;thead&gt;
+        &lt;tr&gt;
+          &lt;th rowspan="2"&gt;Región&lt;/th&gt;
+          &lt;th rowspan="2"&gt;Categoría&lt;/th&gt;
+          &lt;th colspan="4"&gt;Ventas por Trimestre&lt;/th&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;th&gt;Trimestre 1&lt;/th&gt;
+          &lt;th&gt;Trimestre 2&lt;/th&gt;
+          &lt;th&gt;Trimestre 3&lt;/th&gt;
+          &lt;th&gt;Trimestre 4&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+
+      &lt;tbody&gt;
+        &lt;tr&gt;
+          &lt;td rowspan="2"&gt;Norte&lt;/td&gt;
+          &lt;td&gt;Portátiles&lt;/td&gt;
+          &lt;td&gt;12.500 €&lt;/td&gt;
+          &lt;td&gt;13.200 €&lt;/td&gt;
+          &lt;td&gt;11.800 €&lt;/td&gt;
+          &lt;td&gt;15.400 €&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td&gt;Móviles&lt;/td&gt;
+          &lt;td&gt;9.800 €&lt;/td&gt;
+          &lt;td&gt;10.500 €&lt;/td&gt;
+          &lt;td&gt;11.200 €&lt;/td&gt;
+          &lt;td&gt;13.900 €&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td rowspan="2"&gt;Sur&lt;/td&gt;
+          &lt;td&gt;Portátiles&lt;/td&gt;
+          &lt;td&gt;8.700 €&lt;/td&gt;
+          &lt;td&gt;9.100 €&lt;/td&gt;
+          &lt;td&gt;8.300 €&lt;/td&gt;
+          &lt;td&gt;10.600 €&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td&gt;Móviles&lt;/td&gt;
+          &lt;td&gt;7.400 €&lt;/td&gt;
+          &lt;td&gt;8.200 €&lt;/td&gt;
+          &lt;td&gt;8.900 €&lt;/td&gt;
+          &lt;td&gt;11.300 €&lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+
+      &lt;tfoot&gt;
+        &lt;tr&gt;
+          &lt;th colspan="2"&gt;Total general&lt;/th&gt;
+          &lt;th&gt;38.400 €&lt;/th&gt;
+          &lt;th&gt;41.000 €&lt;/th&gt;
+          &lt;th&gt;40.200 €&lt;/th&gt;
+          &lt;th&gt;51.200 €&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/tfoot&gt;
+    &lt;/table&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-html/etiquetas-de-linea/"><small>← Anterior</small>Etiquetas de línea</a>
+    <a class="siguiente" href="/guia-html/formularios/"><small>Siguiente →</small>Formularios</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Aprender HTML desde cero</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. El código de las soluciones lo puedes copiar y usar como quieras.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

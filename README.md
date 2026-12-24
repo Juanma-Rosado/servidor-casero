@@ -9,8 +9,9 @@ He escrito una guía paso a paso de cómo lo monté: https://juanmarosado.com/se
 | Carpeta | Qué hay | Dónde está en el servidor |
 |---|---|---|
 | `web/portfolio/` | Mi portfolio (HTML, CSS y JavaScript, sin frameworks) | VM 103, `/srv/data/portfolio` |
-| `web/portfolio/servidor/` | La guía del servidor | VM 103, `/srv/data/portfolio/servidor` |
-| `web/portfolio/guia-dual-w11-mint/` | La guía de la práctica de arranque dual de Windows 11 y Linux Mint | VM 103, `/srv/data/portfolio/guia-dual-w11-mint` |
+| `web/portfolio/servidor/` | La guía del servidor, y dos páginas aparte: los avisos por Telegram y WordPress detrás del túnel | VM 103, `/srv/data/portfolio/servidor` |
+| `web/portfolio/guia-dual-w11-mint/` | La guía de dual boot de Windows 11 y Linux Mint, en un PC y en VirtualBox | VM 103, `/srv/data/portfolio/guia-dual-w11-mint` |
+| `web/portfolio/guia-active-directory/` | La guía de Active Directory con Windows Server 2025 | VM 103, `/srv/data/portfolio/guia-active-directory` |
 | `web/portfolio/guia-java/` | La guía para aprender Java desde cero | VM 103, `/srv/data/portfolio/guia-java` |
 | `web/portfolio/guia-html/` | La guía para aprender HTML desde cero, con los ejercicios funcionando | VM 103, `/srv/data/portfolio/guia-html` |
 | `vm103-profesional/stacks/portfolio/` | Compose y nginx del portfolio | VM 103, `/srv/data/stacks/portfolio` |
@@ -24,7 +25,7 @@ He escrito una guía paso a paso de cómo lo monté: https://juanmarosado.com/se
 | `vm10x-*/etc-docker-daemon.json` | Límite de tamaño de los logs de Docker | `/etc/docker/daemon.json` |
 | `lxc101-npm/` | Nginx Proxy Manager y cloudflared | LXC 101, `/opt/npm` y `/opt/cloudflared` |
 | `pve/` | El nodo Proxmox: copias (también la del pendrive cifrado), avisos, ventiladores, cron, sanoid, vzdump, almacenamiento y SSH | Nodo `pve` |
-| `scripts/` | Scripts para mantener el servidor y el repositorio iguales, montar las guías de Java y HTML y publicar la web | Mi PC |
+| `scripts/` | Scripts para mantener el servidor y el repositorio iguales, montar las guías y publicar la web | Mi PC |
 | `CAMBIOS.md` | Resumen de lo que voy cambiando | — |
 
 ## Cómo trabajo con este repositorio
@@ -41,10 +42,12 @@ El repositorio es la referencia: lo que hay aquí es lo que hay en el servidor. 
    Distingue un cambio de verdad de uno que solo toca comentarios o espacios, para no pisar nunca los comentarios del repositorio.
 3. Si el cambio afecta a algo que explica la guía, la actualizo, con su "Error real" si lo hubo.
 4. Si es un proyecto nuevo, lo añado al portfolio.
-5. Publico la web, que hace una copia antes y comprueba que todo da 200:
+5. Publico la web, que hace una copia antes, comprueba que todo da 200 y avisa a Bing de lo que ha cambiado:
    ```bash
    scripts/publicar-web.sh
    ```
+   Las guías (menos la del servidor) no se editan en `web/portfolio/`. Cada una tiene sus textos en `scripts/guias/`, y `python scripts/guias/montar.py` monta una página por capítulo y las pone en el sitemap.
+
    Si cambio el icono (`img/logo.svg`) o la imagen para redes (`scripts/imagenes/og.html`), antes vuelvo a generar los PNG con `scripts/generar-imagenes.sh`.
 6. Commit y push.
 

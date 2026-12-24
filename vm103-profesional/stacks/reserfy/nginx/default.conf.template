@@ -3,8 +3,9 @@
 # Las variables de nginx ($host, $http_...) no se tocan porque no existen en el entorno.
 
 # Las peticiones públicas llegan así: Cloudflare -> cloudflared -> NPM (http) -> aquí.
-# NPM pone X-Forwarded-Proto: http aunque el visitante use https, y entonces WordPress
-# redirige a https sin parar. Cloudflare manda la cabecera CF-Visitor con el esquema real.
+# Hasta la 2.13, NPM ponía X-Forwarded-Proto: http aunque el visitante usara https, y entonces
+# WordPress redirige a https sin parar. Desde la 2.14 respeta la que manda Cloudflare.
+# CF-Visitor, también de Cloudflare, trae el esquema real con cualquier versión.
 map $http_cf_visitor $esquema_cloudflare {
   "~\"scheme\":\"https\"" https;
   default "";

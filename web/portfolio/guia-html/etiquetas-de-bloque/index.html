@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etiquetas de bloque y semánticas en HTML (6 ejercicios)</title>
+<meta name="description" content="Títulos, párrafos, listas, div y etiquetas semánticas de HTML: cuándo usar section, article o div, con ejemplos en vivo y 6 ejercicios resueltos.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-html/etiquetas-de-bloque/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Etiquetas de bloque y semánticas en HTML (6 ejercicios)">
+<meta property="og:description" content="Títulos, párrafos, listas, div y etiquetas semánticas de HTML: cuándo usar section, article o div, con ejemplos en vivo y 6 ejercicios resueltos.">
+<meta property="og:url" content="https://juanmarosado.com/guia-html/etiquetas-de-bloque/">
+<meta property="og:image" content="https://juanmarosado.com/guia-html/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: aprender HTML desde cero, con ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Etiquetas de bloque y semánticas en HTML (6 ejercicios)",
+      "description": "Títulos, párrafos, listas, div y etiquetas semánticas de HTML: cuándo usar section, article o div, con ejemplos en vivo y 6 ejercicios resueltos.",
+      "image": "https://juanmarosado.com/guia-html/img/og.png",
+      "url": "https://juanmarosado.com/guia-html/etiquetas-de-bloque/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-html/etiquetas-de-bloque/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "HTML desde cero",
+          "item": "https://juanmarosado.com/guia-html/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Etiquetas de bloque",
+          "item": "https://juanmarosado.com/guia-html/etiquetas-de-bloque/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Etiquetas de bloque</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">HTML desde cero</p>
+    <p class="lateral__subtitulo">HTML5 · 35 ejercicios resueltos</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-html/" data-antes="siguiente"><span class="numero">00</span><span>Cómo usar esta guía</span></a></li>
+      <li><a href="/guia-html/estructura-basica/" data-antes="primera"><span class="numero">01</span><span>Estructura básica</span></a></li>
+      <li><a href="/guia-html/etiquetas-de-bloque/" data-antes="bloque" aria-current="page"><span class="numero">02</span><span>Etiquetas de bloque</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#titulos-y-parrafos">Títulos y párrafos</a></li>
+          <li><a href="#listas">Listas</a></li>
+          <li><a href="#las-etiquetas-semanticas">Las etiquetas semánticas</a></li>
+          <li><a href="#section-article-o-div">section, article o div</a></li>
+          <li><a href="#citas-e-imagenes">Citas e imágenes</a></li>
+          <li><a href="#errores-tipicos">Errores típicos</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-noticia">2.1 · Una noticia</a></li>
+          <li><a href="#ej-tarjeta">2.2 · Tarjeta de usuario</a></li>
+          <li><a href="#ej-receta">2.3 · Una receta</a></li>
+          <li><a href="#ej-esqueleto">2.4 · El esqueleto de una web</a></li>
+          <li><a href="#ej-publicaciones">2.5 · Rellenar el contenido</a></li>
+          <li><a href="#ej-testimonios">2.6 · Testimonios</a></li>
+        </ol></li>
+      <li><a href="/guia-html/etiquetas-de-linea/" data-antes="linea"><span class="numero">03</span><span>Etiquetas de línea</span></a></li>
+      <li><a href="/guia-html/tablas/" data-antes="tablas"><span class="numero">04</span><span>Tablas</span></a></li>
+      <li><a href="/guia-html/formularios/" data-antes="formularios"><span class="numero">05</span><span>Formularios</span></a></li>
+      <li><a href="/guia-html/validar-formularios/" data-antes="validar"><span class="numero">06</span><span>Validar formularios</span></a></li>
+      <li><a href="/guia-html/iframe-embed-object/" data-antes="incrustado"><span class="numero">07</span><span>Contenido incrustado</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-html/">HTML desde cero</a> › Etiquetas de bloque</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 2 · Tema 2</p>
+  <h1>Etiquetas de bloque y semánticas en HTML</h1>
+  <p class="entradilla">Con las etiquetas de bloque se hace el esqueleto de la página: los títulos, los párrafos, las listas y las zonas grandes, como la cabecera o el pie.</p>
+
+  <h2 id="titulos-y-parrafos">Títulos y párrafos</h2>
+  <p>Hay seis niveles de títulos, de <code>&lt;h1&gt;</code> a <code>&lt;h6&gt;</code>, y los párrafos van en <code>&lt;p&gt;</code>.</p>
+  <pre data-lenguaje="html"><code>&lt;h1&gt;Instituto Belén&lt;/h1&gt;
+&lt;p&gt;Este es un párrafo. Cuando llega al borde, el texto sigue en la línea de abajo.&lt;/p&gt;
+&lt;h2&gt;Ciclos de Informática&lt;/h2&gt;
+&lt;p&gt;Un apartado de la página.&lt;/p&gt;
+&lt;h3&gt;Grado medio&lt;/h3&gt;
+&lt;p&gt;Un apartado dentro del anterior.&lt;/p&gt;</code></pre>
+  <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/teoria-titulos.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/teoria-titulos.html" title="Resultado de teoria-titulos.html" height="300" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+  <p>El nivel es la importancia, no el tamaño de la letra. Lo normal es un solo <code>&lt;h1&gt;</code> por página, con el título principal, y no saltarse niveles: debajo de un <code>&lt;h2&gt;</code> va un <code>&lt;h3&gt;</code>, no un <code>&lt;h4&gt;</code>.</p>
+  <p>Los saltos de línea y los espacios de más que escribas en el código no se ven. El navegador los junta en uno solo. Para separar texto se usan párrafos, y <code>&lt;br&gt;</code> solo cuando el salto es parte del texto, como en una dirección o un poema.</p>
+
+  <h2 id="listas">Listas</h2>
+  <p><code>&lt;ul&gt;</code> es una lista con viñetas, para cosas donde el orden da igual. <code>&lt;ol&gt;</code> va con números, para pasos que siguen un orden. En las dos, cada elemento es un <code>&lt;li&gt;</code>. Para meter una lista dentro de otra, la de dentro va antes de cerrar el <code>&lt;li&gt;</code>:</p>
+  <pre data-lenguaje="html"><code>&lt;ol&gt;
+  &lt;li&gt;Encender el ordenador&lt;/li&gt;
+  &lt;li&gt;Abrir los programas
+    &lt;ul&gt;
+      &lt;li&gt;Visual Studio Code&lt;/li&gt;
+      &lt;li&gt;El navegador&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Empezar a programar&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+  <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/teoria-listas.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/teoria-listas.html" title="Resultado de teoria-listas.html" height="140" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+
+  <h2 id="las-etiquetas-semanticas">Las etiquetas semánticas</h2>
+  <p>Se comportan como un <code>&lt;div&gt;</code>, pero dicen qué es cada zona. A la vista no cambia nada. A un lector de pantalla sí, porque sabe dónde está el menú y puede saltar al contenido. En este ejemplo les he puesto bordes con CSS para ver dónde queda cada una:</p>
+  <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/teoria-semanticas.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/teoria-semanticas.html" title="Resultado de teoria-semanticas.html" height="410" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+  <div class="tabla"><table>
+    <tr><th>Etiqueta</th><th>Qué es</th></tr>
+    <tr><td><code>&lt;header&gt;</code></td><td>La cabecera: el nombre de la web, el logo…</td></tr>
+    <tr><td><code>&lt;nav&gt;</code></td><td>El menú de navegación.</td></tr>
+    <tr><td><code>&lt;main&gt;</code></td><td>El contenido principal. Solo hay uno por página.</td></tr>
+    <tr><td><code>&lt;section&gt;</code></td><td>Una parte del contenido con su propio tema, que suele tener título.</td></tr>
+    <tr><td><code>&lt;article&gt;</code></td><td>Algo que se entiende por sí solo, como una noticia o una entrada de un blog.</td></tr>
+    <tr><td><code>&lt;aside&gt;</code></td><td>Lo que está al lado del contenido: anuncios, avisos, enlaces relacionados.</td></tr>
+    <tr><td><code>&lt;footer&gt;</code></td><td>El pie: el autor, los derechos, el contacto.</td></tr>
+  </table></div>
+
+  <h2 id="section-article-o-div">section, article o div</h2>
+  <p>Es la duda de siempre. Se resuelve con dos preguntas, en este orden:</p>
+  <ol>
+    <li>Si lo copio en otra web, ¿se entiende solo? Entonces es un <code>&lt;article&gt;</code>.</li>
+    <li>¿Es una parte de la página a la que le pondría un título? Entonces es una <code>&lt;section&gt;</code>.</li>
+  </ol>
+  <p>Si las dos respuestas son que no, es un <code>&lt;div&gt;</code>: una caja sin significado que solo agrupa cosas, normalmente para darles estilo juntas con CSS.</p>
+
+  <h2 id="citas-e-imagenes">Citas e imágenes</h2>
+  <pre data-lenguaje="html"><code>&lt;blockquote&gt;
+  &lt;p&gt;En un lugar de la Mancha, de cuyo nombre no quiero acordarme…&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;figure&gt;
+  &lt;img src="patio.jpg" alt="Patio del instituto con dos naranjos" width="800" height="600"&gt;
+  &lt;figcaption&gt;El patio en primavera.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+  <p><code>&lt;blockquote&gt;</code> es una cita larga, en su propio bloque. En una imagen, <code>src</code> es el archivo y <code>alt</code> el texto que la sustituye si no carga o si no se puede ver. <code>width</code> y <code>height</code> le guardan el hueco mientras carga, y así el texto de debajo no pega un salto. Para darle un pie de foto, la imagen va dentro de <code>&lt;figure&gt;</code> junto a un <code>&lt;figcaption&gt;</code>.</p>
+  <p>Si la imagen es solo decoración, el <code>alt</code> se pone vacío: <code>alt=""</code>. No se quita, porque sin él algunos lectores de pantalla leen el nombre del archivo.</p>
+
+  <h2 id="errores-tipicos">Errores típicos</h2>
+  <ul>
+    <li>Elegir <code>&lt;h3&gt;</code> porque el <code>&lt;h2&gt;</code> sale muy grande. El tamaño se cambia con CSS.</li>
+    <li>Separar párrafos con varios <code>&lt;br&gt;</code> seguidos.</li>
+    <li>Meter una lista dentro de un <code>&lt;p&gt;</code>. Un párrafo solo lleva texto y etiquetas de línea, así que el navegador lo cierra al llegar a la lista y la saca fuera.</li>
+    <li>Poner texto dentro de <code>&lt;ul&gt;</code> sin <code>&lt;li&gt;</code>. Dentro de una lista solo van sus elementos.</li>
+  </ul>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+
+  <section class="ejercicio" id="ej-noticia">
+    <h3>Ejercicio 2.1 · Una noticia</h3>
+    <p>Maqueta una noticia de periódico: un titular principal, dos apartados con su propio título, un subtítulo dentro de uno de ellos y al menos tres párrafos repartidos entre los apartados. Ábrela con <kbd>F12</kbd> y fíjate en que cada elemento empieza en una línea nueva.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/bloque-noticia.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/bloque-noticia.html" title="Resultado de bloque-noticia.html" height="540" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>bloque-noticia.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Noticia de Málaga&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+  &lt;h1&gt;
+    Málaga estrena su primer carril bici que conecta el centro con la playa
+  &lt;/h1&gt;
+  &lt;p&gt;
+    El Ayuntamiento de Málaga inauguró este viernes un nuevo carril bici
+    de siete kilómetros que une el centro histórico con las playas del este.
+    La obra, que ha tardado ocho meses en completarse,
+    busca fomentar una movilidad más sostenible y reducir el tráfico en las horas punta.
+  &lt;/p&gt;
+
+  &lt;h2&gt;
+    Un proyecto largamente esperado
+  &lt;/h2&gt;
+  &lt;p&gt;
+    Los vecinos llevaban años reclamando una alternativa segura para desplazarse en
+    bicicleta. Las asociaciones ciclistas celebran la apertura, aunque piden que se
+    amplíe la red a otros barrios de la ciudad.
+  &lt;/p&gt;
+
+  &lt;h3&gt;
+    Inversión y financiación
+  &lt;/h3&gt;
+  &lt;p&gt;
+    El proyecto ha supuesto una inversión de 2,5 millones de euros,
+    financiados en parte con fondos europeos. El consistorio estima que
+    unos 4.000 ciclistas lo utilizarán a diario durante el primer año.
+  &lt;/p&gt;
+
+  &lt;h2&gt;
+    Reacciones y próximos pasos
+  &lt;/h2&gt;
+  &lt;p&gt;
+    El alcalde ha anunciado que en 2027 se iniciarán dos nuevos tramos hacia el oeste
+    de la ciudad. Mientras tanto, la Policía Local reforzará la vigilancia para
+    garantizar la convivencia entre peatones, ciclistas y vehículos.
+  &lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-tarjeta">
+    <h3>Ejercicio 2.2 · Tarjeta de usuario</h3>
+    <p>Haz una tarjeta de presentación metida entera en un <code>&lt;div&gt;</code>: el nombre como título, una frase sobre la persona y, en otro <code>&lt;div&gt;</code> dentro del primero, los enlaces a sus redes.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/bloque-tarjeta.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/bloque-tarjeta.html" title="Resultado de bloque-tarjeta.html" height="190" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>bloque-tarjeta.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Tarjeta de usuario&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;h2&gt;
+      Juan Manuel Rosado Trujillo
+    &lt;/h2&gt;
+    &lt;p&gt;
+      Estudiante de primer curso de DAW en el IES Belén, con formación
+      previa en Sistemas Microinformáticos y Redes
+    &lt;/p&gt;
+    &lt;div&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href="https://www.linkedin.com/in/juanma-rosado-trujillo"&gt;LinkedIn&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="https://github.com/Juanma-Rosado"&gt;GitHub&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-receta">
+    <h3>Ejercicio 2.3 · Una receta</h3>
+    <p>Escribe una receta de cocina con dos apartados: los ingredientes, en una lista sin orden, y la preparación, en una lista numerada.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/bloque-receta.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/bloque-receta.html" title="Resultado de bloque-receta.html" height="460" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>bloque-receta.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Receta de cocina&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+  &lt;h1&gt;Tortilla de patatas&lt;/h1&gt;
+
+  &lt;h2&gt;Ingredientes:&lt;/h2&gt;
+  &lt;ul&gt;
+    &lt;li&gt;4 patatas medianas&lt;/li&gt;
+    &lt;li&gt;6 huevos&lt;/li&gt;
+    &lt;li&gt;1 cebolla&lt;/li&gt;
+    &lt;li&gt;200 ml de aceite de oliva virgen extra&lt;/li&gt;
+    &lt;li&gt;Sal al gusto&lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;h2&gt;Preparación&lt;/h2&gt;
+  &lt;ol&gt;
+    &lt;li&gt;
+      Pela las patatas y córtalas en láminas finas.
+      Pica la cebolla en trozos pequeños.
+    &lt;/li&gt;
+    &lt;li&gt;
+      Fríe las patatas y la cebolla en abundante aceite a fuego medio
+      durante unos 20 minutos, hasta que estén tiernas.
+    &lt;/li&gt;
+    &lt;li&gt;
+      Escurre bien las patatas y la cebolla, y mézclalas con
+      los huevos batidos y un poco de sal.
+    &lt;/li&gt;
+    &lt;li&gt;
+      Deja reposar la mezcla cinco minutos para que se integren los sabores.
+    &lt;/li&gt;
+    &lt;li&gt;
+      Cuaja la mezcla en una sartén con un poco de aceite, a fuego medio,
+      durante cuatro minutos.
+    &lt;/li&gt;
+    &lt;li&gt;
+      Da la vuelta a la tortilla con ayuda de un plato y cocínala otros
+      tres minutos por el otro lado.
+    &lt;/li&gt;
+    &lt;li&gt;
+      Sirve templada o a temperatura ambiente.
+    &lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-esqueleto">
+    <h3>Ejercicio 2.4 · El esqueleto de una web</h3>
+    <p>Monta la estructura de una web personal con etiquetas semánticas: una cabecera con el título del sitio, un menú con enlaces dentro de una lista, el contenido principal vacío por ahora y un pie con los derechos de autor y el año.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/bloque-esqueleto.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/bloque-esqueleto.html" title="Resultado de bloque-esqueleto.html" height="290" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>bloque-esqueleto.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Ejercicios de etiquetas de bloque&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Etiquetas de Bloque&lt;/h1&gt;
+    &lt;p&gt;Juanma Rosado&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;nav&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="bloque-noticia.html"&gt;Ejercicio 1&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="bloque-tarjeta.html"&gt;Ejercicio 2&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="bloque-receta.html"&gt;Ejercicio 3&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="bloque-esqueleto.html"&gt;Ejercicio 4&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="bloque-publicaciones.html"&gt;Ejercicio 5&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="bloque-testimonios.html"&gt;Ejercicio 6&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+
+  &lt;main&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;© 2026 Juanma Rosado. Todos los derechos reservados.&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+    <p class="nota">El menú enlaza con los otros ejercicios del capítulo: se pueden abrir desde el resultado.</p>
+  </section>
+
+  <section class="ejercicio" id="ej-publicaciones">
+    <h3>Ejercicio 2.5 · Rellenar el contenido</h3>
+    <p>Sigue con la web del ejercicio anterior. Dentro del contenido principal, añade una sección de últimas publicaciones con dos artículos, cada uno con su título y su texto. Fuera de la sección, pon una barra lateral para anuncios o avisos.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/bloque-publicaciones.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/bloque-publicaciones.html" title="Resultado de bloque-publicaciones.html" height="690" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>bloque-publicaciones.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Ejercicios de etiquetas de bloque&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Etiquetas de Bloque&lt;/h1&gt;
+    &lt;p&gt;Juanma Rosado&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;nav&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="bloque-noticia.html"&gt;Ejercicio 1&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="bloque-tarjeta.html"&gt;Ejercicio 2&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="bloque-receta.html"&gt;Ejercicio 3&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="bloque-esqueleto.html"&gt;Ejercicio 4&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="bloque-publicaciones.html"&gt;Ejercicio 5&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="bloque-testimonios.html"&gt;Ejercicio 6&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+
+  &lt;main&gt;
+    &lt;section&gt;
+      &lt;h2&gt;Últimas publicaciones&lt;/h2&gt;
+      &lt;article&gt;
+        &lt;h2&gt;¿Qué es HTML?&lt;/h2&gt;
+        &lt;p&gt;
+          El HTML (por sus siglas en inglés, HyperText
+          Markup Language o Lenguaje de Marcado de Hipertexto)
+          es el lenguaje estándar utilizado para crear y
+          estructurar las páginas en la World Wide Web.
+        &lt;/p&gt;
+      &lt;/article&gt;
+      &lt;article&gt;
+        &lt;h2&gt;El ecosistema web&lt;/h2&gt;
+        &lt;p&gt;
+          Una página web se construye combinando tres tecnologías:
+        &lt;/p&gt;
+        &lt;ol&gt;
+          &lt;li&gt;HTML: Aporta la estructura y los huesos (qué elementos hay).&lt;/li&gt;
+          &lt;li&gt;CSS (Cascading Style Sheets): Se encarga del diseño visual, los colores, las fuentes y la estética.&lt;/li&gt;
+          &lt;li&gt;JavaScript: Añade la interactividad, el dinamismo y la lógica de funcionamiento (como menús desplegables o validación de formularios).&lt;/li&gt;
+        &lt;/ol&gt;
+      &lt;/article&gt;
+    &lt;/section&gt;
+
+    &lt;aside&gt;
+      &lt;h3&gt;Anuncios&lt;/h3&gt;
+    &lt;/aside&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;© 2026 Juanma Rosado. Todos los derechos reservados.&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-testimonios">
+    <h3>Ejercicio 2.6 · Testimonios</h3>
+    <p>Haz una sección de opiniones de clientes con una cita destacada y una foto con su pie, que diga quién es.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/bloque-testimonios.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/bloque-testimonios.html" title="Resultado de bloque-testimonios.html" height="440" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>bloque-testimonios.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Testimonios&lt;/title&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;
+    &lt;main&gt;
+      &lt;p&gt;
+        El rendimiento del sistema mejoró notablemente
+        tras la optimización del servidor.
+      &lt;/p&gt;
+
+      &lt;blockquote&gt;
+        "La simplicidad es el alma de la eficiencia." — Austin Freeman
+      &lt;/blockquote&gt;
+
+      &lt;figure&gt;
+        &lt;img src="cliente.jpg" alt="Foto de cliente" width="300" height="300"&gt;
+        &lt;figcaption&gt;Foto de cliente satisfecho&lt;/figcaption&gt;
+      &lt;/figure&gt;
+    &lt;/main&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-html/estructura-basica/"><small>← Anterior</small>Estructura básica</a>
+    <a class="siguiente" href="/guia-html/etiquetas-de-linea/"><small>Siguiente →</small>Etiquetas de línea</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Aprender HTML desde cero</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. El código de las soluciones lo puedes copiar y usar como quieras.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

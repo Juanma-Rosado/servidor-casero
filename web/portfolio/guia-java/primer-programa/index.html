@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primer programa en Java 25: void main() sin public static</title>
+<meta name="description" content="Instala Java 25 y ejecuta tu primer programa con void main() e IO.println. Qué ha pasado con public static void main y qué error sale con Java 17 o 21.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-java/primer-programa/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Primer programa en Java 25: void main() sin public static">
+<meta property="og:description" content="Instala Java 25 y ejecuta tu primer programa con void main() e IO.println. Qué ha pasado con public static void main y qué error sale con Java 17 o 21.">
+<meta property="og:url" content="https://juanmarosado.com/guia-java/primer-programa/">
+<meta property="og:image" content="https://juanmarosado.com/guia-java/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: aprender Java desde cero, con ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Primer programa en Java 25: void main() sin public static",
+      "description": "Instala Java 25 y ejecuta tu primer programa con void main() e IO.println. Qué ha pasado con public static void main y qué error sale con Java 17 o 21.",
+      "image": "https://juanmarosado.com/guia-java/img/og.png",
+      "url": "https://juanmarosado.com/guia-java/primer-programa/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-java/primer-programa/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Java desde cero",
+          "item": "https://juanmarosado.com/guia-java/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "El primer programa",
+          "item": "https://juanmarosado.com/guia-java/primer-programa/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">El primer programa</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Java desde cero</p>
+    <p class="lateral__subtitulo">Java 25 · 25 ejercicios resueltos</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-java/" data-antes="siguiente"><span class="numero">00</span><span>Cómo usar esta guía</span></a></li>
+      <li><a href="/guia-java/primer-programa/" data-antes="preparar" aria-current="page"><span class="numero">01</span><span>El primer programa</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#instalar-java-25">Instalar Java 25</a></li>
+          <li><a href="#escribir-y-ejecutar-el-programa">Escribir y ejecutar el programa</a></li>
+          <li><a href="#que-ha-pasado-con-public-static-void-main">Qué ha pasado con public static void main</a></li>
+          <li><a href="#cuando-usar-cada-forma">Cuándo usar cada forma</a></li>
+          <li><a href="#errores-que-salen-al-empezar">Errores que salen al empezar</a></li>
+          <li><a href="#y-con-eclipse">Y con Eclipse</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-hola">1.1 · Hola mundo</a></li>
+        </ol></li>
+      <li><a href="/guia-java/variables-y-operadores/" data-antes="datos"><span class="numero">02</span><span>Variables y operadores</span></a></li>
+      <li><a href="/guia-java/clases-y-objetos/" data-antes="objetos"><span class="numero">03</span><span>Clases y objetos</span></a></li>
+      <li><a href="/guia-java/condicionales/" data-antes="decisiones"><span class="numero">04</span><span>Condicionales</span></a></li>
+      <li><a href="/guia-java/bucles/" data-antes="bucles"><span class="numero">05</span><span>Bucles</span></a></li>
+      <li><a href="/guia-java/excepciones/" data-antes="errores"><span class="numero">06</span><span>Errores y excepciones</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-java/">Java desde cero</a> › El primer programa</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 1 · Tema 1</p>
+  <h1>El primer programa en Java 25</h1>
+  <p class="entradilla">Con Java 25 el primer programa ocupa tres líneas. Ya no hay que escribir <code>public class</code> ni <code>public static void main(String[] args)</code> para saludar por pantalla.</p>
+
+  <pre data-lenguaje="java"><code>void main() {
+  IO.println("Hola Mundo!");
+}</code></pre>
+  <p>Guardado como <code>HolaMundo.java</code>, se ejecuta con <code>java HolaMundo.java</code> y sale esto:</p>
+  <pre class="salida"><code>Hola Mundo!</code></pre>
+  <p>Necesitas Java 25 o una versión más nueva. Con una anterior este programa no compila, y más abajo está el error que da cada una.</p>
+
+  <h2 id="instalar-java-25">Instalar Java 25</h2>
+  <ol class="pasos">
+    <li><strong>Descarga el JDK</strong>
+      <p>El JDK es el paquete que trae el compilador y todo lo que hace falta para ejecutar programas. Entra en <a href="https://adoptium.net/es/" target="_blank" rel="noopener">adoptium.net</a> y descarga Temurin 25 (LTS) para tu sistema. Es gratis y es el que uso.</p>
+      <figure class="captura"><img src="/guia-java/img/java-descarga.webp" width="1000" height="566" alt="Página de descarga de Temurin con la versión 25 LTS, Windows y x64 elegidos" loading="lazy"><figcaption>La página de descarga: versión 25, Windows y x64.</figcaption></figure>
+    </li>
+    <li><strong>Instálalo</strong>
+      <p>Las opciones por defecto valen. En Windows activa también <b>Establecer la variable JAVA_HOME</b>, que viene quitada, y así otros programas, como Eclipse, encuentran Java solos.</p>
+      <figure class="captura"><img src="/guia-java/img/java-instalador.webp" width="674" height="481" alt="Instalador de Temurin en español, con el menú de la opción Establecer la variable JAVA_HOME abierto" loading="lazy"><figcaption>Pulsa en la X roja de JAVA_HOME y elige la primera opción.</figcaption></figure>
+    </li>
+    <li><strong>Comprueba que funciona</strong>
+      <p>Abre una terminal nueva. Si tenías una abierta de antes, ciérrala, porque no se entera de que has instalado Java. Escribe:</p>
+      <pre data-lenguaje="powershell"><code>java -version</code></pre>
+      <p>Tiene que salir <code>openjdk version "25…"</code> o un número mayor.</p>
+      <figure class="captura"><img src="/guia-java/img/java-version.webp" width="1000" height="232" alt="Terminal de Windows con java -version y la respuesta openjdk version 25.0.5.1" loading="lazy"><figcaption>Java 25 instalado y encontrado por la terminal.</figcaption></figure>
+    </li>
+  </ol>
+
+  <h2 id="escribir-y-ejecutar-el-programa">Escribir y ejecutar el programa</h2>
+  <ol class="pasos">
+    <li><strong>Crea el archivo</strong>
+      <p>Abre el Bloc de notas, copia el programa de arriba y guárdalo como <code>HolaMundo.java</code>. En <b>Tipo</b> elige <b>Todos los archivos</b>; si no, se guarda como <code>HolaMundo.java.txt</code> y Java no lo encuentra.</p>
+    </li>
+    <li><strong>Abre la terminal en esa carpeta</strong>
+      <p>En el Explorador de Windows 11, clic derecho en un hueco de la carpeta y <b>Abrir en Terminal</b>.</p>
+      <figure class="captura"><img src="/guia-java/img/java-abrir-terminal.webp" width="1000" height="517" alt="Explorador de Windows 11 con el menú del botón derecho y la opción Abrir en Terminal" loading="lazy"><figcaption>Así la terminal se abre ya en la carpeta del programa.</figcaption></figure>
+    </li>
+    <li><strong>Ejecútalo</strong>
+      <pre data-lenguaje="powershell"><code>java HolaMundo.java</code></pre>
+      <p>Java lo compila y lo ejecuta de una vez.</p>
+      <figure class="captura"><img src="/guia-java/img/java-hola.webp" width="1000" height="212" alt="Terminal abierta en la carpeta Documents\Java: java HolaMundo.java escribe Hola Mundo!" loading="lazy"><figcaption>El primer programa, ejecutado desde su carpeta.</figcaption></figure>
+    </li>
+  </ol>
+  <p>El programa empieza siempre por <code>main</code>. Lo que hay entre sus llaves son las instrucciones, que se hacen en orden de arriba abajo y terminan en punto y coma. <code>IO.println</code> escribe un texto y salta de línea; el texto va entre comillas dobles.</p>
+  <p>Lo que hay entre <code>/*</code> y <code>*/</code>, o detrás de <code>//</code>, son comentarios. Java no los lee: son notas para quien lea el código.</p>
+
+  <h2 id="que-ha-pasado-con-public-static-void-main">Qué ha pasado con public static void main</h2>
+  <p>Antes de Java 25 el mismo programa se escribía así:</p>
+  <pre data-lenguaje="java"><code>public class HolaMundo {
+  public static void main(String[] args) {
+    System.out.println("Hola Mundo!");
+  }
+}</code></pre>
+  <p>Sigue funcionando en Java 25 y hace lo mismo. Es la forma que vas a ver en casi todos los libros y vídeos, así que conviene saber leerla:</p>
+  <div class="tabla"><table>
+    <tr><th>Antes</th><th>Con Java 25</th><th>Por qué</th></tr>
+    <tr><td><code>public class HolaMundo { … }</code></td><td>No hace falta</td><td>Si no pones una clase, Java mete el programa en una con el nombre del archivo.</td></tr>
+    <tr><td><code>public static void main(…)</code></td><td><code>void main()</code></td><td><code>public</code> y <code>static</code> estaban para que Java pudiera llamar a <code>main</code> desde fuera sin crear un objeto. Ahora se encarga él.</td></tr>
+    <tr><td><code>String[] args</code></td><td>Solo si lo usas</td><td>Son las palabras que se escriben detrás del nombre al ejecutar el programa.</td></tr>
+    <tr><td><code>System.out.println(…)</code></td><td><code>IO.println(…)</code></td><td>Escribe lo mismo con un nombre más corto.</td></tr>
+    <tr><td><code>Scanner</code></td><td><code>IO.readln(…)</code></td><td>Lee lo que escribe el usuario. Está en el <a href="/guia-java/variables-y-operadores/#pedir-datos-y-ensenarlos">capítulo 2</a>.</td></tr>
+  </table></div>
+  <p>Si quieres leer esas palabras, se pone <code>String[] args</code> y ya está:</p>
+  <pre data-lenguaje="java"><code>void main(String[] args) {
+  IO.println("Hola, " + args[0]);
+}</code></pre>
+  <pre class="salida"><code>java Saludo.java <kbd>Juanma</kbd>
+Hola, Juanma</code></pre>
+
+  <h2 id="cuando-usar-cada-forma">Cuándo usar cada forma</h2>
+  <p>Para aprender y para programas de un solo archivo, la corta. En un programa con varias clases, <code>main</code> va dentro de una de ellas, pero puede seguir siendo <code>void main()</code>. La larga hace falta si tienes una versión anterior a la 25. Y en clase, la que diga el profesor.</p>
+
+  <h2 id="errores-que-salen-al-empezar">Errores que salen al empezar</h2>
+  <p>El número que va detrás del nombre del archivo es la línea: <code>HolaMundo.java:2:</code> es la segunda. Si salen varios errores, arregla el primero y vuelve a ejecutar, porque muchas veces los demás desaparecen con él.</p>
+  <div class="tabla"><table>
+    <tr><th>Lo que sale</th><th>Qué pasa</th></tr>
+    <tr><td><code>class, interface, enum, or record expected</code></td><td>Tienes Java 17 o anterior y has usado la forma corta. Instala Java 25 o escribe la larga.</td></tr>
+    <tr><td><code>unnamed classes are a preview feature and are disabled by default</code></td><td>Lo mismo, con Java 21.</td></tr>
+    <tr><td><code>compact source file does not have main method in the form of void main()</code></td><td>No encuentra <code>main</code>. Mira si lo has escrito con mayúscula.</td></tr>
+    <tr><td><code>';' expected</code></td><td>Falta un punto y coma al final de esa línea.</td></tr>
+    <tr><td><code>unclosed string literal</code></td><td>Has abierto unas comillas y no las has cerrado.</td></tr>
+    <tr><td><code>cannot find symbol</code></td><td>Un nombre está mal escrito. Java distingue mayúsculas: <code>io</code> no es <code>IO</code>.</td></tr>
+    <tr><td><code>reached end of file while parsing</code></td><td>Falta una llave <code>}</code> al final.</td></tr>
+    <tr><td><code>no se ha encontrado o cargado la clase principal HolaMundo.java</code></td><td>La terminal está en otra carpeta o el archivo se llama de otra forma, como <code>HolaMundo.java.txt</code>.</td></tr>
+    <tr><td><code>El término 'java' no se reconoce como nombre de un cmdlet…</code></td><td>Java no está instalado o la terminal es de antes de instalarlo.</td></tr>
+  </table></div>
+
+  <h2 id="y-con-eclipse">Y con Eclipse</h2>
+  <p>Un IDE es un editor que compila, ejecuta y marca los errores mientras escribes. En clase usamos Eclipse: se crea un proyecto Java, dentro un archivo en la carpeta <code>src</code>, y se ejecuta con el botón verde. Para empezar basta con el Bloc de notas y la terminal. El IDE ayuda cuando los programas crecen.</p>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+
+  <section class="ejercicio" id="ej-hola">
+    <h3>Ejercicio 1.1 · Hola mundo</h3>
+    <p>Escribe un programa que salude y se despida en dos líneas. Añade un comentario de varias líneas que diga qué hace y otro de una sola línea.</p>
+    <pre class="salida"><code>Hola Mundo!
+Adios Mundo!</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>HolaMundo.java</span></summary>
+      <pre data-lenguaje="java"><code>/*
+ Este programa imprime Hola Mundo!
+*/
+
+//Este es otro comentario
+
+void main() {
+  IO.println("Hola Mundo!");
+  IO.println("Adios Mundo!");
+}</code></pre>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-java/"><small>← Anterior</small>Cómo usar esta guía</a>
+    <a class="siguiente" href="/guia-java/variables-y-operadores/"><small>Siguiente →</small>Variables y operadores</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Aprender Java desde cero</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. El código de las soluciones lo puedes copiar y usar como quieras.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

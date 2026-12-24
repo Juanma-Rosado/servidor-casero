@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clases, objetos y String en Java (3 ejercicios)</title>
+<meta name="description" content="Qué son las clases y los objetos en Java, por qué == falla con los String, qué es null y los métodos de texto con ejemplos, más 3 ejercicios resueltos.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-java/clases-y-objetos/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Clases, objetos y String en Java (3 ejercicios)">
+<meta property="og:description" content="Qué son las clases y los objetos en Java, por qué == falla con los String, qué es null y los métodos de texto con ejemplos, más 3 ejercicios resueltos.">
+<meta property="og:url" content="https://juanmarosado.com/guia-java/clases-y-objetos/">
+<meta property="og:image" content="https://juanmarosado.com/guia-java/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: aprender Java desde cero, con ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Clases, objetos y String en Java (3 ejercicios)",
+      "description": "Qué son las clases y los objetos en Java, por qué == falla con los String, qué es null y los métodos de texto con ejemplos, más 3 ejercicios resueltos.",
+      "image": "https://juanmarosado.com/guia-java/img/og.png",
+      "url": "https://juanmarosado.com/guia-java/clases-y-objetos/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-java/clases-y-objetos/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Java desde cero",
+          "item": "https://juanmarosado.com/guia-java/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Clases y objetos",
+          "item": "https://juanmarosado.com/guia-java/clases-y-objetos/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Clases y objetos</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Java desde cero</p>
+    <p class="lateral__subtitulo">Java 25 · 25 ejercicios resueltos</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-java/" data-antes="siguiente"><span class="numero">00</span><span>Cómo usar esta guía</span></a></li>
+      <li><a href="/guia-java/primer-programa/" data-antes="preparar"><span class="numero">01</span><span>El primer programa</span></a></li>
+      <li><a href="/guia-java/variables-y-operadores/" data-antes="datos"><span class="numero">02</span><span>Variables y operadores</span></a></li>
+      <li><a href="/guia-java/clases-y-objetos/" data-antes="objetos" aria-current="page"><span class="numero">03</span><span>Clases y objetos</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#clase-y-objeto">Clase y objeto</a></li>
+          <li><a href="#crear-objetos-con-new">Crear objetos con new</a></li>
+          <li><a href="#la-variable-guarda-una-flecha">La variable guarda una flecha</a></li>
+          <li><a href="#por-que-falla-con-los-textos">Por qué == falla con los textos</a></li>
+          <li><a href="#null">null</a></li>
+          <li><a href="#static-de-la-clase-no-del-objeto">static: de la clase, no del objeto</a></li>
+          <li><a href="#clases-envoltorio">Clases envoltorio</a></li>
+          <li><a href="#los-metodos-de-string">Los métodos de String</a></li>
+          <li><a href="#numeros-al-azar-con-random">Números al azar con Random</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-referencias">3.1 · Dos nombres para el mismo objeto</a></li>
+          <li><a href="#ej-navaja">3.2 · La navaja suiza de las cadenas</a></li>
+          <li><a href="#ej-circulo">3.3 · Un círculo al azar</a></li>
+        </ol></li>
+      <li><a href="/guia-java/condicionales/" data-antes="decisiones"><span class="numero">04</span><span>Condicionales</span></a></li>
+      <li><a href="/guia-java/bucles/" data-antes="bucles"><span class="numero">05</span><span>Bucles</span></a></li>
+      <li><a href="/guia-java/excepciones/" data-antes="errores"><span class="numero">06</span><span>Errores y excepciones</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-java/">Java desde cero</a> › Clases y objetos</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 3 · Tema 2</p>
+  <h1>Clases, objetos y String en Java</h1>
+  <p class="entradilla">Java está pensado para trabajar con objetos: cosas que guardan datos y saben hacer tareas con ellos. Antes de crear los nuestros, toca aprender a usar los que ya vienen hechos.</p>
+
+  <h2 id="clase-y-objeto">Clase y objeto</h2>
+  <p>La clase es el molde y el objeto es cada cosa hecha con ese molde. La clase <code>Point</code> describe un punto con una <code>x</code> y una <code>y</code>, y cada punto que creas es un objeto distinto con sus propios valores.</p>
+  <p>Los datos que guarda un objeto son su estado (los atributos) y lo que sabe hacer es su comportamiento (los métodos). Para usarlo no hace falta saber cómo está hecho por dentro, solo qué métodos tiene.</p>
+
+  <h2 id="crear-objetos-con-new">Crear objetos con new</h2>
+  <pre data-lenguaje="java"><code>// Las clases que no están en java.lang hay que importarlas
+import java.awt.Point;
+
+void main() {
+  // new crea el objeto con sus valores iniciales
+  Point punto = new Point(2, 3);
+  IO.println(punto.x);
+}</code></pre>
+  <pre class="salida"><code>2</code></pre>
+  <p>Lo que va detrás de <code>new</code> es el constructor, que se llama igual que la clase. Con el punto se usa lo que hay dentro del objeto: <code>punto.x</code> es un atributo y <code>cadena.length()</code>, con paréntesis, un método.</p>
+
+  <h2 id="la-variable-guarda-una-flecha">La variable guarda una flecha</h2>
+  <p>La variable no guarda el objeto. Guarda una referencia, que es una flecha que apunta a él. Al igualar dos variables se copia la flecha, y las dos apuntan al mismo sitio:</p>
+  <pre data-lenguaje="java"><code>Point punto = new Point(2, 3);
+Point otro = punto;
+
+// Cambio el objeto a través de la segunda variable
+otro.x = 10;
+IO.println(punto.x);</code></pre>
+  <pre class="salida"><code>10</code></pre>
+  <figure>
+    <div class="diagrama">
+      <svg viewBox="0 0 720 170" role="img" aria-label="Las variables punto y otro apuntan al mismo objeto Point con x igual a 10 e y igual a 3">
+        <!-- Las dos variables -->
+        <rect class="caja" x="20" y="20" width="150" height="46"/>
+        <text class="rotulo" x="95" y="48" text-anchor="middle">punto</text>
+        <rect class="caja" x="20" y="104" width="150" height="46"/>
+        <text class="rotulo" x="95" y="132" text-anchor="middle">otro</text>
+        <!-- Las flechas -->
+        <path class="linea" d="M170 43 L440 74"/>
+        <path class="flecha" d="M440 74 l-11 -7 l1.5 12 z"/>
+        <path class="linea" d="M170 127 L440 96"/>
+        <path class="flecha" d="M440 96 l-9.5 -5 l1.5 12 z"/>
+        <!-- El objeto -->
+        <rect class="destacado" x="442" y="46" width="250" height="78"/>
+        <text class="rotulo" x="567" y="76" text-anchor="middle">Point</text>
+        <text class="dato" x="567" y="100" text-anchor="middle">x = 10 · y = 3</text>
+      </svg>
+    </div>
+    <figcaption>Hay dos variables y un solo objeto.</figcaption>
+  </figure>
+  <p>Para tener dos puntos hay que hacer <code>new</code> dos veces. Los objetos a los que ya no apunta nadie los borra Java por su cuenta con el recolector de basura.</p>
+
+  <h2 id="por-que-falla-con-los-textos">Por qué == falla con los textos</h2>
+  <p>Entre objetos, <code>==</code> pregunta si las dos flechas apuntan al mismo sitio. <code>equals</code> pregunta si los dos objetos tienen los mismos datos.</p>
+  <pre data-lenguaje="java"><code>String texto1 = "hola";
+String texto2 = new String("hola");
+IO.println(texto1 == texto2);
+IO.println(texto1.equals(texto2));</code></pre>
+  <pre class="salida"><code>false
+true</code></pre>
+  <div class="aviso cuidado"><strong>Los textos se comparan con equals</strong>
+    <p><code>respuesta == "s"</code> puede dar <code>false</code> aunque el usuario haya escrito una s. Para textos, siempre <code>respuesta.equals("s")</code>, o <code>equalsIgnoreCase</code> si te dan igual las mayúsculas.</p>
+  </div>
+
+  <h2 id="null">null</h2>
+  <p>Una variable que vale <code>null</code> no apunta a nada. Si intentas usarla, el programa se para:</p>
+  <pre data-lenguaje="java"><code>String nombre = null;
+IO.println(nombre.length());</code></pre>
+  <pre class="salida"><code>Exception in thread "main" java.lang.NullPointerException: Cannot invoke "String.length()" because "&lt;local1&gt;" is null</code></pre>
+  <p>El mensaje dice qué método querías usar y qué variable estaba vacía. Al ejecutar el <code>.java</code> directamente sale <code>&lt;local1&gt;</code>, que es la primera variable de <code>main</code>. En Eclipse sale su nombre.</p>
+
+  <h2 id="static-de-la-clase-no-del-objeto">static: de la clase, no del objeto</h2>
+  <p>Algunos datos y métodos son <code>static</code>. Pertenecen a la clase entera y se usan sin crear ningún objeto, con el nombre de la clase delante:</p>
+  <pre data-lenguaje="java"><code>IO.println(Math.sqrt(16));
+IO.println(Math.pow(2, 10));
+IO.println(Math.max(3, 8));
+IO.println(Math.PI);</code></pre>
+  <pre class="salida"><code>4.0
+1024.0
+8
+3.141592653589793</code></pre>
+
+  <h2 id="clases-envoltorio">Clases envoltorio</h2>
+  <p>Cada tipo primitivo tiene una clase que lo envuelve: <code>Integer</code> para <code>int</code>, <code>Double</code> para <code>double</code>, <code>Boolean</code> para <code>boolean</code>. Traen métodos útiles, como el <code>Integer.parseInt</code> del capítulo anterior, y datos como <code>Integer.MAX_VALUE</code>.</p>
+
+  <h2 id="los-metodos-de-string">Los métodos de String</h2>
+  <p>Las posiciones de un texto empiezan en 0. La última es siempre <code>length() - 1</code>.</p>
+  <pre class="salida"><code>H  o  l  a     M  u  n  d  o
+0  1  2  3  4  5  6  7  8  9</code></pre>
+  <div class="tabla"><table>
+    <tr><th>Método</th><th>Qué hace</th><th>Con "Hola Mundo"</th></tr>
+    <tr><td><code>length()</code></td><td>Cuántos caracteres tiene, con el espacio</td><td>10</td></tr>
+    <tr><td><code>charAt(0)</code></td><td>El carácter de esa posición</td><td>H</td></tr>
+    <tr><td><code>substring(5)</code></td><td>Desde la posición 5 hasta el final</td><td>Mundo</td></tr>
+    <tr><td><code>substring(0, 4)</code></td><td>Desde la 0 hasta la 4, que no entra</td><td>Hola</td></tr>
+    <tr><td><code>indexOf("Mundo")</code></td><td>Dónde empieza ese texto, o -1 si no está</td><td>5</td></tr>
+    <tr><td><code>contains("mundo")</code></td><td>Si lo contiene. Distingue mayúsculas</td><td>false</td></tr>
+    <tr><td><code>equalsIgnoreCase("HOLA MUNDO")</code></td><td>Si es igual sin mirar las mayúsculas</td><td>true</td></tr>
+    <tr><td><code>toUpperCase()</code></td><td>Todo en mayúsculas. En minúsculas, <code>toLowerCase()</code></td><td>HOLA MUNDO</td></tr>
+    <tr><td><code>replace("Hola", "Adiós")</code></td><td>Cambia un texto por otro</td><td>Adiós Mundo</td></tr>
+    <tr><td><code>trim()</code></td><td>Quita los espacios de los extremos</td><td>Hola Mundo</td></tr>
+  </table></div>
+  <p>También están <code>startsWith()</code>, <code>endsWith()</code>, <code>isEmpty()</code> y <code>compareTo()</code>, que salen en el ejercicio 3.2.</p>
+  <p>Un <code>String</code> no cambia nunca. Sus métodos devuelven un texto nuevo, así que hay que guardarlo:</p>
+  <pre data-lenguaje="java"><code>String cadena = "Hola Mundo";
+
+// Esto no hace nada: el resultado se pierde
+cadena.toUpperCase();
+IO.println(cadena);
+
+// Así sí
+cadena = cadena.toUpperCase();
+IO.println(cadena);</code></pre>
+  <pre class="salida"><code>Hola Mundo
+HOLA MUNDO</code></pre>
+
+  <h2 id="numeros-al-azar-con-random">Números al azar con Random</h2>
+  <pre data-lenguaje="java"><code>import java.util.Random;
+
+void main() {
+  Random azar = new Random();
+  // De 1 a 6. El segundo número no entra
+  int dado = azar.nextInt(1, 7);
+  IO.println("Ha salido un " + dado);
+}</code></pre>
+  <pre class="salida"><code>Ha salido un 5</code></pre>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+
+  <section class="ejercicio" id="ej-referencias">
+    <h3>Ejercicio 3.1 · Dos nombres para el mismo objeto</h3>
+    <p>Crea dos <code>Point</code> con las mismas coordenadas y comprueba con <code>==</code> y con <code>equals</code> si son el mismo objeto y si tienen los mismos datos. Después crea una tercera variable igualándola a la primera, cambia la <code>x</code> a través de ella y enseña las dos. Por último, pon la tercera a <code>null</code> e intenta usarla.</p>
+    <pre class="salida"><code>punto1 = (2, 3)
+punto2 = (2, 3)
+¿punto1 y punto2 son el mismo objeto?: false
+¿Tienen los mismos datos?: true
+
+punto1 = (10, 3)
+punto3 = (10, 3)
+¿punto1 y punto3 son el mismo objeto?: true
+
+punto1 sigue existiendo: (10, 3)
+Exception in thread "main" java.lang.NullPointerException: Cannot read field "x" because "&lt;local3&gt;" is null</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>ReferenciasApp.java</span></summary>
+      <pre data-lenguaje="java"><code>import java.awt.Point;
+
+void main() {
+  // Creo dos puntos con las mismas coordenadas
+  Point punto1 = new Point(2, 3);
+  Point punto2 = new Point(2, 3);
+
+  // Son dos objetos distintos aunque tengan los mismos datos
+  IO.println("punto1 = (" + punto1.x + ", " + punto1.y + ")");
+  IO.println("punto2 = (" + punto2.x + ", " + punto2.y + ")");
+  IO.println("¿punto1 y punto2 son el mismo objeto?: " + (punto1 == punto2));
+  IO.println("¿Tienen los mismos datos?: " + punto1.equals(punto2));
+  IO.println();
+
+  // punto3 no es un objeto nuevo: copia la referencia de punto1
+  Point punto3 = punto1;
+
+  // Cambio la x a través de punto3
+  punto3.x = 10;
+
+  // El cambio también se ve desde punto1, porque los dos nombres apuntan al mismo objeto
+  IO.println("punto1 = (" + punto1.x + ", " + punto1.y + ")");
+  IO.println("punto3 = (" + punto3.x + ", " + punto3.y + ")");
+  IO.println("¿punto1 y punto3 son el mismo objeto?: " + (punto1 == punto3));
+  IO.println();
+
+  // Si una referencia vale null, no apunta a ningún objeto
+  punto3 = null;
+  IO.println("punto1 sigue existiendo: (" + punto1.x + ", " + punto1.y + ")");
+
+  // Esta línea lanza NullPointerException y el programa termina aquí
+  IO.println("punto3 = (" + punto3.x + ", " + punto3.y + ")");
+}</code></pre>
+    </details>
+    <p class="nota">Adaptada: en clase lo hice con una clase <code>Persona</code> que nos dio el profesor.</p>
+  </section>
+
+  <section class="ejercicio" id="ej-navaja">
+    <h3>Ejercicio 3.2 · La navaja suiza de las cadenas</h3>
+    <p>Pide dos textos y enseña, usando solo métodos de <code>String</code>:</p>
+    <ul>
+      <li>La longitud de cada uno, si está vacío y si solo tiene espacios.</li>
+      <li>Los dos unidos.</li>
+      <li>Si son iguales, distinguiendo mayúsculas y sin distinguirlas.</li>
+      <li>El resultado de compararlos por orden alfabético, de las dos formas.</li>
+      <li>Si el primero contiene al segundo, empieza por él o termina por él.</li>
+      <li>El primer y el último carácter del primero, el primero sin su primera letra, y el primero en minúsculas y en mayúsculas.</li>
+    </ul>
+    <pre class="salida"><code>Introduce la primera cadena: <kbd>Hola Mundo</kbd>
+Introduce la segunda cadena: <kbd>mundo</kbd>
+
+Cadena1:
+Longitud: 10
+¿La cadena está vacía?: false
+¿Sólo contiene caracteres en blanco?: false
+…
+Unión ambas cadenas: Hola Mundomundo
+
+¿Ambas cadenas son iguales?: false
+¿Ambas cadenas son iguales (ignorando mayúsculas)?: false
+
+Comparación alfabética (Sensible a mayúsculas): -37
+Comparación alfabética (No sensible a mayúsculas): -5
+…
+Primer carácter de la primera cadena: H
+Último carácter de la primera cadena: o
+
+Primera cadena sin el primer carácter: ola Mundo
+
+Primera cadena con todas las letras en minúscula: hola mundo
+Primera cadena con todas las letras en mayúscula: HOLA MUNDO</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>NavajaSuizaCadenasApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Pedimos las dos cadenas
+  String cadena1 = IO.readln("Introduce la primera cadena: ");
+  String cadena2 = IO.readln("Introduce la segunda cadena: ");
+
+  // Longitud, si están vacías y si solo tienen espacios
+  int longitud1 = cadena1.length();
+  int longitud2 = cadena2.length();
+  boolean vacia1 = cadena1.isEmpty();
+  boolean vacia2 = cadena2.isEmpty();
+  boolean blanco1 = cadena1.isBlank();
+  boolean blanco2 = cadena2.isBlank();
+
+  IO.println();
+  IO.println("Cadena1:");
+  IO.println("Longitud: " + longitud1);
+  IO.println("¿La cadena está vacía?: " + vacia1);
+  IO.println("¿Sólo contiene caracteres en blanco?: " + blanco1);
+  IO.println();
+
+  IO.println("Cadena2:");
+  IO.println("Longitud: " + longitud2);
+  IO.println("¿La cadena está vacía?: " + vacia2);
+  IO.println("¿Sólo contiene caracteres en blanco?: " + blanco2);
+  IO.println();
+
+  // Unimos las dos cadenas
+  String concatenacion = cadena1 + cadena2;
+  IO.println("Unión ambas cadenas: " + concatenacion);
+  IO.println();
+
+  // Comparamos si son iguales, con y sin distinguir mayúsculas
+  boolean sonIgualesExactas = cadena1.equals(cadena2);
+  boolean sonIgualesIgnorandoMayusculas = cadena1.equalsIgnoreCase(cadena2);
+
+  IO.println("¿Ambas cadenas son iguales?: " + sonIgualesExactas);
+  IO.println("¿Ambas cadenas son iguales (ignorando mayúsculas)?: " + sonIgualesIgnorandoMayusculas);
+  IO.println();
+
+  // Comparamos el orden alfabético: negativo, cero o positivo
+  int valorCompararAlfabeticamenteSensibleMayusculas = cadena1.compareTo(cadena2);
+  int valorCompararAlfabeticamenteNoSensibleMayusculas = cadena1.compareToIgnoreCase(cadena2);
+
+  IO.println("Comparación alfabética (Sensible a mayúsculas): " + valorCompararAlfabeticamenteSensibleMayusculas);
+  IO.println("Comparación alfabética (No sensible a mayúsculas): " + valorCompararAlfabeticamenteNoSensibleMayusculas);
+  IO.println();
+
+  // ¿La primera contiene a la segunda?
+  boolean laPrimeraContieneALaSegunda = cadena1.contains(cadena2);
+  IO.println("¿La primera cadena contiene a la segunda?: " + laPrimeraContieneALaSegunda);
+  IO.println();
+
+  // ¿La primera empieza por la segunda?
+  boolean laPrimeraComienzaPorLaSegunda = cadena1.startsWith(cadena2);
+  IO.println("¿La primera cadena comienza por la segunda?: " + laPrimeraComienzaPorLaSegunda);
+  IO.println();
+
+  // ¿La primera termina por la segunda?
+  boolean laPrimeraTerminaPorLaSegunda = cadena1.endsWith(cadena2);
+  IO.println("¿La primera cadena termina por la segunda?: " + laPrimeraTerminaPorLaSegunda);
+  IO.println();
+
+  // Primer y último carácter de la primera cadena
+  char primerCaracter = cadena1.charAt(0);
+  char ultimoCaracter = cadena1.charAt(cadena1.length() - 1);
+
+  IO.println("Primer carácter de la primera cadena: " + primerCaracter);
+  IO.println("Último carácter de la primera cadena: " + ultimoCaracter);
+  IO.println();
+
+  // La primera cadena sin su primer carácter
+  String primeraCadenaSinPrimerCaracter = cadena1.substring(1);
+  IO.println("Primera cadena sin el primer carácter: "+ primeraCadenaSinPrimerCaracter);
+  IO.println();
+
+  // La primera cadena en minúsculas y en mayúsculas
+  String primeraCadenaMinusculas = cadena1.toLowerCase();
+  String primeraCadenaMayusculas = cadena1.toUpperCase();
+
+  IO.println("Primera cadena con todas las letras en minúscula: " + primeraCadenaMinusculas);
+  IO.println("Primera cadena con todas las letras en mayúscula: " + primeraCadenaMayusculas);
+}</code></pre>
+    </details>
+    <div class="aviso error"><strong>Si la primera cadena está vacía, falla</strong>
+      <p>Pulsa Intro sin escribir nada y el programa se para en <code>charAt(0)</code> con <code>StringIndexOutOfBoundsException</code>: en un texto vacío no hay posición 0. Cuando veas el <code>if</code> en el capítulo 4, vuelve aquí y comprueba antes <code>cadena1.isEmpty()</code>.</p>
+    </div>
+  </section>
+
+  <section class="ejercicio" id="ej-circulo">
+    <h3>Ejercicio 3.3 · Un círculo al azar</h3>
+    <p>Pide un radio mínimo y uno máximo, y elige al azar un radio entre los dos con un objeto <code>Random</code>. Enseña el área (π·r²) y el perímetro (2·π·r) usando <code>Math.PI</code> y <code>Math.pow</code>. Después pide un factor de escala, multiplica el radio por él, vuelve a calcular y enseña también la suma del área y el perímetro nuevos.</p>
+    <pre class="salida"><code>MANIPULACIÓN DE CÍRCULOS
+Introduzca el límite mínimo del radio: <kbd>1</kbd>
+Introduzca el límite máximo del radio (mayor que el anterior): <kbd>5</kbd>
+La longitud del radio obtenida al azar es de: 3.2359246041183845
+El área del círculo vale 32.89627026379161 y el perímetro vale 20.331913927737553
+Introduzca el factor por el que quiere ampliar (mayor que 1) o reducir (menor que 1) el círculo: <kbd>2</kbd>
+Después del escalado, el área del círculo vale 131.58508105516643 y el perímetro 40.663827855475105
+La suma de área y perímetro es 172.24890891064155</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>CirculoAleatorioApp.java</span></summary>
+      <pre data-lenguaje="java"><code>import java.util.Random;
+
+void main() {
+  // Imprimimos la cabecera
+  IO.println("MANIPULACIÓN DE CÍRCULOS");
+
+  // Solicitamos el limite minimo y maximo
+  double limiteMin = Double.parseDouble(IO.readln("Introduzca el límite mínimo del radio: "));
+  double limiteMax = Double.parseDouble(IO.readln("Introduzca el límite máximo del radio (mayor que el anterior): "));
+
+  // Calculamos la longitud del radio al azar, entre los dos límites
+  Random aleatorio = new Random();
+  double radio = aleatorio.nextDouble(limiteMin, limiteMax);
+  IO.println("La longitud del radio obtenida al azar es de: " + radio);
+
+  // Calculamos el area y el perimetro con la constante PI de la clase Math
+  double area = Math.PI * Math.pow(radio, 2);
+  double perimetro = 2 * Math.PI * radio;
+  IO.println("El área del círculo vale " + area + " y el perímetro vale " + perimetro);
+
+  // Solicitamos un valor real de escala
+  double escala = Double.parseDouble(IO.readln("Introduzca el factor por el que quiere ampliar (mayor que 1) o reducir (menor que 1) el círculo: "));
+
+  // Escalamos el circulo y volvemos a calcular
+  double radioEscalado = radio * escala;
+  double areaEscalado = Math.PI * Math.pow(radioEscalado, 2);
+  double perimetroEscalado = 2 * Math.PI * radioEscalado;
+  IO.println("Después del escalado, el área del círculo vale " + areaEscalado + " y el perímetro " + perimetroEscalado);
+
+  // Sumamos el area y el perimetro e imprimimos
+  IO.println("La suma de área y perímetro es " + (areaEscalado + perimetroEscalado));
+}</code></pre>
+    </details>
+    <p class="nota">Adaptada: en el examen del tema el círculo era un objeto de una librería de clase; aquí hago yo las cuentas con <code>Math</code>.</p>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-java/variables-y-operadores/"><small>← Anterior</small>Variables y operadores</a>
+    <a class="siguiente" href="/guia-java/condicionales/"><small>Siguiente →</small>Condicionales</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Aprender Java desde cero</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. El código de las soluciones lo puedes copiar y usar como quieras.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

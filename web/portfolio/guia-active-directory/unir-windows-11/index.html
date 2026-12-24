@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unir Windows 11 a un dominio de Active Directory</title>
+<meta name="description" content="Cómo unir Windows 11 a un dominio: poner el servidor como DNS, meter el equipo y entrar con un usuario. Y qué hacer si no encuentra el controlador.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-active-directory/unir-windows-11/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Unir Windows 11 a un dominio de Active Directory">
+<meta property="og:description" content="Cómo unir Windows 11 a un dominio: poner el servidor como DNS, meter el equipo y entrar con un usuario. Y qué hacer si no encuentra el controlador.">
+<meta property="og:url" content="https://juanmarosado.com/guia-active-directory/unir-windows-11/">
+<meta property="og:image" content="https://juanmarosado.com/guia-active-directory/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: Active Directory en Windows Server 2025, paso a paso">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Unir Windows 11 a un dominio de Active Directory",
+      "description": "Cómo unir Windows 11 a un dominio: poner el servidor como DNS, meter el equipo y entrar con un usuario. Y qué hacer si no encuentra el controlador.",
+      "image": "https://juanmarosado.com/guia-active-directory/img/og.png",
+      "url": "https://juanmarosado.com/guia-active-directory/unir-windows-11/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-active-directory/unir-windows-11/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Active Directory",
+          "item": "https://juanmarosado.com/guia-active-directory/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Unir Windows 11 al dominio",
+          "item": "https://juanmarosado.com/guia-active-directory/unir-windows-11/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Unir Windows 11 al dominio</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Active Directory</p>
+    <p class="lateral__subtitulo">Windows Server 2025 · Windows 11</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-active-directory/"><span class="numero">00</span><span>Qué vas a montar</span></a></li>
+      <li><a href="/guia-active-directory/promocionar-servidor/"><span class="numero">01</span><span>Promocionar el servidor</span></a></li>
+      <li><a href="/guia-active-directory/usuarios-con-powershell/"><span class="numero">02</span><span>Usuarios y grupos con PowerShell</span></a></li>
+      <li><a href="/guia-active-directory/unir-windows-11/" aria-current="page"><span class="numero">03</span><span>Unir Windows 11 al dominio</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#que-hace-falta">Qué hace falta</a></li>
+          <li><a href="#1-pon-el-servidor-como-dns">1. Pon el servidor como DNS</a></li>
+          <li><a href="#2-une-el-equipo">2. Une el equipo</a></li>
+          <li><a href="#3-entra-con-un-usuario-del-dominio">3. Entra con un usuario del dominio</a></li>
+          <li><a href="#si-algo-falla">Si algo falla</a></li>
+          <li><a href="#y-un-ubuntu">¿Y un Ubuntu?</a></li>
+        </ol></li>
+      <li><a href="/guia-active-directory/perfiles-moviles/"><span class="numero">04</span><span>Perfiles móviles y obligatorios</span></a></li>
+      <li><a href="/guia-active-directory/redirigir-carpetas-gpo/"><span class="numero">05</span><span>Redirigir carpetas con una GPO</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-active-directory/">Active Directory</a> › Unir Windows 11 al dominio</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 3</p>
+  <h1>Unir Windows 11 a un dominio</h1>
+  <p class="entradilla">Con el DNS bien puesto son dos minutos. Sin él sale que no se puede contactar con el controlador de dominio, y ahí se atasca casi todo el mundo.</p>
+
+  <h2 id="que-hace-falta">Qué hace falta</h2>
+  <ul>
+    <li>Windows 11 Pro, Enterprise o Education. En la Home no existe la opción.</li>
+    <li>Que el equipo y el servidor se vean en la red. Pruébalo con <code>ping 192.168.50.10</code>.</li>
+    <li>El usuario y la contraseña del administrador del dominio.</li>
+  </ul>
+
+  <h2 id="1-pon-el-servidor-como-dns">1. Pon el servidor como DNS</h2>
+  <p>El equipo busca el dominio preguntando al DNS. Si le pregunta al router, el router no sabe qué es <code>JRT.local</code>.</p>
+  <p>En <b>Configuración → Red e Internet → Ethernet</b>, busca <b>Asignación de servidor DNS</b> y pulsa <b>Editar</b>. Elige <b>Manual</b>, activa <b>IPv4</b> y pon la IP del servidor en <b>DNS preferido</b>. El alternativo déjalo vacío: si pones el de Google, Windows a veces pregunta a ese y no encuentra el dominio.</p>
+  <figure class="captura"><img src="/guia-active-directory/img/dns-cliente.webp" width="620" height="739" alt="Configuración DNS de Windows 11 en Manual, con IPv4 activado y 192.168.50.10 como DNS preferido" loading="lazy"><figcaption>El alternativo, vacío.</figcaption></figure>
+  <p>Comprueba que responde con la IP del servidor:</p>
+  <pre data-lenguaje="powershell"><code>nslookup JRT.local</code></pre>
+  <pre class="salida"><code>Servidor:  UnKnown
+Address:  192.168.50.10
+
+Nombre:  JRT.local
+Address:  192.168.50.10</code></pre>
+  <p>Lo de <code>UnKnown</code> es normal. Solo quiere decir que el servidor no tiene zona inversa, la que pasa de IP a nombre.</p>
+
+  <h2 id="2-une-el-equipo">2. Une el equipo</h2>
+  <ol class="pasos">
+    <li><strong>Abre el cambio de dominio</strong>
+      <p>Ve a <b>Configuración → Sistema → Información</b>, pulsa <b>Dominio o grupo de trabajo</b> y después <b>Cambiar</b>. Aprovecha para ponerle un nombre que se entienda, como <code>CLIENTE1</code>.</p>
+    </li>
+    <li><strong>Escribe el dominio</strong>
+      <p>Marca <b>Dominio</b>, escribe <code>JRT.local</code> y acepta. Pide un usuario: es <code>JRT\Administrador</code> con su contraseña.</p>
+      <figure class="captura"><img src="/guia-active-directory/img/unir.webp" width="428" height="479" alt="Ventana de cambio de nombre y dominio con CLIENTE1 y JRT.local" loading="lazy"><figcaption>Se puede cambiar el nombre y el dominio a la vez, y así se reinicia una sola vez.</figcaption></figure>
+    </li>
+    <li><strong>Reinicia</strong>
+      <p>Tiene que salir <b>Se unió correctamente al dominio JRT.local</b>. Hasta que no reinicies no puedes entrar con usuarios del dominio.</p>
+    </li>
+  </ol>
+  <p>Con PowerShell se hace todo en una línea, incluido el nombre y el reinicio:</p>
+  <pre data-lenguaje="powershell"><code>Add-Computer -DomainName "JRT.local" -NewName "CLIENTE1" -Credential "JRT\Administrador" -Restart</code></pre>
+
+  <h2 id="3-entra-con-un-usuario-del-dominio">3. Entra con un usuario del dominio</h2>
+  <p>En la pantalla de inicio pulsa <b>Otro usuario</b>, abajo a la izquierda, y escribe el usuario del dominio. Debajo tiene que poner <b>Iniciar sesión en JRT</b>. La primera vez tarda más, porque crea el perfil en ese equipo.</p>
+  <figure class="captura"><img src="/guia-active-directory/img/inicio-sesion.webp" width="1000" height="625" alt="Pantalla de inicio de Windows 11 con Otro usuario elegido, el usuario eduardo e Iniciar sesión en JRT" loading="lazy"><figcaption>Si pone el nombre del equipo en vez de JRT, vas a entrar con una cuenta local.</figcaption></figure>
+  <p>Para volver a entrar con la cuenta local del equipo, pon un punto y una barra delante: <code>.\usuario</code>.</p>
+  <p>Una vez dentro, <code>whoami</code> dice el dominio y el usuario, y en <code>C:\Users</code> está su carpeta. En el servidor, el equipo sale en <b>Usuarios y equipos de Active Directory → Computers</b>.</p>
+  <figure class="captura"><img src="/guia-active-directory/img/computers.webp" width="754" height="529" alt="Usuarios y equipos de Active Directory con CLIENTE1 dentro de Computers" loading="lazy"><figcaption>El equipo recién unido, visto desde el servidor.</figcaption></figure>
+
+  <h2 id="si-algo-falla">Si algo falla</h2>
+  <h3>No se puede poner en contacto con un controlador de dominio (0x0000232B)</h3>
+  <figure class="captura"><img src="/guia-active-directory/img/error-dns.webp" width="610" height="457" alt="Error de Windows 11 al unirse al dominio: no se puede poner en contacto con un controlador de dominio, con el código 0x0000232B en los detalles" loading="lazy"><figcaption>En <b>Detalles</b> está el motivo: «El nombre DNS no existe».</figcaption></figure>
+  <p>Es el DNS. Mira cuál tiene puesto el equipo con <code>ipconfig /all</code>. Si no es el servidor, vuelve al paso 1. Si lo es, comprueba el <code>ping</code>: las dos máquinas tienen que estar en la misma red de VirtualBox.</p>
+  <h3>La relación de confianza ha fallado</h3>
+  <p>El equipo también tiene su contraseña en el dominio, y se cambia sola cada cierto tiempo. Si restauras una instantánea antigua, la del equipo y la del servidor dejan de coincidir. Entra con la cuenta local y arréglalo sin sacarlo del dominio:</p>
+  <pre data-lenguaje="powershell"><code>Test-ComputerSecureChannel -Repair -Credential "JRT\Administrador"</code></pre>
+  <h3>La hora no coincide</h3>
+  <p>El inicio de sesión del dominio no admite más de cinco minutos de diferencia entre el equipo y el servidor. Pasa mucho en máquinas virtuales que se han quedado en pausa.</p>
+
+  <h2 id="y-un-ubuntu">¿Y un Ubuntu?</h2>
+  <p>También lo uní, con <code>realmd</code> y <code>sssd</code>. Entra con los usuarios del dominio, pero hay que tocar dos cosas: en <code>sssd.conf</code>, para no tener que escribir el dominio detrás del usuario, y en PAM, para que cree la carpeta personal.</p>
+  <p>Lo que no funciona son los perfiles móviles ni la redirección de carpetas de los dos capítulos siguientes. Son cosas de Windows y Linux no les hace caso.</p>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-active-directory/usuarios-con-powershell/"><small>← Anterior</small>Usuarios y grupos con PowerShell</a>
+    <a class="siguiente" href="/guia-active-directory/perfiles-moviles/"><small>Siguiente →</small>Perfiles móviles y obligatorios</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Active Directory en Windows Server 2025</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

@@ -1,9 +1,6 @@
-// guia.js: código común de las guías (servidor y arranque dual).
-// Índice de capítulos, anterior/siguiente, botones de copiar y capturas que se amplían.
+// guia.js: código común de las guías.
+// Índice, botones de copiar y capturas que se amplían.
 // El botón de modo claro/oscuro lo lleva /js/main.js, el mismo del portfolio.
-
-// Cada guía pone su nombre en el body (data-nombre-guia)
-const NOMBRE_GUIA = document.body.dataset.nombreGuia;
 
 // Título de la página tal como viene en el HTML: es el que ven los buscadores en el inicio
 const TITULO_PAGINA = document.title;
@@ -12,8 +9,19 @@ const capitulos = [...document.querySelectorAll(".capitulo")];
 const indice = document.getElementById("indice");
 const botonMenu = document.getElementById("boton-menu");
 
-crearIndice();
-crearPaginadores();
+// La guía del servidor es una sola página: el índice viene vacío, lo creo aquí
+// y enseño los capítulos de uno en uno. Pone su nombre en el body (data-nombre-guia).
+// Las demás tienen una página por capítulo, con el índice ya escrito en el HTML.
+const NOMBRE_GUIA = document.body.dataset.nombreGuia;
+const esDeUnaPagina = indice.children.length === 0;
+
+if (esDeUnaPagina) {
+  crearIndice();
+  crearPaginadores();
+} else {
+  irAlCapituloNuevo();
+  marcarApartado();
+}
 prepararBloquesCodigo();
 prepararCapturas();
 
@@ -25,9 +33,52 @@ botonMenu.addEventListener("click", () => {
 indice.addEventListener("click", () => {
   abrirMenu(false);
 });
-window.addEventListener("hashchange", mostrarCapitulo);
 
-mostrarCapitulo();
+if (esDeUnaPagina) {
+  window.addEventListener("hashchange", mostrarCapitulo);
+  document.addEventListener("beforematch", abrirDondeSeEncuentra);
+  mostrarCapitulo();
+}
+
+// Antes cada guía era una sola página y los capítulos se abrían con #bucles, #tablas…
+// Quien llegue con un enlace de aquellos va a la página nueva de ese capítulo.
+function irAlCapituloNuevo() {
+  const antiguo = location.hash.slice(1);
+  if (!antiguo) {
+    return;
+  }
+  const enlace = [...indice.querySelectorAll("a[data-antes]")].find((candidato) => candidato.dataset.antes.split(" ").includes(antiguo));
+  if (enlace && enlace.pathname !== location.pathname) {
+    location.replace(enlace.href);
+  }
+}
+
+// Marca en el índice el apartado que se está leyendo
+function marcarApartado() {
+  const enlaces = [...indice.querySelectorAll(".indice__apartados a")];
+  const apartados = enlaces.map((enlace) => document.getElementById(enlace.hash.slice(1)));
+
+  function marcar() {
+    // El último apartado que ya ha pasado del tercio de arriba de la pantalla
+    const limite = window.innerHeight / 3;
+    let actual = -1;
+    apartados.forEach((apartado, i) => {
+      if (apartado && apartado.getBoundingClientRect().top < limite) {
+        actual = i;
+      }
+    });
+    enlaces.forEach((enlace, i) => {
+      if (i === actual) {
+        enlace.setAttribute("aria-current", "true");
+      } else {
+        enlace.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  window.addEventListener("scroll", marcar, { passive: true });
+  marcar();
+}
 
 // Abre o cierra el índice en el móvil. aria-expanded le dice al lector de pantalla cómo está.
 function abrirMenu(abierto) {
@@ -98,9 +149,32 @@ function mostrarCapitulo() {
   if (actual < 0) {
     actual = 0;
   }
+  abrirCapitulo(actual);
+  window.scrollTo(0, 0);
+}
 
+// Ctrl + F y los enlaces de Google que llevan a una frase también miran en los capítulos cerrados.
+// Si la encuentran en uno, el navegador avisa con beforematch: lo abro y él baja hasta la frase.
+function abrirDondeSeEncuentra(evento) {
+  const actual = capitulos.indexOf(evento.target.closest(".capitulo"));
+  if (actual >= 0) {
+    abrirCapitulo(actual);
+    // La dirección se cambia después: si no, el navegador se olvida de bajar
+    setTimeout(() => {
+      history.replaceState(null, "", "#" + capitulos[actual].id);
+    }, 1000);
+  }
+}
+
+// Abre un capítulo y cierra los demás
+function abrirCapitulo(actual) {
   capitulos.forEach((capitulo, i) => {
     capitulo.classList.toggle("visible", i === actual);
+    if (i === actual) {
+      capitulo.removeAttribute("hidden");
+    } else {
+      capitulo.setAttribute("hidden", "until-found");
+    }
   });
 
   indice.querySelectorAll("a").forEach((enlace, i) => {
@@ -121,7 +195,6 @@ function mostrarCapitulo() {
     document.title = titulo + " · " + NOMBRE_GUIA;
   }
   abrirMenu(false);
-  window.scrollTo(0, 0);
 }
 
 // Pone un botón "Copiar" en cada bloque de código.

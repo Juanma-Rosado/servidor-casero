@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bucles en Java: for, while y do-while (8 ejercicios)</title>
+<meta name="description" content="Cuándo usar for, while y do-while en Java, con ejemplos y su salida, contadores, bucles anidados, fallos típicos y 8 ejercicios resueltos paso a paso.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-java/bucles/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Bucles en Java: for, while y do-while (8 ejercicios)">
+<meta property="og:description" content="Cuándo usar for, while y do-while en Java, con ejemplos y su salida, contadores, bucles anidados, fallos típicos y 8 ejercicios resueltos paso a paso.">
+<meta property="og:url" content="https://juanmarosado.com/guia-java/bucles/">
+<meta property="og:image" content="https://juanmarosado.com/guia-java/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: aprender Java desde cero, con ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Bucles en Java: for, while y do-while (8 ejercicios)",
+      "description": "Cuándo usar for, while y do-while en Java, con ejemplos y su salida, contadores, bucles anidados, fallos típicos y 8 ejercicios resueltos paso a paso.",
+      "image": "https://juanmarosado.com/guia-java/img/og.png",
+      "url": "https://juanmarosado.com/guia-java/bucles/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-java/bucles/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Java desde cero",
+          "item": "https://juanmarosado.com/guia-java/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Bucles",
+          "item": "https://juanmarosado.com/guia-java/bucles/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Bucles</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Java desde cero</p>
+    <p class="lateral__subtitulo">Java 25 · 25 ejercicios resueltos</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-java/" data-antes="siguiente"><span class="numero">00</span><span>Cómo usar esta guía</span></a></li>
+      <li><a href="/guia-java/primer-programa/" data-antes="preparar"><span class="numero">01</span><span>El primer programa</span></a></li>
+      <li><a href="/guia-java/variables-y-operadores/" data-antes="datos"><span class="numero">02</span><span>Variables y operadores</span></a></li>
+      <li><a href="/guia-java/clases-y-objetos/" data-antes="objetos"><span class="numero">03</span><span>Clases y objetos</span></a></li>
+      <li><a href="/guia-java/condicionales/" data-antes="decisiones"><span class="numero">04</span><span>Condicionales</span></a></li>
+      <li><a href="/guia-java/bucles/" data-antes="bucles" aria-current="page"><span class="numero">05</span><span>Bucles</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#cual-usar">Cuál usar</a></li>
+          <li><a href="#el-bucle-for">El bucle for</a></li>
+          <li><a href="#el-bucle-while">El bucle while</a></li>
+          <li><a href="#el-bucle-do-while">El bucle do-while</a></li>
+          <li><a href="#contadores-y-acumuladores">Contadores y acumuladores</a></li>
+          <li><a href="#un-bucle-dentro-de-otro">Un bucle dentro de otro</a></li>
+          <li><a href="#seguir-un-bucle-con-una-tabla">Seguir un bucle con una tabla</a></li>
+          <li><a href="#break-y-continue">break y continue</a></li>
+          <li><a href="#errores-tipicos">Errores típicos</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-divisores">5.1 · Divisores de un número</a></li>
+          <li><a href="#ej-invertir">5.2 · Dar la vuelta a un número</a></li>
+          <li><a href="#ej-contrasena">5.3 · Pedir la contraseña</a></li>
+          <li><a href="#ej-mayor-menor">5.4 · Mayor, menor y media</a></li>
+          <li><a href="#ej-factores">5.5 · Factores primos</a></li>
+          <li><a href="#ej-triangulo">5.6 · Triángulo de números</a></li>
+          <li><a href="#ej-calculadora">5.7 · Calculadora con menú</a></li>
+          <li><a href="#ej-adivina">5.8 · Reto del tema: adivina el número</a></li>
+        </ol></li>
+      <li><a href="/guia-java/excepciones/" data-antes="errores"><span class="numero">06</span><span>Errores y excepciones</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-java/">Java desde cero</a> › Bucles</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 5 · Tema 3</p>
+  <h1>Bucles en Java: for, while y do-while</h1>
+  <p class="entradilla">Un bucle repite un bloque de código mientras se cumpla una condición. Con ellos un programa puede pedir datos hasta que sean correctos, recorrer números o jugar varias partidas.</p>
+
+  <h2 id="cual-usar">Cuál usar</h2>
+  <div class="tabla"><table>
+    <tr><th>Bucle</th><th>Cuándo usarlo</th></tr>
+    <tr><td><code>for (int i = 1; i &lt;= 10; i++) { … }</code></td><td>Cuando sabes cuántas vueltas va a dar.</td></tr>
+    <tr><td><code>while (condición) { … }</code></td><td>Cuando no lo sabes. Si la condición es falsa al principio, no entra nunca.</td></tr>
+    <tr><td><code>do { … } while (condición);</code></td><td>Cuando tiene que hacerse al menos una vez, como pedir un dato y repetir si está mal.</td></tr>
+  </table></div>
+
+  <h2 id="el-bucle-for">El bucle for</h2>
+  <pre data-lenguaje="java"><code>// Cuenta del 1 al 5
+for (int i = 1; i &lt;= 5; i++) {
+  IO.println(i);
+}</code></pre>
+  <p>Entre los paréntesis hay tres partes separadas por punto y coma. <code>int i = 1</code> se hace una sola vez, al empezar. <code>i &lt;= 5</code> se mira antes de cada vuelta, y si es falso el bucle termina. <code>i++</code> se hace al acabar cada vuelta.</p>
+  <p>Cambiando esas tres partes sale casi todo:</p>
+  <div class="tabla"><table>
+    <tr><th>Bucle</th><th>Valores de <code>i</code></th></tr>
+    <tr><td><code>for (int i = 1; i &lt;= 5; i++)</code></td><td>1 2 3 4 5</td></tr>
+    <tr><td><code>for (int i = 5; i &gt;= 1; i--)</code></td><td>5 4 3 2 1</td></tr>
+    <tr><td><code>for (int i = 0; i &lt;= 20; i += 5)</code></td><td>0 5 10 15 20</td></tr>
+  </table></div>
+  <p>También sirve para recorrer un texto letra a letra. Como las posiciones empiezan en 0, la condición es <code>&lt;</code> y no <code>&lt;=</code>:</p>
+  <pre data-lenguaje="java"><code>String palabra = "Java";
+for (int i = 0; i &lt; palabra.length(); i++) {
+  IO.println(i + ": " + palabra.charAt(i));
+}</code></pre>
+  <pre class="salida"><code>0: J
+1: a
+2: v
+3: a</code></pre>
+
+  <h2 id="el-bucle-while">El bucle while</h2>
+  <p>Se usa cuando las vueltas dependen de lo que vaya pasando. Por ejemplo, cuántas veces hay que doblar un euro para llegar a 1000:</p>
+  <pre data-lenguaje="java"><code>int ahorro = 1;
+int vueltas = 0;
+while (ahorro &lt; 1000) {
+  ahorro = ahorro * 2;
+  vueltas++;
+}
+IO.println(vueltas + " vueltas y tienes " + ahorro + " €");</code></pre>
+  <pre class="salida"><code>10 vueltas y tienes 1024 €</code></pre>
+
+  <h2 id="el-bucle-do-while">El bucle do-while</h2>
+  <p>Primero hace el bloque y después mira la condición. Es el que mejor va para pedir un dato hasta que sea bueno:</p>
+  <pre data-lenguaje="java"><code>// La variable se declara fuera para poder usarla en la condición
+int edad;
+do {
+  edad = Integer.parseInt(IO.readln("Edad: "));
+} while (edad &lt;= 0);
+IO.println("Tienes " + edad + " años");</code></pre>
+  <pre class="salida"><code>Edad: <kbd>-3</kbd>
+Edad: <kbd>0</kbd>
+Edad: <kbd>19</kbd>
+Tienes 19 años</code></pre>
+  <p>Lleva un punto y coma al final, que se olvida mucho.</p>
+
+  <h2 id="contadores-y-acumuladores">Contadores y acumuladores</h2>
+  <p>Un contador suma 1 cada vez que pasa algo. Un acumulador va sumando valores. Los dos se ponen a cero antes de empezar el bucle:</p>
+  <pre data-lenguaje="java"><code>int suma = 0;
+int pares = 0;
+for (int i = 1; i &lt;= 100; i++) {
+  suma += i;
+  if (i % 2 == 0) {
+    pares++;
+  }
+}
+IO.println("Suma: " + suma + ". Pares: " + pares);</code></pre>
+  <pre class="salida"><code>Suma: 5050. Pares: 50</code></pre>
+
+  <h2 id="un-bucle-dentro-de-otro">Un bucle dentro de otro</h2>
+  <p>Por cada vuelta del de fuera, el de dentro da todas las suyas. Aquí son 3 filas por 4 columnas, 12 vueltas en total:</p>
+  <pre data-lenguaje="java"><code>for (int fila = 1; fila &lt;= 3; fila++) {
+  for (int columna = 1; columna &lt;= 4; columna++) {
+    // \t es un tabulador, para que las columnas queden alineadas
+    IO.print(fila * columna + "\t");
+  }
+  // Al acabar la fila, salto de línea
+  IO.println();
+}</code></pre>
+  <pre class="salida"><code>1	2	3	4
+2	4	6	8
+3	6	9	12</code></pre>
+  <p>Con nombres como <code>fila</code> y <code>columna</code> se entiende mejor que con <code>i</code> y <code>j</code>.</p>
+
+  <h2 id="seguir-un-bucle-con-una-tabla">Seguir un bucle con una tabla</h2>
+  <p>Cuando un bucle no sale, lo mejor es hacerlo a mano. Se apunta lo que vale cada variable al final de cada vuelta. Este da la vuelta al número 1234:</p>
+  <pre data-lenguaje="java"><code>int numero = 1234;
+int invertido = 0;
+while (numero &gt; 0) {
+  int cifra = numero % 10;
+  invertido = invertido * 10 + cifra;
+  numero = numero / 10;
+}</code></pre>
+  <div class="tabla"><table>
+    <tr><th>Vuelta</th><th><code>cifra</code></th><th><code>invertido</code></th><th><code>numero</code></th></tr>
+    <tr><td>1</td><td>4</td><td>4</td><td>123</td></tr>
+    <tr><td>2</td><td>3</td><td>43</td><td>12</td></tr>
+    <tr><td>3</td><td>2</td><td>432</td><td>1</td></tr>
+    <tr><td>4</td><td>1</td><td>4321</td><td>0</td></tr>
+  </table></div>
+  <p>El depurador de Eclipse hace esa misma tabla por ti. Está en el <a href="/guia-java/excepciones/#depurar-con-eclipse">capítulo 6</a>.</p>
+
+  <h2 id="break-y-continue">break y continue</h2>
+  <p><code>break</code> sale del bucle en el momento y <code>continue</code> salta a la vuelta siguiente. Casi siempre se puede escribir una condición mejor, y el código se entiende más sin ellos. En mis soluciones no los uso.</p>
+
+  <h2 id="errores-tipicos">Errores típicos</h2>
+  <div class="tabla"><table>
+    <tr><th>Lo que pasa</th><th>Por qué</th></tr>
+    <tr><td>No termina nunca</td><td>Nada de lo que hay dentro cambia la condición. Se para con <kbd>Ctrl</kbd> + <kbd>C</kbd> en la terminal o con el cuadrado rojo de Eclipse.</td></tr>
+    <tr><td>Da una vuelta de más o de menos</td><td>Has puesto <code>&lt;</code> donde iba <code>&lt;=</code>, o al revés. Prueba siempre la primera vuelta y la última.</td></tr>
+    <tr><td>El bloque se hace una sola vez</td><td>Hay un punto y coma detrás del paréntesis: <code>for (…);</code>. El bucle da sus vueltas sin hacer nada y el bloque va aparte.</td></tr>
+    <tr><td>Un bucle con decimales no acaba</td><td>Sumando 0.1 diez veces sale 0.9999999999999999, no 1. Con decimales no compares con <code>!=</code>, usa <code>&lt;</code>.</td></tr>
+  </table></div>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+
+  <section class="ejercicio" id="ej-divisores">
+    <h3>Ejercicio 5.1 · Divisores de un número</h3>
+    <p>Pide un número mayor que cero y enseña todos sus divisores. Un número <code>i</code> es divisor si el resto de dividir entre él es cero.</p>
+    <pre class="salida"><code>DIVISORES DE UN NÚMERO
+Introduce un número entero para que calcule sus divisores: <kbd>12</kbd>
+Es divisible por 1
+Es divisible por 2
+Es divisible por 3
+Es divisible por 4
+Es divisible por 6
+Es divisible por 12</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>CalculaDivisoresApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Imprimimos la cabecera
+  IO.println("DIVISORES DE UN NÚMERO");
+
+  // Solicitamos un número entero mayor de 0
+  int num = Integer.parseInt(IO.readln("Introduce un número entero para que calcule sus divisores: "));
+
+  if (num &gt; 0) {
+    for (int i = 1; i &lt;= num; i++) {
+      if (num % i == 0) {
+        IO.println("Es divisible por " + i);
+      }
+    }
+  } else {
+    IO.println("Error. Introduce un número mayor que 0.");
+  }
+
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-invertir">
+    <h3>Ejercicio 5.2 · Dar la vuelta a un número</h3>
+    <p>Pide un número entero positivo y enséñalo al revés, haciendo cuentas y sin convertirlo en texto. Pista: <code>% 10</code> da la última cifra y <code>/ 10</code> la quita.</p>
+    <pre class="salida"><code>INVERSIÓN DE NÚMEROS
+Introduce un número entero positivo: <kbd>1234</kbd>
+El resultado de invertir el número 1234 es 4321</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>InvierteNumeroApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Imprimimos la cabecera
+  IO.println("INVERSIÓN DE NÚMEROS");
+
+  // Solicitamos un número entero positivo
+  int num = Integer.parseInt(IO.readln("Introduce un número entero positivo: "));
+  int original = num;
+  int invertido = 0;
+  int cifra;
+
+  // Bucle para invertir
+  while (original != 0) {
+    cifra = original % 10;
+    invertido = invertido * 10 + cifra;
+    original = original / 10;
+  }
+  // Imprimimos el resultado
+  IO.println("El resultado de invertir el número " + num + " es " + invertido);
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-contrasena">
+    <h3>Ejercicio 5.3 · Pedir la contraseña</h3>
+    <p>Guarda una contraseña en una constante y pídela hasta que el usuario la acierte. Al final, di cuántos intentos ha necesitado.</p>
+    <pre class="salida"><code>SOLICITUD CONTRASEÑA
+Introduce la contraseña: <kbd>hola</kbd>
+La contraseña no es correcta. Inténtelo de nuevo
+Introduce la contraseña: <kbd>java</kbd>
+La contraseña no es correcta. Inténtelo de nuevo
+Introduce la contraseña: <kbd>javamola</kbd>
+Has necesitado 3 intentos para introducir correctamente la contraseña</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>ValidaPasswordApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Imprimimos la cabecera
+  IO.println("SOLICITUD CONTRASEÑA");
+
+  // Creamos la constante contraseña
+  final String CONTRASENA = "javamola";
+
+  // Inicializamos las variables
+  String contrasenaIntroducida;
+  int intento = 0;
+
+  do {
+    // Solicitamos la contraseña
+    contrasenaIntroducida = IO.readln("Introduce la contraseña: ");
+    intento++;
+    if (!contrasenaIntroducida.equals(CONTRASENA)) {
+      IO.println("La contraseña no es correcta. Inténtelo de nuevo");
+    }
+  } while (!contrasenaIntroducida.equals(CONTRASENA));
+  IO.println("Has necesitado " + intento + " intentos para introducir correctamente la contraseña");
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-mayor-menor">
+    <h3>Ejercicio 5.4 · Mayor, menor y media</h3>
+    <p>Pregunta cuántos números se van a introducir, pídelos uno a uno y enseña el mayor, el menor y la media. Si la cantidad no es mayor que cero, avisa.</p>
+    <pre class="salida"><code>MAYOR, MENOR Y MEDIA
+¿Cuántos números deseas introducir?: <kbd>4</kbd>
+Introduce el número 1: <kbd>7</kbd>
+Introduce el número 2: <kbd>-2</kbd>
+Introduce el número 3: <kbd>10.5</kbd>
+Introduce el número 4: <kbd>3</kbd>
+El mayor de los números introducidos ha sido: 10.5
+El menor de los números introducidos ha sido: -2.0
+La media de todos los números vale: 4.625</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>MayorMenorMediaApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Imprimimos la cabecera
+  IO.println("MAYOR, MENOR Y MEDIA");
+
+  // Solicitamos la cantidad de valores a introducir
+  int numIntroducir = Integer.parseInt(IO.readln("¿Cuántos números deseas introducir?: "));
+
+  // Programa principal
+  if (numIntroducir &gt; 0) {
+    int contador = 1;
+    double primero = Double.parseDouble(IO.readln("Introduce el número " + contador + ": "));
+    double max = primero;
+    double min = primero;
+    double suma = primero;
+
+    for (contador = 2; contador &lt;= numIntroducir; contador++) {
+      double num = Double.parseDouble(IO.readln("Introduce el número " + contador + ": "));
+      if (num &gt; max) {
+        max = num;
+      }
+      if (num &lt; min) {
+        min = num;
+      }
+      suma += num;
+    }
+
+    // Calculamos la media
+    double media = suma / numIntroducir;
+
+    // Imprimimos los resultados
+    IO.println("El mayor de los números introducidos ha sido: " + max);
+    IO.println("El menor de los números introducidos ha sido: " + min);
+    IO.println("La media de todos los números vale: " + media);
+
+  } else {
+    IO.println("Error. Debes introducir al menos un número");
+  }
+}</code></pre>
+    </details>
+    <div class="aviso consejo"><strong>Por qué el primer número va aparte</strong>
+      <p>Si el mayor empezara en 0 y todos los números fueran negativos, el programa diría que el mayor es 0. Tomar el primer número como mayor y menor a la vez evita ese fallo.</p>
+    </div>
+  </section>
+
+  <section class="ejercicio" id="ej-factores">
+    <h3>Ejercicio 5.5 · Factores primos</h3>
+    <p>Pide un número mayor que 1 y descomponlo en factores primos. Prueba a dividir desde 2 en adelante y, mientras un número divida, apúntalo y divide.</p>
+    <pre class="salida"><code>CALCULO DE FACTORES PRIMOS
+Introduce un número entero mayor que 1 para descomponerlo en factores primos: <kbd>60</kbd>
+2 es un factor primo
+2 es un factor primo
+3 es un factor primo
+5 es un factor primo</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>FactoresPrimosApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Imprimimos la cabecera
+  IO.println("CALCULO DE FACTORES PRIMOS");
+
+  // Solicitamos un número entero mayor que 1
+  int num = Integer.parseInt(IO.readln("Introduce un número entero mayor que 1 para descomponerlo en factores primos: "));
+
+  // Bucle for
+  for (int i = 2; i &lt;= num; i++) {
+    while (num % i == 0) {
+      IO.println(i + " es un factor primo");
+      num /= i;
+    }
+  }
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-triangulo">
+    <h3>Ejercicio 5.6 · Triángulo de números</h3>
+    <p>Pide una altura (repite si no es mayor que cero) y dibuja un triángulo donde cada fila sube hasta su número y vuelve a bajar. Hacen falta bucles dentro de otro bucle.</p>
+    <pre class="salida"><code>TRIÁNGULO DE NÚMEROS
+Introduce la altura del triángulo (entero mayor que cero): <kbd>0</kbd>
+Error. La altura tiene que ser mayor que cero.
+Introduce la altura del triángulo (entero mayor que cero): <kbd>4</kbd>
+1
+121
+12321
+1234321</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>TrianguloNumericoApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Imprimimos la cabecera
+  IO.println("TRIÁNGULO DE NÚMEROS");
+
+  // Inicializo la variable altura
+  int altura;
+
+  do {
+    // Solicitamos la altura
+    altura = Integer.parseInt(IO.readln("Introduce la altura del triángulo (entero mayor que cero): "));
+    if (altura &lt;= 0) {
+      IO.println("Error. La altura tiene que ser mayor que cero.");
+    }
+  } while (altura &lt;= 0);
+  // Bucle for
+  for (int i = 1; i &lt;= altura; i++) {
+    for (int j = 1; j &lt;= i; j++) {
+      IO.print(j);
+    }
+    for (int j = i - 1; j &gt;= 1; j--) {
+      IO.print(j);
+    }
+    IO.println();
+  }
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-calculadora">
+    <h3>Ejercicio 5.7 · Calculadora con menú</h3>
+    <p>Pide dos enteros y una letra con la operación (s, r, p, d o m) y enseña el resultado con un <code>switch</code> sobre la letra. Después pregunta si se quiere seguir (c) o terminar (t), y repite mientras se elija seguir. Acepta las letras en mayúscula o en minúscula.</p>
+    <pre class="salida"><code>CALCULADORA POR MENU AVANZADA
+Introduzca un número entero: <kbd>17</kbd>
+Introduzca otro número entero: <kbd>5</kbd>
+Introduzca la operación a realizar (s=suma, r=resta, p=producto, d=division, m=resto de la división): <kbd>d</kbd>
+El cociente de la división de 17 entre 5 vale 3
+¿Quiere continuar realizando operaciones (c) o terminar (t): <kbd>t</kbd>
+Terminando programa</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>CalculadoraMenuAvanzadoApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Imprimimos la cabecera
+  IO.println("CALCULADORA POR MENU AVANZADA");
+
+  // Inicializamos las variables
+  int num1;
+  int num2;
+  String letra;
+  String confirmacion;
+
+  // Bucle do while
+  do {
+    num1 = Integer.parseInt(IO.readln("Introduzca un número entero: "));
+    num2 = Integer.parseInt(IO.readln("Introduzca otro número entero: "));
+    letra = IO
+        .readln(
+            "Introduzca la operación a realizar (s=suma, r=resta, p=producto, d=division, m=resto de la división): ")
+        .toLowerCase();
+    switch (letra) {
+      case "s":
+        IO.println("La suma de " + num1 + " más " + num2 + " vale " + (num1 + num2));
+        break;
+      case "r":
+        IO.println("La resta de " + num1 + " menos " + num2 + " vale " + (num1 - num2));
+        break;
+      case "p":
+        IO.println("El producto de " + num1 + " por " + num2 + " vale " + (num1 * num2));
+        break;
+      case "d":
+        IO.println("El cociente de la división de " + num1 + " entre " + num2 + " vale " + (num1 / num2));
+        break;
+      case "m":
+        IO.println("El resto de la división de " + num1 + " entre " + num2 + " vale " + (num1 % num2));
+        break;
+      default:
+        IO.println("La operación seleccionada no es correcta ('" + letra + "')");
+    }
+    confirmacion = IO.readln("¿Quiere continuar realizando operaciones (c) o terminar (t): ").toLowerCase();
+  } while (confirmacion.equals("c"));
+  IO.println("Terminando programa");
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-adivina">
+    <h3>Ejercicio 5.8 · Reto del tema: adivina el número</h3>
+    <p>El ordenador piensa un número del 1 al 100 y el jugador tiene 10 intentos para acertarlo. En cada intento, si el número está fuera de rango se vuelve a pedir sin gastar intento, y si falla se le dice si el secreto es mayor o menor. Al terminar, se pregunta si quiere jugar otra partida.</p>
+    <pre class="salida"><code>ADIVINA EL NÚMERO
+NUEVO JUEGO
+He pensado un número entre 1 y 100. Intenta adivinarlo
+Intento 1. Introduce un número entre 1 y 100: <kbd>50</kbd>
+El número es mayor que 50
+Intento 2. Introduce un número entre 1 y 100: <kbd>75</kbd>
+El número es menor que 75
+Intento 3. Introduce un número entre 1 y 100: <kbd>63</kbd>
+Has acertado en 3 intentos. El número era 63
+¿Quieres jugar otra partida (s/n)?: <kbd>n</kbd>
+Me he divertido mucho. Vuelve cuando quieras</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>AdivinaNumeroApp.java</span></summary>
+      <pre data-lenguaje="java"><code>// Importamos solo la clase Random, que genera los números aleatorios
+import java.util.Random;
+
+void main() {
+  // Constantes del juego: rango del número secreto y máximo de intentos
+  final int MIN_NUMERO = 1;
+  final int MAX_NUMERO = 100;
+  final int MAX_INTENTOS = 10;
+
+  // Mostramos el título del programa
+  IO.println("ADIVINA EL NÚMERO");
+
+  // Declaramos las variables que se usan durante todo el programa
+  Random random = new Random();
+  int numIntroducido;
+  int intento;
+  boolean fueraDeRango;
+  String jugar;
+
+  // Bucle de partidas: se repite mientras el usuario quiera jugar otra
+  do {
+    // Avisamos del inicio de una nueva partida
+    IO.println("NUEVO JUEGO");
+
+    // Reiniciamos el contador de intentos para la nueva partida
+    intento = 0;
+
+    // Generamos el número secreto entre MIN_NUMERO y MAX_NUMERO, ambos incluidos
+    int numeroSecreto = random.nextInt(MAX_NUMERO - MIN_NUMERO + 1) + MIN_NUMERO;
+
+    // Explicamos al usuario en qué rango está el número secreto
+    IO.println("He pensado un número entre " + MIN_NUMERO + " y " + MAX_NUMERO + ". Intenta adivinarlo");
+
+    // Bucle de intentos: termina al acertar o al agotar los intentos
+    do {
+      // Contamos el intento actual
+      intento++;
+
+      // Pedimos el número hasta que esté dentro del rango permitido
+      do {
+        numIntroducido = Integer.parseInt(
+            IO.readln("Intento " + intento + ". Introduce un número entre " + MIN_NUMERO + " y " + MAX_NUMERO + ": "));
+        fueraDeRango = numIntroducido &lt; MIN_NUMERO || numIntroducido &gt; MAX_NUMERO;
+        if (fueraDeRango) {
+          IO.println(
+              "Error. El número tiene que estar entre " + MIN_NUMERO + " y " + MAX_NUMERO + ". Vuelve a intentarlo");
+        }
+      } while (fueraDeRango);
+
+      // Si no ha acertado, indicamos si el número secreto es mayor o menor
+      if (numeroSecreto != numIntroducido) {
+        if (numeroSecreto &lt; numIntroducido) {
+          IO.println("El número es menor que " + numIntroducido);
+        } else {
+          IO.println("El número es mayor que " + numIntroducido);
+        }
+      }
+    } while (numeroSecreto != numIntroducido &amp;&amp; intento &lt; MAX_INTENTOS);
+
+    // Mostramos el resultado de la partida: acierto o intentos agotados
+    if (numeroSecreto == numIntroducido) {
+      IO.println("Has acertado en " + intento + " intentos. El número era " + numeroSecreto);
+    } else {
+      IO.println(
+          "Has alcanzado " + MAX_INTENTOS + " intentos. El número era " + numeroSecreto + ". Partida finalizada.");
+    }
+
+    // Preguntamos si quiere jugar otra partida
+    jugar = IO.readln("¿Quieres jugar otra partida (s/n)?: ");
+  } while (jugar.equalsIgnoreCase("s"));
+
+  // Nos despedimos del usuario
+  IO.println("Me he divertido mucho. Vuelve cuando quieras");
+}</code></pre>
+    </details>
+    <div class="aviso consejo"><strong>Tres bucles, uno dentro de otro</strong>
+      <p>El de fuera repite partidas, el del medio repite intentos y el de dentro repite la pregunta hasta que el número esté en rango. Si te pierdes, escribe primero una sola partida sin validar nada y añade los bucles de uno en uno.</p>
+    </div>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-java/condicionales/"><small>← Anterior</small>Condicionales</a>
+    <a class="siguiente" href="/guia-java/excepciones/"><small>Siguiente →</small>Errores y excepciones</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Aprender Java desde cero</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. El código de las soluciones lo puedes copiar y usar como quieras.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <title>Etiquetas semánticas</title>
+    <style>
+      /* Un borde y un color por zona, para ver dónde está cada una */
+      body {
+        display: grid;
+        grid-template-columns: 1fr 140px;
+        gap: 8px;
+        margin: 8px;
+        font-family: sans-serif;
+      }
+      header, nav, main, section, article, aside, footer {
+        padding: 8px;
+        border: 2px solid #b0442a;
+      }
+      header, nav, footer {
+        grid-column: 1 / 3;
+      }
+      section {
+        margin-top: 8px;
+        border-color: #2f6b3f;
+      }
+      article {
+        margin-top: 8px;
+        border-color: #8a5a00;
+      }
+      h2, h3 {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: normal;
+      }
+    </style>
+  </head>
+  <body>
+    <header>header: el nombre de la web</header>
+    <nav>nav: el menú</nav>
+    <main>main: el contenido principal
+      <section>
+        <h2>section: últimas noticias</h2>
+        <article>
+          <h3>article: una noticia</h3>
+        </article>
+        <article>
+          <h3>article: otra noticia</h3>
+        </article>
+      </section>
+    </main>
+    <aside>aside: lo relacionado</aside>
+    <footer>footer: autor y contacto</footer>
+  </body>
+</html>

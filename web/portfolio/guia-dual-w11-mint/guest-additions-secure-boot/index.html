@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest Additions en Linux con Secure Boot (clave MOK)</title>
+<meta name="description" content="Las Guest Additions de VirtualBox se instalan en Linux pero no cargan con Secure Boot. Por qué pasa, cómo registrar la clave MOK y cómo comprobarlo.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-dual-w11-mint/guest-additions-secure-boot/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Guest Additions en Linux con Secure Boot (clave MOK)">
+<meta property="og:description" content="Las Guest Additions de VirtualBox se instalan en Linux pero no cargan con Secure Boot. Por qué pasa, cómo registrar la clave MOK y cómo comprobarlo.">
+<meta property="og:url" content="https://juanmarosado.com/guia-dual-w11-mint/guest-additions-secure-boot/">
+<meta property="og:image" content="https://juanmarosado.com/guia-dual-w11-mint/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: dual boot de Windows 11 y Linux Mint, paso a paso">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Guest Additions en Linux con Secure Boot (clave MOK)",
+      "description": "Las Guest Additions de VirtualBox se instalan en Linux pero no cargan con Secure Boot. Por qué pasa, cómo registrar la clave MOK y cómo comprobarlo.",
+      "image": "https://juanmarosado.com/guia-dual-w11-mint/img/og.png",
+      "url": "https://juanmarosado.com/guia-dual-w11-mint/guest-additions-secure-boot/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-dual-w11-mint/guest-additions-secure-boot/",
+      "inLanguage": "es",
+      "datePublished": "2026-11-23",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dual boot",
+          "item": "https://juanmarosado.com/guia-dual-w11-mint/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Guest Additions con Secure Boot",
+          "item": "https://juanmarosado.com/guia-dual-w11-mint/guest-additions-secure-boot/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-dual-w11-mint/css/propio.css?v=20261224">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Guest Additions con Secure Boot</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Dual boot</p>
+    <p class="lateral__subtitulo">Windows 11 · Linux Mint 27</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-dual-w11-mint/" data-antes="inicio"><span class="numero">00</span><span>Dual boot, paso a paso</span></a></li>
+      <li><a href="/guia-dual-w11-mint/virtualbox/" data-antes="windows preparar mint comprobaciones problemas"><span class="numero">01</span><span>En VirtualBox, paso a paso</span></a></li>
+      <li><a href="/guia-dual-w11-mint/guest-additions-secure-boot/" data-antes="arranque" aria-current="page"><span class="numero">02</span><span>Guest Additions con Secure Boot</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#en-linux-mint-27-sin-el-cd">En Linux Mint 27, sin el CD</a></li>
+          <li><a href="#con-el-cd-de-virtualbox">Con el CD de VirtualBox</a></li>
+        </ol></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-dual-w11-mint/">Dual boot</a> › Guest Additions con Secure Boot</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">VirtualBox · Linux Mint</p>
+  <h1>Guest Additions en Linux con Secure Boot</h1>
+  <p class="entradilla">En la <a href="/guia-dual-w11-mint/virtualbox/">práctica de dual boot</a> instalé las Guest Additions en Linux, el instalador terminó bien y la pantalla siguió pequeña. Con Secure Boot, Linux solo carga módulos firmados con una clave que conozca, y la del CD de VirtualBox no la conoce.</p>
+
+  <h2 id="en-linux-mint-27-sin-el-cd">En Linux Mint 27, sin el CD</h2>
+  <p>Es lo más fácil. Mint 27 ya trae los módulos de VirtualBox, firmados, así que funcionan con Secure Boot. Solo falta el programa que ajusta la pantalla y comparte el portapapeles:</p>
+  <pre data-lenguaje="bash"><code>sudo apt install virtualbox-guest-x11</code></pre>
+  <p>Reinicia y mira que el módulo está cargado:</p>
+  <pre data-lenguaje="bash"><code>mokutil --sb-state
+lsmod | grep vbox</code></pre>
+  <pre class="salida"><code>SecureBoot enabled
+vboxsf                 45056  0
+vboxguest              57344  3 vboxsf</code></pre>
+  <p>Si cambias el tamaño de la ventana y el escritorio XFCE no se ajusta, dile que coja la resolución nueva:</p>
+  <pre data-lenguaje="bash"><code>xrandr --output Virtual-1 --auto</code></pre>
+
+  <h2 id="con-el-cd-de-virtualbox">Con el CD de VirtualBox</h2>
+  <p>Es como lo hice en la práctica, y sirve para otras distribuciones. Se compilan los módulos en tu máquina, y como no vienen firmados hay que registrar una clave propia. Si después de instalarlas <code>lsmod | grep vbox</code> no enseña nada y <code>mokutil --sb-state</code> dice <code>SecureBoot enabled</code>, es que falta ese registro.</p>
+
+  <h3>1. Instala lo que hace falta para compilar</h3>
+  <pre data-lenguaje="bash"><code>sudo apt install build-essential dkms linux-headers-$(uname -r)</code></pre>
+
+  <h3>2. Ejecuta el instalador</h3>
+  <p>En la ventana de VirtualBox, <b>Dispositivos → Insertar imagen de CD de las Guest Additions</b>. Abre una terminal en la carpeta del CD y ejecuta:</p>
+  <pre data-lenguaje="bash"><code>sudo sh VBoxLinuxAdditions.run</code></pre>
+  <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-25.webp" width="880" height="550" alt="CD de las Guest Additions 7.2.2 montado en Linux Mint" loading="lazy"><figcaption>El CD de las Guest Additions en Linux Mint.</figcaption></figure>
+  <p>Con Secure Boot activo, el instalador firma los módulos con una clave MOK (Machine Owner Key, la clave del dueño del equipo) y pide una contraseña. Es de un solo uso: la vas a escribir una vez en el siguiente arranque.</p>
+  <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-26.webp" width="880" height="550" alt="El instalador pide una contraseña temporal para registrar la clave MOK" loading="lazy"><figcaption>La contraseña temporal para registrar la clave.</figcaption></figure>
+
+  <h3>3. Registra la clave al reiniciar</h3>
+  <p>Reinicia. Antes de GRUB sale una pantalla azul, MokManager. Elige <b>Enroll MOK → Continue → Yes</b>, escribe la contraseña y pulsa <b>Reboot</b>.</p>
+  <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-27.webp" width="1106" height="407" alt="Pantallas de MokManager para registrar la clave MOK" loading="lazy"><figcaption>Los pasos en MokManager.</figcaption></figure>
+  <div class="aviso cuidado"><strong>La pantalla azul dura diez segundos</strong>
+    <p>Si no pulsas una tecla, sigue arrancando y hay que volver a pedir el registro. Y el teclado ahí es el americano, así que pon una contraseña solo con letras.</p>
+  </div>
+
+  <h3>4. Comprueba que cargan</h3>
+  <pre data-lenguaje="bash"><code>mokutil --sb-state
+lsmod | grep vbox</code></pre>
+  <figure class="captura"><img src="/guia-dual-w11-mint/img/paso-28.webp" width="880" height="550" alt="Salida de mokutil con Secure Boot activo y lsmod mostrando vboxguest" loading="lazy"><figcaption>Secure Boot activo y el módulo <code>vboxguest</code> cargado.</figcaption></figure>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-dual-w11-mint/virtualbox/"><small>← Anterior</small>En VirtualBox, paso a paso</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Dual boot de Windows 11 y Linux Mint</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

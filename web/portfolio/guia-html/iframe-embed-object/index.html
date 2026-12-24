@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iframe, embed, object y picture en HTML (4 ejercicios)</title>
+<meta name="description" content="Cómo poner un mapa, un vídeo de YouTube o un PDF en una página con iframe, embed u object, por qué algunas webs no cargan en un iframe y 4 ejercicios.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-html/iframe-embed-object/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="iframe, embed, object y picture en HTML (4 ejercicios)">
+<meta property="og:description" content="Cómo poner un mapa, un vídeo de YouTube o un PDF en una página con iframe, embed u object, por qué algunas webs no cargan en un iframe y 4 ejercicios.">
+<meta property="og:url" content="https://juanmarosado.com/guia-html/iframe-embed-object/">
+<meta property="og:image" content="https://juanmarosado.com/guia-html/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: aprender HTML desde cero, con ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "iframe, embed, object y picture en HTML (4 ejercicios)",
+      "description": "Cómo poner un mapa, un vídeo de YouTube o un PDF en una página con iframe, embed u object, por qué algunas webs no cargan en un iframe y 4 ejercicios.",
+      "image": "https://juanmarosado.com/guia-html/img/og.png",
+      "url": "https://juanmarosado.com/guia-html/iframe-embed-object/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-html/iframe-embed-object/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "HTML desde cero",
+          "item": "https://juanmarosado.com/guia-html/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Contenido incrustado",
+          "item": "https://juanmarosado.com/guia-html/iframe-embed-object/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Contenido incrustado</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">HTML desde cero</p>
+    <p class="lateral__subtitulo">HTML5 · 35 ejercicios resueltos</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-html/" data-antes="siguiente"><span class="numero">00</span><span>Cómo usar esta guía</span></a></li>
+      <li><a href="/guia-html/estructura-basica/" data-antes="primera"><span class="numero">01</span><span>Estructura básica</span></a></li>
+      <li><a href="/guia-html/etiquetas-de-bloque/" data-antes="bloque"><span class="numero">02</span><span>Etiquetas de bloque</span></a></li>
+      <li><a href="/guia-html/etiquetas-de-linea/" data-antes="linea"><span class="numero">03</span><span>Etiquetas de línea</span></a></li>
+      <li><a href="/guia-html/tablas/" data-antes="tablas"><span class="numero">04</span><span>Tablas</span></a></li>
+      <li><a href="/guia-html/formularios/" data-antes="formularios"><span class="numero">05</span><span>Formularios</span></a></li>
+      <li><a href="/guia-html/validar-formularios/" data-antes="validar"><span class="numero">06</span><span>Validar formularios</span></a></li>
+      <li><a href="/guia-html/iframe-embed-object/" data-antes="incrustado" aria-current="page"><span class="numero">07</span><span>Contenido incrustado</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#cual-usar">Cuál usar</a></li>
+          <li><a href="#otra-pagina-dentro-iframe">Otra página dentro: iframe</a></li>
+          <li><a href="#por-que-una-web-no-carga-en-un-iframe">Por qué una web no carga en un iframe</a></li>
+          <li><a href="#pdf-embed-y-object">PDF: embed y object</a></li>
+          <li><a href="#imagenes-segun-la-pantalla-picture">Imágenes según la pantalla: picture</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-iframe">7.1 · Mapa, vídeo y HTML suelto</a></li>
+          <li><a href="#ej-embed">7.2 · PDF y gráfico con embed</a></li>
+          <li><a href="#ej-object">7.3 · PDF con object</a></li>
+          <li><a href="#ej-picture">7.4 · Una portada para cada pantalla</a></li>
+        </ol></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-html/">HTML desde cero</a> › Contenido incrustado</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 7 · Tema 2</p>
+  <h1>iframe, embed, object y picture en HTML</h1>
+  <p class="entradilla">Una página puede llevar dentro otras cosas: un mapa, un vídeo de YouTube, un PDF u otra página entera. Y puede elegir qué imagen enseñar según la pantalla.</p>
+
+  <h2 id="cual-usar">Cuál usar</h2>
+  <div class="tabla"><table>
+    <tr><th>Quiero poner…</th><th>Etiqueta</th></tr>
+    <tr><td>Otra página, un mapa o un vídeo de YouTube</td><td><code>&lt;iframe&gt;</code></td></tr>
+    <tr><td>Un PDF, con un enlace por si no se puede ver</td><td><code>&lt;object&gt;</code></td></tr>
+    <tr><td>Un PDF o un gráfico SVG, sin más</td><td><code>&lt;embed&gt;</code></td></tr>
+    <tr><td>Una imagen distinta en el móvil y en el ordenador</td><td><code>&lt;picture&gt;</code></td></tr>
+  </table></div>
+
+  <h2 id="otra-pagina-dentro-iframe">Otra página dentro: iframe</h2>
+  <p>Mete una página dentro de otra, en un rectángulo con su propio ancho y alto. YouTube y los mapas te dan el código hecho en <b>Compartir → Insertar</b>, y es un iframe como este:</p>
+  <pre data-lenguaje="html"><code>&lt;iframe src="https://www.youtube-nocookie.com/embed/ID_DEL_VIDEO"
+  title="Tutorial de HTML" width="560" height="315"
+  loading="lazy" allow="fullscreen; picture-in-picture"&gt;&lt;/iframe&gt;</code></pre>
+  <div class="tabla"><table>
+    <tr><th>Atributo</th><th>Para qué</th></tr>
+    <tr><td><code>title</code></td><td>Qué contiene, para los lectores de pantalla.</td></tr>
+    <tr><td><code>loading="lazy"</code></td><td>No lo carga hasta que el usuario baja hasta él.</td></tr>
+    <tr><td><code>allow</code></td><td>Los permisos que tiene, como la pantalla completa.</td></tr>
+    <tr><td><code>srcdoc</code></td><td>En lugar de una dirección, el HTML que tiene que enseñar, escrito ahí mismo.</td></tr>
+    <tr><td><code>sandbox</code></td><td>Lo encierra. Sin valor no puede ejecutar JavaScript, ni enviar formularios, ni tocar la página que lo contiene. Con <code>sandbox="allow-scripts"</code> se le devuelve solo eso.</td></tr>
+  </table></div>
+  <p>Los resultados de esta guía son iframes con <code>sandbox="allow-scripts allow-forms"</code>. El ejemplo puede ejecutar su JavaScript y validar sus formularios, pero no puede tocar la guía.</p>
+
+  <h2 id="por-que-una-web-no-carga-en-un-iframe">Por qué una web no carga en un iframe</h2>
+  <p>Si pones <code>src="https://www.google.com"</code>, en el hueco sale que Google «ha rechazado la conexión». No es un fallo tuyo. Esa web manda una cabecera, <code>X-Frame-Options</code> o <code>Content-Security-Policy</code>, que prohíbe meterla dentro de otra. Lo hacen para que nadie ponga su página debajo de botones falsos y te haga pulsar donde no quieres.</p>
+  <p>Desde tu página no se puede cambiar. Usa la dirección para insertar, si la web tiene una (YouTube la tiene: es la que lleva <code>/embed/</code>), o pon un enlace normal.</p>
+
+  <h2 id="pdf-embed-y-object">PDF: embed y object</h2>
+  <p>Los dos enseñan un archivo dentro de la página y llevan su tipo en <code>type</code>. La diferencia está en qué pasa si el navegador no sabe enseñarlo:</p>
+  <pre data-lenguaje="html"><code>&lt;!-- embed no se cierra: si no puede enseñar el PDF, deja el hueco --&gt;
+&lt;embed src="manual.pdf" type="application/pdf" width="100%" height="600"&gt;
+
+&lt;!-- object sí se cierra, y lo de dentro solo sale si el PDF no se puede ver --&gt;
+&lt;object data="manual.pdf" type="application/pdf" width="800" height="500"&gt;
+  &lt;p&gt;Tu navegador no enseña PDF. &lt;a href="manual.pdf"&gt;Descárgalo aquí&lt;/a&gt;.&lt;/p&gt;
+&lt;/object&gt;</code></pre>
+  <p>Mejor <code>&lt;object&gt;</code>, porque en el móvil muchos navegadores no enseñan PDF dentro de la página y así queda el enlace.</p>
+
+  <h2 id="imagenes-segun-la-pantalla-picture">Imágenes según la pantalla: picture</h2>
+  <pre data-lenguaje="html"><code>&lt;picture&gt;
+  &lt;source media="(min-width: 1024px)" srcset="portada-grande.jpg"&gt;
+  &lt;source media="(min-width: 768px)" srcset="portada-mediana.jpg"&gt;
+  &lt;img src="portada-movil.jpg" alt="Estudiantes en el aula de informática"&gt;
+&lt;/picture&gt;</code></pre>
+  <p>El navegador lee los <code>&lt;source&gt;</code> en orden y usa el primero que cumple su condición. Si no la cumple ninguno, usa el <code>&lt;img&gt;</code>, que es obligatorio y lleva el <code>alt</code>. Por eso los anchos van de mayor a menor: al revés, la de 768 se cumpliría también en una pantalla de 1920 y la grande no saldría nunca.</p>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+
+  <section class="ejercicio" id="ej-iframe">
+    <h3>Ejercicio 7.1 · Mapa, vídeo y HTML suelto</h3>
+    <p>Pon tres iframes: un mapa de OpenStreetMap o Google Maps a todo el ancho y 450 píxeles de alto; un vídeo de YouTube que se pueda ver a pantalla completa, con los permisos que necesita el reproductor y que no cargue hasta que se llegue a él; y un tercero que, sin dirección, enseñe un título y un párrafo escritos en el propio atributo, encerrado de forma que solo pueda ejecutar JavaScript.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/incrustado-iframe.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/incrustado-iframe.html" title="Resultado de incrustado-iframe.html" height="1000" loading="lazy"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>incrustado-iframe.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Contenido con iframe&lt;/title&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;
+    &lt;h2&gt;Mapa&lt;/h2&gt;
+    &lt;iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-3.71,40.40,-3.68,40.42&amp;amp;layer=mapnik" style="width: 100%;" height="450" title="Mapa"&gt;&lt;/iframe&gt;
+    &lt;h2&gt;Video&lt;/h2&gt;
+    &lt;iframe src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy" title="Video"&gt;&lt;/iframe&gt;
+    &lt;h2&gt;Iframe&lt;/h2&gt;
+    &lt;iframe srcdoc="&lt;h1&gt;Contenido inline en iframe&lt;/h1&gt;&lt;p&gt;Generado con srcdoc.&lt;/p&gt;" sandbox="allow-scripts" title="Iframe"&gt;&lt;/iframe&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-embed">
+    <h3>Ejercicio 7.2 · PDF y gráfico con embed</h3>
+    <p>Con <code>&lt;embed&gt;</code>, enseña un PDF a todo el ancho y 600 píxeles de alto, y un gráfico SVG con su tipo.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/incrustado-embed.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/incrustado-embed.html" title="Resultado de incrustado-embed.html" height="990" loading="lazy"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>incrustado-embed.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Documentos con embed&lt;/title&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;
+    &lt;h2&gt;Documento&lt;/h2&gt;
+    &lt;embed src="documento.pdf" type="application/pdf" style="width: 100%;" height="600"&gt;
+    &lt;h2&gt;Gráfico&lt;/h2&gt;
+    &lt;embed src="grafico.svg" type="image/svg+xml"&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-object">
+    <h3>Ejercicio 7.3 · PDF con object</h3>
+    <p>Con <code>&lt;object&gt;</code>, enseña un PDF de 800 × 500 píxeles. Si el navegador no puede enseñarlo, que salga un texto con un enlace para descargarlo.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/incrustado-object.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/incrustado-object.html" title="Resultado de incrustado-object.html" height="540" loading="lazy"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>incrustado-object.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Documento con object&lt;/title&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;
+    &lt;object data="manual.pdf" type="application/pdf" width="800" height="500"&gt;
+      &lt;p&gt;Tu navegador no puede visualizar este documento. &lt;a href="manual.pdf"&gt;Haz clic aquí para descargarlo.&lt;/a&gt;&lt;/p&gt;
+    &lt;/object&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+    <p class="nota">En el móvil, muchos navegadores no enseñan PDF dentro de la página: ahí se ve el texto con el enlace, que es justo para lo que está.</p>
+  </section>
+
+  <section class="ejercicio" id="ej-picture">
+    <h3>Ejercicio 7.4 · Una portada para cada pantalla</h3>
+    <p>Haz una portada que cambie de imagen según el ancho: una para pantallas de 1024 píxeles o más, otra para las de 768 o más y otra para las pequeñas, que será también la imagen por defecto.</p>
+    <figure class="resultado">
+      <figcaption>Resultado <a href="/guia-html/ejemplos/incrustado-picture.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></figcaption>
+      <iframe src="/guia-html/ejemplos/incrustado-picture.html" title="Resultado de incrustado-picture.html" height="440" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+    </figure>
+    <details class="solucion">
+      <summary>Ver mi solución <span>incrustado-picture.html</span></summary>
+      <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Imagen adaptativa con picture&lt;/title&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;
+    &lt;picture&gt;
+      &lt;source media="(min-width: 1024px)" srcset="heroe1.jpg"&gt;
+      &lt;source media="(min-width: 768px)" srcset="heroe2.jpg"&gt;
+      &lt;img src="heroe3.jpg" alt="Portada principal"&gt;
+    &lt;/picture&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+    <p class="nota">El ancho que cuenta es el del recuadro, no el de tu pantalla. Abre el ejemplo en otra pestaña y cambia el tamaño de la ventana para ver cómo cambia la imagen.</p>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-html/validar-formularios/"><small>← Anterior</small>Validar formularios</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Aprender HTML desde cero</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. El código de las soluciones lo puedes copiar y usar como quieras.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

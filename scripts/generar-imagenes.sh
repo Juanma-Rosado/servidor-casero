@@ -2,7 +2,8 @@
 # Genera las imágenes de la web a partir de las plantillas HTML de scripts/imagenes:
 #
 #  - web/portfolio/img/og.png              imagen al compartir la web (1200 × 630)
-#  - web/portfolio/guia-dual-w11-mint/img/og.png  la de la guía de arranque dual (1200 × 630)
+#  - web/portfolio/guia-dual-w11-mint/img/og.png  la de la guía de dual boot (1200 × 630)
+#  - web/portfolio/guia-active-directory/img/og.png  la de la guía de Active Directory (1200 × 630)
 #  - web/portfolio/guia-java/img/og.png    la de la guía de Java (1200 × 630)
 #  - web/portfolio/guia-html/img/og.png    la de la guía de HTML (1200 × 630)
 #  - web/portfolio/guia-html/ejemplos/     fotos y PDF de los ejercicios de la guía de HTML
@@ -103,6 +104,8 @@ EOF
 echo "== Generando imágenes"
 capturar "og.html" 1200 630 "$carpetaImagenes/og.png"
 capturar "og-guia-dual.html" 1200 630 "$raiz/web/portfolio/guia-dual-w11-mint/img/og.png"
+mkdir -p "$raiz/web/portfolio/guia-active-directory/img"
+capturar "og-guia-active-directory.html" 1200 630 "$raiz/web/portfolio/guia-active-directory/img/og.png"
 mkdir -p "$raiz/web/portfolio/guia-java/img"
 capturar "og-guia-java.html" 1200 630 "$raiz/web/portfolio/guia-java/img/og.png"
 mkdir -p "$raiz/web/portfolio/guia-html/img"

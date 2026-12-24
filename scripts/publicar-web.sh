@@ -6,7 +6,8 @@
 #     fuera de la carpeta publicada.
 #  2. Sube los ficheros con dueño juanma y permisos de lectura. No borra nada
 #     de lo que haya en el servidor y no esté en el repositorio.
-#  3. Comprueba en público que las páginas dan 200.
+#  3. Comprueba en público que las páginas del sitemap dan 200.
+#  4. Avisa a Bing de las páginas que han cambiado hoy (scripts/avisar-buscadores.py).
 #
 # Uso (Git Bash, desde la raíz del repositorio):  scripts/publicar-web.sh
 #
@@ -16,8 +17,8 @@
 set -euo pipefail
 raiz="$(cd "$(dirname "$0")/.." && pwd)"
 carpetaWeb="$raiz/web/portfolio"
-# /index.html y /habilidades.html no van: ahora redirigen (301) y la comprobación espera 200
-paginas="sobre-mi.html proyectos.html contacto.html en/ en/projects.html en/about.html en/contact.html js/tema.js servidor/ guia-dual-w11-mint/ guia-java/ guia-java/img/og.png guia-html/ guia-html/img/og.png guia-html/ejemplos/form-alta.html guia-html/ejemplos/manual.pdf guia-dual-w11-mint/img/paso-32.webp sitemap.xml robots.txt favicon.ico .well-known/security.txt comun/css/guia.css comun/js/guia.js img/og.png img/apple-touch-icon.png img/favicon-48.png"
+# Ficheros que no salen en el sitemap y también se comprueban
+ficheros="js/tema.js sitemap.xml robots.txt favicon.ico .well-known/security.txt 0539d6039300067e8c17f57b1eb70a99.txt comun/css/guia.css comun/js/guia.js img/og.png img/apple-touch-icon.png img/favicon-48.png guia-html/ejemplos/form-alta.html guia-html/ejemplos/manual.pdf"
 
 # Avisa si se va a publicar algo que todavía no está en un commit
 avisarCambiosSinCommit() {
@@ -40,12 +41,17 @@ subirAlServidor() {
   '
 }
 
+# Las páginas del sitemap, sin el dominio. La portada sale vacía y se añade aparte.
+listarPaginas() {
+  grep -o '<loc>[^<]*' "$carpetaWeb/sitemap.xml" | sed 's#<loc>https://juanmarosado.com/##' | grep .
+}
+
 # Pide cada página a la web pública y devuelve error si alguna no da 200
 comprobarEnPublico() {
   local hayFallos=0
   local pagina
   local codigo
-  for pagina in "" $paginas; do
+  for pagina in "" $(listarPaginas) $ficheros; do
     codigo=$(curl -s -o /dev/null -w "%{http_code}" "https://juanmarosado.com/$pagina")
     printf "  %-22s %s\n" "/$pagina" "$codigo"
     if [ "$codigo" != 200 ]; then
@@ -62,3 +68,6 @@ echo "== Copia y subida a la VM 103"
 subirAlServidor
 echo "== Comprobación pública"
 comprobarEnPublico
+echo "== Aviso a Bing"
+# Si Bing no contesta, la web está publicada igual
+python "$raiz/scripts/avisar-buscadores.py" || true

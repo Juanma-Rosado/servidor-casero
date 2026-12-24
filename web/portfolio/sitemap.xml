@@ -6,32 +6,126 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://juanmarosado.com/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://juanmarosado.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://juanmarosado.com/en/"/>
   </url>
   <url>
     <loc>https://juanmarosado.com/proyectos.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://juanmarosado.com/proyectos.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://juanmarosado.com/en/projects.html"/>
   </url>
   <url>
     <loc>https://juanmarosado.com/servidor/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <!-- Guías: este trozo lo escribe scripts/guias/montar.py -->
+  <url>
+    <loc>https://juanmarosado.com/guia-active-directory/</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
-    <loc>https://juanmarosado.com/guia-html/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://juanmarosado.com/guia-active-directory/promocionar-servidor/</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
-    <loc>https://juanmarosado.com/guia-java/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://juanmarosado.com/guia-active-directory/usuarios-con-powershell/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-active-directory/unir-windows-11/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-active-directory/perfiles-moviles/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-active-directory/redirigir-carpetas-gpo/</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-dual-w11-mint/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-dual-w11-mint/virtualbox/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-dual-w11-mint/guest-additions-secure-boot/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-html/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-html/estructura-basica/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-html/etiquetas-de-bloque/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-html/etiquetas-de-linea/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-html/tablas/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-html/formularios/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-html/validar-formularios/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-html/iframe-embed-object/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-java/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-java/primer-programa/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-java/variables-y-operadores/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-java/clases-y-objetos/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-java/condicionales/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-java/bucles/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-java/excepciones/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/servidor/avisos-telegram/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/servidor/wordpress-demasiadas-redirecciones/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <!-- Fin de las guías -->
   <url>
     <loc>https://juanmarosado.com/sobre-mi.html</loc>
     <lastmod>2026-12-23</lastmod>
@@ -46,13 +140,13 @@
   </url>
   <url>
     <loc>https://juanmarosado.com/en/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://juanmarosado.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://juanmarosado.com/en/"/>
   </url>
   <url>
     <loc>https://juanmarosado.com/en/projects.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://juanmarosado.com/proyectos.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://juanmarosado.com/en/projects.html"/>
   </url>

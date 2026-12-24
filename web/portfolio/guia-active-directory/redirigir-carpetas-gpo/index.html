@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redirigir el escritorio con una GPO en Windows Server 2025</title>
+<meta name="description" content="Crea una directiva de grupo que guarde el escritorio de los usuarios en el servidor, aplícala solo a una unidad organizativa y comprueba que funciona.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-active-directory/redirigir-carpetas-gpo/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Redirigir el escritorio con una GPO en Windows Server 2025">
+<meta property="og:description" content="Crea una directiva de grupo que guarde el escritorio de los usuarios en el servidor, aplícala solo a una unidad organizativa y comprueba que funciona.">
+<meta property="og:url" content="https://juanmarosado.com/guia-active-directory/redirigir-carpetas-gpo/">
+<meta property="og:image" content="https://juanmarosado.com/guia-active-directory/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: Active Directory en Windows Server 2025, paso a paso">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Redirigir el escritorio con una GPO en Windows Server 2025",
+      "description": "Crea una directiva de grupo que guarde el escritorio de los usuarios en el servidor, aplícala solo a una unidad organizativa y comprueba que funciona.",
+      "image": "https://juanmarosado.com/guia-active-directory/img/og.png",
+      "url": "https://juanmarosado.com/guia-active-directory/redirigir-carpetas-gpo/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-active-directory/redirigir-carpetas-gpo/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Active Directory",
+          "item": "https://juanmarosado.com/guia-active-directory/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Redirigir carpetas con una GPO",
+          "item": "https://juanmarosado.com/guia-active-directory/redirigir-carpetas-gpo/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Redirigir carpetas con una GPO</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Active Directory</p>
+    <p class="lateral__subtitulo">Windows Server 2025 · Windows 11</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-active-directory/"><span class="numero">00</span><span>Qué vas a montar</span></a></li>
+      <li><a href="/guia-active-directory/promocionar-servidor/"><span class="numero">01</span><span>Promocionar el servidor</span></a></li>
+      <li><a href="/guia-active-directory/usuarios-con-powershell/"><span class="numero">02</span><span>Usuarios y grupos con PowerShell</span></a></li>
+      <li><a href="/guia-active-directory/unir-windows-11/"><span class="numero">03</span><span>Unir Windows 11 al dominio</span></a></li>
+      <li><a href="/guia-active-directory/perfiles-moviles/"><span class="numero">04</span><span>Perfiles móviles y obligatorios</span></a></li>
+      <li><a href="/guia-active-directory/redirigir-carpetas-gpo/" aria-current="page"><span class="numero">05</span><span>Redirigir carpetas con una GPO</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#1-crea-y-comparte-la-carpeta">1. Crea y comparte la carpeta</a></li>
+          <li><a href="#2-crea-la-directiva">2. Crea la directiva</a></li>
+          <li><a href="#3-compruebalo-en-el-cliente">3. Compruébalo en el cliente</a></li>
+          <li><a href="#para-quitarla-sin-borrarla">Para quitarla sin borrarla</a></li>
+        </ol></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-active-directory/">Active Directory</a> › Redirigir carpetas con una GPO</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 5</p>
+  <h1>Redirigir el escritorio con una GPO</h1>
+  <p class="entradilla">Una GPO es una configuración que pones una vez en el servidor y se aplica a quien tú digas. Esta hace que el escritorio de los alumnos se guarde en el servidor y no en el equipo.</p>
+
+  <h2 id="1-crea-y-comparte-la-carpeta">1. Crea y comparte la carpeta</h2>
+  <p>En el servidor, una carpeta <code>Escritorios</code> en <code>C:</code>, compartida igual que la de los <a href="/guia-active-directory/perfiles-moviles/">perfiles móviles</a>.</p>
+
+  <h2 id="2-crea-la-directiva">2. Crea la directiva</h2>
+  <ol class="pasos">
+    <li><strong>Crea la GPO en la unidad organizativa</strong>
+      <p>Abre <b>Administrador del servidor → Herramientas → Administración de directivas de grupo</b>. Clic derecho sobre la OU <code>Alumnado</code> y <b>Crear un GPO en este dominio y vincularlo aquí</b>. La mía se llama <code>Redirección Escritorio</code>.</p>
+      <figure class="captura"><img src="/guia-active-directory/img/gpo-crear.webp" width="753" height="527" alt="Menú de la unidad organizativa Alumnado con la opción Crear un GPO en este dominio y vincularlo aquí" loading="lazy"><figcaption>Clic derecho sobre <code>Alumnado</code>.</figcaption></figure>
+    </li>
+    <li><strong>Edítala</strong>
+      <p>Clic derecho y <b>Editar</b>. Ve a <b>Configuración de usuario → Directivas → Configuración de Windows → Redirección de carpetas</b>, y en <b>Escritorio</b>, <b>Propiedades</b>.</p>
+    </li>
+    <li><strong>Di dónde va el escritorio</strong>
+      <p>Elige <b>Básico: redirigir la carpeta de todos a la misma ubicación</b> y <b>Crear una carpeta para cada usuario en la ruta raíz</b>. En la ruta pon <code>\\SERVIDORJRT\Escritorios</code>. Tiene que ser la de red. Con <code>C:\Escritorios</code> cada equipo lo buscaría en su propio disco.</p>
+      <figure class="captura"><img src="/guia-active-directory/img/gpo-redireccion.webp" width="455" height="454" alt="Propiedades de Escritorio en la redirección de carpetas, con la opción Básico y la ruta \\SERVIDORJRT\Escritorios" loading="lazy"><figcaption>Abajo enseña cómo quedará la ruta para cada usuario.</figcaption></figure>
+    </li>
+    <li><strong>Mira la pestaña Configuración antes de aceptar</strong>
+      <p>Hay dos opciones que conviene cambiar:</p>
+      <ul>
+        <li>Desmarca <b>Otorgar al usuario derechos exclusivos en Escritorio</b>. Si la dejas, el administrador no puede abrir la carpeta.</li>
+        <li>Marca <b>Devolver la carpeta a la ubicación local de perfil de usuario cuando la directiva se haya quitado</b>. Si no, el escritorio se queda en el servidor aunque quites la GPO.</li>
+      </ul>
+      <figure class="captura"><img src="/guia-active-directory/img/gpo-opciones.webp" width="455" height="454" alt="Pestaña Configuración de la redirección, sin derechos exclusivos y con la opción de devolver la carpeta" loading="lazy"><figcaption>Así quedan las dos opciones.</figcaption></figure>
+      <p>Al aceptar sale un aviso sobre Windows XP y Windows 2000. Dile que sí.</p>
+    </li>
+  </ol>
+  <div class="aviso error"><strong>Error real: la GPO en el sitio equivocado</strong>
+    <p>En la práctica la creé dentro de <b>Domain Controllers</b>, y ahí no le llega a nadie: esta configuración es de usuario, y en esa unidad solo está el servidor. Tuve que vincularla después al dominio. Vincúlala donde estén los usuarios.</p>
+  </div>
+
+  <h2 id="3-compruebalo-en-el-cliente">3. Compruébalo en el cliente</h2>
+  <p>Entra con un usuario de <code>Alumnado</code> y ejecuta:</p>
+  <pre data-lenguaje="cmd"><code>gpupdate /force</code></pre>
+  <p>Avisa de que la redirección de carpetas solo se puede hacer al iniciar sesión y pregunta <b>¿Desea cerrar sesión? (S/N)</b>. Dile que sí y vuelve a entrar. Lo que hubiera en el escritorio se mueve solo al servidor, a <code>C:\Escritorios</code>, en una carpeta con el nombre del usuario.</p>
+  <figure class="captura"><img src="/guia-active-directory/img/gpo-resultado.webp" width="784" height="591" alt="Escritorio de eduardo guardado en la carpeta Escritorios del servidor, con sus dos ficheros" loading="lazy"><figcaption>El escritorio de <code>eduardo</code>, visto desde el servidor.</figcaption></figure>
+  <p>Entra también con un usuario que no esté en esa unidad. A ese no se le crea nada.</p>
+  <p>Si no se aplica, mira qué directivas le llegan al usuario:</p>
+  <pre data-lenguaje="cmd"><code>gpresult /r</code></pre>
+  <pre class="salida"><code>CONFIGURACIÓN DE USUARIO
+-------------------------
+    CN=Eduardo Peláez,OU=Alumnado,DC=JRT,DC=local
+
+    Objetos de directiva de grupo aplicados
+    ----------------------------------------
+        Redirección Escritorio</code></pre>
+  <p>Si la tuya no está en esa lista, lo más normal es que el usuario no esté en la unidad donde la has vinculado.</p>
+
+  <h2 id="para-quitarla-sin-borrarla">Para quitarla sin borrarla</h2>
+  <p>En la GPO, clic derecho y desmarca <b>Vínculo habilitado</b>. Deja de aplicarse en esa unidad y la configuración sigue ahí para otra vez. Si marcaste la opción de devolver la carpeta, la próxima vez que entre el usuario tendrá los ficheros otra vez en su equipo. En el servidor queda una copia, que puedes borrar cuando veas que está todo.</p>
+  <p>También puedes usar la misma GPO en otra unidad con <b>Vincular un GPO existente</b>.</p>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-active-directory/perfiles-moviles/"><small>← Anterior</small>Perfiles móviles y obligatorios</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Active Directory en Windows Server 2025</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>
