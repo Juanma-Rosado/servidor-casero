@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Normalización de bases de datos: 1FN, 2FN y 3FN con ejemplo</title>
+<meta name="description" content="Las tres primeras formas normales explicadas con una misma tabla: qué falla en cada paso, cómo se arregla y dos ejercicios de normalización resueltos.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-entidad-relacion/normalizacion/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Normalización de bases de datos: 1FN, 2FN y 3FN con ejemplo">
+<meta property="og:description" content="Las tres primeras formas normales explicadas con una misma tabla: qué falla en cada paso, cómo se arregla y dos ejercicios de normalización resueltos.">
+<meta property="og:url" content="https://juanmarosado.com/guia-entidad-relacion/normalizacion/">
+<meta property="og:image" content="https://juanmarosado.com/guia-entidad-relacion/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: modelo entidad-relación, del enunciado a las tablas">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Normalización de bases de datos: 1FN, 2FN y 3FN con ejemplo",
+      "description": "Las tres primeras formas normales explicadas con una misma tabla: qué falla en cada paso, cómo se arregla y dos ejercicios de normalización resueltos.",
+      "image": "https://juanmarosado.com/guia-entidad-relacion/img/og.png",
+      "url": "https://juanmarosado.com/guia-entidad-relacion/normalizacion/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-entidad-relacion/normalizacion/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Modelo entidad-relación",
+          "item": "https://juanmarosado.com/guia-entidad-relacion/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Normalización",
+          "item": "https://juanmarosado.com/guia-entidad-relacion/normalizacion/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224b">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Normalización</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Modelo entidad-relación</p>
+    <p class="lateral__subtitulo">Del enunciado a las tablas</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-entidad-relacion/"><span class="numero">00</span><span>Símbolos y pasos</span></a></li>
+      <li><a href="/guia-entidad-relacion/cardinalidad/"><span class="numero">01</span><span>Participación y cardinalidad</span></a></li>
+      <li><a href="/guia-entidad-relacion/relacion-ternaria/"><span class="numero">02</span><span>Relación ternaria</span></a></li>
+      <li><a href="/guia-entidad-relacion/entidad-debil/"><span class="numero">03</span><span>Entidad débil</span></a></li>
+      <li><a href="/guia-entidad-relacion/modelo-extendido/"><span class="numero">04</span><span>Modelo extendido</span></a></li>
+      <li><a href="/guia-entidad-relacion/pasar-a-tablas/"><span class="numero">05</span><span>Pasar a tablas</span></a></li>
+      <li><a href="/guia-entidad-relacion/normalizacion/" aria-current="page"><span class="numero">06</span><span>Normalización</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#la-tabla-de-partida">La tabla de partida</a></li>
+          <li><a href="#antes-de-empezar-la-dependencia-funcional">Antes de empezar: la dependencia funcional</a></li>
+          <li><a href="#primera-forma-normal-1fn">Primera forma normal (1FN)</a></li>
+          <li><a href="#segunda-forma-normal-2fn">Segunda forma normal (2FN)</a></li>
+          <li><a href="#tercera-forma-normal-3fn">Tercera forma normal (3FN)</a></li>
+          <li><a href="#las-tres-formas-normales-en-una-tabla">Las tres formas normales en una tabla</a></li>
+          <li><a href="#ejercicios-de-normalizacion">Ejercicios de normalización</a></li>
+          <li><a href="#ej-que-forma">6.1 · ¿En qué forma normal está?</a></li>
+          <li><a href="#ej-cursos">6.2 · Inscripciones en cursos</a></li>
+        </ol></li>
+      <li><a href="/guia-entidad-relacion/ejercicios-resueltos/"><span class="numero">07</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-entidad-relacion/">Modelo entidad-relación</a> › Normalización</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 6</p>
+  <h1>Normalización: 1FN, 2FN y 3FN con un ejemplo</h1>
+  <p class="entradilla">Normalizar es dividir una tabla para que cada dato esté una sola vez. Si el nombre de un cliente aparece en veinte filas, el día que cambie habrá que tocar las veinte.</p>
+
+  <h2 id="la-tabla-de-partida">La tabla de partida</h2>
+  <p>Un taller de bicicletas apunta cada reparación en una hoja. Al pasarla tal cual al ordenador queda esto:</p>
+  <div class="tabla"><table>
+    <tr><th>num_parte</th><th>fecha</th><th>num_cliente</th><th>cliente</th><th>piezas</th></tr>
+    <tr><td>101</td><td>12/11</td><td>C1</td><td>Lucía</td><td>P1 cámara ×2, P4 zapata ×4</td></tr>
+    <tr><td>102</td><td>13/11</td><td>C2</td><td>Marcos</td><td>P1 cámara ×1</td></tr>
+    <tr><td>103</td><td>13/11</td><td>C1</td><td>Lucía</td><td>P7 cadena ×1</td></tr>
+  </table></div>
+  <p>Una tabla así da tres problemas:</p>
+  <ul>
+    <li><b>Al modificar.</b> Si Lucía estaba mal escrito, hay que corregirlo en todos sus partes.</li>
+    <li><b>Al insertar.</b> No puedes guardar una pieza nueva hasta que alguien la use.</li>
+    <li><b>Al borrar.</b> Si borras el parte 103, desaparece también que la P7 es una cadena.</li>
+  </ul>
+
+  <h2 id="antes-de-empezar-la-dependencia-funcional">Antes de empezar: la dependencia funcional</h2>
+  <p>Un dato depende de otro cuando, sabiendo el segundo, el primero solo puede tener un valor. Con <code>C1</code> siempre sale Lucía, así que <code>cliente</code> depende de <code>num_cliente</code>. Se escribe con una flecha:</p>
+  <pre data-lenguaje="dependencias"><code>num_cliente → cliente
+num_parte → fecha, num_cliente
+cod_pieza → pieza
+num_parte, cod_pieza → cantidad</code></pre>
+  <p>Al revés no funciona: puede haber dos clientas que se llamen Lucía. Escribe siempre esta lista antes de tocar la tabla, porque las tres formas normales se comprueban mirándola.</p>
+
+  <h2 id="primera-forma-normal-1fn">Primera forma normal (1FN)</h2>
+  <p><b>En cada celda hay un solo valor.</b> La columna <code>piezas</code> tiene varios. Se arregla con una fila por pieza y separando sus datos en columnas:</p>
+  <div class="tabla"><table>
+    <tr><th>num_parte</th><th>cod_pieza</th><th>fecha</th><th>num_cliente</th><th>cliente</th><th>pieza</th><th>cantidad</th></tr>
+    <tr><td>101</td><td>P1</td><td>12/11</td><td>C1</td><td>Lucía</td><td>cámara</td><td>2</td></tr>
+    <tr><td>101</td><td>P4</td><td>12/11</td><td>C1</td><td>Lucía</td><td>zapata</td><td>4</td></tr>
+    <tr><td>102</td><td>P1</td><td>13/11</td><td>C2</td><td>Marcos</td><td>cámara</td><td>1</td></tr>
+    <tr><td>103</td><td>P7</td><td>13/11</td><td>C1</td><td>Lucía</td><td>cadena</td><td>1</td></tr>
+  </table></div>
+  <p>La clave ahora son dos columnas, porque el parte 101 sale dos veces:</p>
+  <pre data-lenguaje="modelo relacional"><code>REPARACIÓN (<u>num_parte</u>, <u>cod_pieza</u>, fecha, num_cliente, cliente, pieza, cantidad)</code></pre>
+  <p>Ya cumple la 1FN, aunque se repite más que antes. Eso lo arreglan las dos siguientes.</p>
+
+  <h2 id="segunda-forma-normal-2fn">Segunda forma normal (2FN)</h2>
+  <p><b>Está en 1FN y cada dato depende de la clave entera, no de un trozo.</b> Compara cada columna con la clave <code>num_parte, cod_pieza</code>:</p>
+  <div class="tabla"><table>
+    <tr><th>Columna</th><th>Depende de</th><th>¿Cumple?</th></tr>
+    <tr><td><code>cantidad</code></td><td>Parte y pieza</td><td>Sí</td></tr>
+    <tr><td><code>fecha</code>, <code>num_cliente</code>, <code>cliente</code></td><td>Solo del parte</td><td>No</td></tr>
+    <tr><td><code>pieza</code></td><td>Solo de la pieza</td><td>No</td></tr>
+  </table></div>
+  <p>Lo que depende de un trozo se va a otra tabla, con ese trozo como clave:</p>
+  <pre data-lenguaje="modelo relacional"><code>PARTE (<u>num_parte</u>, fecha, num_cliente, cliente)
+PIEZA (<u>cod_pieza</u>, pieza)
+USA (<b><u>num_parte</u></b>, <b><u>cod_pieza</u></b>, cantidad)</code></pre>
+  <p>Si la clave primaria es de una sola columna, no hay trozos y la tabla ya está en 2FN.</p>
+
+  <h2 id="tercera-forma-normal-3fn">Tercera forma normal (3FN)</h2>
+  <p><b>Está en 2FN y ningún dato depende de otro que no sea la clave.</b> En <code>PARTE</code>, el nombre del cliente depende de <code>num_cliente</code>, que no es la clave. Es una dependencia transitiva: del parte se llega al cliente, y del cliente a su nombre.</p>
+  <p>Se saca a otra tabla y <code>num_cliente</code> se queda como clave foránea:</p>
+  <pre data-lenguaje="modelo relacional"><code>CLIENTE (<u>num_cliente</u>, cliente)
+PARTE (<u>num_parte</u>, fecha, <b>num_cliente</b>)
+PIEZA (<u>cod_pieza</u>, pieza)
+USA (<b><u>num_parte</u></b>, <b><u>cod_pieza</u></b>, cantidad)</code></pre>
+  <p>Ahora Lucía está escrita una vez, puedes guardar piezas sin usar y al borrar un parte no pierdes nada más.</p>
+  <p>Estas tablas son las mismas que salen al <a href="/guia-entidad-relacion/ejercicios-resueltos/#ej-taller">hacer el diagrama del taller</a> y aplicar las reglas. Un buen modelo entidad-relación suele dar tablas que ya están en 3FN, y la normalización sirve para comprobarlo.</p>
+
+  <h2 id="las-tres-formas-normales-en-una-tabla">Las tres formas normales en una tabla</h2>
+  <div class="tabla"><table>
+    <tr><th>Forma</th><th>Qué pide</th><th>Si no se cumple</th></tr>
+    <tr><td>1FN</td><td>Un solo valor por celda</td><td>Una fila por valor, o una tabla aparte</td></tr>
+    <tr><td>2FN</td><td>Depender de toda la clave</td><td>Tabla nueva con el trozo de clave</td></tr>
+    <tr><td>3FN</td><td>Depender solo de la clave</td><td>Tabla nueva con el dato del que depende</td></tr>
+  </table></div>
+  <p>No siempre se llega hasta el final. Si una consulta se hace miles de veces y obliga a juntar muchas tablas, a veces se repite un dato a propósito para que vaya más rápido.</p>
+
+  <h2 id="ejercicios-de-normalizacion">Ejercicios de normalización</h2>
+  <section class="ejercicio" id="ej-que-forma">
+    <h3>Ejercicio 6.1 · ¿En qué forma normal está?</h3>
+    <p>Di hasta qué forma normal llega cada tabla y por qué no pasa a la siguiente.</p>
+    <pre data-lenguaje="modelo relacional"><code>LIBRO (<u>isbn</u>, título, autores)
+NOTA (<u>num_alumno</u>, <u>cod_módulo</u>, nombre_módulo, nota)
+EMPLEADO (<u>dni</u>, nombre, cod_departamento, nombre_departamento)
+ALQUILER (<u>matrícula</u>, <u>fecha</u>, dni_cliente, precio)</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ul>
+          <li><code>LIBRO</code> no llega a 1FN, porque en <code>autores</code> hay varios valores.</li>
+          <li><code>NOTA</code> está en 1FN. No está en 2FN porque <code>nombre_módulo</code> depende solo de <code>cod_módulo</code>.</li>
+          <li><code>EMPLEADO</code> está en 2FN, porque su clave es una columna. No está en 3FN porque <code>nombre_departamento</code> depende de <code>cod_departamento</code>.</li>
+          <li><code>ALQUILER</code> está en 3FN, suponiendo que el precio se pacta en cada alquiler. Si cada coche tuviera un precio fijo, dependería solo de la matrícula y se quedaría en 1FN.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-cursos">
+    <h3>Ejercicio 6.2 · Inscripciones en cursos</h3>
+    <p>Una academia guarda las inscripciones en una sola tabla. Cada curso lo da un profesor, y un profesor puede dar varios cursos. Pásala a 3FN.</p>
+    <pre data-lenguaje="modelo relacional"><code>INSCRIPCIÓN (<u>num_alumno</u>, <u>cod_curso</u>, alumno, curso, cod_profesor, correo_profesor, fecha)</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>Primero, las dependencias:</p>
+        <pre data-lenguaje="dependencias"><code>num_alumno → alumno
+cod_curso → curso, cod_profesor
+cod_profesor → correo_profesor
+num_alumno, cod_curso → fecha</code></pre>
+        <p><b>1FN:</b> la cumple, hay un valor en cada celda.</p>
+        <p><b>2FN:</b> <code>alumno</code> depende solo del alumno. <code>curso</code>, <code>cod_profesor</code> y <code>correo_profesor</code>, solo del curso. Se separan:</p>
+        <pre data-lenguaje="modelo relacional"><code>ALUMNO (<u>num_alumno</u>, alumno)
+CURSO (<u>cod_curso</u>, curso, cod_profesor, correo_profesor)
+INSCRIPCIÓN (<b><u>num_alumno</u></b>, <b><u>cod_curso</u></b>, fecha)</code></pre>
+        <p><b>3FN:</b> en <code>CURSO</code>, el correo depende del profesor. Sale otra tabla:</p>
+        <pre data-lenguaje="modelo relacional"><code>ALUMNO (<u>num_alumno</u>, alumno)
+PROFESOR (<u>cod_profesor</u>, correo_profesor)
+CURSO (<u>cod_curso</u>, curso, <b>cod_profesor</b>)
+INSCRIPCIÓN (<b><u>num_alumno</u></b>, <b><u>cod_curso</u></b>, fecha)</code></pre>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-entidad-relacion/pasar-a-tablas/"><small>← Anterior</small>Pasar a tablas</a>
+    <a class="siguiente" href="/guia-entidad-relacion/ejercicios-resueltos/"><small>Siguiente →</small>Ejercicios resueltos</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Modelo entidad-relación con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

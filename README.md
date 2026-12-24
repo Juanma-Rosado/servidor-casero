@@ -12,8 +12,11 @@ He escrito una guía paso a paso de cómo lo monté: https://juanmarosado.com/se
 | `web/portfolio/servidor/` | La guía del servidor, y dos páginas aparte: los avisos por Telegram y WordPress detrás del túnel | VM 103, `/srv/data/portfolio/servidor` |
 | `web/portfolio/guia-dual-w11-mint/` | La guía de dual boot de Windows 11 y Linux Mint, en un PC y en VirtualBox | VM 103, `/srv/data/portfolio/guia-dual-w11-mint` |
 | `web/portfolio/guia-active-directory/` | La guía de Active Directory con Windows Server 2025 | VM 103, `/srv/data/portfolio/guia-active-directory` |
+| `web/portfolio/guia-ubuntu-server/` | La guía de Ubuntu Server: IP fija, Webmin, Apache, FTP, DHCP y WordPress | VM 103, `/srv/data/portfolio/guia-ubuntu-server` |
 | `web/portfolio/guia-java/` | La guía para aprender Java desde cero | VM 103, `/srv/data/portfolio/guia-java` |
 | `web/portfolio/guia-html/` | La guía para aprender HTML desde cero, con los ejercicios funcionando | VM 103, `/srv/data/portfolio/guia-html` |
+| `web/portfolio/guia-entidad-relacion/` | La guía del modelo entidad-relación, con los diagramas en SVG | VM 103, `/srv/data/portfolio/guia-entidad-relacion` |
+| `web/portfolio/guia-git/` | La guía de Git y GitHub para empezar | VM 103, `/srv/data/portfolio/guia-git` |
 | `vm103-profesional/stacks/portfolio/` | Compose y nginx del portfolio | VM 103, `/srv/data/stacks/portfolio` |
 | `vm103-profesional/stacks/reserfy/` | Reserfy, el proyecto final de SMR: dos WordPress, sus bases de datos y el panel en Flask | VM 103, `/srv/data/stacks/reserfy` |
 | `vm102-personal/stacks/nextcloud/` | Nextcloud con MariaDB y Redis | VM 102, `/srv/data/stacks/nextcloud` |

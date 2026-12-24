@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relación ternaria: cómo sacar la cardinalidad, con ejemplos</title>
+<meta name="description" content="Cómo sacar las cardinalidades de una relación ternaria fijando dos entidades y preguntando por la tercera, y cómo saber si se puede hacer con relaciones binarias.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-entidad-relacion/relacion-ternaria/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Relación ternaria: cómo sacar la cardinalidad, con ejemplos">
+<meta property="og:description" content="Cómo sacar las cardinalidades de una relación ternaria fijando dos entidades y preguntando por la tercera, y cómo saber si se puede hacer con relaciones binarias.">
+<meta property="og:url" content="https://juanmarosado.com/guia-entidad-relacion/relacion-ternaria/">
+<meta property="og:image" content="https://juanmarosado.com/guia-entidad-relacion/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: modelo entidad-relación, del enunciado a las tablas">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Relación ternaria: cómo sacar la cardinalidad, con ejemplos",
+      "description": "Cómo sacar las cardinalidades de una relación ternaria fijando dos entidades y preguntando por la tercera, y cómo saber si se puede hacer con relaciones binarias.",
+      "image": "https://juanmarosado.com/guia-entidad-relacion/img/og.png",
+      "url": "https://juanmarosado.com/guia-entidad-relacion/relacion-ternaria/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-entidad-relacion/relacion-ternaria/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Modelo entidad-relación",
+          "item": "https://juanmarosado.com/guia-entidad-relacion/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Relación ternaria",
+          "item": "https://juanmarosado.com/guia-entidad-relacion/relacion-ternaria/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224b">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Relación ternaria</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Modelo entidad-relación</p>
+    <p class="lateral__subtitulo">Del enunciado a las tablas</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-entidad-relacion/"><span class="numero">00</span><span>Símbolos y pasos</span></a></li>
+      <li><a href="/guia-entidad-relacion/cardinalidad/"><span class="numero">01</span><span>Participación y cardinalidad</span></a></li>
+      <li><a href="/guia-entidad-relacion/relacion-ternaria/" aria-current="page"><span class="numero">02</span><span>Relación ternaria</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#un-ejemplo-de-relacion-ternaria">Un ejemplo de relación ternaria</a></li>
+          <li><a href="#fija-dos-y-pregunta-por-la-tercera">Fija dos y pregunta por la tercera</a></li>
+          <li><a href="#y-si-uso-tres-relaciones-binarias">¿Y si uso tres relaciones binarias?</a></li>
+          <li><a href="#cuando-no-hace-falta">Cuándo no hace falta</a></li>
+          <li><a href="#como-pasa-a-tablas">Cómo pasa a tablas</a></li>
+          <li><a href="#practica">Practica</a></li>
+          <li><a href="#ej-gimnasio">2.1 · Las clases del gimnasio</a></li>
+        </ol></li>
+      <li><a href="/guia-entidad-relacion/entidad-debil/"><span class="numero">03</span><span>Entidad débil</span></a></li>
+      <li><a href="/guia-entidad-relacion/modelo-extendido/"><span class="numero">04</span><span>Modelo extendido</span></a></li>
+      <li><a href="/guia-entidad-relacion/pasar-a-tablas/"><span class="numero">05</span><span>Pasar a tablas</span></a></li>
+      <li><a href="/guia-entidad-relacion/normalizacion/"><span class="numero">06</span><span>Normalización</span></a></li>
+      <li><a href="/guia-entidad-relacion/ejercicios-resueltos/"><span class="numero">07</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-entidad-relacion/">Modelo entidad-relación</a> › Relación ternaria</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 2</p>
+  <h1>Relación ternaria: cómo sacar la cardinalidad</h1>
+  <p class="entradilla">Una relación ternaria une tres entidades a la vez. El truco para sacar las cardinalidades es fijar dos y preguntar por la tercera.</p>
+
+  <h2 id="un-ejemplo-de-relacion-ternaria">Un ejemplo de relación ternaria</h2>
+  <p>Un festival dura varios días y tiene varios escenarios. Un grupo toca como mucho en un escenario cada día, aunque puede repetir otro día. En un escenario tocan varios grupos el mismo día.</p>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/ternaria.svg" width="612" height="241" alt="Relación ternaria Toca entre GRUPO, DÍA y ESCENARIO, con cardinalidad N:M:1"></figure>
+
+  <h2 id="fija-dos-y-pregunta-por-la-tercera">Fija dos y pregunta por la tercera</h2>
+  <p>Son tres preguntas. La respuesta se escribe al lado de la entidad por la que preguntas.</p>
+  <div class="tabla"><table>
+    <tr><th>Fijas</th><th>Preguntas</th><th>Respuesta</th><th>Se escribe junto a</th></tr>
+    <tr><td>Un grupo y un día</td><td>¿En cuántos escenarios toca?</td><td>En uno o en ninguno: <code>(0,1)</code></td><td><code>ESCENARIO</code></td></tr>
+    <tr><td>Un grupo y un escenario</td><td>¿Cuántos días toca ahí?</td><td>Ninguno o varios: <code>(0,N)</code></td><td><code>DÍA</code></td></tr>
+    <tr><td>Un día y un escenario</td><td>¿Cuántos grupos tocan?</td><td>Ninguno o varios: <code>(0,N)</code></td><td><code>GRUPO</code></td></tr>
+  </table></div>
+  <p>La cardinalidad son los tres máximos: <code>N:M:1</code>. Si los tres fueran N, se escribiría <code>N:M:P</code>.</p>
+  <p>En una binaria preguntas por un cliente y buscas cuántas bicicletas tiene. Aquí es lo mismo, pero en vez de partir de uno partes de una pareja. Si preguntas solo «¿en cuántos escenarios toca un grupo?», la respuesta es N y te equivocas de clave al pasar a tablas.</p>
+
+  <h2 id="y-si-uso-tres-relaciones-binarias">¿Y si uso tres relaciones binarias?</h2>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/tres-binarias.svg" width="628" height="272" alt="GRUPO, DÍA y ESCENARIO unidos de dos en dos con tres relaciones binarias" loading="lazy"></figure>
+  <p>Parece lo mismo, pero se pierde información. Imagina que guardas esto:</p>
+  <ul>
+    <li>Los Ruidosos actúan el viernes y el sábado.</li>
+    <li>Los Ruidosos han pisado el escenario A y el B.</li>
+    <li>El A y el B abren el viernes y el sábado.</li>
+  </ul>
+  <p>¿Dónde tocaron el viernes? No se puede saber. Las tres frases son verdad y aun así falta el dato, porque el dato es la combinación de las tres cosas: Los Ruidosos, el viernes, en el A.</p>
+  <p>Esa es la forma de decidirlo. Si para contar un hecho necesitas nombrar las tres entidades en la misma frase, la relación es ternaria.</p>
+
+  <h2 id="cuando-no-hace-falta">Cuándo no hace falta</h2>
+  <p>Si una de las tres queda decidida al saber otra, son dos binarias. Por ejemplo, <code>ALUMNO</code>, <code>GRUPO</code> y <code>TUTOR</code>: cada grupo tiene un solo tutor, así que sabiendo el grupo ya sabes el tutor. Basta con unir <code>ALUMNO</code> con <code>GRUPO</code> y <code>GRUPO</code> con <code>TUTOR</code>.</p>
+
+  <h2 id="como-pasa-a-tablas">Cómo pasa a tablas</h2>
+  <p>Una ternaria siempre crea una tabla nueva con la clave de las tres. Lo que cambia es cuáles forman la clave primaria:</p>
+  <div class="tabla"><table>
+    <tr><th>Cardinalidad</th><th>Clave primaria de la tabla nueva</th></tr>
+    <tr><td><code>N:M:P</code></td><td>Las claves de las tres entidades</td></tr>
+    <tr><td><code>N:M:1</code></td><td>Las claves de las dos entidades del lado N</td></tr>
+    <tr><td><code>N:1:1</code></td><td>La del lado N y una de las otras dos</td></tr>
+    <tr><td><code>1:1:1</code></td><td>Dos cualesquiera</td></tr>
+  </table></div>
+  <p>En el festival, el grupo y el día ya dicen el escenario:</p>
+  <pre data-lenguaje="modelo relacional"><code>TOCA (<b><u>nombre_grupo</u></b>, <b><u>fecha</u></b>, <b>cod_escenario</b>, hora)</code></pre>
+  <p>Subrayado va lo que forma la clave primaria y en negrita las claves foráneas. Con esa clave la base de datos no deja apuntar al mismo grupo dos veces el mismo día, que es justo lo que pide el enunciado.</p>
+
+  <h2 id="practica">Practica</h2>
+  <section class="ejercicio" id="ej-gimnasio">
+    <h3>Ejercicio 2.1 · Las clases del gimnasio</h3>
+    <p>En un gimnasio se quiere guardar qué monitor da qué actividad en qué sala. Un monitor puede dar varias actividades en la misma sala. Una actividad en una sala la pueden dar varios monitores. Y un monitor puede dar la misma actividad en varias salas. Puede haber combinaciones que no se den nunca. Saca las participaciones, la cardinalidad y la clave primaria de la tabla.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ul>
+          <li>Un monitor y una sala: ¿cuántas actividades? <code>(0,N)</code>, junto a <code>ACTIVIDAD</code>.</li>
+          <li>Una actividad y una sala: ¿cuántos monitores? <code>(0,N)</code>, junto a <code>MONITOR</code>.</li>
+          <li>Un monitor y una actividad: ¿cuántas salas? <code>(0,N)</code>, junto a <code>SALA</code>.</li>
+        </ul>
+        <p>Es <code>N:M:P</code>, así que la clave primaria la forman las tres:</p>
+        <pre data-lenguaje="modelo relacional"><code>IMPARTE (<b><u>dni_monitor</u></b>, <b><u>cod_actividad</u></b>, <b><u>num_sala</u></b>)</code></pre>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-entidad-relacion/cardinalidad/"><small>← Anterior</small>Participación y cardinalidad</a>
+    <a class="siguiente" href="/guia-entidad-relacion/entidad-debil/"><small>Siguiente →</small>Entidad débil</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Modelo entidad-relación con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

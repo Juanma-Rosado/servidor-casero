@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="19.68 2 616 256" width="616" height="256" role="img">
+<title>Festival: relación ternaria Toca entre GRUPO, DÍA y ESCENARIO, N:M:1, con la hora como atributo</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .numero, .marca { fill: #b0442a; font-weight: bold; }
+  .parcial { text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 3px; }
+</style>
+<rect x="19.68" y="2" width="616" height="256" style="fill: #fdfcf9; stroke: none"/>
+<line x1="274" y1="90" x2="138" y2="90"/>
+<line x1="386" y1="90" x2="522" y2="90"/>
+<line x1="330" y1="123" x2="330" y2="200"/>
+<line x1="60" y1="70" x2="60" y2="44"/>
+<line x1="118" y1="70" x2="118" y2="44"/>
+<line x1="570" y1="70" x2="570" y2="44"/>
+<line x1="277.94" y1="211" x2="251.94" y2="211"/>
+<line x1="277.94" y1="231" x2="251.94" y2="231"/>
+<line x1="364" y1="102.964" x2="364" y2="131"/>
+<polygon points="274,90 330,57 386,90 330,123"/>
+<rect x="42" y="70" width="96" height="40"/>
+<rect x="522" y="70" width="96" height="40"/>
+<rect x="277.94" y="200" width="104.12" height="40"/>
+<circle cx="60" cy="44" r="6" class="lleno"/>
+<circle cx="118" cy="44" r="6"/>
+<circle cx="570" cy="44" r="6" class="lleno"/>
+<circle cx="251.94" cy="211" r="6" class="lleno"/>
+<circle cx="251.94" cy="231" r="6"/>
+<circle cx="364" cy="131" r="6"/>
+<text x="330" y="95" text-anchor="middle" font-size="13">Toca</text>
+<text x="90" y="95" text-anchor="middle" font-size="14">GRUPO</text>
+<text x="570" y="95" text-anchor="middle" font-size="14">DÍA</text>
+<text x="330" y="225" text-anchor="middle" font-size="14">ESCENARIO</text>
+<text x="152" y="81" text-anchor="start" font-size="13" class="numero">(0,N)</text>
+<text x="508" y="81" text-anchor="end" font-size="13" class="numero">(0,N)</text>
+<text x="339" y="188" text-anchor="start" font-size="13" class="numero">(0,1)</text>
+<text x="330" y="48" text-anchor="middle" font-size="13" class="numero">N:M:1</text>
+<text x="60" y="32" text-anchor="middle" font-size="12">nombre</text>
+<text x="118" y="32" text-anchor="middle" font-size="12">estilo</text>
+<text x="570" y="32" text-anchor="middle" font-size="12">fecha</text>
+<text x="240.94" y="215" text-anchor="end" font-size="12">cod_escenario</text>
+<text x="240.94" y="235" text-anchor="end" font-size="12">aforo</text>
+<text x="364" y="152" text-anchor="middle" font-size="12">hora</text>
+</svg>

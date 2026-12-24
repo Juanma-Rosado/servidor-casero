@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servidor FTP con ProFTPD en Ubuntu: usuarios enjaulados y límites</title>
+<meta name="description" content="Cómo montar un FTP con ProFTPD en Ubuntu Server 26.04: DefaultRoot, usuario anónimo, límites, puerto y qué hacer con los errores 530 y 550 Permission denied.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-ubuntu-server/ftp-proftpd/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Servidor FTP con ProFTPD en Ubuntu: usuarios enjaulados y límites">
+<meta property="og:description" content="Cómo montar un FTP con ProFTPD en Ubuntu Server 26.04: DefaultRoot, usuario anónimo, límites, puerto y qué hacer con los errores 530 y 550 Permission denied.">
+<meta property="og:url" content="https://juanmarosado.com/guia-ubuntu-server/ftp-proftpd/">
+<meta property="og:image" content="https://juanmarosado.com/guia-ubuntu-server/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: montar un servidor con Ubuntu Server en VirtualBox">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Servidor FTP con ProFTPD en Ubuntu: usuarios enjaulados y límites",
+      "description": "Cómo montar un FTP con ProFTPD en Ubuntu Server 26.04: DefaultRoot, usuario anónimo, límites, puerto y qué hacer con los errores 530 y 550 Permission denied.",
+      "image": "https://juanmarosado.com/guia-ubuntu-server/img/og.png",
+      "url": "https://juanmarosado.com/guia-ubuntu-server/ftp-proftpd/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-ubuntu-server/ftp-proftpd/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ubuntu Server",
+          "item": "https://juanmarosado.com/guia-ubuntu-server/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Servidor FTP con ProFTPD",
+          "item": "https://juanmarosado.com/guia-ubuntu-server/ftp-proftpd/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224b">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Servidor FTP con ProFTPD</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Ubuntu Server</p>
+    <p class="lateral__subtitulo">Ubuntu Server 26.04 LTS</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-ubuntu-server/"><span class="numero">00</span><span>Instalar Ubuntu Server</span></a></li>
+      <li><a href="/guia-ubuntu-server/ip-fija-netplan/"><span class="numero">01</span><span>IP fija con Netplan</span></a></li>
+      <li><a href="/guia-ubuntu-server/webmin/"><span class="numero">02</span><span>Instalar Webmin</span></a></li>
+      <li><a href="/guia-ubuntu-server/apache/"><span class="numero">03</span><span>Servidor web Apache</span></a></li>
+      <li><a href="/guia-ubuntu-server/hosts-virtuales/"><span class="numero">04</span><span>Hosts virtuales en Apache</span></a></li>
+      <li><a href="/guia-ubuntu-server/ftp-proftpd/" aria-current="page"><span class="numero">05</span><span>Servidor FTP con ProFTPD</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#1-instalar-el-servidor">1. Instalar el servidor</a></li>
+          <li><a href="#2-crear-los-usuarios">2. Crear los usuarios</a></li>
+          <li><a href="#3-conectar-con-filezilla">3. Conectar con FileZilla</a></li>
+          <li><a href="#4-enjaular-a-los-usuarios">4. Enjaular a los usuarios</a></li>
+          <li><a href="#5-denegar-a-un-usuario">5. Denegar a un usuario</a></li>
+          <li><a href="#6-acceso-anonimo">6. Acceso anónimo</a></li>
+          <li><a href="#7-limites-de-tamano-y-de-velocidad">7. Límites de tamaño y de velocidad</a></li>
+          <li><a href="#8-cambiar-el-puerto">8. Cambiar el puerto</a></li>
+          <li><a href="#9-ver-quien-ha-subido-y-bajado-que">9. Ver quién ha subido y bajado qué</a></li>
+          <li><a href="#el-ftp-no-cifra-nada">El FTP no cifra nada</a></li>
+        </ol></li>
+      <li><a href="/guia-ubuntu-server/dhcp/"><span class="numero">06</span><span>Servidor DHCP</span></a></li>
+      <li><a href="/guia-ubuntu-server/wordpress/"><span class="numero">07</span><span>Pasar WordPress de XAMPP al servidor</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-ubuntu-server/">Ubuntu Server</a> › Servidor FTP con ProFTPD</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 5</p>
+  <h1>Servidor FTP con ProFTPD en Ubuntu Server</h1>
+  <p class="entradilla">Un FTP sirve para subir y bajar archivos de un servidor. En la práctica había que crear varios usuarios, encerrarlos en una carpeta, dejar fuera a uno y poner límites. Al repetirla con Ubuntu 26.04 ha salido un problema nuevo con AppArmor, que también está aquí.</p>
+
+  <h2 id="1-instalar-el-servidor">1. Instalar el servidor</h2>
+  <pre data-lenguaje="bash"><code>sudo apt update
+sudo apt install proftpd
+systemctl status proftpd</code></pre>
+  <p>En clase lo instalé desde Webmin, en <b>Módulos sin usar → Servidor ProFTPD</b>. Es lo mismo. Si lo instalas por la consola, pulsa después <b>Reajusta módulos</b> para que salga en Webmin.</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/webmin-proftpd.webp" width="1000" height="206" alt="Módulo de ProFTPD en Webmin con sus opciones" loading="lazy"><figcaption>El módulo de ProFTPD. El archivo se edita en el último botón.</figcaption></figure>
+  <p>La configuración está en <code>/etc/proftpd/proftpd.conf</code>. En esta guía pongo mis cambios en un archivo aparte, <code>/etc/proftpd/conf.d/clase.conf</code>, que ProFTPD también lee. Así el original se queda limpio y para deshacerlo todo basta con borrar uno.</p>
+  <p>Después de cada cambio, comprueba que está bien escrito y reinicia:</p>
+  <pre data-lenguaje="bash"><code>sudo proftpd -t
+sudo systemctl restart proftpd</code></pre>
+
+  <h2 id="2-crear-los-usuarios">2. Crear los usuarios</h2>
+  <p>ProFTPD usa los usuarios de Linux. Creo tres y un grupo para que compartan carpeta:</p>
+  <pre data-lenguaje="bash"><code>sudo groupadd ftpclase
+sudo useradd -m -G ftpclase pc01
+sudo useradd -m -G ftpclase pc02
+sudo useradd -m -G ftpclase pc03
+sudo passwd pc01
+sudo passwd pc02
+sudo passwd pc03</code></pre>
+  <p>En Webmin se hace en <b>Sistema → Usuarios y Grupos → Crear nuevo usuario</b>.</p>
+
+  <h2 id="3-conectar-con-filezilla">3. Conectar con FileZilla</h2>
+  <p>En el otro ordenador instala <b>FileZilla Client</b> (el Server no) y rellena la barra de arriba: en <b>Servidor</b>, la IP; en <b>Nombre de usuario</b>, <code>pc01</code>; su contraseña, y el puerto <code>21</code>. A la izquierda están tus archivos y a la derecha los del servidor.</p>
+  <p>Si te equivocas de contraseña sale esto:</p>
+  <pre class="salida"><code>530 Login incorrecto</code></pre>
+  <p>Con la contraseña bien puesta, revisa que el usuario tenga una consola válida. Si lo creaste con <code>/usr/sbin/nologin</code>, ProFTPD no lo deja entrar.</p>
+
+  <h2 id="4-enjaular-a-los-usuarios">4. Enjaular a los usuarios</h2>
+  <p>De serie, cualquiera que entre por FTP puede salir de su carpeta. En la 26.04 el sistema le tapa casi todo, pero aun así puede leer <code>/etc/passwd</code>, que tiene la lista de usuarios. En versiones anteriores ve el servidor entero. Con <code>DefaultRoot</code> no pasa de donde tú digas.</p>
+  <p>Para que cada uno se quede en su carpeta personal:</p>
+  <pre data-lenguaje="proftpd"><code>DefaultRoot ~</code></pre>
+  <p>Para que compartan todos la misma, primero se crea:</p>
+  <pre data-lenguaje="bash"><code>sudo chmod 755 /srv/ftp
+sudo mkdir /srv/ftp/clase
+sudo chown root:ftpclase /srv/ftp/clase
+sudo chmod 2775 /srv/ftp/clase</code></pre>
+  <p>El 2 de <code>2775</code> hace que lo que suba cada uno sea del grupo <code>ftpclase</code>. Y en <code>clase.conf</code>:</p>
+  <pre data-lenguaje="proftpd"><code>DefaultRoot /srv/ftp/clase</code></pre>
+  <h3>530 Login incorrecto después de poner DefaultRoot</h3>
+  <p>La contraseña está bien y aun así no entra. Me pasó en clase. Mira el registro:</p>
+  <pre data-lenguaje="bash"><code>sudo tail -4 /var/log/proftpd/proftpd.log</code></pre>
+  <pre class="salida"><code>notice: unable to use DefaultRoot '/FTP/' [resolved to '/FTP/']: No such file or directory
+chroot to '/FTP/' failed for user 'pc01': No such file or directory
+error: unable to set DefaultRoot directory</code></pre>
+  <p>Había puesto una carpeta que no existía. Se crea y ya está. Si en vez de <code>No such file or directory</code> pone <code>Permission denied</code>, la carpeta existe pero el usuario no puede pasar. Es lo que ocurre con <code>/srv/ftp</code>, que viene cerrada, y por eso está el <code>chmod 755</code> de arriba.</p>
+
+  <h3>550 Permission denied al subir, con los permisos bien</h3>
+  <p>Este es nuevo de Ubuntu 26.04. En clase, con la 24.04, usé una carpeta en la raíz y funcionaba. Ahora el usuario entra, pero no puede subir nada:</p>
+  <pre class="salida"><code>STOR s.txt
+550 s.txt: Permission denied</code></pre>
+  <p>No son los permisos de Linux. Es <b>AppArmor</b>, que limita qué carpetas puede tocar cada programa, y ahora trae unas reglas para ProFTPD. Se ve en el registro del sistema:</p>
+  <pre data-lenguaje="bash"><code>sudo journalctl -k | grep proftpd</code></pre>
+  <pre class="salida"><code>apparmor="DENIED" operation="mknod" profile="proftpd" name="/FTP/s.txt" comm="proftpd"</code></pre>
+  <p>Solo le deja escribir en las carpetas personales, <code>/srv/ftp</code>, <code>/srv/www</code>, <code>/var/ftp</code> y <code>/var/www</code>. Lo más fácil es usar una de esas, y por eso la guía usa <code>/srv/ftp/clase</code>. Si necesitas otra, añádela en <code>/etc/apparmor.d/local/proftpd</code> con esta línea y recarga con <code>sudo systemctl reload apparmor</code>:</p>
+  <pre data-lenguaje="apparmor"><code>/FTP/{,**} rw,</code></pre>
+  <p>Las llaves hacen falta. Lo probé antes con <code>/FTP/** rw,</code> y dejaba subir archivos, pero la carpeta salía vacía: esa regla vale para lo que hay dentro, no para la carpeta en sí.</p>
+
+  <h2 id="5-denegar-a-un-usuario">5. Denegar a un usuario</h2>
+  <p>Los que estén en <code>/etc/ftpusers</code> no pueden entrar. El nombre engaña, porque es la lista de los prohibidos:</p>
+  <pre data-lenguaje="bash"><code>echo pc03 | sudo tee -a /etc/ftpusers</code></pre>
+  <p>No hace falta reiniciar. En Webmin es el botón <b>Usuarios de FTP denegados</b>.</p>
+
+  <h2 id="6-acceso-anonimo">6. Acceso anónimo</h2>
+  <p>Sirve para dejar archivos que pueda descargar cualquiera sin contraseña. En <code>proftpd.conf</code> hay un bloque entero comentado que empieza por <code>&lt;Anonymous ~ftp&gt;</code>. En la práctica le quité las almohadillas. Esta es la parte que hace falta, con su propia carpeta:</p>
+  <pre data-lenguaje="bash"><code>sudo mkdir /srv/ftp/publico</code></pre>
+  <pre data-lenguaje="proftpd"><code>&lt;Anonymous /srv/ftp/publico&gt;
+  User ftp
+  Group nogroup
+  UserAlias anonymous ftp
+  RequireValidShell off
+  MaxClients 10
+  &lt;Directory *&gt;
+    &lt;Limit WRITE&gt;
+      DenyAll
+    &lt;/Limit&gt;
+  &lt;/Directory&gt;
+&lt;/Anonymous&gt;</code></pre>
+  <p>El <code>Limit WRITE</code> es importante: pueden descargar, pero no subir. En FileZilla se entra dejando el usuario vacío.</p>
+
+  <h2 id="7-limites-de-tamano-y-de-velocidad">7. Límites de tamaño y de velocidad</h2>
+  <pre data-lenguaje="proftpd"><code>MaxStoreFileSize 20 Mb
+MaxRetrieveFileSize 50 Mb
+TransferRate RETR,STOR 300</code></pre>
+  <ul>
+    <li><code>MaxStoreFileSize</code> es lo máximo que se puede subir.</li>
+    <li><code>MaxRetrieveFileSize</code> es lo máximo que se puede descargar.</li>
+    <li><code>TransferRate</code> es la velocidad en KB por segundo. <code>RETR</code> es descargar y <code>STOR</code>, subir.</li>
+  </ul>
+  <p>Una descarga demasiado grande no llega a empezar. Una subida sí empieza, y se corta al llegar al límite. El archivo se queda en el servidor sin terminar, y si lo vuelves a intentar FileZilla te dice que ya existe. A mí me salió ese aviso en la práctica. El motivo está en el registro:</p>
+  <pre class="salida"><code>MaxRetrieveFileSize (52428800 bytes) reached: aborting transfer of '/grande.iso'</code></pre>
+  <div class="aviso cuidado"><strong>TransferRate con «user *» no hace nada</strong>
+    <p>Lo probé subiendo un archivo de 3 MB. Con <code>TransferRate RETR,STOR 300 user *</code> tardó menos de una décima, como si no hubiera límite, y ProFTPD no avisa. Quitando el <code>user *</code> tardó 10 segundos, que es lo que toca.</p>
+  </div>
+
+  <h2 id="8-cambiar-el-puerto">8. Cambiar el puerto</h2>
+  <p>En <code>proftpd.conf</code>, cambia <code>Port 21</code> por el que quieras. En la práctica usé el 210. Comprueba que escucha ahí y acuérdate de ponerlo en FileZilla:</p>
+  <pre data-lenguaje="bash"><code>sudo ss -tlnp | grep proftpd</code></pre>
+  <pre class="salida"><code>LISTEN 0      128                *:210              *:*    users:(("proftpd",pid=8390,fd=0))</code></pre>
+
+  <h2 id="9-ver-quien-ha-subido-y-bajado-que">9. Ver quién ha subido y bajado qué</h2>
+  <pre data-lenguaje="bash"><code>sudo cat /var/log/proftpd/xferlog</code></pre>
+  <pre class="salida"><code>Thu Dec 24 19:00:15 2026 0 www.principal.com 5 /srv/ftp/clase/s.txt b _ i r pc01 ftp 0 * c
+Thu Dec 24 19:00:17 2026 0 www.principal.com 0 /srv/ftp/clase/grande.iso b _ o r pc01 ftp 0 * i</code></pre>
+  <p>De izquierda a derecha: la fecha, los segundos que ha tardado, desde dónde, los bytes y el archivo. Lo que más se mira viene después:</p>
+  <div class="tabla"><table>
+    <tr><th>Letra</th><th>Qué significa</th></tr>
+    <tr><td><code>i</code> antes de la <code>r</code></td><td>Subida al servidor (<i>incoming</i>)</td></tr>
+    <tr><td><code>o</code> antes de la <code>r</code></td><td>Descarga (<i>outgoing</i>)</td></tr>
+    <tr><td><code>pc01</code></td><td>El usuario</td></tr>
+    <tr><td><code>c</code> al final</td><td>Completa</td></tr>
+    <tr><td><code>i</code> al final</td><td>Incompleta, se cortó</td></tr>
+  </table></div>
+  <p>Es fácil confundir la primera <code>i</code> con una descarga, y en mi práctica me pasó. Se mira desde el servidor: lo que entra es una subida.</p>
+
+  <h2 id="el-ftp-no-cifra-nada">El FTP no cifra nada</h2>
+  <p>El usuario y la contraseña viajan tal cual por la red. Para practicar está bien. Para algo de verdad, usa <b>SFTP</b>, que va por SSH y ya lo tienes instalado: en FileZilla, pon <code>sftp://</code> delante de la IP y entra con tu usuario de Ubuntu.</p>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-ubuntu-server/hosts-virtuales/"><small>← Anterior</small>Hosts virtuales en Apache</a>
+    <a class="siguiente" href="/guia-ubuntu-server/dhcp/"><small>Siguiente →</small>Servidor DHCP</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Ubuntu Server en VirtualBox</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

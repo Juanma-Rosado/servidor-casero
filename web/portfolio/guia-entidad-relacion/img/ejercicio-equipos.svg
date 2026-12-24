@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="21.68 -28 646 352" width="646" height="352" role="img">
+<title>Inventario: EQUIPO está en AULA (1:N) y se divide en PORTÁTIL y SOBREMESA, una jerarquía exclusiva y total</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .numero, .marca { fill: #b0442a; font-weight: bold; }
+  .parcial { text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 3px; }
+</style>
+<rect x="21.68" y="-28" width="646" height="352" style="fill: #fdfcf9; stroke: none"/>
+<line x1="213.763" y1="60" x2="138" y2="60"/>
+<line x1="326.237" y1="60" x2="422" y2="60"/>
+<polygon class="lleno" points="422,60 412,65 412,55"/>
+<line x1="470" y1="80" x2="470" y2="118"/>
+<line x1="470" y1="156" x2="370" y2="215"/>
+<line x1="470" y1="156" x2="580" y2="215"/>
+<path d="M412 162 Q470 196 528 162"/>
+<line x1="62" y1="80" x2="62" y2="106"/>
+<line x1="118" y1="80" x2="118" y2="106"/>
+<line x1="434" y1="40" x2="434" y2="14"/>
+<line x1="500" y1="40" x2="500" y2="14"/>
+<line x1="518" y1="60" x2="544" y2="60"/>
+<line x1="336" y1="255" x2="336" y2="281"/>
+<line x1="404" y1="255" x2="404" y2="281"/>
+<line x1="548" y1="255" x2="548" y2="281"/>
+<line x1="624" y1="255" x2="624" y2="281" stroke-dasharray="5 4"/>
+<rect x="42" y="40" width="96" height="40"/>
+<polygon points="213.763,60 270,27 326.237,60 270,93"/>
+<rect x="422" y="40" width="96" height="40"/>
+<rect x="322" y="215" width="96" height="40"/>
+<rect x="527.94" y="215" width="104.12" height="40"/>
+<circle cx="470" cy="99" r="6"/>
+<polygon points="434,118 506,118 470,156"/>
+<circle cx="62" cy="106" r="6" class="lleno"/>
+<circle cx="118" cy="106" r="6"/>
+<circle cx="434" cy="14" r="6" class="lleno"/>
+<circle cx="500" cy="14" r="6"/>
+<circle cx="544" cy="60" r="6"/>
+<circle cx="336" cy="281" r="6"/>
+<circle cx="404" cy="281" r="6"/>
+<circle cx="548" cy="281" r="6"/>
+<circle cx="624" cy="281" r="6"/>
+<text x="90" y="65" text-anchor="middle" font-size="14">AULA</text>
+<text x="270" y="65" text-anchor="middle" font-size="13">Está en</text>
+<text x="470" y="65" text-anchor="middle" font-size="14">EQUIPO</text>
+<text x="370" y="240" text-anchor="middle" font-size="14">PORTÁTIL</text>
+<text x="580" y="240" text-anchor="middle" font-size="14">SOBREMESA</text>
+<text x="152" y="51" text-anchor="start" font-size="13" class="numero">(1,1)</text>
+<text x="408" y="51" text-anchor="end" font-size="13" class="numero">(0,N)</text>
+<text x="270" y="18" text-anchor="middle" font-size="13" class="numero">1:N</text>
+<text x="62" y="127" text-anchor="middle" font-size="12">número</text>
+<text x="118" y="127" text-anchor="middle" font-size="12">planta</text>
+<text x="434" y="2" text-anchor="middle" font-size="12">num_serie</text>
+<text x="500" y="2" text-anchor="middle" font-size="12">marca</text>
+<text x="555" y="64" text-anchor="start" font-size="12">fecha_compra</text>
+<text x="336" y="302" text-anchor="middle" font-size="12">pulgadas</text>
+<text x="404" y="302" text-anchor="middle" font-size="12">batería</text>
+<text x="548" y="302" text-anchor="middle" font-size="12">tamaño_caja</text>
+<text x="624" y="302" text-anchor="middle" font-size="12">monitor</text>
+</svg>

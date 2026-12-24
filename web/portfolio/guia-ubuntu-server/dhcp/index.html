@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servidor DHCP en Ubuntu Server con isc-dhcp-server y salida a Internet</title>
+<meta name="description" content="Cómo montar un servidor DHCP en Ubuntu Server con dos tarjetas de red, reservar una IP por MAC y dar Internet a la red interna con iptables. Probado en VirtualBox.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-ubuntu-server/dhcp/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Servidor DHCP en Ubuntu Server con isc-dhcp-server y salida a Internet">
+<meta property="og:description" content="Cómo montar un servidor DHCP en Ubuntu Server con dos tarjetas de red, reservar una IP por MAC y dar Internet a la red interna con iptables. Probado en VirtualBox.">
+<meta property="og:url" content="https://juanmarosado.com/guia-ubuntu-server/dhcp/">
+<meta property="og:image" content="https://juanmarosado.com/guia-ubuntu-server/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: montar un servidor con Ubuntu Server en VirtualBox">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Servidor DHCP en Ubuntu Server con isc-dhcp-server y salida a Internet",
+      "description": "Cómo montar un servidor DHCP en Ubuntu Server con dos tarjetas de red, reservar una IP por MAC y dar Internet a la red interna con iptables. Probado en VirtualBox.",
+      "image": "https://juanmarosado.com/guia-ubuntu-server/img/og.png",
+      "url": "https://juanmarosado.com/guia-ubuntu-server/dhcp/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-ubuntu-server/dhcp/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ubuntu Server",
+          "item": "https://juanmarosado.com/guia-ubuntu-server/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Servidor DHCP",
+          "item": "https://juanmarosado.com/guia-ubuntu-server/dhcp/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224b">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Servidor DHCP</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Ubuntu Server</p>
+    <p class="lateral__subtitulo">Ubuntu Server 26.04 LTS</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-ubuntu-server/"><span class="numero">00</span><span>Instalar Ubuntu Server</span></a></li>
+      <li><a href="/guia-ubuntu-server/ip-fija-netplan/"><span class="numero">01</span><span>IP fija con Netplan</span></a></li>
+      <li><a href="/guia-ubuntu-server/webmin/"><span class="numero">02</span><span>Instalar Webmin</span></a></li>
+      <li><a href="/guia-ubuntu-server/apache/"><span class="numero">03</span><span>Servidor web Apache</span></a></li>
+      <li><a href="/guia-ubuntu-server/hosts-virtuales/"><span class="numero">04</span><span>Hosts virtuales en Apache</span></a></li>
+      <li><a href="/guia-ubuntu-server/ftp-proftpd/"><span class="numero">05</span><span>Servidor FTP con ProFTPD</span></a></li>
+      <li><a href="/guia-ubuntu-server/dhcp/" aria-current="page"><span class="numero">06</span><span>Servidor DHCP</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#como-queda-la-red">Cómo queda la red</a></li>
+          <li><a href="#1-la-segunda-tarjeta">1. La segunda tarjeta</a></li>
+          <li><a href="#2-instalar-el-servidor-dhcp">2. Instalar el servidor DHCP</a></li>
+          <li><a href="#3-elegir-la-tarjeta">3. Elegir la tarjeta</a></li>
+          <li><a href="#4-elegir-las-direcciones">4. Elegir las direcciones</a></li>
+          <li><a href="#5-probar-con-el-cliente">5. Probar con el cliente</a></li>
+          <li><a href="#6-que-un-equipo-tenga-siempre-la-misma-ip">6. Que un equipo tenga siempre la misma IP</a></li>
+          <li><a href="#7-dar-internet-a-la-red-interna">7. Dar Internet a la red interna</a></li>
+          <li><a href="#si-no-funciona">Si no funciona</a></li>
+          <li><a href="#sobre-isc-dhcp-server">Sobre isc-dhcp-server</a></li>
+        </ol></li>
+      <li><a href="/guia-ubuntu-server/wordpress/"><span class="numero">07</span><span>Pasar WordPress de XAMPP al servidor</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-ubuntu-server/">Ubuntu Server</a> › Servidor DHCP</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 6</p>
+  <h1>Servidor DHCP en Ubuntu Server</h1>
+  <p class="entradilla">Un DHCP reparte la configuración de red a los ordenadores que se conectan: IP, máscara, puerta de enlace y DNS. En esta práctica el servidor tiene dos tarjetas de red, una hacia Internet y otra hacia una red interna, y hace de router para los demás.</p>
+
+  <h2 id="como-queda-la-red">Cómo queda la red</h2>
+  <div class="tabla"><table>
+    <tr><th>Equipo</th><th>Tarjeta</th><th>Red de VirtualBox</th><th>IP</th></tr>
+    <tr><td>Servidor</td><td><code>enp0s3</code></td><td>Adaptador puente o red NAT</td><td>La del <a href="/guia-ubuntu-server/ip-fija-netplan/">capítulo 1</a></td></tr>
+    <tr><td>Servidor</td><td><code>enp0s8</code></td><td>Red interna</td><td><code>10.0.0.1/8</code></td></tr>
+    <tr><td>Cliente</td><td>La única que tiene</td><td>Red interna</td><td>La da el servidor</td></tr>
+  </table></div>
+  <p>El cliente no tiene Internet por sí solo. Se la va a dar el servidor. En clase usé un Lubuntu; aquí lo he repetido con un Windows 11.</p>
+  <div class="aviso cuidado"><strong>Solo en la red interna</strong>
+    <p>En una red no puede haber dos DHCP repartiendo a la vez. Si pones este en el adaptador puente, los ordenadores de tu casa o de clase pueden coger una IP suya y quedarse sin Internet.</p>
+  </div>
+
+  <h2 id="1-la-segunda-tarjeta">1. La segunda tarjeta</h2>
+  <p>Con el servidor apagado, en <b>Configuración → Red → Adaptador 2</b>, habilítalo y elige <b>Red interna</b>. El nombre da igual, pero tiene que ser el mismo en el cliente. Arranca y mira cómo se llama la tarjeta nueva con <code>ip link</code>. Después crea <code>/etc/netplan/enp0s8.yaml</code>:</p>
+  <pre data-lenguaje="yaml"><code>network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp0s8:
+      addresses:
+        - 10.0.0.1/8</code></pre>
+  <pre data-lenguaje="bash"><code>sudo chmod 600 /etc/netplan/enp0s8.yaml
+sudo netplan apply
+ip -br a</code></pre>
+  <p>No lleva puerta de enlace. Este servidor es la puerta de enlace de esa red.</p>
+
+  <h2 id="2-instalar-el-servidor-dhcp">2. Instalar el servidor DHCP</h2>
+  <pre data-lenguaje="bash"><code>sudo apt update
+sudo apt install isc-dhcp-server
+systemctl status isc-dhcp-server</code></pre>
+  <p>Sale <code>failed</code>, y es normal:</p>
+  <pre class="salida"><code>Not configured to listen on any interfaces!</code></pre>
+  <p>Todavía no sabe por qué tarjeta tiene que repartir ni qué direcciones.</p>
+
+  <h2 id="3-elegir-la-tarjeta">3. Elegir la tarjeta</h2>
+  <p>En <code>/etc/default/isc-dhcp-server</code>, pon la de la red interna:</p>
+  <pre data-lenguaje="bash"><code>INTERFACESv4="enp0s8"</code></pre>
+
+  <h2 id="4-elegir-las-direcciones">4. Elegir las direcciones</h2>
+  <p>Al final de <code>/etc/dhcp/dhcpd.conf</code>:</p>
+  <pre data-lenguaje="dhcpd.conf"><code>subnet 10.0.0.0 netmask 255.0.0.0 {
+  range 10.0.0.10 10.0.0.20;
+  option routers 10.0.0.1;
+  option domain-name-servers 8.8.8.8;
+}</code></pre>
+  <ul>
+    <li><code>subnet</code> es la red. Tiene que ser la misma de <code>enp0s8</code>.</li>
+    <li><code>range</code> son las direcciones que reparte: de la 10 a la 20, once en total.</li>
+    <li><code>option routers</code> es la puerta de enlace que les da a los clientes, o sea, el servidor.</li>
+    <li><code>option domain-name-servers</code> es el DNS.</li>
+  </ul>
+  <p>Comprueba el archivo y reinicia:</p>
+  <pre data-lenguaje="bash"><code>sudo dhcpd -t
+sudo systemctl restart isc-dhcp-server
+systemctl status isc-dhcp-server</code></pre>
+  <p>Si falta un punto y coma, <code>dhcpd -t</code> te dice dónde:</p>
+  <pre class="salida"><code>/etc/dhcp/dhcpd.conf line 116: semicolon expected.</code></pre>
+  <p>Suele faltar en la línea de antes de la que señala.</p>
+
+  <h2 id="5-probar-con-el-cliente">5. Probar con el cliente</h2>
+  <p>Pon el cliente en la misma red interna y deja la red en automático. En Windows:</p>
+  <pre data-lenguaje="cmd"><code>ipconfig /renew
+ipconfig /all</code></pre>
+  <pre class="salida"><code>   DHCP habilitado . . . . . . . . . . . . . : sí
+   Dirección IPv4. . . . . . . . . . . . . . : 10.0.0.10(Preferido)
+   Máscara de subred . . . . . . . . . . . . : 255.0.0.0
+   Puerta de enlace predeterminada . . . . . : 10.0.0.1
+   Servidor DHCP . . . . . . . . . . . . . . : 10.0.0.1
+   Servidores DNS. . . . . . . . . . . . . . : 8.8.8.8</code></pre>
+  <p>En el servidor se ve la conversación entera con <code>sudo journalctl -u isc-dhcp-server</code>:</p>
+  <pre class="salida"><code>DHCPDISCOVER from 08:00:27:xx:xx:xx via enp0s8
+DHCPOFFER on 10.0.0.10 to 08:00:27:xx:xx:xx (CLIENTE1) via enp0s8
+DHCPREQUEST for 10.0.0.10 (10.0.0.1) from 08:00:27:xx:xx:xx (CLIENTE1) via enp0s8
+DHCPACK on 10.0.0.10 to 08:00:27:xx:xx:xx (CLIENTE1) via enp0s8</code></pre>
+  <ol>
+    <li><b>DISCOVER:</b> el cliente pregunta si hay algún servidor.</li>
+    <li><b>OFFER:</b> el servidor le ofrece una dirección.</li>
+    <li><b>REQUEST:</b> el cliente la pide.</li>
+    <li><b>ACK:</b> el servidor se la confirma.</li>
+  </ol>
+  <p>Las direcciones que ha dado están en <code>/var/lib/dhcp/dhcpd.leases</code>.</p>
+
+  <h2 id="6-que-un-equipo-tenga-siempre-la-misma-ip">6. Que un equipo tenga siempre la misma IP</h2>
+  <p>Sirve para una impresora, por ejemplo. Se reserva con la MAC de su tarjeta, que en Windows sale en <code>ipconfig /all</code> como «Dirección física». En <code>dhcpd.conf</code>, debajo de lo anterior:</p>
+  <pre data-lenguaje="dhcpd.conf"><code>host cliente {
+  hardware ethernet 08:00:27:xx:xx:xx;
+  fixed-address 10.0.0.50;
+}</code></pre>
+  <p>Aquí la MAC va con dos puntos, aunque Windows la enseñe con guiones. Elige una IP que esté <b>fuera</b> del <code>range</code>, para que el servidor no se la dé a otro. Reinicia el servicio y repite <code>ipconfig /renew</code> en el cliente.</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/dhcp-cliente.webp" width="852" height="360" alt="ipconfig en Windows con la IP 10.0.0.50 y la puerta de enlace 10.0.0.1" loading="lazy"><figcaption>El cliente, con la IP reservada para su MAC.</figcaption></figure>
+
+  <h2 id="7-dar-internet-a-la-red-interna">7. Dar Internet a la red interna</h2>
+  <p>El cliente ya tiene IP y llega al servidor, pero no sale a Internet. Falta que el servidor pase los datos de una tarjeta a la otra. Primero se activa el enrutamiento:</p>
+  <pre data-lenguaje="bash"><code>echo 'net.ipv4.ip_forward=1' | sudo tee /etc/sysctl.d/99-router.conf
+sudo sysctl --system</code></pre>
+  <p>Y después las reglas de <code>iptables</code>:</p>
+  <pre data-lenguaje="bash"><code>sudo iptables -A FORWARD -i enp0s8 -o enp0s3 -j ACCEPT
+sudo iptables -A FORWARD -i enp0s3 -o enp0s8 -m state --state RELATED,ESTABLISHED -j ACCEPT
+sudo iptables -t nat -A POSTROUTING -s 10.0.0.0/8 -o enp0s3 -j MASQUERADE</code></pre>
+  <ul>
+    <li>La primera deja salir a los clientes.</li>
+    <li>La segunda deja volver las respuestas, pero no que alguien de fuera empiece la conexión.</li>
+    <li>La tercera cambia la IP del cliente por la del servidor. Es lo mismo que hace el router de casa.</li>
+  </ul>
+  <p>Prueba en el cliente con <code>ping 8.8.8.8</code> y abriendo una web.</p>
+  <div class="aviso cuidado"><strong>Las reglas se pierden al reiniciar</strong>
+    <p>Para guardarlas, instala <code>sudo apt install iptables-persistent</code> y contesta que sí cuando pregunte. Si después cambias alguna, guárdalas otra vez con <code>sudo netfilter-persistent save</code>.</p>
+    <p>Al instalarlo, Ubuntu quita <code>ufw</code>, su cortafuegos. Si lo estabas usando, tenlo en cuenta, porque sus reglas dejan de funcionar.</p>
+  </div>
+
+  <h2 id="si-no-funciona">Si no funciona</h2>
+  <div class="tabla"><table>
+    <tr><th>Qué pasa</th><th>Qué mirar</th></tr>
+    <tr><td>El cliente tiene una IP que empieza por <code>169.254</code></td><td>No le ha contestado ningún DHCP. Revisa que los dos estén en la misma red interna y que el servicio esté activo</td></tr>
+    <tr><td><code>Not configured to listen on any interfaces!</code></td><td>Falta la tarjeta en <code>INTERFACESv4</code>, o la <code>subnet</code> no es la de esa tarjeta</td></tr>
+    <tr><td>Tiene IP, pero no Internet</td><td>El <code>ip_forward</code> o las reglas. <code>cat /proc/sys/net/ipv4/ip_forward</code> tiene que dar 1</td></tr>
+    <tr><td><code>ping 8.8.8.8</code> va, pero las webs no</td><td>El DNS que reparte</td></tr>
+  </table></div>
+
+  <h2 id="sobre-isc-dhcp-server">Sobre isc-dhcp-server</h2>
+  <p>Es el que usé en clase y en la 26.04 se sigue instalando igual. Sus autores dejaron de actualizarlo en 2022 y recomiendan cambiar a <b>Kea</b>, que yo no he usado. Para aprender cómo funciona un DHCP sirve perfectamente.</p>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-ubuntu-server/ftp-proftpd/"><small>← Anterior</small>Servidor FTP con ProFTPD</a>
+    <a class="siguiente" href="/guia-ubuntu-server/wordpress/"><small>Siguiente →</small>Pasar WordPress de XAMPP al servidor</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Ubuntu Server en VirtualBox</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

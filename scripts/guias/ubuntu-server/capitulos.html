@@ -1,0 +1,859 @@
+<!-- Capítulos de la guía de Ubuntu Server, uno por página. Los monta scripts/guias/montar.py -->
+
+<!-- Página principal: qué se monta e instalar el sistema -->
+<article data-ruta="" data-nombre="Instalar Ubuntu Server"
+  data-titulo="Instalar Ubuntu Server en VirtualBox y entrar por SSH"
+  data-descripcion="Cómo instalar Ubuntu Server 26.04 en VirtualBox paso a paso, qué elegir en cada pantalla y cómo entrar por SSH desde Windows. Con capturas.">
+  <p class="antetitulo">Servicios en Red · 2.º SMR</p>
+  <h1>Instalar Ubuntu Server en VirtualBox y entrar por SSH</h1>
+  <p class="entradilla">En 2.º de SMR monté un servidor con Ubuntu y le fui poniendo servicios: una web con Apache, un FTP, un DHCP y un WordPress. Aquí están esas prácticas en orden, repetidas con Ubuntu Server 26.04 para que los comandos y las capturas sean de la versión de ahora.</p>
+  <ul class="ficha">
+    <li><b>Servidor:</b> Ubuntu Server 26.04 LTS</li>
+    <li><b>Desde dónde lo manejo:</b> Windows 11, con PowerShell y el navegador</li>
+    <li><b>Última revisión:</b> {{REVISION}}</li>
+  </ul>
+
+  <h2>Qué tiene de distinto</h2>
+  <p>Ubuntu Server no trae ventanas ni ratón, solo una consola. Así gasta poco y se maneja desde otro ordenador. Después de instalarlo, casi no vuelves a tocar la ventana de VirtualBox.</p>
+  <p>Las versiones que acaban en <b>LTS</b> tienen cinco años de actualizaciones de seguridad. Para un servidor, elige siempre una de esas.</p>
+
+  <h2>Crear la máquina</h2>
+  <p>Descarga la ISO de la <a href="https://ubuntu.com/download/server" target="_blank" rel="noopener">web de Ubuntu</a> y crea una máquina nueva en VirtualBox:</p>
+  <div class="tabla"><table>
+    <tr><th>Opción</th><th>Qué he puesto</th></tr>
+    <tr><td>Tipo y versión</td><td>Linux, Ubuntu (64-bit)</td></tr>
+    <tr><td>Instalación desatendida</td><td>Desmarcada, para ver las pantallas</td></tr>
+    <tr><td>RAM</td><td>3 GB</td></tr>
+    <tr><td>Disco</td><td>40 GB, dinámico</td></tr>
+    <tr><td>Red</td><td>Red NAT, con el rango <code>192.168.50.0/24</code></td></tr>
+  </table></div>
+  <p>La red NAT se crea en <b>Archivo → Herramientas → Administrador de red → Redes NAT</b>. Las máquinas que metas en ella se ven entre sí y tienen Internet. En clase usé <b>adaptador puente</b>, que le da al servidor una IP de la red del aula y deja que entren los demás ordenadores. Si solo tienes una máquina virtual, el puente es más cómodo, porque la ves desde tu Windows sin configurar nada más.</p>
+
+  <h2>El instalador, pantalla a pantalla</h2>
+  <p>Se maneja con las flechas, el tabulador, la barra espaciadora y Enter.</p>
+  <ol class="pasos">
+    <li><strong>Idioma y teclado</strong>
+      <p>Elige <b>Español</b> en los dos. Aun así, muchas pantallas siguen en inglés.</p>
+    </li>
+    <li><strong>Tipo de instalación</strong>
+      <p>Deja <b>Ubuntu Server</b>. La otra, <i>minimized</i>, viene sin cosas tan básicas como un editor de texto.</p>
+    </li>
+    <li><strong>Red</strong>
+      <p>Tiene que salir una IP al lado de <code>DHCPv4</code>. Si no sale, revisa la red de la máquina en VirtualBox. Apunta el nombre de la tarjeta, aquí <code>enp0s3</code>, porque hace falta en el <a href="/guia-ubuntu-server/ip-fija-netplan/">capítulo siguiente</a>.</p>
+      <figure class="captura"><img src="/guia-ubuntu-server/img/red.webp" width="910" height="195" alt="Instalador de Ubuntu Server con la tarjeta enp0s3 y la IP 192.168.50.6 dada por DHCP" loading="lazy"><figcaption>Esta IP la da el DHCP. La fija la pongo después.</figcaption></figure>
+    </li>
+    <li><strong>Proxy y repositorio</strong>
+      <p>El proxy, vacío. En el repositorio espera a que ponga <code>This mirror location passed tests</code> antes de seguir.</p>
+    </li>
+    <li><strong>Disco</strong>
+      <p>Deja <b>Use an entire disk</b>. Es el disco virtual, no el de tu ordenador. Al confirmar sale un aviso de que se borra todo y hay que elegir <b>Continuar</b>.</p>
+      <figure class="captura"><img src="/guia-ubuntu-server/img/disco.webp" width="910" height="400" alt="Instalador de Ubuntu Server con la opción de usar el disco entero marcada" loading="lazy"><figcaption>Con esta opción las particiones se hacen solas.</figcaption></figure>
+    </li>
+    <li><strong>Usuario</strong>
+      <p>El nombre del servidor es con el que lo verás en la consola. El usuario va en minúsculas y es el que puede usar <code>sudo</code>, que sirve para ejecutar algo como administrador.</p>
+      <figure class="captura"><img src="/guia-ubuntu-server/img/perfil.webp" width="910" height="320" alt="Pantalla del perfil con el nombre, el nombre del servidor, el usuario y la contraseña" loading="lazy"><figcaption>Aquí el servidor se llama <code>servidor</code> y el usuario, <code>juanma</code>.</figcaption></figure>
+    </li>
+    <li><strong>Ubuntu Pro</strong>
+      <p><b>Skip for now</b>. No hace falta.</p>
+    </li>
+    <li><strong>SSH</strong>
+      <p>Marca <b>Instalar servidor OpenSSH</b> con la barra espaciadora. Es lo que te deja manejarlo desde Windows.</p>
+      <figure class="captura"><img src="/guia-ubuntu-server/img/ssh.webp" width="910" height="280" alt="Instalador de Ubuntu Server con la casilla Instalar servidor OpenSSH marcada" loading="lazy"><figcaption>En mi práctica no lo marqué y lo instalé después a mano.</figcaption></figure>
+    </li>
+    <li><strong>Programas opcionales</strong>
+      <p>Ninguno. Sigue y espera a que termine.</p>
+    </li>
+  </ol>
+  <h2>El primer arranque</h2>
+  <p>Durante la instalación también se descargan las actualizaciones de seguridad, así que tarda unos minutos. Al terminar elige <b>Reiniciar ahora</b>. Se queda parado en este mensaje:</p>
+  <pre class="salida"><code>Please remove the installation medium, then press ENTER:</code></pre>
+  <p>Pulsa Enter. Si vuelve a salir el instalador, quita la ISO en <b>Configuración → Almacenamiento</b>.</p>
+  <p>La primera vez aparecen mensajes de <code>cloud-init</code> encima de la línea de <code>login</code> y parece que se ha quedado colgado. Pulsa Enter otra vez y vuelve a salir. Escribe tu usuario y la contraseña, que no se ve mientras la tecleas. Después mira qué IP tienes:</p>
+  <pre data-lenguaje="bash"><code>ip -br a</code></pre>
+  <pre class="salida"><code>lo               UNKNOWN        127.0.0.1/8 ::1/128
+enp0s3           UP             192.168.50.6/24 metric 100</code></pre>
+
+  <h2>Entrar por SSH desde Windows</h2>
+  <p>Con SSH abres la consola del servidor en una ventana de tu ordenador. Puedes copiar y pegar comandos, que en la ventana de VirtualBox no se puede. Windows ya trae el programa. Abre PowerShell y escribe tu usuario y la IP del servidor:</p>
+  <pre data-lenguaje="powershell"><code>ssh <!--email_off-->juanma@192.168.50.20<!--/email_off--></code></pre>
+  <p>La primera vez pregunta si te fías de ese servidor. Hay que escribir <code>yes</code> entero.</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/ssh-powershell.webp" width="1000" height="641" alt="PowerShell de Windows conectado por SSH al servidor, con la bienvenida de Ubuntu 26.04" loading="lazy"><figcaption>Dentro del servidor, desde el PowerShell de Windows. La contraseña no se ve mientras la escribes.</figcaption></figure>
+  <p>En clase lo hice con <b>Bitvise SSH Client</b>, que hace lo mismo y además te deja pasar archivos arrastrándolos. Para salir, escribe <code>exit</code>.</p>
+  <h3>Si no conecta</h3>
+  <ul>
+    <li><b>Estás en red NAT.</b> Tu Windows no llega a esa red, solo las otras máquinas virtuales. Pon la red en adaptador puente, o añade un reenvío de puertos en el mismo sitio donde creaste la red NAT: puerto del anfitrión <code>2222</code>, IP invitada la del servidor y puerto invitado <code>22</code>. Entonces se entra con <code>ssh -p 2222 <!--email_off-->juanma@127.0.0.1<!--/email_off--></code>.</li>
+    <li><b>No marcaste OpenSSH.</b> Instálalo en el servidor con <code>sudo apt install openssh-server</code>.</li>
+    <li><b>Has reinstalado el servidor.</b> Sale <code>REMOTE HOST IDENTIFICATION HAS CHANGED</code>, porque Windows recuerda el de antes. Bórralo con <code>ssh-keygen -R 192.168.50.20</code>.</li>
+  </ul>
+
+  <h2>Actualizar antes de instalar nada</h2>
+  <pre data-lenguaje="bash"><code>sudo apt update
+sudo apt upgrade</code></pre>
+  <p>El primero descarga la lista de paquetes y el segundo los actualiza. Hazlo siempre antes de instalar un servicio. Si <code>apt install</code> dice que no encuentra un paquete, casi siempre es porque falta el <code>update</code>.</p>
+  <p>Con el servidor apagado, haz una <b>instantánea</b> en VirtualBox. Si rompes algo en los capítulos siguientes, vuelves aquí en un minuto.</p>
+
+  <h2>Los capítulos</h2>
+  <div class="tabla"><table>
+    <tr><th>Capítulo</th><th>Qué se monta</th></tr>
+    <tr><td><a href="/guia-ubuntu-server/ip-fija-netplan/">1. IP fija con Netplan</a></td><td>Que el servidor tenga siempre la misma dirección</td></tr>
+    <tr><td><a href="/guia-ubuntu-server/webmin/">2. Webmin</a></td><td>Manejar el servidor desde el navegador</td></tr>
+    <tr><td><a href="/guia-ubuntu-server/apache/">3. Apache</a></td><td>Una web: carpeta, puerto, error 404, contraseña y registros</td></tr>
+    <tr><td><a href="/guia-ubuntu-server/hosts-virtuales/">4. Hosts virtuales</a></td><td>Varias webs en el mismo servidor</td></tr>
+    <tr><td><a href="/guia-ubuntu-server/ftp-proftpd/">5. FTP con ProFTPD</a></td><td>Usuarios enjaulados, anónimo y límites</td></tr>
+    <tr><td><a href="/guia-ubuntu-server/dhcp/">6. DHCP</a></td><td>Repartir direcciones y dar Internet a una red interna</td></tr>
+    <tr><td><a href="/guia-ubuntu-server/wordpress/">7. WordPress</a></td><td>Pasar una web de XAMPP al servidor</td></tr>
+  </table></div>
+  <p>El 1 es el que necesitan todos los demás. Los otros los puedes hacer en el orden que quieras, menos el 4 y el 7, que parten de Apache.</p>
+
+  <h2>Fuentes</h2>
+  <ul>
+    <li>Mis prácticas de Servicios en Red, 2.º de SMR, IES Belén (Málaga).</li>
+    <li><a href="https://documentation.ubuntu.com/server/" target="_blank" rel="noopener">Documentación de Ubuntu Server</a>.</li>
+    <li><a href="https://netplan.readthedocs.io/" target="_blank" rel="noopener">Documentación de Netplan</a>, <a href="https://httpd.apache.org/docs/2.4/" target="_blank" rel="noopener">de Apache</a> y <a href="http://www.proftpd.org/docs/" target="_blank" rel="noopener">de ProFTPD</a>.</li>
+  </ul>
+</article>
+
+<!-- Capítulo 1: IP fija con Netplan -->
+<article data-ruta="ip-fija-netplan" data-nombre="IP fija con Netplan"
+  data-titulo="Poner una IP fija en Ubuntu Server con Netplan"
+  data-descripcion="Cómo configurar una IP estática en Ubuntu Server 26.04 con Netplan: el archivo YAML explicado línea a línea, netplan try y qué hacer si la red queda DOWN.">
+  <p class="antetitulo">Capítulo 1</p>
+  <h1>Poner una IP fija en Ubuntu Server con Netplan</h1>
+  <p class="entradilla">Un servidor necesita tener siempre la misma dirección. Si la da el DHCP, un día cambia y nadie lo encuentra. En Ubuntu Server la red se configura con un archivo de texto y un programa que se llama Netplan.</p>
+  <h2>Qué datos hacen falta</h2>
+  <div class="tabla"><table>
+    <tr><th>Dato</th><th>En mi red</th><th>Cómo saber el tuyo</th></tr>
+    <tr><td>Nombre de la tarjeta</td><td><code>enp0s3</code></td><td><code>ip link</code></td></tr>
+    <tr><td>IP que quieres</td><td><code>192.168.50.20/24</code></td><td>Una de tu red que no use nadie y que esté fuera de lo que reparte el router</td></tr>
+    <tr><td>Puerta de enlace</td><td><code>192.168.50.1</code></td><td><code>ip route</code>, en la línea que empieza por <code>default</code></td></tr>
+    <tr><td>DNS</td><td><code>8.8.8.8</code> y <code>8.8.4.4</code></td><td>Los de Google, o el de tu router</td></tr>
+  </table></div>
+
+  <h2>1. Busca el archivo</h2>
+  <pre data-lenguaje="bash"><code>ls /etc/netplan</code></pre>
+  <pre class="salida"><code>00-installer-config.yaml</code></pre>
+  <p>Lo crea el instalador. En la 24.04 y las anteriores puede llamarse <code>50-cloud-init.yaml</code>. Haz una copia antes de tocarlo:</p>
+  <pre data-lenguaje="bash"><code>sudo cp /etc/netplan/00-installer-config.yaml ~/red-original.yaml
+sudo nano /etc/netplan/00-installer-config.yaml</code></pre>
+
+  <h2>2. Escribe la configuración</h2>
+  <p>Borra lo que hay y deja esto, con tus datos:</p>
+  <pre data-lenguaje="yaml"><code>network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp0s3:
+      addresses:
+        - 192.168.50.20/24
+      routes:
+        - to: default
+          via: 192.168.50.1
+      nameservers:
+        addresses: [8.8.8.8, 8.8.4.4]</code></pre>
+  <ul>
+    <li><code>renderer: networkd</code> es el servicio que lleva la red en los servidores.</li>
+    <li><code>enp0s3</code> es la tarjeta. Tiene que ser el nombre exacto.</li>
+    <li><code>addresses</code> es la IP con su máscara. El <code>/24</code> es lo mismo que 255.255.255.0.</li>
+    <li><code>routes</code> dice que todo lo que no sea de tu red salga por el router.</li>
+    <li><code>nameservers</code> son los DNS.</li>
+  </ul>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/netplan-archivo.webp" width="700" height="215" alt="Archivo de Netplan abierto con nano: tarjeta enp0s3, dirección 192.168.50.20/24, puerta de enlace 192.168.50.1 y DNS de Google" loading="lazy"><figcaption>El archivo, abierto con <code>nano</code>. La sangría son siempre dos espacios.</figcaption></figure>
+  <div class="aviso cuidado"><strong>Espacios, nunca tabuladores</strong>
+    <p>En YAML la sangría forma parte del contenido. Cada nivel son dos espacios más que el anterior.</p>
+  </div>
+  <p>En <code>nano</code> se guarda con <b>Ctrl + O</b> y Enter, y se sale con <b>Ctrl + X</b>.</p>
+
+  <h2>3. Aplica los cambios sin quedarte fuera</h2>
+  <pre data-lenguaje="bash"><code>sudo chmod 600 /etc/netplan/00-installer-config.yaml
+sudo netplan try</code></pre>
+  <p><code>netplan try</code> pone la configuración nueva y espera dos minutos. Si no pulsas Enter, vuelve a la de antes. Por SSH te salva: si te equivocas de IP y se corta, a los dos minutos puedes volver a entrar.</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/netplan-try.webp" width="800" height="212" alt="Consola con netplan try, la configuración aceptada y la tarjeta enp0s3 con la IP 192.168.50.20" loading="lazy"><figcaption>Al pulsar Enter se queda con la configuración nueva.</figcaption></figure>
+  <p>Si estás delante de la consola, en vez de <code>try</code> puedes usar <code>sudo netplan apply</code>, que es lo que hicimos en clase. Si estabas por SSH, entra otra vez con la IP nueva.</p>
+
+  <h2>4. Comprueba</h2>
+  <pre data-lenguaje="bash"><code>ip -br a
+ping -c 2 192.168.50.1
+ping -c 2 ubuntu.com</code></pre>
+  <ol>
+    <li>En la tarjeta tiene que salir <code>UP</code> y tu IP.</li>
+    <li>Si el router contesta, la IP y la máscara están bien.</li>
+    <li>Si contesta <code>ubuntu.com</code>, también están bien la puerta de enlace y el DNS. Si falla el nombre pero <code>ping 8.8.8.8</code> funciona, el problema es el DNS.</li>
+  </ol>
+
+  <h2>Errores que te pueden salir</h2>
+  <div class="tabla"><table>
+    <tr><th>Mensaje</th><th>Qué pasa</th></tr>
+    <tr><td><code>Invalid YAML: inconsistent indentation</code></td><td>Una línea tiene más o menos espacios de los que tocan. Te dice cuál.</td></tr>
+    <tr><td><code>Invalid YAML: tabs are not allowed for indent</code></td><td>Has usado el tabulador. Cámbialo por espacios.</td></tr>
+    <tr><td><code>address '192.168.50.20' is missing /prefixlength</code></td><td>Falta el <code>/24</code> en la IP.</td></tr>
+    <tr><td><code>`gateway4` has been deprecated, use default routes instead</code></td><td>Es un aviso. <code>gateway4</code> es la forma antigua, la que sale en muchos tutoriales. Usa <code>routes</code>.</td></tr>
+    <tr><td><code>Permissions for … are too open</code></td><td>También es un aviso. Se quita con el <code>chmod 600</code>.</td></tr>
+  </table></div>
+
+  <h3>La tarjeta sale DOWN o tiene otra IP</h3>
+  <p>Es lo que me pasó en clase. Edité el archivo, apliqué y la tarjeta se quedó en <code>DOWN</code> y sin conexión. Lo arreglé mirando el nombre de la tarjeta con <code>ip link</code>, corrigiendo el archivo y aplicando otra vez.</p>
+  <p>Al repetirlo ahora con la 26.04, poniendo <code>enp0s8</code> en vez de <code>enp0s3</code>, el fallo engaña más. Netplan no da ningún error y la tarjeta sale <code>UP</code>, pero con una IP del DHCP que no es la mía:</p>
+  <pre class="salida"><code>enp0s3           UP             192.168.50.7/24 metric 1024</code></pre>
+  <p>Mira siempre qué IP sale, aunque ponga <code>UP</code>.</p>
+
+  <h3>Salen dos IP en la misma tarjeta</h3>
+  <pre class="salida"><code>enp0s3           UP             192.168.50.20/24 192.168.50.6/24</code></pre>
+  <p>Pasa cuando creas un archivo nuevo en <code>/etc/netplan</code> y dejas el del instalador, que sigue pidiendo IP al DHCP. Netplan junta todos los archivos de la carpeta. Deja uno solo por tarjeta o pon <code>dhcp4: false</code>.</p>
+</article>
+
+<!-- Capítulo 2: Instalar Webmin -->
+<article data-ruta="webmin" data-nombre="Instalar Webmin"
+  data-titulo="Instalar Webmin en Ubuntu Server 26.04 y entrar desde el navegador"
+  data-descripcion="Cómo instalar Webmin en Ubuntu Server con el paquete .deb, arreglar el error de dependencias, entrar por el puerto 10000 y qué hacer si no encuentra MySQL.">
+  <p class="antetitulo">Capítulo 2</p>
+  <h1>Instalar Webmin en Ubuntu Server</h1>
+  <p class="entradilla">Webmin es una página web desde la que se maneja el servidor: usuarios, servicios, discos y archivos de configuración. En clase lo usé en casi todas las prácticas, porque enseña de un vistazo lo que por la consola hay que ir buscando.</p>
+
+  <h2>1. Descargar e instalar</h2>
+  <p>Webmin no está en los repositorios de Ubuntu. Se descarga el <code>.deb</code> de su página. Esta es la versión que he usado; en <a href="https://webmin.com/download/" target="_blank" rel="noopener">webmin.com</a> tienes la última:</p>
+  <pre data-lenguaje="bash"><code>wget https://github.com/webmin/webmin/releases/download/2.680/webmin_2.680_all.deb
+sudo dpkg -i webmin_2.680_all.deb</code></pre>
+  <p>Y sale un error, igual que en clase:</p>
+  <pre class="salida"><code>dpkg: problemas de dependencias impiden la configuración de webmin:
+ webmin depende de libnet-ssleay-perl; sin embargo:
+  El paquete `libnet-ssleay-perl' no está instalado.
+ webmin depende de unzip; sin embargo:
+  El paquete `unzip' no está instalado.</code></pre>
+  <p><code>dpkg</code> instala solo ese archivo y no busca lo que le falta. Eso lo hace <code>apt</code>, que descarga las dependencias y termina de configurar Webmin:</p>
+  <pre data-lenguaje="bash"><code>sudo apt install -f</code></pre>
+  <div class="aviso consejo"><strong>En un solo paso</strong>
+    <p>Con <code>sudo apt install ./webmin_2.680_all.deb</code> se instala todo a la vez. El <code>./</code> es para que <code>apt</code> sepa que es un archivo de esa carpeta.</p>
+  </div>
+  <p>Comprueba que está en marcha:</p>
+  <pre data-lenguaje="bash"><code>systemctl status webmin</code></pre>
+  <pre class="salida"><code>● webmin.service - Webmin server daemon
+     Active: active (running) since Thu 2026-12-24 18:59:06 CET; 3s ago</code></pre>
+
+  <h2>2. Entrar desde el navegador</h2>
+  <p>Abre <code>https://192.168.50.20:10000</code> con la IP de tu servidor. Hay que escribir la <code>https</code> y el puerto.</p>
+  <p>El navegador avisa de que la conexión no es privada. Es normal: el certificado lo ha creado tu servidor y no lo firma nadie. Pulsa <b>Avanzado</b> y continúa. Entra con el usuario de Ubuntu, el que puede usar <code>sudo</code>.</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/webmin-tablero.webp" width="1000" height="530" alt="Tablero de Webmin con el uso de CPU, memoria y disco y los datos del sistema" loading="lazy"><figcaption>El tablero. A la izquierda, el menú.</figcaption></figure>
+  <p>Para ponerlo en español, ve a <b>Webmin → Change Language and Theme</b> y elige el idioma.</p>
+  <h3>Si la página no carga</h3>
+  <ul>
+    <li>Has puesto <code>http</code> en vez de <code>https</code>.</li>
+    <li>Tu Windows no llega a la red del servidor. Con red NAT hace falta el reenvío del puerto 10000, como con <a href="/guia-ubuntu-server/#entrar-por-ssh-desde-windows">el SSH</a>.</li>
+    <li>El cortafuegos de Ubuntu está activado. Viene apagado, pero si lo has encendido, abre el puerto con <code>sudo ufw allow 10000/tcp</code>.</li>
+  </ul>
+
+  <h2>3. Instalar un servicio desde Webmin</h2>
+  <p>En clase instalé así Apache para probar que Webmin funcionaba:</p>
+  <ol>
+    <li>Abre <b>Módulos sin usar → Servidor Web Apache</b>.</li>
+    <li>Pulsa <b>Instalar ahora</b>. Te enseña los paquetes y lo vuelves a confirmar.</li>
+    <li>Al terminar, pulsa <b>Reajusta módulos</b> en el menú.</li>
+  </ol>
+  <p>El tercer paso es el que se olvida. Si has instalado algo por la consola, tampoco aparece hasta que reajustas.</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/webmin-servidores.webp" width="700" height="640" alt="Menú Servidores de Webmin con DHCP, ProFTPD, SSH y Apache, después de reajustar los módulos" loading="lazy"><figcaption>Después de reajustar, cada servicio instalado aparece en Servidores.</figcaption></figure>
+  <p>Dentro de cada módulo puedes cambiar opciones con formularios o abrir el archivo de configuración con <b>Editar archivos de configuración</b>. Webmin toca los mismos archivos que editarías con <code>nano</code>, así que puedes mezclar las dos formas.</p>
+
+  <h2>Webmin no encuentra MySQL en Ubuntu 26.04</h2>
+  <p>Con MySQL instalado y funcionando, el módulo dice que no está:</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/webmin-mysql-error.webp" width="1000" height="132" alt="Webmin avisa de que no encuentra el programa /usr/bin/mariadb-admin" loading="lazy"><figcaption>No pulses «Instalar ahora»: pondría MariaDB encima de tu MySQL.</figcaption></figure>
+  <p>Busca <code>mariadb-admin</code>, que es el programa de MariaDB, y yo tengo MySQL. La configuración del módulo viene con las rutas de MariaDB. Se cambian todas de una vez:</p>
+  <pre data-lenguaje="bash"><code>sudo sed -i 's/mariadb-/mysql/; s/mariadb/mysql/' /etc/webmin/mysql/config</code></pre>
+  <p>Recarga la página y ya entra. Si prefieres hacerlo con el ratón, las rutas están en el enlace <b>configuración del módulo</b> de ese mismo mensaje. En la 24.04 de clase no me hizo falta.</p>
+
+  <h2>No lo abras a Internet</h2>
+  <p>Desde Webmin se puede hacer cualquier cosa en el servidor. Úsalo dentro de tu red y no abras el puerto 10000 en el router.</p>
+</article>
+
+<!-- Capítulo 3: Servidor web Apache -->
+<article data-ruta="apache" data-nombre="Servidor web Apache"
+  data-titulo="Configurar Apache en Ubuntu Server: carpeta, puerto, 404 y contraseña"
+  data-descripcion="Cómo cambiar en Apache la carpeta de la web, la página de inicio, el puerto y el error 404, bloquear una IP y poner contraseña. Con el error 403 AH01630 explicado.">
+  <p class="antetitulo">Capítulo 3</p>
+  <h1>Configurar Apache en Ubuntu Server</h1>
+  <p class="entradilla">Apache es el programa que entrega las páginas cuando alguien entra en tu web. En esta práctica lo instalo y cambio lo que se suele pedir: dónde está la web, en qué puerto, qué sale cuando una página no existe y quién puede entrar.</p>
+
+  <h2>1. Instalar y comprobar</h2>
+  <pre data-lenguaje="bash"><code>sudo apt update
+sudo apt install apache2
+systemctl status apache2</code></pre>
+  <p>Si pone <code>active (running)</code>, abre en el navegador <code>http://</code> y la IP de tu servidor. Sale la página de bienvenida de Apache. Algunos navegadores avisan antes de que el sitio no es seguro, porque va sin HTTPS. Dale a continuar.</p>
+  <p>Estos son los archivos que vas a tocar:</p>
+  <div class="tabla"><table>
+    <tr><th>Archivo</th><th>Para qué</th></tr>
+    <tr><td><code>/etc/apache2/apache2.conf</code></td><td>Configuración general y permisos de las carpetas</td></tr>
+    <tr><td><code>/etc/apache2/ports.conf</code></td><td>El puerto en el que escucha</td></tr>
+    <tr><td><code>/etc/apache2/sites-available/</code></td><td>Una configuración por cada web</td></tr>
+    <tr><td><code>/etc/apache2/sites-enabled/</code></td><td>Enlaces a las webs que están activas</td></tr>
+    <tr><td><code>/var/log/apache2/</code></td><td>Los registros de accesos y de errores</td></tr>
+  </table></div>
+  <p>Cada vez que cambies algo, comprueba que está bien escrito y recarga:</p>
+  <pre data-lenguaje="bash"><code>sudo apache2ctl configtest
+sudo systemctl reload apache2</code></pre>
+  <p>Si no sale <code>Syntax OK</code>, te dice el archivo y la línea del fallo. El aviso <code>Could not reliably determine the server's fully qualified domain name</code> no es un error. Se quita añadiendo <code>ServerName localhost</code> al final de <code>apache2.conf</code>.</p>
+
+  <h2>2. Cambiar la carpeta de la web</h2>
+  <p>La carpeta de siempre es <code>/var/www/html</code>. En la práctica había que usar otra, y yo elegí <code>/www/web</code>:</p>
+  <pre data-lenguaje="bash"><code>sudo mkdir -p /www/web
+sudo nano /www/web/principal.html
+sudo nano /etc/apache2/sites-available/000-default.conf</code></pre>
+  <p>En el segundo archivo cambia <code>DocumentRoot</code>:</p>
+  <pre data-lenguaje="apache"><code>&lt;VirtualHost *:80&gt;
+    ServerAdmin webmaster@localhost
+    DocumentRoot /www/web
+
+    ErrorLog ${APACHE_LOG_DIR}/error.log
+    CustomLog ${APACHE_LOG_DIR}/access.log combined
+&lt;/VirtualHost&gt;</code></pre>
+  <h3>403 Forbidden: You don't have permission to access this resource</h3>
+  <p>Al recargar sale este error. En el registro está el motivo:</p>
+  <pre data-lenguaje="bash"><code>sudo tail -1 /var/log/apache2/error.log</code></pre>
+  <pre class="salida"><code>[authz_core:error] [client ::1:51412] AH01630: client denied by server configuration: /www/web/</code></pre>
+  <p><code>AH01630</code> no habla de los permisos de Linux, sino de la configuración de Apache. Por defecto solo deja servir <code>/var/www</code> y <code>/usr/share</code>. Hay que darle permiso a la carpeta nueva al final de <code>/etc/apache2/apache2.conf</code>:</p>
+  <pre data-lenguaje="apache"><code>&lt;Directory /www/web&gt;
+    Options Indexes FollowSymLinks
+    AllowOverride None
+    Require all granted
+&lt;/Directory&gt;</code></pre>
+  <p>Si con eso sigue el 403 y en el registro pone <code>Permission denied</code>, entonces sí son los permisos de Linux. Apache entra con el usuario <code>www-data</code>, que tiene que poder pasar por todas las carpetas de la ruta.</p>
+
+  <h2>3. Elegir la página de inicio</h2>
+  <p>Ahora en vez de la página sale una lista de archivos con el título <code>Index of /</code>. Es porque Apache busca <code>index.html</code>, y mi archivo se llama <code>principal.html</code>. Díselo debajo de <code>DocumentRoot</code>:</p>
+  <pre data-lenguaje="apache"><code>DocumentRoot /www/web
+DirectoryIndex principal.html</code></pre>
+  <p>Si no quieres que se vea la lista cuando falte la página de inicio, quita <code>Indexes</code> de la línea <code>Options</code>.</p>
+
+  <h2>4. Cambiar el puerto</h2>
+  <p>Se cambia en dos sitios. En <code>/etc/apache2/ports.conf</code>:</p>
+  <pre data-lenguaje="apache"><code>Listen 800</code></pre>
+  <p>Y en la primera línea de <code>000-default.conf</code>:</p>
+  <pre data-lenguaje="apache"><code>&lt;VirtualHost *:800&gt;</code></pre>
+  <p>Esta vez reinicia con <code>sudo systemctl restart apache2</code>. Para entrar hay que poner el puerto: <code>http://192.168.50.20:800</code>.</p>
+  <p>Si cambias solo <code>ports.conf</code>, Apache arranca, pero enseña la página de bienvenida en vez de la tuya. Ninguna web está puesta en el 800 y usa la carpeta por defecto.</p>
+  <h3>Address already in use: could not bind to address</h3>
+  <pre class="salida"><code>(98)Address already in use: AH00072: make_sock: could not bind to address 0.0.0.0:22
+no listening sockets available, shutting down</code></pre>
+  <p>Ese puerto ya lo usa otro programa y Apache no arranca. Aquí puse el 22 a propósito, que es el del SSH. Mira quién lo tiene con <code>sudo ss -tlnp</code> y elige otro.</p>
+
+  <h2>5. Personalizar el error 404</h2>
+  <p>Al final de <code>apache2.conf</code> se puede poner una de estas tres líneas:</p>
+  <pre data-lenguaje="apache"><code># Un texto
+ErrorDocument 404 "Esta página no existe"
+# Una página tuya
+ErrorDocument 404 /error404.html
+# Otra web
+ErrorDocument 404 https://juanmarosado.com/</code></pre>
+  <p>La segunda es la mejor. La ruta empieza en la carpeta de la web, no en el disco: <code>/error404.html</code> es <code>/www/web/error404.html</code>. Si pones la ruta completa del disco, no la encuentra y sale esto:</p>
+  <pre class="salida"><code>Additionally, a 404 Not Found error was encountered while trying to use an ErrorDocument to handle the request.</code></pre>
+  <p>Con la tercera, el navegador recibe un <code>302</code> en lugar de un <code>404</code>. Google no se entera de que la página ya no existe.</p>
+
+  <h2>6. Bloquear una IP</h2>
+  <p>En la práctica bloqueé el ordenador de un compañero. Va dentro del <code>&lt;Directory&gt;</code> de la web:</p>
+  <pre data-lenguaje="apache"><code>&lt;Directory /www/web&gt;
+    Options Indexes FollowSymLinks
+    AllowOverride None
+    &lt;RequireAll&gt;
+        Require all granted
+        Require not ip 192.168.50.3
+    &lt;/RequireAll&gt;
+&lt;/Directory&gt;</code></pre>
+  <p>A esa IP le sale un 403 y los demás entran. Si quitas <code>RequireAll</code>, <code>configtest</code> da este error:</p>
+  <pre class="salida"><code>negative Require directive has no effect in &lt;RequireAny&gt; directive</code></pre>
+  <p>Sin él, Apache deja pasar a quien cumpla cualquiera de las líneas. Con <code>RequireAll</code> hay que cumplirlas todas.</p>
+
+  <h2>7. Poner contraseña a una carpeta</h2>
+  <ol class="pasos">
+    <li><strong>Crea los usuarios</strong>
+      <p>El archivo de contraseñas, fuera de la carpeta de la web:</p>
+  <pre data-lenguaje="bash"><code>sudo htpasswd -c /etc/apache2/usuarios.htpasswd juanma
+sudo htpasswd /etc/apache2/usuarios.htpasswd ana</code></pre>
+      <p>La <code>-c</code> crea el archivo. Ponla solo la primera vez: si la repites, lo borra y pierdes los usuarios que había.</p>
+    </li>
+    <li><strong>Crea el .htaccess</strong>
+      <p>En la carpeta que quieres proteger, por ejemplo <code>/www/web/privado/.htaccess</code>:</p>
+  <pre data-lenguaje="apache"><code>AuthType Basic
+AuthName "Zona privada"
+AuthUserFile /etc/apache2/usuarios.htpasswd
+Require valid-user</code></pre>
+    </li>
+    <li><strong>Dile a Apache que lo lea</strong>
+      <p>En el <code>&lt;Directory /www/web&gt;</code> de <code>apache2.conf</code>, cambia <code>AllowOverride None</code> por <code>AllowOverride AuthConfig</code> y recarga.</p>
+    </li>
+  </ol>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/apache-clave.webp" width="1000" height="376" alt="El navegador pide usuario y contraseña para entrar en la carpeta privado" loading="lazy"><figcaption>La carpeta pide usuario y contraseña.</figcaption></figure>
+  <div class="aviso cuidado"><strong>Si entra sin pedir contraseña</strong>
+    <p>Falta el tercer paso. Con <code>AllowOverride None</code>, Apache no lee el <code>.htaccess</code> y tampoco avisa. Pruébalo siempre en una ventana de incógnito.</p>
+  </div>
+  <p>Con HTTP la contraseña viaja sin cifrar. Para algo de verdad hace falta HTTPS.</p>
+
+  <h2>8. Alias: una carpeta que está en otro sitio</h2>
+  <p>Con un alias, una dirección de la web abre una carpeta de fuera de <code>/www/web</code>. En el ejemplo es <code>/srv/apuntes</code>, que ya tiene que existir. Crea <code>/etc/apache2/conf-available/apuntes.conf</code>:</p>
+  <pre data-lenguaje="apache"><code>Alias /apuntes /srv/apuntes
+&lt;Directory /srv/apuntes&gt;
+    Options Indexes FollowSymLinks
+    Require all granted
+&lt;/Directory&gt;</code></pre>
+  <pre data-lenguaje="bash"><code>sudo a2enconf apuntes
+sudo systemctl reload apache2</code></pre>
+  <p>Ahora <code>http://192.168.50.20/apuntes/</code> abre <code>/srv/apuntes</code>. Sin el bloque <code>&lt;Directory&gt;</code> volvería a salir el 403 del principio.</p>
+
+  <h2>9. Leer los registros</h2>
+  <pre data-lenguaje="bash"><code>sudo tail -f /var/log/apache2/access.log</code></pre>
+  <p>Con <code>-f</code> se queda abierto y va enseñando lo que llega. Se sale con <b>Ctrl + C</b>. Cada línea es una petición:</p>
+  <pre class="salida"><code>192.168.50.20 - - [24/Dec/2026:18:57:58 +0100] "GET /nada HTTP/1.1" 404 596 "-" "curl/8.18.0"</code></pre>
+  <div class="tabla"><table>
+    <tr><th>Parte</th><th>Qué es</th></tr>
+    <tr><td><code>192.168.50.20</code></td><td>Quién la pide</td></tr>
+    <tr><td><code>24/Dec/2026:18:57:58 +0100</code></td><td>Cuándo</td></tr>
+    <tr><td><code>GET /nada</code></td><td>Qué página</td></tr>
+    <tr><td><code>404</code></td><td>Qué ha contestado el servidor: 200 bien, 401 falta la contraseña, 403 prohibido, 404 no existe</td></tr>
+    <tr><td><code>596</code></td><td>Cuántos bytes ha enviado</td></tr>
+    <tr><td><code>curl/8.18.0</code></td><td>Con qué programa. Aquí suele salir el navegador</td></tr>
+  </table></div>
+  <p>En <code>error.log</code> está el motivo de los fallos. Una contraseña mal puesta se ve así:</p>
+  <pre class="salida"><code>AH01617: user juanma: authentication failure for "/privado/": Password Mismatch</code></pre>
+</article>
+
+<!-- Capítulo 4: Hosts virtuales en Apache -->
+<article data-ruta="hosts-virtuales" data-nombre="Hosts virtuales en Apache"
+  data-titulo="Hosts virtuales en Apache: varias webs en el mismo servidor"
+  data-descripcion="Cómo poner varias webs en un mismo Apache con VirtualHost y ServerName, probarlas con el archivo hosts y arreglar el 403 o que salga la web que no es.">
+  <p class="antetitulo">Capítulo 4</p>
+  <h1>Hosts virtuales en Apache: varias webs en un servidor</h1>
+  <p class="entradilla">Un solo Apache puede servir muchas webs con la misma IP. Sabe cuál enseñar por el nombre que has escrito en el navegador. Yo monté dos, <code>www.principal.com</code> y <code>www.prueba.com</code>, que no existen en Internet y solo funcionan en mis ordenadores.</p>
+
+  <h2>1. Una carpeta para cada web</h2>
+  <pre data-lenguaje="bash"><code>sudo mkdir -p /www/principal /www/prueba
+echo "&lt;h1&gt;Web principal&lt;/h1&gt;" | sudo tee /www/principal/index.html
+echo "&lt;h1&gt;Web prueba&lt;/h1&gt;" | sudo tee /www/prueba/index.html</code></pre>
+
+  <h2>2. Un archivo para cada host virtual</h2>
+  <p>Crea <code>/etc/apache2/sites-available/principal.conf</code>:</p>
+  <pre data-lenguaje="apache"><code>&lt;VirtualHost *:80&gt;
+    ServerName www.principal.com
+    DocumentRoot /www/principal
+
+    &lt;Directory /www/principal&gt;
+        Require all granted
+    &lt;/Directory&gt;
+
+    ErrorLog /var/log/apache2/principal-error.log
+    CustomLog /var/log/apache2/principal-access.log combined
+&lt;/VirtualHost&gt;</code></pre>
+  <p>Para la otra web, copia el archivo como <code>prueba.conf</code> y cambia <code>principal</code> por <code>prueba</code>:</p>
+  <pre data-lenguaje="bash"><code>cd /etc/apache2/sites-available
+sed 's/principal/prueba/' principal.conf | sudo tee prueba.conf</code></pre>
+  <ul>
+    <li><code>ServerName</code> es lo que decide. El navegador manda el nombre que has escrito y Apache busca el host que lo tenga.</li>
+    <li>Cada web tiene sus registros. Así no se mezclan los accesos de una con los de otra.</li>
+  </ul>
+
+  <h2>3. Actívalos</h2>
+  <pre data-lenguaje="bash"><code>sudo a2ensite principal prueba
+sudo apache2ctl configtest
+sudo systemctl reload apache2</code></pre>
+  <p><code>a2ensite</code> crea un enlace en <code>sites-enabled</code>. Para desactivar una web sin borrarla está <code>a2dissite</code>. Mira cómo lo ha entendido Apache:</p>
+  <pre data-lenguaje="bash"><code>sudo apache2ctl -S</code></pre>
+  <pre class="salida"><code>*:80                   is a NameVirtualHost
+         default server 127.0.1.1 (/etc/apache2/sites-enabled/000-default.conf:1)
+         port 80 namevhost 127.0.1.1 (/etc/apache2/sites-enabled/000-default.conf:1)
+         port 80 namevhost www.principal.com (/etc/apache2/sites-enabled/principal.conf:1)
+         port 80 namevhost www.prueba.com (/etc/apache2/sites-enabled/prueba.conf:1)</code></pre>
+  <p>El <code>default server</code> es el que contesta cuando nadie coincide, por ejemplo al entrar con la IP. Es el primero por orden alfabético, y por eso el de Ubuntu se llama <code>000-default</code>.</p>
+
+  <h2>4. El archivo hosts</h2>
+  <p>Esos dominios no son míos, así que hay que decirle al ordenador que los busque en mi servidor. Se hace en el <b>ordenador desde el que navegas</b>, no solo en el servidor.</p>
+  <p>En Windows, abre el <b>Bloc de notas como administrador</b> y edita <code>C:\Windows\System32\drivers\etc\hosts</code>. En Linux es <code>/etc/hosts</code>. Añade al final:</p>
+  <pre data-lenguaje="hosts"><code>192.168.50.20 www.principal.com
+192.168.50.20 www.prueba.com</code></pre>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/host-virtual.webp" width="1000" height="158" alt="Navegador con la dirección www.prueba.com, que muestra la web de pruebas del servidor" loading="lazy"><figcaption>Con el archivo hosts, <code>www.prueba.com</code> abre mi servidor.</figcaption></figure>
+  <p>Cuando termines la práctica, borra esas líneas. Si no, tu ordenador nunca llegará a las webs de verdad que tienen ese nombre.</p>
+
+  <h2>El error que tuve yo: el nombre dentro de VirtualHost</h2>
+  <p>En clase no puse <code>ServerName</code>. Escribí el dominio en la primera línea:</p>
+  <pre data-lenguaje="apache"><code>&lt;VirtualHost www.principal.com:80&gt;</code></pre>
+  <p>Funcionaba con el dominio y con la IP, pero al entrar con <code>localhost</code> salía <b>403 Forbidden</b>. Lo apañé añadiendo líneas al archivo <code>hosts</code>.</p>
+  <p>Ahora sé por qué. Ahí dentro no va un nombre, va una dirección. Apache lo traduce a la IP al arrancar, y esa web solo contesta en esa IP. <code>localhost</code> es la 127.0.0.1, y ahí no hay ninguna web mía. Se ve con <code>apache2ctl -S</code>:</p>
+  <pre class="salida"><code>192.168.50.20:80       is a NameVirtualHost
+         default server www.principal.com (/etc/apache2/sites-enabled/principal.conf:1)</code></pre>
+  <p>Pone la IP donde antes ponía <code>*:80</code>. En las demás direcciones Apache usa su carpeta de siempre, <code>/var/www/html</code>. Lo normal es que salga la página de bienvenida. A mí me salía el 403 porque en <code>apache2.conf</code> había cambiado <code>/var/www</code> por <code>/www/web</code>, y la carpeta de siempre se quedó sin permiso.</p>
+  <p>Lo correcto es <code>&lt;VirtualHost *:80&gt;</code> y el dominio en <code>ServerName</code>.</p>
+
+  <h2>Si sale la web que no es</h2>
+  <ul>
+    <li><b>Siempre sale la misma.</b> El <code>ServerName</code> no coincide con lo que escribes. <code>principal.com</code> y <code>www.principal.com</code> son distintos. Para que valgan los dos, añade <code>ServerAlias principal.com</code>.</li>
+    <li><b>Sale la de Apache.</b> No has activado la tuya con <code>a2ensite</code> o no has recargado.</li>
+    <li><b>Sale una web de Internet o no se encuentra.</b> Falta la línea en el <code>hosts</code> del ordenador desde el que entras.</li>
+    <li><b>Sale 403.</b> Falta el <code>&lt;Directory&gt;</code> de esa carpeta. Está explicado en <a href="/guia-ubuntu-server/apache/#2-cambiar-la-carpeta-de-la-web">el capítulo de Apache</a>.</li>
+  </ul>
+
+  <h2>Desde Webmin</h2>
+  <p>En <b>Servidores → Servidor Web Apache</b> están todos, con su carpeta y si están activos. También se pueden crear desde ahí.</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/webmin-apache.webp" width="1000" height="286" alt="Módulo de Apache en Webmin con la lista de hosts virtuales y si están activos" loading="lazy"><figcaption>Los mismos hosts virtuales, vistos desde Webmin.</figcaption></figure>
+</article>
+
+<!-- Capítulo 5: Servidor FTP con ProFTPD -->
+<article data-ruta="ftp-proftpd" data-nombre="Servidor FTP con ProFTPD"
+  data-titulo="Servidor FTP con ProFTPD en Ubuntu: usuarios enjaulados y límites"
+  data-descripcion="Cómo montar un FTP con ProFTPD en Ubuntu Server 26.04: DefaultRoot, usuario anónimo, límites, puerto y qué hacer con los errores 530 y 550 Permission denied.">
+  <p class="antetitulo">Capítulo 5</p>
+  <h1>Servidor FTP con ProFTPD en Ubuntu Server</h1>
+  <p class="entradilla">Un FTP sirve para subir y bajar archivos de un servidor. En la práctica había que crear varios usuarios, encerrarlos en una carpeta, dejar fuera a uno y poner límites. Al repetirla con Ubuntu 26.04 ha salido un problema nuevo con AppArmor, que también está aquí.</p>
+
+  <h2>1. Instalar el servidor</h2>
+  <pre data-lenguaje="bash"><code>sudo apt update
+sudo apt install proftpd
+systemctl status proftpd</code></pre>
+  <p>En clase lo instalé desde Webmin, en <b>Módulos sin usar → Servidor ProFTPD</b>. Es lo mismo. Si lo instalas por la consola, pulsa después <b>Reajusta módulos</b> para que salga en Webmin.</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/webmin-proftpd.webp" width="1000" height="206" alt="Módulo de ProFTPD en Webmin con sus opciones" loading="lazy"><figcaption>El módulo de ProFTPD. El archivo se edita en el último botón.</figcaption></figure>
+  <p>La configuración está en <code>/etc/proftpd/proftpd.conf</code>. En esta guía pongo mis cambios en un archivo aparte, <code>/etc/proftpd/conf.d/clase.conf</code>, que ProFTPD también lee. Así el original se queda limpio y para deshacerlo todo basta con borrar uno.</p>
+  <p>Después de cada cambio, comprueba que está bien escrito y reinicia:</p>
+  <pre data-lenguaje="bash"><code>sudo proftpd -t
+sudo systemctl restart proftpd</code></pre>
+
+  <h2>2. Crear los usuarios</h2>
+  <p>ProFTPD usa los usuarios de Linux. Creo tres y un grupo para que compartan carpeta:</p>
+  <pre data-lenguaje="bash"><code>sudo groupadd ftpclase
+sudo useradd -m -G ftpclase pc01
+sudo useradd -m -G ftpclase pc02
+sudo useradd -m -G ftpclase pc03
+sudo passwd pc01
+sudo passwd pc02
+sudo passwd pc03</code></pre>
+  <p>En Webmin se hace en <b>Sistema → Usuarios y Grupos → Crear nuevo usuario</b>.</p>
+
+  <h2>3. Conectar con FileZilla</h2>
+  <p>En el otro ordenador instala <b>FileZilla Client</b> (el Server no) y rellena la barra de arriba: en <b>Servidor</b>, la IP; en <b>Nombre de usuario</b>, <code>pc01</code>; su contraseña, y el puerto <code>21</code>. A la izquierda están tus archivos y a la derecha los del servidor.</p>
+  <p>Si te equivocas de contraseña sale esto:</p>
+  <pre class="salida"><code>530 Login incorrecto</code></pre>
+  <p>Con la contraseña bien puesta, revisa que el usuario tenga una consola válida. Si lo creaste con <code>/usr/sbin/nologin</code>, ProFTPD no lo deja entrar.</p>
+
+  <h2>4. Enjaular a los usuarios</h2>
+  <p>De serie, cualquiera que entre por FTP puede salir de su carpeta. En la 26.04 el sistema le tapa casi todo, pero aun así puede leer <code>/etc/passwd</code>, que tiene la lista de usuarios. En versiones anteriores ve el servidor entero. Con <code>DefaultRoot</code> no pasa de donde tú digas.</p>
+  <p>Para que cada uno se quede en su carpeta personal:</p>
+  <pre data-lenguaje="proftpd"><code>DefaultRoot ~</code></pre>
+  <p>Para que compartan todos la misma, primero se crea:</p>
+  <pre data-lenguaje="bash"><code>sudo chmod 755 /srv/ftp
+sudo mkdir /srv/ftp/clase
+sudo chown root:ftpclase /srv/ftp/clase
+sudo chmod 2775 /srv/ftp/clase</code></pre>
+  <p>El 2 de <code>2775</code> hace que lo que suba cada uno sea del grupo <code>ftpclase</code>. Y en <code>clase.conf</code>:</p>
+  <pre data-lenguaje="proftpd"><code>DefaultRoot /srv/ftp/clase</code></pre>
+  <h3>530 Login incorrecto después de poner DefaultRoot</h3>
+  <p>La contraseña está bien y aun así no entra. Me pasó en clase. Mira el registro:</p>
+  <pre data-lenguaje="bash"><code>sudo tail -4 /var/log/proftpd/proftpd.log</code></pre>
+  <pre class="salida"><code>notice: unable to use DefaultRoot '/FTP/' [resolved to '/FTP/']: No such file or directory
+chroot to '/FTP/' failed for user 'pc01': No such file or directory
+error: unable to set DefaultRoot directory</code></pre>
+  <p>Había puesto una carpeta que no existía. Se crea y ya está. Si en vez de <code>No such file or directory</code> pone <code>Permission denied</code>, la carpeta existe pero el usuario no puede pasar. Es lo que ocurre con <code>/srv/ftp</code>, que viene cerrada, y por eso está el <code>chmod 755</code> de arriba.</p>
+
+  <h3>550 Permission denied al subir, con los permisos bien</h3>
+  <p>Este es nuevo de Ubuntu 26.04. En clase, con la 24.04, usé una carpeta en la raíz y funcionaba. Ahora el usuario entra, pero no puede subir nada:</p>
+  <pre class="salida"><code>STOR s.txt
+550 s.txt: Permission denied</code></pre>
+  <p>No son los permisos de Linux. Es <b>AppArmor</b>, que limita qué carpetas puede tocar cada programa, y ahora trae unas reglas para ProFTPD. Se ve en el registro del sistema:</p>
+  <pre data-lenguaje="bash"><code>sudo journalctl -k | grep proftpd</code></pre>
+  <pre class="salida"><code>apparmor="DENIED" operation="mknod" profile="proftpd" name="/FTP/s.txt" comm="proftpd"</code></pre>
+  <p>Solo le deja escribir en las carpetas personales, <code>/srv/ftp</code>, <code>/srv/www</code>, <code>/var/ftp</code> y <code>/var/www</code>. Lo más fácil es usar una de esas, y por eso la guía usa <code>/srv/ftp/clase</code>. Si necesitas otra, añádela en <code>/etc/apparmor.d/local/proftpd</code> con esta línea y recarga con <code>sudo systemctl reload apparmor</code>:</p>
+  <pre data-lenguaje="apparmor"><code>/FTP/{,**} rw,</code></pre>
+  <p>Las llaves hacen falta. Lo probé antes con <code>/FTP/** rw,</code> y dejaba subir archivos, pero la carpeta salía vacía: esa regla vale para lo que hay dentro, no para la carpeta en sí.</p>
+
+  <h2>5. Denegar a un usuario</h2>
+  <p>Los que estén en <code>/etc/ftpusers</code> no pueden entrar. El nombre engaña, porque es la lista de los prohibidos:</p>
+  <pre data-lenguaje="bash"><code>echo pc03 | sudo tee -a /etc/ftpusers</code></pre>
+  <p>No hace falta reiniciar. En Webmin es el botón <b>Usuarios de FTP denegados</b>.</p>
+
+  <h2>6. Acceso anónimo</h2>
+  <p>Sirve para dejar archivos que pueda descargar cualquiera sin contraseña. En <code>proftpd.conf</code> hay un bloque entero comentado que empieza por <code>&lt;Anonymous ~ftp&gt;</code>. En la práctica le quité las almohadillas. Esta es la parte que hace falta, con su propia carpeta:</p>
+  <pre data-lenguaje="bash"><code>sudo mkdir /srv/ftp/publico</code></pre>
+  <pre data-lenguaje="proftpd"><code>&lt;Anonymous /srv/ftp/publico&gt;
+  User ftp
+  Group nogroup
+  UserAlias anonymous ftp
+  RequireValidShell off
+  MaxClients 10
+  &lt;Directory *&gt;
+    &lt;Limit WRITE&gt;
+      DenyAll
+    &lt;/Limit&gt;
+  &lt;/Directory&gt;
+&lt;/Anonymous&gt;</code></pre>
+  <p>El <code>Limit WRITE</code> es importante: pueden descargar, pero no subir. En FileZilla se entra dejando el usuario vacío.</p>
+
+  <h2>7. Límites de tamaño y de velocidad</h2>
+  <pre data-lenguaje="proftpd"><code>MaxStoreFileSize 20 Mb
+MaxRetrieveFileSize 50 Mb
+TransferRate RETR,STOR 300</code></pre>
+  <ul>
+    <li><code>MaxStoreFileSize</code> es lo máximo que se puede subir.</li>
+    <li><code>MaxRetrieveFileSize</code> es lo máximo que se puede descargar.</li>
+    <li><code>TransferRate</code> es la velocidad en KB por segundo. <code>RETR</code> es descargar y <code>STOR</code>, subir.</li>
+  </ul>
+  <p>Una descarga demasiado grande no llega a empezar. Una subida sí empieza, y se corta al llegar al límite. El archivo se queda en el servidor sin terminar, y si lo vuelves a intentar FileZilla te dice que ya existe. A mí me salió ese aviso en la práctica. El motivo está en el registro:</p>
+  <pre class="salida"><code>MaxRetrieveFileSize (52428800 bytes) reached: aborting transfer of '/grande.iso'</code></pre>
+  <div class="aviso cuidado"><strong>TransferRate con «user *» no hace nada</strong>
+    <p>Lo probé subiendo un archivo de 3 MB. Con <code>TransferRate RETR,STOR 300 user *</code> tardó menos de una décima, como si no hubiera límite, y ProFTPD no avisa. Quitando el <code>user *</code> tardó 10 segundos, que es lo que toca.</p>
+  </div>
+
+  <h2>8. Cambiar el puerto</h2>
+  <p>En <code>proftpd.conf</code>, cambia <code>Port 21</code> por el que quieras. En la práctica usé el 210. Comprueba que escucha ahí y acuérdate de ponerlo en FileZilla:</p>
+  <pre data-lenguaje="bash"><code>sudo ss -tlnp | grep proftpd</code></pre>
+  <pre class="salida"><code>LISTEN 0      128                *:210              *:*    users:(("proftpd",pid=8390,fd=0))</code></pre>
+
+  <h2>9. Ver quién ha subido y bajado qué</h2>
+  <pre data-lenguaje="bash"><code>sudo cat /var/log/proftpd/xferlog</code></pre>
+  <pre class="salida"><code>Thu Dec 24 19:00:15 2026 0 www.principal.com 5 /srv/ftp/clase/s.txt b _ i r pc01 ftp 0 * c
+Thu Dec 24 19:00:17 2026 0 www.principal.com 0 /srv/ftp/clase/grande.iso b _ o r pc01 ftp 0 * i</code></pre>
+  <p>De izquierda a derecha: la fecha, los segundos que ha tardado, desde dónde, los bytes y el archivo. Lo que más se mira viene después:</p>
+  <div class="tabla"><table>
+    <tr><th>Letra</th><th>Qué significa</th></tr>
+    <tr><td><code>i</code> antes de la <code>r</code></td><td>Subida al servidor (<i>incoming</i>)</td></tr>
+    <tr><td><code>o</code> antes de la <code>r</code></td><td>Descarga (<i>outgoing</i>)</td></tr>
+    <tr><td><code>pc01</code></td><td>El usuario</td></tr>
+    <tr><td><code>c</code> al final</td><td>Completa</td></tr>
+    <tr><td><code>i</code> al final</td><td>Incompleta, se cortó</td></tr>
+  </table></div>
+  <p>Es fácil confundir la primera <code>i</code> con una descarga, y en mi práctica me pasó. Se mira desde el servidor: lo que entra es una subida.</p>
+
+  <h2>El FTP no cifra nada</h2>
+  <p>El usuario y la contraseña viajan tal cual por la red. Para practicar está bien. Para algo de verdad, usa <b>SFTP</b>, que va por SSH y ya lo tienes instalado: en FileZilla, pon <code>sftp://</code> delante de la IP y entra con tu usuario de Ubuntu.</p>
+</article>
+
+<!-- Capítulo 6: Servidor DHCP -->
+<article data-ruta="dhcp" data-nombre="Servidor DHCP"
+  data-titulo="Servidor DHCP en Ubuntu Server con isc-dhcp-server y salida a Internet"
+  data-descripcion="Cómo montar un servidor DHCP en Ubuntu Server con dos tarjetas de red, reservar una IP por MAC y dar Internet a la red interna con iptables. Probado en VirtualBox.">
+  <p class="antetitulo">Capítulo 6</p>
+  <h1>Servidor DHCP en Ubuntu Server</h1>
+  <p class="entradilla">Un DHCP reparte la configuración de red a los ordenadores que se conectan: IP, máscara, puerta de enlace y DNS. En esta práctica el servidor tiene dos tarjetas de red, una hacia Internet y otra hacia una red interna, y hace de router para los demás.</p>
+
+  <h2>Cómo queda la red</h2>
+  <div class="tabla"><table>
+    <tr><th>Equipo</th><th>Tarjeta</th><th>Red de VirtualBox</th><th>IP</th></tr>
+    <tr><td>Servidor</td><td><code>enp0s3</code></td><td>Adaptador puente o red NAT</td><td>La del <a href="/guia-ubuntu-server/ip-fija-netplan/">capítulo 1</a></td></tr>
+    <tr><td>Servidor</td><td><code>enp0s8</code></td><td>Red interna</td><td><code>10.0.0.1/8</code></td></tr>
+    <tr><td>Cliente</td><td>La única que tiene</td><td>Red interna</td><td>La da el servidor</td></tr>
+  </table></div>
+  <p>El cliente no tiene Internet por sí solo. Se la va a dar el servidor. En clase usé un Lubuntu; aquí lo he repetido con un Windows 11.</p>
+  <div class="aviso cuidado"><strong>Solo en la red interna</strong>
+    <p>En una red no puede haber dos DHCP repartiendo a la vez. Si pones este en el adaptador puente, los ordenadores de tu casa o de clase pueden coger una IP suya y quedarse sin Internet.</p>
+  </div>
+
+  <h2>1. La segunda tarjeta</h2>
+  <p>Con el servidor apagado, en <b>Configuración → Red → Adaptador 2</b>, habilítalo y elige <b>Red interna</b>. El nombre da igual, pero tiene que ser el mismo en el cliente. Arranca y mira cómo se llama la tarjeta nueva con <code>ip link</code>. Después crea <code>/etc/netplan/enp0s8.yaml</code>:</p>
+  <pre data-lenguaje="yaml"><code>network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp0s8:
+      addresses:
+        - 10.0.0.1/8</code></pre>
+  <pre data-lenguaje="bash"><code>sudo chmod 600 /etc/netplan/enp0s8.yaml
+sudo netplan apply
+ip -br a</code></pre>
+  <p>No lleva puerta de enlace. Este servidor es la puerta de enlace de esa red.</p>
+
+  <h2>2. Instalar el servidor DHCP</h2>
+  <pre data-lenguaje="bash"><code>sudo apt update
+sudo apt install isc-dhcp-server
+systemctl status isc-dhcp-server</code></pre>
+  <p>Sale <code>failed</code>, y es normal:</p>
+  <pre class="salida"><code>Not configured to listen on any interfaces!</code></pre>
+  <p>Todavía no sabe por qué tarjeta tiene que repartir ni qué direcciones.</p>
+
+  <h2>3. Elegir la tarjeta</h2>
+  <p>En <code>/etc/default/isc-dhcp-server</code>, pon la de la red interna:</p>
+  <pre data-lenguaje="bash"><code>INTERFACESv4="enp0s8"</code></pre>
+
+  <h2>4. Elegir las direcciones</h2>
+  <p>Al final de <code>/etc/dhcp/dhcpd.conf</code>:</p>
+  <pre data-lenguaje="dhcpd.conf"><code>subnet 10.0.0.0 netmask 255.0.0.0 {
+  range 10.0.0.10 10.0.0.20;
+  option routers 10.0.0.1;
+  option domain-name-servers 8.8.8.8;
+}</code></pre>
+  <ul>
+    <li><code>subnet</code> es la red. Tiene que ser la misma de <code>enp0s8</code>.</li>
+    <li><code>range</code> son las direcciones que reparte: de la 10 a la 20, once en total.</li>
+    <li><code>option routers</code> es la puerta de enlace que les da a los clientes, o sea, el servidor.</li>
+    <li><code>option domain-name-servers</code> es el DNS.</li>
+  </ul>
+  <p>Comprueba el archivo y reinicia:</p>
+  <pre data-lenguaje="bash"><code>sudo dhcpd -t
+sudo systemctl restart isc-dhcp-server
+systemctl status isc-dhcp-server</code></pre>
+  <p>Si falta un punto y coma, <code>dhcpd -t</code> te dice dónde:</p>
+  <pre class="salida"><code>/etc/dhcp/dhcpd.conf line 116: semicolon expected.</code></pre>
+  <p>Suele faltar en la línea de antes de la que señala.</p>
+
+  <h2>5. Probar con el cliente</h2>
+  <p>Pon el cliente en la misma red interna y deja la red en automático. En Windows:</p>
+  <pre data-lenguaje="cmd"><code>ipconfig /renew
+ipconfig /all</code></pre>
+  <pre class="salida"><code>   DHCP habilitado . . . . . . . . . . . . . : sí
+   Dirección IPv4. . . . . . . . . . . . . . : 10.0.0.10(Preferido)
+   Máscara de subred . . . . . . . . . . . . : 255.0.0.0
+   Puerta de enlace predeterminada . . . . . : 10.0.0.1
+   Servidor DHCP . . . . . . . . . . . . . . : 10.0.0.1
+   Servidores DNS. . . . . . . . . . . . . . : 8.8.8.8</code></pre>
+  <p>En el servidor se ve la conversación entera con <code>sudo journalctl -u isc-dhcp-server</code>:</p>
+  <pre class="salida"><code>DHCPDISCOVER from 08:00:27:xx:xx:xx via enp0s8
+DHCPOFFER on 10.0.0.10 to 08:00:27:xx:xx:xx (CLIENTE1) via enp0s8
+DHCPREQUEST for 10.0.0.10 (10.0.0.1) from 08:00:27:xx:xx:xx (CLIENTE1) via enp0s8
+DHCPACK on 10.0.0.10 to 08:00:27:xx:xx:xx (CLIENTE1) via enp0s8</code></pre>
+  <ol>
+    <li><b>DISCOVER:</b> el cliente pregunta si hay algún servidor.</li>
+    <li><b>OFFER:</b> el servidor le ofrece una dirección.</li>
+    <li><b>REQUEST:</b> el cliente la pide.</li>
+    <li><b>ACK:</b> el servidor se la confirma.</li>
+  </ol>
+  <p>Las direcciones que ha dado están en <code>/var/lib/dhcp/dhcpd.leases</code>.</p>
+
+  <h2>6. Que un equipo tenga siempre la misma IP</h2>
+  <p>Sirve para una impresora, por ejemplo. Se reserva con la MAC de su tarjeta, que en Windows sale en <code>ipconfig /all</code> como «Dirección física». En <code>dhcpd.conf</code>, debajo de lo anterior:</p>
+  <pre data-lenguaje="dhcpd.conf"><code>host cliente {
+  hardware ethernet 08:00:27:xx:xx:xx;
+  fixed-address 10.0.0.50;
+}</code></pre>
+  <p>Aquí la MAC va con dos puntos, aunque Windows la enseñe con guiones. Elige una IP que esté <b>fuera</b> del <code>range</code>, para que el servidor no se la dé a otro. Reinicia el servicio y repite <code>ipconfig /renew</code> en el cliente.</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/dhcp-cliente.webp" width="852" height="360" alt="ipconfig en Windows con la IP 10.0.0.50 y la puerta de enlace 10.0.0.1" loading="lazy"><figcaption>El cliente, con la IP reservada para su MAC.</figcaption></figure>
+
+  <h2>7. Dar Internet a la red interna</h2>
+  <p>El cliente ya tiene IP y llega al servidor, pero no sale a Internet. Falta que el servidor pase los datos de una tarjeta a la otra. Primero se activa el enrutamiento:</p>
+  <pre data-lenguaje="bash"><code>echo 'net.ipv4.ip_forward=1' | sudo tee /etc/sysctl.d/99-router.conf
+sudo sysctl --system</code></pre>
+  <p>Y después las reglas de <code>iptables</code>:</p>
+  <pre data-lenguaje="bash"><code>sudo iptables -A FORWARD -i enp0s8 -o enp0s3 -j ACCEPT
+sudo iptables -A FORWARD -i enp0s3 -o enp0s8 -m state --state RELATED,ESTABLISHED -j ACCEPT
+sudo iptables -t nat -A POSTROUTING -s 10.0.0.0/8 -o enp0s3 -j MASQUERADE</code></pre>
+  <ul>
+    <li>La primera deja salir a los clientes.</li>
+    <li>La segunda deja volver las respuestas, pero no que alguien de fuera empiece la conexión.</li>
+    <li>La tercera cambia la IP del cliente por la del servidor. Es lo mismo que hace el router de casa.</li>
+  </ul>
+  <p>Prueba en el cliente con <code>ping 8.8.8.8</code> y abriendo una web.</p>
+  <div class="aviso cuidado"><strong>Las reglas se pierden al reiniciar</strong>
+    <p>Para guardarlas, instala <code>sudo apt install iptables-persistent</code> y contesta que sí cuando pregunte. Si después cambias alguna, guárdalas otra vez con <code>sudo netfilter-persistent save</code>.</p>
+    <p>Al instalarlo, Ubuntu quita <code>ufw</code>, su cortafuegos. Si lo estabas usando, tenlo en cuenta, porque sus reglas dejan de funcionar.</p>
+  </div>
+
+  <h2>Si no funciona</h2>
+  <div class="tabla"><table>
+    <tr><th>Qué pasa</th><th>Qué mirar</th></tr>
+    <tr><td>El cliente tiene una IP que empieza por <code>169.254</code></td><td>No le ha contestado ningún DHCP. Revisa que los dos estén en la misma red interna y que el servicio esté activo</td></tr>
+    <tr><td><code>Not configured to listen on any interfaces!</code></td><td>Falta la tarjeta en <code>INTERFACESv4</code>, o la <code>subnet</code> no es la de esa tarjeta</td></tr>
+    <tr><td>Tiene IP, pero no Internet</td><td>El <code>ip_forward</code> o las reglas. <code>cat /proc/sys/net/ipv4/ip_forward</code> tiene que dar 1</td></tr>
+    <tr><td><code>ping 8.8.8.8</code> va, pero las webs no</td><td>El DNS que reparte</td></tr>
+  </table></div>
+
+  <h2>Sobre isc-dhcp-server</h2>
+  <p>Es el que usé en clase y en la 26.04 se sigue instalando igual. Sus autores dejaron de actualizarlo en 2022 y recomiendan cambiar a <b>Kea</b>, que yo no he usado. Para aprender cómo funciona un DHCP sirve perfectamente.</p>
+</article>
+
+<!-- Capítulo 7: Pasar WordPress de XAMPP al servidor -->
+<article data-ruta="wordpress" data-nombre="Pasar WordPress de XAMPP al servidor"
+  data-titulo="Migrar WordPress de XAMPP a Ubuntu Server a mano, paso a paso"
+  data-descripcion="Cómo pasar una web de WordPress hecha en XAMPP a un servidor Ubuntu con Apache, MySQL y phpMyAdmin: archivos, base de datos, wp-config.php y siteurl.">
+  <p class="antetitulo">Capítulo 7</p>
+  <h1>Pasar un WordPress de XAMPP a Ubuntu Server</h1>
+  <p class="entradilla">Primero hice una web con WordPress en mi ordenador, con XAMPP, y después la pasé al servidor. Aquí está cómo hacerlo a mano: instalar lo que falta, copiar los archivos, importar la base de datos y cambiar la dirección de la web.</p>
+
+  <h2>Qué hace falta</h2>
+  <p>Dos cosas de la web que tienes en XAMPP:</p>
+  <ul>
+    <li><b>Los archivos.</b> La carpeta de la web, que está en <code>C:\xampp\htdocs</code>, comprimida en <code>.zip</code>.</li>
+    <li><b>La base de datos.</b> En el phpMyAdmin de XAMPP, entra en ella y pulsa <b>Exportar</b>. Te descarga un <code>.sql</code>.</li>
+  </ul>
+  <p>WordPress guarda las entradas, los usuarios y los ajustes en la base de datos. Las imágenes, los temas y los plugins son archivos. Si pasas solo una de las dos cosas, no funciona.</p>
+
+  <h2>1. Instalar MySQL, PHP y phpMyAdmin</h2>
+  <p>Apache ya está del <a href="/guia-ubuntu-server/apache/">capítulo 3</a>. Falta lo demás:</p>
+  <pre data-lenguaje="bash"><code>sudo apt update
+sudo apt install mysql-server php libapache2-mod-php php-mysql
+sudo apt install phpmyadmin php-mbstring php-zip php-gd php-curl unzip</code></pre>
+  <p>phpMyAdmin pregunta tres cosas mientras se instala.</p>
+  <ol class="pasos">
+    <li><strong>Qué servidor web tienes</strong>
+      <p>Marca <code>apache2</code> con la <b>barra espaciadora</b>, y después el tabulador y Enter. Si pulsas Enter directamente parece que está elegido, pero no lo está, y luego <code>/phpmyadmin</code> da un error 404.</p>
+      <figure class="captura"><img src="/guia-ubuntu-server/img/phpmyadmin-apache.webp" width="550" height="240" alt="Instalador de phpMyAdmin con la casilla apache2 marcada con un asterisco" loading="lazy"><figcaption>Tiene que verse el asterisco antes de pulsar Ok.</figcaption></figure>
+    </li>
+    <li><strong>Si quieres configurar su base de datos</strong>
+      <p>Contesta que sí.</p>
+    </li>
+    <li><strong>Una contraseña para phpMyAdmin</strong>
+      <p>Déjala vacía y se inventa una. Es para uso interno del programa, no para entrar tú.</p>
+    </li>
+  </ol>
+  <div class="aviso consejo"><strong>Si te saltaste la barra espaciadora</strong>
+    <p>Ejecuta <code>sudo dpkg-reconfigure phpmyadmin</code> y vuelve a contestar.</p>
+  </div>
+
+  <h2>2. Crear un usuario para entrar</h2>
+  <p>El <code>root</code> de MySQL en Ubuntu solo entra desde la consola con <code>sudo</code>, así que en phpMyAdmin no sirve. Hay que crear otro usuario. Lo hice en Webmin, en <b>Servidores → Servidor de Base de Datos MySQL → Permisos de Usuario → Crear nuevo usuario</b>.</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/webmin-mysql.webp" width="1000" height="394" alt="Módulo de MySQL en Webmin con la lista de bases de datos y el botón Permisos de Usuario" loading="lazy"><figcaption>Ya encuentra MySQL. El usuario se crea en Permisos de Usuario.</figcaption></figure>
+  <p>Pon un nombre, una contraseña, <code>localhost</code> en <b>Máquinas</b> y todos los permisos.</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/webmin-mysql-usuario.webp" width="560" height="575" alt="Formulario de Webmin para crear un usuario de MySQL con todos los permisos marcados" loading="lazy"><figcaption>Pulsa en la lista de permisos y luego Ctrl + A para marcarlos todos.</figcaption></figure>
+  <p>Si Webmin dice que no encuentra MySQL, está resuelto en <a href="/guia-ubuntu-server/webmin/#webmin-no-encuentra-mysql-en-ubuntu-26-04">el capítulo de Webmin</a>.</p>
+
+  <h2>3. Copiar los archivos</h2>
+  <p>Pasa el <code>.zip</code> al servidor. Desde PowerShell, en la carpeta donde lo tengas:</p>
+  <pre data-lenguaje="powershell"><code>scp wordpress.zip <!--email_off-->juanma@192.168.50.20:<!--/email_off--></code></pre>
+  <p>Los dos puntos del final hacen falta. Ya en el servidor, descomprímelo y dale la carpeta a Apache:</p>
+  <pre data-lenguaje="bash"><code>sudo mkdir -p /www
+sudo unzip wordpress.zip -d /www
+sudo chown -R www-data:www-data /www/wordpress</code></pre>
+  <p>Con el <code>chown</code>, WordPress puede guardar imágenes y actualizarse. Crea <code>/etc/apache2/sites-available/wordpress.conf</code>:</p>
+  <pre data-lenguaje="apache"><code>&lt;VirtualHost *:80&gt;
+    DocumentRoot /www/wordpress
+
+    &lt;Directory /www/wordpress&gt;
+        Options FollowSymLinks
+        AllowOverride All
+        Require all granted
+    &lt;/Directory&gt;
+
+    ErrorLog ${APACHE_LOG_DIR}/error.log
+    CustomLog ${APACHE_LOG_DIR}/access.log combined
+&lt;/VirtualHost&gt;</code></pre>
+  <pre data-lenguaje="bash"><code>sudo a2dissite 000-default
+sudo a2ensite wordpress
+sudo a2enmod rewrite
+sudo systemctl restart apache2</code></pre>
+  <p><code>AllowOverride All</code> y el módulo <code>rewrite</code> son para los enlaces permanentes. Sin ellos se ve la portada, pero las entradas dan 404.</p>
+
+  <h2>4. Importar la base de datos</h2>
+  <p>Entra en <code>http://192.168.50.20/phpmyadmin</code> con el usuario que has creado. En <b>Bases de datos</b>, crea una que se llame <code>wordpress</code>.</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/phpmyadmin-crear.webp" width="763" height="240" alt="Creación de la base de datos wordpress en phpMyAdmin" loading="lazy"><figcaption>La base de datos se crea vacía.</figcaption></figure>
+  <p>Entra en ella, pulsa <b>Importar</b>, elige el <code>.sql</code> y dale al botón de abajo.</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/phpmyadmin-importar.webp" width="1000" height="424" alt="Pestaña Importar de phpMyAdmin con el archivo wordpress.sql elegido" loading="lazy"><figcaption>El tamaño máximo sale encima del botón.</figcaption></figure>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/phpmyadmin-importado.webp" width="800" height="570" alt="phpMyAdmin avisa de que la importación ha ido bien y muestra las doce tablas de WordPress" loading="lazy"><figcaption>Las doce tablas de WordPress ya están en el servidor.</figcaption></figure>
+  <h3>No se recibieron datos para importar</h3>
+  <pre class="salida"><code>No se recibieron datos para importar. O no se envió el nombre del archivo o el tamaño del archivo excedió el máximo permitido por su configuración PHP.</code></pre>
+  <p>El archivo pasa de 2 MB, que es el límite. Lo más rápido es comprimir el <code>.sql</code> en un <code>.zip</code> que se llame <code>wordpress.sql.zip</code>, que phpMyAdmin también acepta. Si aun así no cabe, sube el límite en <code>/etc/php/8.5/apache2/php.ini</code> (la versión de la ruta es la de tu PHP) y reinicia Apache:</p>
+  <pre data-lenguaje="ini"><code>upload_max_filesize = 64M
+post_max_size = 64M</code></pre>
+
+  <h2>5. Conectar WordPress con la base de datos</h2>
+  <p>La web viene con los datos de XAMPP, que son el usuario <code>root</code> y sin contraseña. Por eso ahora sale <b>Error al establecer una conexión con la base de datos</b>. Edita el archivo:</p>
+  <pre data-lenguaje="bash"><code>sudo nano /www/wordpress/wp-config.php</code></pre>
+  <pre data-lenguaje="php"><code>define( 'DB_NAME', 'wordpress' );
+define( 'DB_USER', 'juanma' );
+define( 'DB_PASSWORD', 'tu-contraseña' );
+define( 'DB_HOST', 'localhost' );</code></pre>
+  <p>Son los de los pasos 2 y 4. Si alguno no coincide, sigue saliendo el mismo error.</p>
+
+  <h2>6. Cambiar la dirección de la web</h2>
+  <p>La portada ya carga, pero los enlaces no funcionan y al entrar en <code>/wp-admin</code> te manda a <code>http://localhost/wordpress</code>. Esa dirección es la de XAMPP y está guardada en la base de datos.</p>
+  <p>En phpMyAdmin, abre la tabla <code>wp_options</code>. Las filas <code>siteurl</code> y <code>home</code> están al principio. Haz doble clic en el valor, escribe la dirección nueva sin barra al final y pulsa Enter. Hay que cambiar <b>las dos</b>.</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/phpmyadmin-siteurl.webp" width="858" height="165" alt="Tabla wp_options de phpMyAdmin con la opción siteurl cambiada a la IP del servidor" loading="lazy"><figcaption>Doble clic en el valor, escribes la dirección nueva y Enter.</figcaption></figure>
+  <p>Recarga la web y ya está en el servidor.</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/wordpress.webp" width="1000" height="362" alt="La web de WordPress abierta desde el servidor nuevo" loading="lazy"><figcaption>La web, ya servida desde Ubuntu.</figcaption></figure>
+  <p>Si en alguna entrada no se ven las imágenes, es porque dentro del texto sigue la dirección antigua. Edita la entrada y vuelve a poner la imagen.</p>
+
+  <h2>Hacerlo con un plugin</h2>
+  <p>En la práctica probé también dos plugins que se encargan de todo:</p>
+  <div class="tabla"><table>
+    <tr><th>Plugin</th><th>Cómo va</th><th>Lo que vi</th></tr>
+    <tr><td><b>Duplicator</b></td><td>Crea un archivo con toda la web y un <code>installer.php</code>. Los copias al servidor y abres el instalador en el navegador</td><td>No necesita un WordPress instalado en el destino, pero sí la base de datos creada</td></tr>
+    <tr><td><b>All-in-One WP Migration</b></td><td>Exportas a un solo archivo y lo importas desde otro WordPress</td><td>Es el más fácil, pero la versión gratuita limita el tamaño. Mi web pasaba de 40 MB y no me dejó importarla</td></tr>
+  </table></div>
+  <p>Hacerlo a mano cuesta más la primera vez, pero no tiene límite y te enteras de dónde está cada cosa.</p>
+</article>

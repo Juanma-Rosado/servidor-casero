@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JUnit en Eclipse: cómo pasar y entender los test de Java</title>
+<meta name="description" content="Cómo añadir JUnit a un proyecto de Eclipse, leer un test con assertEquals y assertThrows, pasarlo y entender por qué sale en rojo. Con ejemplos probados.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-java/junit/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="JUnit en Eclipse: cómo pasar y entender los test de Java">
+<meta property="og:description" content="Cómo añadir JUnit a un proyecto de Eclipse, leer un test con assertEquals y assertThrows, pasarlo y entender por qué sale en rojo. Con ejemplos probados.">
+<meta property="og:url" content="https://juanmarosado.com/guia-java/junit/">
+<meta property="og:image" content="https://juanmarosado.com/guia-java/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: aprender Java desde cero, con ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "JUnit en Eclipse: cómo pasar y entender los test de Java",
+      "description": "Cómo añadir JUnit a un proyecto de Eclipse, leer un test con assertEquals y assertThrows, pasarlo y entender por qué sale en rojo. Con ejemplos probados.",
+      "image": "https://juanmarosado.com/guia-java/img/og.png",
+      "url": "https://juanmarosado.com/guia-java/junit/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-java/junit/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Java desde cero",
+          "item": "https://juanmarosado.com/guia-java/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "JUnit en Eclipse",
+          "item": "https://juanmarosado.com/guia-java/junit/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224b">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">JUnit en Eclipse</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Java desde cero</p>
+    <p class="lateral__subtitulo">Java 25 · 33 ejercicios resueltos</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-java/" data-antes="siguiente"><span class="numero">00</span><span>Cómo usar esta guía</span></a></li>
+      <li><a href="/guia-java/primer-programa/" data-antes="preparar"><span class="numero">01</span><span>El primer programa</span></a></li>
+      <li><a href="/guia-java/variables-y-operadores/" data-antes="datos"><span class="numero">02</span><span>Variables y operadores</span></a></li>
+      <li><a href="/guia-java/clases-y-objetos/" data-antes="objetos"><span class="numero">03</span><span>Clases y objetos</span></a></li>
+      <li><a href="/guia-java/condicionales/" data-antes="decisiones"><span class="numero">04</span><span>Condicionales</span></a></li>
+      <li><a href="/guia-java/bucles/" data-antes="bucles"><span class="numero">05</span><span>Bucles</span></a></li>
+      <li><a href="/guia-java/excepciones/" data-antes="errores"><span class="numero">06</span><span>Errores y excepciones</span></a></li>
+      <li><a href="/guia-java/crear-clases/"><span class="numero">07</span><span>Crear tus clases</span></a></li>
+      <li><a href="/guia-java/herencia/"><span class="numero">08</span><span>Herencia e interfaces</span></a></li>
+      <li><a href="/guia-java/plan-de-pruebas/"><span class="numero">09</span><span>Plan de pruebas</span></a></li>
+      <li><a href="/guia-java/junit/" aria-current="page"><span class="numero">10</span><span>JUnit en Eclipse</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#donde-van-los-test">Dónde van los test</a></li>
+          <li><a href="#anadir-junit-al-proyecto-en-eclipse">Añadir JUnit al proyecto en Eclipse</a></li>
+          <li><a href="#leer-un-test">Leer un test</a></li>
+          <li><a href="#pasar-los-test">Pasar los test</a></li>
+          <li><a href="#cuando-sale-en-rojo">Cuando sale en rojo</a></li>
+          <li><a href="#failures-y-errors-no-son-lo-mismo">Failures y Errors no son lo mismo</a></li>
+          <li><a href="#que-este-verde-no-quiere-decir-que-este-bien">Que esté verde no quiere decir que esté bien</a></li>
+          <li><a href="#ejercicio">Ejercicio</a></li>
+          <li><a href="#ej-caso-que-falta">10.1 · Los casos que faltan</a></li>
+        </ol></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-java/">Java desde cero</a> › JUnit en Eclipse</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 10 · Tema 4</p>
+  <h1>JUnit en Eclipse: pasar y entender los test</h1>
+  <p class="entradilla">JUnit ejecuta un plan de pruebas por ti. Cada caso es un método que hace algo y comprueba el resultado. En clase nos dan los test junto con el enunciado, y sirven para comprobar tu clase antes de entregarla.</p>
+
+  <h2 id="donde-van-los-test">Dónde van los test</h2>
+  <p>Los test no se mezclan con el programa. Se ponen en una carpeta de código aparte, <code>test</code>, pero con el mismo paquete que la clase que prueban:</p>
+  <pre class="salida"><code>BotellaProyecto
+├── src
+│   └── botella
+│       ├── Botella.java
+│       └── ContenidoInsuficienteException.java
+└── test
+    └── botella
+        └── BotellaTest.java</code></pre>
+  <p>Al estar en el mismo paquete, el test ve la clase sin importarla.</p>
+
+  <h2 id="anadir-junit-al-proyecto-en-eclipse">Añadir JUnit al proyecto en Eclipse</h2>
+  <ol class="pasos">
+    <li><strong>Crea la carpeta de los test</strong>
+      <p>Clic derecho en el proyecto, <b>New → Source Folder</b>, y de nombre <code>test</code>. Tiene que ser <b>Source Folder</b>: en una carpeta normal, Eclipse no compila lo que hay dentro.</p>
+    </li>
+    <li><strong>Añade la librería</strong>
+      <p>Clic derecho en el proyecto, <b>Build Path → Add Libraries… → JUnit</b>. Ya viene con Eclipse y no hay que descargar nada. Si no te sale <b>Add Libraries…</b>, cambia a la perspectiva Java en <b>Window → Perspective → Open Perspective → Java</b>. Elige <b>JUnit 5</b> o <b>6</b>. Los test de este capítulo funcionan con las dos.</p>
+    </li>
+    <li><strong>Copia el test en su paquete</strong>
+      <p>Si te lo han dado hecho, arrástralo a <code>test</code> respetando el paquete. Si no, <b>New → JUnit Test Case</b>.</p>
+    </li>
+  </ol>
+  <figure class="captura"><img src="/guia-java/img/junit-libreria.webp" width="683" height="345" alt="Ventana Add Library de Eclipse con JUnit elegido en la lista" loading="lazy"><figcaption>En <b>Add Library</b>, elige JUnit. En la ventana siguiente se escoge la versión.</figcaption></figure>
+  <p>Si te sale <code>The import org.junit cannot be resolved</code>, falta el segundo paso.</p>
+
+  <h2 id="leer-un-test">Leer un test</h2>
+  <p>Este prueba la clase <code>Botella</code> del <a href="/guia-java/crear-clases/">capítulo 7</a>. Tiene seis casos:</p>
+  <pre data-lenguaje="java"><code>package botella;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.Test;
+
+class BotellaTest {
+
+  // Caso: botella recién creada
+  // Resultado esperado: tiene su capacidad y está vacía
+  @Test
+  void creaLaBotellaVacia() {
+    Botella botella = new Botella(500);
+    assertEquals(500, botella.getCapacidad());
+    assertEquals(0, botella.getContenido());
+  }
+
+  // Caso: capacidad 0, que está justo fuera de lo permitido
+  // Resultado esperado: IllegalArgumentException
+  @Test
+  void noAceptaCapacidadCero() {
+    assertThrows(IllegalArgumentException.class, () -&gt; new Botella(0));
+  }
+
+  // Caso: beber una parte de una botella llena
+  // Resultado esperado: queda lo que falta
+  @Test
+  void beberQuitaContenido() {
+    Botella botella = new Botella(500);
+    botella.llenar();
+    botella.beber(200);
+    assertEquals(300, botella.getContenido());
+  }
+
+  // Caso: beber justo todo lo que hay
+  // Resultado esperado: se queda vacía
+  @Test
+  void sePuedeBeberTodo() {
+    Botella botella = new Botella(500);
+    botella.llenar();
+    botella.beber(500);
+    assertEquals(0, botella.getContenido());
+  }
+
+  // Caso: beber un mililitro más de lo que hay
+  // Resultado esperado: excepción y el contenido no cambia
+  @Test
+  void noSePuedeBeberDeMas() {
+    Botella botella = new Botella(500);
+    botella.llenar();
+    assertThrows(ContenidoInsuficienteException.class, () -&gt; botella.beber(501));
+    assertEquals(500, botella.getContenido());
+  }
+
+  // Caso: comparar botellas iguales y distintas
+  // Resultado esperado: iguales solo si coinciden capacidad y contenido
+  @Test
+  void comparaCapacidadYContenido() {
+    Botella botella = new Botella(500);
+    assertTrue(botella.equals(new Botella(500)));
+    assertFalse(botella.equals(new Botella(1000)));
+  }
+}</code></pre>
+  <p>Es el <a href="/guia-java/plan-de-pruebas/">plan de pruebas</a> del capítulo anterior escrito en Java: un caso normal, los límites (0, 500 y 501) y lo que tiene que fallar.</p>
+  <div class="tabla"><table>
+    <tr><th>Qué pone</th><th>Qué hace</th></tr>
+    <tr><td><code>@Test</code></td><td>Marca que ese método es un caso. Sin ella, JUnit no lo ejecuta</td></tr>
+    <tr><td><code>assertEquals(esperado, obtenido)</code></td><td>Pasa si los dos son iguales. Primero va el esperado</td></tr>
+    <tr><td><code>assertTrue(condición)</code></td><td>Pasa si la condición es verdadera. <code>assertFalse</code>, si es falsa</td></tr>
+    <tr><td><code>assertThrows(Excepción.class, () -&gt; …)</code></td><td>Pasa si lo que va detrás de la flecha lanza esa excepción</td></tr>
+  </table></div>
+  <p>En cada método se crea una botella nueva. Los casos no dependen unos de otros, y JUnit no los pasa en el orden en que están escritos.</p>
+  <p>Con decimales, <code>assertEquals</code> admite un tercer valor, que es la diferencia que perdonas: <code>assertEquals(0.3, 0.1 + 0.2, 0.001)</code>. Sin él falla, porque en Java <code>0.1 + 0.2</code> da <code>0.30000000000000004</code>.</p>
+
+  <h2 id="pasar-los-test">Pasar los test</h2>
+  <p>Clic derecho en <code>BotellaTest.java</code> y <b>Run As → JUnit Test</b>. Se abre la vista JUnit con una barra. Si está verde, han pasado todos.</p>
+  <figure class="captura"><img src="/guia-java/img/junit-verde.webp" width="914" height="300" alt="Vista JUnit de Eclipse con la barra verde: 6 de 6 test, 0 errores y 0 fallos" loading="lazy"><figcaption>Han pasado los seis: <b>Runs: 6/6</b>, <b>Errors: 0</b> y <b>Failures: 0</b>.</figcaption></figure>
+  <p>Si haces clic derecho en el proyecto en vez de en el archivo, se pasan los de todas las clases.</p>
+  <p>La primera vez, Windows puede preguntar si permites el acceso de Eclipse a la red. Yo le di a <b>Cancelar</b> y los test funcionan igual.</p>
+
+  <h2 id="cuando-sale-en-rojo">Cuando sale en rojo</h2>
+  <p>Para verlo he roto la clase a propósito: en <code>beber</code> he cambiado <code>contenido -= mililitros</code> por <code>contenido += mililitros</code>. Fallan dos de los seis:</p>
+  <figure class="captura"><img src="/guia-java/img/junit-rojo.webp" width="914" height="300" alt="Vista JUnit de Eclipse con la barra roja, dos fallos y el mensaje expected 300 but was 700" loading="lazy"><figcaption>Los que fallan llevan una cruz azul. Al pulsar en uno, a la derecha sale el motivo.</figcaption></figure>
+  <pre class="salida"><code>beberQuitaContenido()
+org.opentest4j.AssertionFailedError: expected: &lt;300&gt; but was: &lt;700&gt;
+
+sePuedeBeberTodo()
+org.opentest4j.AssertionFailedError: expected: &lt;0&gt; but was: &lt;1000&gt;</code></pre>
+  <p><code>expected</code> es lo que el test esperaba y <code>was</code>, lo que ha dado tu clase. Había 500, se bebían 200 y han salido 700: está sumando en vez de restar. Muchas veces los números ya dicen cuál es el fallo.</p>
+  <p>Haz doble clic en el caso para ir a su línea. Lee el nombre del método y el comentario antes de tocar nada.</p>
+
+  <h2 id="failures-y-errors-no-son-lo-mismo">Failures y Errors no son lo mismo</h2>
+  <p>La vista los cuenta por separado:</p>
+  <ul>
+    <li><b>Failure</b>: el test ha terminado, pero el resultado no es el esperado. Es el caso de arriba.</li>
+    <li><b>Error</b>: ha saltado una excepción que nadie esperaba y el test se ha quedado a medias.</li>
+  </ul>
+  <p>Si en <code>beber</code> pones <code>mililitros &gt;= contenido</code>, el caso de beberlo todo da un Error: <code>ContenidoInsuficienteException: Solo quedan 500 ml</code>. Los demás pasan, y por eso merece la pena probar los límites.</p>
+  <div class="aviso cuidado"><strong>No cambies el test para que pase</strong>
+    <p>Si los test te los han dado, el que está mal casi seguro es tu código. Si los has escrito tú, comprueba en el enunciado cuál de los dos tiene razón.</p>
+  </div>
+
+  <h2 id="que-este-verde-no-quiere-decir-que-este-bien">Que esté verde no quiere decir que esté bien</h2>
+  <p>Solo quiere decir que pasa los casos que hay escritos. En este test nadie prueba <code>beber(-1)</code>. Si quitaras esa comprobación de la clase, seguiría todo en verde y se podría llenar la botella bebiendo una cantidad negativa.</p>
+
+  <h2 id="ejercicio">Ejercicio</h2>
+  <section class="ejercicio" id="ej-caso-que-falta">
+    <h3>Ejercicio 10.1 · Los casos que faltan</h3>
+    <p>Escribe los dos casos que faltan en <code>BotellaTest</code>: que no se pueda beber una cantidad negativa y que <code>new Botella()</code> haga una de 500 ml. Después quita la comprobación de los negativos en <code>Botella</code> y mira si tu test lo pilla.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <pre data-lenguaje="java"><code>// Caso: beber una cantidad negativa
+// Resultado esperado: excepción y el contenido no cambia
+@Test
+void noSePuedeBeberEnNegativo() {
+  Botella botella = new Botella(500);
+  assertThrows(IllegalArgumentException.class, () -&gt; botella.beber(-1));
+  assertEquals(0, botella.getContenido());
+}
+
+// Caso: constructor sin parámetros
+// Resultado esperado: capacidad de medio litro
+@Test
+void laBotellaNormalEsDeMedioLitro() {
+  assertEquals(500, new Botella().getCapacidad());
+}</code></pre>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-java/plan-de-pruebas/"><small>← Anterior</small>Plan de pruebas</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Aprender Java desde cero</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. El código de las soluciones lo puedes copiar y usar como quieras.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

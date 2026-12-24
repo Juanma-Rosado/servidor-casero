@@ -2,6 +2,15 @@
 
 Un resumen de lo que voy cambiando en el servidor y en la web. Cómo está montado cada paso lo explico en la guía: https://juanmarosado.com/servidor/
 
+## 2026-12-24 · Menos anuncios en la tele
+- AdGuard bloquea también dos direcciones de anuncios y estadísticas de la tele.
+
+## 2026-12-24 · Ubuntu Server, entidad-relación, Git y más Java
+- Guía nueva de Ubuntu Server, con mis prácticas de Servicios en Red de SMR repetidas con la versión 26.04.
+- Guía nueva del modelo entidad-relación: diagramas, paso a tablas, normalización y ejercicios resueltos.
+- Guía nueva de Git y GitHub, con los errores que salen al empezar.
+- La guía de Java tiene cuatro capítulos más: crear clases, herencia, planes de pruebas y JUnit.
+
 ## 2026-12-24 · Guías nuevas y más completas
 - Guía nueva de Active Directory: las prácticas que hice en SMR, repetidas con Windows Server 2025.
 - La guía de dual boot sirve ya para un PC con Windows instalado, con Linux Mint 27. La práctica en VirtualBox tiene su página.

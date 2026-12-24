@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 20 577 174" width="577" height="174" role="img">
+<title>Entidad débil por identificación: SALA necesita el código de su CINE, porque num_sala se repite en todos</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .numero, .marca { fill: #b0442a; font-weight: bold; }
+  .parcial { text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 3px; }
+</style>
+<rect x="14" y="20" width="577" height="174" style="fill: #fdfcf9; stroke: none"/>
+<line x1="244" y1="100" x2="128" y2="100"/>
+<line x1="356" y1="100" x2="467" y2="100"/>
+<polygon class="lleno" points="467,100 457,105 457,95"/>
+<line x1="80" y1="120" x2="80" y2="146"/>
+<line x1="486" y1="125" x2="486" y2="151"/>
+<line x1="554" y1="125" x2="554" y2="151"/>
+<rect x="32" y="80" width="96" height="40"/>
+<polygon points="244,100 300,60 356,100 300,140"/>
+<rect x="467" y="75" width="106" height="50"/>
+<rect x="472" y="80" width="96" height="40"/>
+<circle cx="80" cy="146" r="6" class="lleno"/>
+<circle cx="486" cy="151" r="6"/>
+<circle cx="554" cy="151" r="6"/>
+<text x="80" y="105" text-anchor="middle" font-size="14">CINE</text>
+<text x="300" y="111" text-anchor="middle" font-size="13">Tiene</text>
+<text x="300" y="83" text-anchor="middle" font-size="11" class="marca">ID</text>
+<text x="520" y="105" text-anchor="middle" font-size="14">SALA</text>
+<text x="142" y="91" text-anchor="start" font-size="13" class="numero">(1,1)</text>
+<text x="453" y="91" text-anchor="end" font-size="13" class="numero">(1,N)</text>
+<text x="300" y="51" text-anchor="middle" font-size="13" class="numero">1:N</text>
+<text x="80" y="167" text-anchor="middle" font-size="12">cod_cine</text>
+<text x="486" y="172" text-anchor="middle" font-size="12" class="parcial">num_sala</text>
+<text x="554" y="172" text-anchor="middle" font-size="12">aforo</text>
+</svg>

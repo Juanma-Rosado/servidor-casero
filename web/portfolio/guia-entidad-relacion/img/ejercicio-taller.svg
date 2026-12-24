@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="9.68 22 646 480" width="646" height="480" role="img">
+<title>Taller de bicicletas: CLIENTE tiene BICICLETA (1:N), BICICLETA recibe REPARACIÓN (1:N) y REPARACIÓN usa PIEZA (N:M, con cantidad)</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .numero, .marca { fill: #b0442a; font-weight: bold; }
+  .parcial { text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 3px; }
+</style>
+<rect x="9.68" y="22" width="646" height="480" style="fill: #fdfcf9; stroke: none"/>
+<line x1="234" y1="110" x2="138" y2="110"/>
+<line x1="346" y1="110" x2="447.94" y2="110"/>
+<polygon class="lleno" points="447.94,110 437.94,115 437.94,105"/>
+<line x1="500" y1="227" x2="500" y2="130"/>
+<line x1="500" y1="293" x2="500" y2="380"/>
+<polygon class="lleno" points="500,380 495,370 505,370"/>
+<line x1="346" y1="400" x2="443.6" y2="400"/>
+<polygon class="lleno" points="443.6,400 433.6,405 433.6,395"/>
+<line x1="234" y1="400" x2="138" y2="400"/>
+<polygon class="lleno" points="138,400 148,395 148,405"/>
+<line x1="60" y1="90" x2="60" y2="64"/>
+<line x1="118" y1="90" x2="118" y2="64"/>
+<line x1="90" y1="130" x2="90" y2="156"/>
+<line x1="466" y1="90" x2="466" y2="64"/>
+<line x1="536" y1="90" x2="536" y2="64"/>
+<line x1="460" y1="420" x2="460" y2="446"/>
+<line x1="534" y1="420" x2="534" y2="446"/>
+<line x1="556.4" y1="400" x2="582.4" y2="400"/>
+<line x1="290" y1="433" x2="290" y2="459"/>
+<line x1="50" y1="420" x2="50" y2="446"/>
+<line x1="102" y1="420" x2="102" y2="446"/>
+<line x1="90" y1="380" x2="90" y2="354"/>
+<rect x="42" y="90" width="96" height="40"/>
+<polygon points="234,110 290,77 346,110 290,143"/>
+<rect x="447.94" y="90" width="104.12" height="40"/>
+<polygon points="444,260 500,227 556,260 500,293"/>
+<rect x="443.6" y="380" width="112.8" height="40"/>
+<polygon points="234,400 290,367 346,400 290,433"/>
+<rect x="42" y="380" width="96" height="40"/>
+<circle cx="60" cy="64" r="6" class="lleno"/>
+<circle cx="118" cy="64" r="6"/>
+<circle cx="90" cy="156" r="6"/>
+<circle cx="466" cy="64" r="6" class="lleno"/>
+<circle cx="536" cy="64" r="6"/>
+<circle cx="460" cy="446" r="6" class="lleno"/>
+<circle cx="534" cy="446" r="6"/>
+<circle cx="582.4" cy="400" r="6"/>
+<circle cx="290" cy="459" r="6"/>
+<circle cx="50" cy="446" r="6" class="lleno"/>
+<circle cx="102" cy="446" r="6"/>
+<circle cx="90" cy="354" r="6"/>
+<text x="90" y="115" text-anchor="middle" font-size="14">CLIENTE</text>
+<text x="290" y="115" text-anchor="middle" font-size="13">Tiene</text>
+<text x="500" y="115" text-anchor="middle" font-size="14">BICICLETA</text>
+<text x="500" y="265" text-anchor="middle" font-size="13">Recibe</text>
+<text x="500" y="405" text-anchor="middle" font-size="14">REPARACIÓN</text>
+<text x="290" y="405" text-anchor="middle" font-size="13">Usa</text>
+<text x="90" y="405" text-anchor="middle" font-size="14">PIEZA</text>
+<text x="152" y="101" text-anchor="start" font-size="13" class="numero">(1,1)</text>
+<text x="433.94" y="101" text-anchor="end" font-size="13" class="numero">(1,N)</text>
+<text x="509" y="147" text-anchor="start" font-size="13" class="numero">(1,1)</text>
+<text x="509" y="368" text-anchor="start" font-size="13" class="numero">(0,N)</text>
+<text x="429.6" y="391" text-anchor="end" font-size="13" class="numero">(0,N)</text>
+<text x="152" y="391" text-anchor="start" font-size="13" class="numero">(0,N)</text>
+<text x="290" y="68" text-anchor="middle" font-size="13" class="numero">1:N</text>
+<text x="290" y="358" text-anchor="middle" font-size="13" class="numero">N:M</text>
+<text x="568" y="265" text-anchor="start" font-size="13" class="numero">1:N</text>
+<text x="60" y="52" text-anchor="middle" font-size="12">dni</text>
+<text x="118" y="52" text-anchor="middle" font-size="12">nombre</text>
+<text x="90" y="177" text-anchor="middle" font-size="12">teléfono</text>
+<text x="466" y="52" text-anchor="middle" font-size="12">num_bastidor</text>
+<text x="536" y="52" text-anchor="middle" font-size="12">marca</text>
+<text x="460" y="467" text-anchor="middle" font-size="12">num_parte</text>
+<text x="534" y="467" text-anchor="middle" font-size="12">fecha</text>
+<text x="593.4" y="404" text-anchor="start" font-size="12">avería</text>
+<text x="290" y="480" text-anchor="middle" font-size="12">cantidad</text>
+<text x="50" y="467" text-anchor="middle" font-size="12">código</text>
+<text x="102" y="467" text-anchor="middle" font-size="12">nombre</text>
+<text x="90" y="342" text-anchor="middle" font-size="12">precio</text>
+</svg>

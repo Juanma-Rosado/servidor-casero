@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aprender Java desde cero, con 25 ejercicios resueltos</title>
-<meta name="description" content="Aprende Java desde cero con Java 25: el primer programa, variables, objetos, condicionales, bucles y excepciones, con 25 ejercicios y mis soluciones.">
+<title>Aprender Java desde cero, con 33 ejercicios resueltos</title>
+<meta name="description" content="Aprende Java desde cero con Java 25: el primer programa, variables, objetos, condicionales, bucles, clases, herencia y JUnit, con 33 ejercicios resueltos.">
 <!-- Google puede enseñar las capturas en grande -->
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://juanmarosado.com/guia-java/">
@@ -17,8 +17,8 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Juanma Rosado">
-<meta property="og:title" content="Aprender Java desde cero, con 25 ejercicios resueltos">
-<meta property="og:description" content="Aprende Java desde cero con Java 25: el primer programa, variables, objetos, condicionales, bucles y excepciones, con 25 ejercicios y mis soluciones.">
+<meta property="og:title" content="Aprender Java desde cero, con 33 ejercicios resueltos">
+<meta property="og:description" content="Aprende Java desde cero con Java 25: el primer programa, variables, objetos, condicionales, bucles, clases, herencia y JUnit, con 33 ejercicios resueltos.">
 <meta property="og:url" content="https://juanmarosado.com/guia-java/">
 <meta property="og:image" content="https://juanmarosado.com/guia-java/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -32,8 +32,8 @@
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "Aprender Java desde cero, con 25 ejercicios resueltos",
-      "description": "Aprende Java desde cero con Java 25: el primer programa, variables, objetos, condicionales, bucles y excepciones, con 25 ejercicios y mis soluciones.",
+      "headline": "Aprender Java desde cero, con 33 ejercicios resueltos",
+      "description": "Aprende Java desde cero con Java 25: el primer programa, variables, objetos, condicionales, bucles, clases, herencia y JUnit, con 33 ejercicios resueltos.",
       "image": "https://juanmarosado.com/guia-java/img/og.png",
       "url": "https://juanmarosado.com/guia-java/",
       "mainEntityOfPage": "https://juanmarosado.com/guia-java/",
@@ -73,7 +73,7 @@
 <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
 <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/comun/css/fonts.css">
-<link rel="stylesheet" href="/comun/css/guia.css?v=20261224">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224b">
 <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body>
@@ -86,7 +86,7 @@
       <button type="button" class="boton-tema"></button>
     </div>
     <p class="lateral__titulo">Java desde cero</p>
-    <p class="lateral__subtitulo">Java 25 · 25 ejercicios resueltos</p>
+    <p class="lateral__subtitulo">Java 25 · 33 ejercicios resueltos</p>
     <ol class="indice" id="indice">
       <li><a href="/guia-java/" data-antes="siguiente" aria-current="page"><span class="numero">00</span><span>Cómo usar esta guía</span></a>
         <ol class="indice__apartados">
@@ -102,18 +102,22 @@
       <li><a href="/guia-java/condicionales/" data-antes="decisiones"><span class="numero">04</span><span>Condicionales</span></a></li>
       <li><a href="/guia-java/bucles/" data-antes="bucles"><span class="numero">05</span><span>Bucles</span></a></li>
       <li><a href="/guia-java/excepciones/" data-antes="errores"><span class="numero">06</span><span>Errores y excepciones</span></a></li>
+      <li><a href="/guia-java/crear-clases/"><span class="numero">07</span><span>Crear tus clases</span></a></li>
+      <li><a href="/guia-java/herencia/"><span class="numero">08</span><span>Herencia e interfaces</span></a></li>
+      <li><a href="/guia-java/plan-de-pruebas/"><span class="numero">09</span><span>Plan de pruebas</span></a></li>
+      <li><a href="/guia-java/junit/"><span class="numero">10</span><span>JUnit en Eclipse</span></a></li>
     </ol>
   </aside>
 
   <main class="contenido" id="contenido"><div class="hoja">
 <nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › Java desde cero</nav>
 <article class="capitulo visible">
-  <p class="antetitulo">Programación · 1.º DAW · Temas 1 a 3</p>
+  <p class="antetitulo">Programación · 1.º DAW · Temas 1 a 4</p>
   <h1>Aprender Java desde cero</h1>
   <p class="entradilla">Lo que he aprendido de Java en primero de DAW, contado desde el principio y con los ejercicios que hice en clase. Cada ejercicio tiene mi solución, probada con Java 25, y un botón para copiarla.</p>
   <ul class="ficha">
     <li><b>Versión de Java:</b> 25 (la última con soporte largo)</li>
-    <li><b>Temas:</b> 1 a 3 de Programación. Iré añadiendo los siguientes según los termine</li>
+    <li><b>Temas:</b> 1 a 4 de Programación. Iré añadiendo los siguientes según los termine</li>
     <li><b>Última revisión:</b> 24 de diciembre de 2026</li>
   </ul>
 
@@ -128,7 +132,11 @@
     <tr><td><a href="/guia-java/clases-y-objetos/">3. Clases y objetos</a></td><td>Crear objetos, referencias, <code>String</code>, <code>Math</code> y <code>Random</code></td><td>3</td></tr>
     <tr><td><a href="/guia-java/condicionales/">4. Condicionales</a></td><td><code>if</code>, <code>else if</code>, el ternario y <code>switch</code></td><td>4</td></tr>
     <tr><td><a href="/guia-java/bucles/">5. Bucles</a></td><td><code>for</code>, <code>while</code>, <code>do-while</code> y bucles dentro de otros</td><td>8</td></tr>
-    <tr><td><a href="/guia-java/excepciones/">6. Errores y excepciones</a></td><td><code>try</code> y <code>catch</code>, depurar y planes de prueba</td><td>3</td></tr>
+    <tr><td><a href="/guia-java/excepciones/">6. Errores y excepciones</a></td><td><code>try</code> y <code>catch</code>, leer el error y depurar</td><td>3</td></tr>
+    <tr><td><a href="/guia-java/crear-clases/">7. Crear tus clases</a></td><td>Atributos, constructores, <code>static</code>, excepciones propias y <code>equals</code></td><td>3</td></tr>
+    <tr><td><a href="/guia-java/herencia/">8. Herencia e interfaces</a></td><td><code>extends</code>, <code>super</code>, <code>instanceof</code> e <code>implements</code></td><td>2</td></tr>
+    <tr><td><a href="/guia-java/plan-de-pruebas/">9. Plan de pruebas</a></td><td>Caja negra, caja blanca y valores límite</td><td>2</td></tr>
+    <tr><td><a href="/guia-java/junit/">10. JUnit en Eclipse</a></td><td>Pasar los test y entender por qué fallan</td><td>1</td></tr>
   </table></div>
 
   <div class="aviso consejo"><strong>Cómo leer esta guía</strong>
@@ -137,7 +145,7 @@
 
   <div class="aviso">
     <strong>De dónde salen los ejercicios</strong>
-    <p>Son las prácticas de Programación del IES Belén, contadas con mis palabras. Las soluciones son mías. En el capítulo 3 he cambiado las clases que nos dio el profesor por clases que ya trae Java, para que puedas hacerlos sin ellas. Los programas tal como los hice en clase están en <a href="https://github.com/Juanma-Rosado/programacion-1DAW" target="_blank" rel="noopener">mi repositorio de GitHub</a>.</p>
+    <p>Hasta el capítulo 6 son las prácticas de Programación del IES Belén, contadas con mis palabras. Los del 7 al 10 me los he inventado para la guía. Las soluciones son mías. En el capítulo 3 he cambiado las clases que nos dio el profesor por clases que ya trae Java, para que puedas hacerlos sin ellas. Los programas tal como los hice en clase están en <a href="https://github.com/Juanma-Rosado/programacion-1DAW" target="_blank" rel="noopener">mi repositorio de GitHub</a>.</p>
   </div>
 
   <h2 id="lo-que-me-ha-servido">Lo que me ha servido</h2>
@@ -149,12 +157,12 @@
   </ul>
 
   <h2 id="proximos-capitulos">Próximos capítulos</h2>
-  <p>Iré añadiendo cada tema cuando lo termine en clase. El siguiente es el tema 4: escribir clases propias con atributos, métodos y constructores, para que los objetos del capítulo 3 dejen de venir hechos.</p>
+  <p>Iré añadiendo cada tema cuando lo termine en clase.</p>
 
   <h2 id="fuentes">Fuentes</h2>
   <ul>
-    <li>Material de clase: Programación, temas 1 a 3, 1.º DAW, IES Belén (Málaga).</li>
-    <li>Documentación oficial: <a href="https://docs.oracle.com/en/java/javase/25/docs/api/" target="_blank" rel="noopener">API de Java 25</a> y <a href="https://openjdk.org/jeps/512" target="_blank" rel="noopener">JEP 512</a>, que explica la forma corta con <code>void main()</code>.</li>
+    <li>Material de clase: Programación, temas 1 a 4, 1.º DAW, IES Belén (Málaga).</li>
+    <li>Documentación oficial: <a href="https://docs.oracle.com/en/java/javase/25/docs/api/" target="_blank" rel="noopener">API de Java 25</a> <a href="https://openjdk.org/jeps/512" target="_blank" rel="noopener">JEP 512</a>, que explica la forma corta con <code>void main()</code>, y la <a href="https://docs.junit.org/current/user-guide/" target="_blank" rel="noopener">guía de JUnit</a>.</li>
   </ul>
 </article>
   <nav class="paginador" aria-label="Capítulo anterior y siguiente">
@@ -176,7 +184,7 @@
       <span><i>Aprender Java desde cero</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. El código de las soluciones lo puedes copiar y usar como quieras.</span>
     </p>
     <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
-    <p>Otras guías: <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+    <p>Otras guías: <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
   </div>
   </div></main>
 </div>

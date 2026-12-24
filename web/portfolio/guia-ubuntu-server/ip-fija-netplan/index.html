@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poner una IP fija en Ubuntu Server con Netplan</title>
+<meta name="description" content="Cómo configurar una IP estática en Ubuntu Server 26.04 con Netplan: el archivo YAML explicado línea a línea, netplan try y qué hacer si la red queda DOWN.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-ubuntu-server/ip-fija-netplan/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Poner una IP fija en Ubuntu Server con Netplan">
+<meta property="og:description" content="Cómo configurar una IP estática en Ubuntu Server 26.04 con Netplan: el archivo YAML explicado línea a línea, netplan try y qué hacer si la red queda DOWN.">
+<meta property="og:url" content="https://juanmarosado.com/guia-ubuntu-server/ip-fija-netplan/">
+<meta property="og:image" content="https://juanmarosado.com/guia-ubuntu-server/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: montar un servidor con Ubuntu Server en VirtualBox">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Poner una IP fija en Ubuntu Server con Netplan",
+      "description": "Cómo configurar una IP estática en Ubuntu Server 26.04 con Netplan: el archivo YAML explicado línea a línea, netplan try y qué hacer si la red queda DOWN.",
+      "image": "https://juanmarosado.com/guia-ubuntu-server/img/og.png",
+      "url": "https://juanmarosado.com/guia-ubuntu-server/ip-fija-netplan/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-ubuntu-server/ip-fija-netplan/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ubuntu Server",
+          "item": "https://juanmarosado.com/guia-ubuntu-server/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "IP fija con Netplan",
+          "item": "https://juanmarosado.com/guia-ubuntu-server/ip-fija-netplan/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224b">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">IP fija con Netplan</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Ubuntu Server</p>
+    <p class="lateral__subtitulo">Ubuntu Server 26.04 LTS</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-ubuntu-server/"><span class="numero">00</span><span>Instalar Ubuntu Server</span></a></li>
+      <li><a href="/guia-ubuntu-server/ip-fija-netplan/" aria-current="page"><span class="numero">01</span><span>IP fija con Netplan</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#que-datos-hacen-falta">Qué datos hacen falta</a></li>
+          <li><a href="#1-busca-el-archivo">1. Busca el archivo</a></li>
+          <li><a href="#2-escribe-la-configuracion">2. Escribe la configuración</a></li>
+          <li><a href="#3-aplica-los-cambios-sin-quedarte-fuera">3. Aplica los cambios sin quedarte fuera</a></li>
+          <li><a href="#4-comprueba">4. Comprueba</a></li>
+          <li><a href="#errores-que-te-pueden-salir">Errores que te pueden salir</a></li>
+        </ol></li>
+      <li><a href="/guia-ubuntu-server/webmin/"><span class="numero">02</span><span>Instalar Webmin</span></a></li>
+      <li><a href="/guia-ubuntu-server/apache/"><span class="numero">03</span><span>Servidor web Apache</span></a></li>
+      <li><a href="/guia-ubuntu-server/hosts-virtuales/"><span class="numero">04</span><span>Hosts virtuales en Apache</span></a></li>
+      <li><a href="/guia-ubuntu-server/ftp-proftpd/"><span class="numero">05</span><span>Servidor FTP con ProFTPD</span></a></li>
+      <li><a href="/guia-ubuntu-server/dhcp/"><span class="numero">06</span><span>Servidor DHCP</span></a></li>
+      <li><a href="/guia-ubuntu-server/wordpress/"><span class="numero">07</span><span>Pasar WordPress de XAMPP al servidor</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-ubuntu-server/">Ubuntu Server</a> › IP fija con Netplan</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 1</p>
+  <h1>Poner una IP fija en Ubuntu Server con Netplan</h1>
+  <p class="entradilla">Un servidor necesita tener siempre la misma dirección. Si la da el DHCP, un día cambia y nadie lo encuentra. En Ubuntu Server la red se configura con un archivo de texto y un programa que se llama Netplan.</p>
+  <h2 id="que-datos-hacen-falta">Qué datos hacen falta</h2>
+  <div class="tabla"><table>
+    <tr><th>Dato</th><th>En mi red</th><th>Cómo saber el tuyo</th></tr>
+    <tr><td>Nombre de la tarjeta</td><td><code>enp0s3</code></td><td><code>ip link</code></td></tr>
+    <tr><td>IP que quieres</td><td><code>192.168.50.20/24</code></td><td>Una de tu red que no use nadie y que esté fuera de lo que reparte el router</td></tr>
+    <tr><td>Puerta de enlace</td><td><code>192.168.50.1</code></td><td><code>ip route</code>, en la línea que empieza por <code>default</code></td></tr>
+    <tr><td>DNS</td><td><code>8.8.8.8</code> y <code>8.8.4.4</code></td><td>Los de Google, o el de tu router</td></tr>
+  </table></div>
+
+  <h2 id="1-busca-el-archivo">1. Busca el archivo</h2>
+  <pre data-lenguaje="bash"><code>ls /etc/netplan</code></pre>
+  <pre class="salida"><code>00-installer-config.yaml</code></pre>
+  <p>Lo crea el instalador. En la 24.04 y las anteriores puede llamarse <code>50-cloud-init.yaml</code>. Haz una copia antes de tocarlo:</p>
+  <pre data-lenguaje="bash"><code>sudo cp /etc/netplan/00-installer-config.yaml ~/red-original.yaml
+sudo nano /etc/netplan/00-installer-config.yaml</code></pre>
+
+  <h2 id="2-escribe-la-configuracion">2. Escribe la configuración</h2>
+  <p>Borra lo que hay y deja esto, con tus datos:</p>
+  <pre data-lenguaje="yaml"><code>network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp0s3:
+      addresses:
+        - 192.168.50.20/24
+      routes:
+        - to: default
+          via: 192.168.50.1
+      nameservers:
+        addresses: [8.8.8.8, 8.8.4.4]</code></pre>
+  <ul>
+    <li><code>renderer: networkd</code> es el servicio que lleva la red en los servidores.</li>
+    <li><code>enp0s3</code> es la tarjeta. Tiene que ser el nombre exacto.</li>
+    <li><code>addresses</code> es la IP con su máscara. El <code>/24</code> es lo mismo que 255.255.255.0.</li>
+    <li><code>routes</code> dice que todo lo que no sea de tu red salga por el router.</li>
+    <li><code>nameservers</code> son los DNS.</li>
+  </ul>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/netplan-archivo.webp" width="700" height="215" alt="Archivo de Netplan abierto con nano: tarjeta enp0s3, dirección 192.168.50.20/24, puerta de enlace 192.168.50.1 y DNS de Google" loading="lazy"><figcaption>El archivo, abierto con <code>nano</code>. La sangría son siempre dos espacios.</figcaption></figure>
+  <div class="aviso cuidado"><strong>Espacios, nunca tabuladores</strong>
+    <p>En YAML la sangría forma parte del contenido. Cada nivel son dos espacios más que el anterior.</p>
+  </div>
+  <p>En <code>nano</code> se guarda con <b>Ctrl + O</b> y Enter, y se sale con <b>Ctrl + X</b>.</p>
+
+  <h2 id="3-aplica-los-cambios-sin-quedarte-fuera">3. Aplica los cambios sin quedarte fuera</h2>
+  <pre data-lenguaje="bash"><code>sudo chmod 600 /etc/netplan/00-installer-config.yaml
+sudo netplan try</code></pre>
+  <p><code>netplan try</code> pone la configuración nueva y espera dos minutos. Si no pulsas Enter, vuelve a la de antes. Por SSH te salva: si te equivocas de IP y se corta, a los dos minutos puedes volver a entrar.</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/netplan-try.webp" width="800" height="212" alt="Consola con netplan try, la configuración aceptada y la tarjeta enp0s3 con la IP 192.168.50.20" loading="lazy"><figcaption>Al pulsar Enter se queda con la configuración nueva.</figcaption></figure>
+  <p>Si estás delante de la consola, en vez de <code>try</code> puedes usar <code>sudo netplan apply</code>, que es lo que hicimos en clase. Si estabas por SSH, entra otra vez con la IP nueva.</p>
+
+  <h2 id="4-comprueba">4. Comprueba</h2>
+  <pre data-lenguaje="bash"><code>ip -br a
+ping -c 2 192.168.50.1
+ping -c 2 ubuntu.com</code></pre>
+  <ol>
+    <li>En la tarjeta tiene que salir <code>UP</code> y tu IP.</li>
+    <li>Si el router contesta, la IP y la máscara están bien.</li>
+    <li>Si contesta <code>ubuntu.com</code>, también están bien la puerta de enlace y el DNS. Si falla el nombre pero <code>ping 8.8.8.8</code> funciona, el problema es el DNS.</li>
+  </ol>
+
+  <h2 id="errores-que-te-pueden-salir">Errores que te pueden salir</h2>
+  <div class="tabla"><table>
+    <tr><th>Mensaje</th><th>Qué pasa</th></tr>
+    <tr><td><code>Invalid YAML: inconsistent indentation</code></td><td>Una línea tiene más o menos espacios de los que tocan. Te dice cuál.</td></tr>
+    <tr><td><code>Invalid YAML: tabs are not allowed for indent</code></td><td>Has usado el tabulador. Cámbialo por espacios.</td></tr>
+    <tr><td><code>address '192.168.50.20' is missing /prefixlength</code></td><td>Falta el <code>/24</code> en la IP.</td></tr>
+    <tr><td><code>`gateway4` has been deprecated, use default routes instead</code></td><td>Es un aviso. <code>gateway4</code> es la forma antigua, la que sale en muchos tutoriales. Usa <code>routes</code>.</td></tr>
+    <tr><td><code>Permissions for … are too open</code></td><td>También es un aviso. Se quita con el <code>chmod 600</code>.</td></tr>
+  </table></div>
+
+  <h3>La tarjeta sale DOWN o tiene otra IP</h3>
+  <p>Es lo que me pasó en clase. Edité el archivo, apliqué y la tarjeta se quedó en <code>DOWN</code> y sin conexión. Lo arreglé mirando el nombre de la tarjeta con <code>ip link</code>, corrigiendo el archivo y aplicando otra vez.</p>
+  <p>Al repetirlo ahora con la 26.04, poniendo <code>enp0s8</code> en vez de <code>enp0s3</code>, el fallo engaña más. Netplan no da ningún error y la tarjeta sale <code>UP</code>, pero con una IP del DHCP que no es la mía:</p>
+  <pre class="salida"><code>enp0s3           UP             192.168.50.7/24 metric 1024</code></pre>
+  <p>Mira siempre qué IP sale, aunque ponga <code>UP</code>.</p>
+
+  <h3>Salen dos IP en la misma tarjeta</h3>
+  <pre class="salida"><code>enp0s3           UP             192.168.50.20/24 192.168.50.6/24</code></pre>
+  <p>Pasa cuando creas un archivo nuevo en <code>/etc/netplan</code> y dejas el del instalador, que sigue pidiendo IP al DHCP. Netplan junta todos los archivos de la carpeta. Deja uno solo por tarjeta o pon <code>dhcp4: false</code>.</p>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-ubuntu-server/"><small>← Anterior</small>Instalar Ubuntu Server</a>
+    <a class="siguiente" href="/guia-ubuntu-server/webmin/"><small>Siguiente →</small>Instalar Webmin</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Ubuntu Server en VirtualBox</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

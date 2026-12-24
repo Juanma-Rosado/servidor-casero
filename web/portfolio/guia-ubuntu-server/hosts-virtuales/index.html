@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hosts virtuales en Apache: varias webs en el mismo servidor</title>
+<meta name="description" content="Cómo poner varias webs en un mismo Apache con VirtualHost y ServerName, probarlas con el archivo hosts y arreglar el 403 o que salga la web que no es.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-ubuntu-server/hosts-virtuales/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Hosts virtuales en Apache: varias webs en el mismo servidor">
+<meta property="og:description" content="Cómo poner varias webs en un mismo Apache con VirtualHost y ServerName, probarlas con el archivo hosts y arreglar el 403 o que salga la web que no es.">
+<meta property="og:url" content="https://juanmarosado.com/guia-ubuntu-server/hosts-virtuales/">
+<meta property="og:image" content="https://juanmarosado.com/guia-ubuntu-server/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: montar un servidor con Ubuntu Server en VirtualBox">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Hosts virtuales en Apache: varias webs en el mismo servidor",
+      "description": "Cómo poner varias webs en un mismo Apache con VirtualHost y ServerName, probarlas con el archivo hosts y arreglar el 403 o que salga la web que no es.",
+      "image": "https://juanmarosado.com/guia-ubuntu-server/img/og.png",
+      "url": "https://juanmarosado.com/guia-ubuntu-server/hosts-virtuales/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-ubuntu-server/hosts-virtuales/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ubuntu Server",
+          "item": "https://juanmarosado.com/guia-ubuntu-server/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Hosts virtuales en Apache",
+          "item": "https://juanmarosado.com/guia-ubuntu-server/hosts-virtuales/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224b">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Hosts virtuales en Apache</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Ubuntu Server</p>
+    <p class="lateral__subtitulo">Ubuntu Server 26.04 LTS</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-ubuntu-server/"><span class="numero">00</span><span>Instalar Ubuntu Server</span></a></li>
+      <li><a href="/guia-ubuntu-server/ip-fija-netplan/"><span class="numero">01</span><span>IP fija con Netplan</span></a></li>
+      <li><a href="/guia-ubuntu-server/webmin/"><span class="numero">02</span><span>Instalar Webmin</span></a></li>
+      <li><a href="/guia-ubuntu-server/apache/"><span class="numero">03</span><span>Servidor web Apache</span></a></li>
+      <li><a href="/guia-ubuntu-server/hosts-virtuales/" aria-current="page"><span class="numero">04</span><span>Hosts virtuales en Apache</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#1-una-carpeta-para-cada-web">1. Una carpeta para cada web</a></li>
+          <li><a href="#2-un-archivo-para-cada-host-virtual">2. Un archivo para cada host virtual</a></li>
+          <li><a href="#3-activalos">3. Actívalos</a></li>
+          <li><a href="#4-el-archivo-hosts">4. El archivo hosts</a></li>
+          <li><a href="#el-error-que-tuve-yo-el-nombre-dentro-de-virtualhost">El error que tuve yo: el nombre dentro de VirtualHost</a></li>
+          <li><a href="#si-sale-la-web-que-no-es">Si sale la web que no es</a></li>
+          <li><a href="#desde-webmin">Desde Webmin</a></li>
+        </ol></li>
+      <li><a href="/guia-ubuntu-server/ftp-proftpd/"><span class="numero">05</span><span>Servidor FTP con ProFTPD</span></a></li>
+      <li><a href="/guia-ubuntu-server/dhcp/"><span class="numero">06</span><span>Servidor DHCP</span></a></li>
+      <li><a href="/guia-ubuntu-server/wordpress/"><span class="numero">07</span><span>Pasar WordPress de XAMPP al servidor</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-ubuntu-server/">Ubuntu Server</a> › Hosts virtuales en Apache</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 4</p>
+  <h1>Hosts virtuales en Apache: varias webs en un servidor</h1>
+  <p class="entradilla">Un solo Apache puede servir muchas webs con la misma IP. Sabe cuál enseñar por el nombre que has escrito en el navegador. Yo monté dos, <code>www.principal.com</code> y <code>www.prueba.com</code>, que no existen en Internet y solo funcionan en mis ordenadores.</p>
+
+  <h2 id="1-una-carpeta-para-cada-web">1. Una carpeta para cada web</h2>
+  <pre data-lenguaje="bash"><code>sudo mkdir -p /www/principal /www/prueba
+echo "&lt;h1&gt;Web principal&lt;/h1&gt;" | sudo tee /www/principal/index.html
+echo "&lt;h1&gt;Web prueba&lt;/h1&gt;" | sudo tee /www/prueba/index.html</code></pre>
+
+  <h2 id="2-un-archivo-para-cada-host-virtual">2. Un archivo para cada host virtual</h2>
+  <p>Crea <code>/etc/apache2/sites-available/principal.conf</code>:</p>
+  <pre data-lenguaje="apache"><code>&lt;VirtualHost *:80&gt;
+    ServerName www.principal.com
+    DocumentRoot /www/principal
+
+    &lt;Directory /www/principal&gt;
+        Require all granted
+    &lt;/Directory&gt;
+
+    ErrorLog /var/log/apache2/principal-error.log
+    CustomLog /var/log/apache2/principal-access.log combined
+&lt;/VirtualHost&gt;</code></pre>
+  <p>Para la otra web, copia el archivo como <code>prueba.conf</code> y cambia <code>principal</code> por <code>prueba</code>:</p>
+  <pre data-lenguaje="bash"><code>cd /etc/apache2/sites-available
+sed 's/principal/prueba/' principal.conf | sudo tee prueba.conf</code></pre>
+  <ul>
+    <li><code>ServerName</code> es lo que decide. El navegador manda el nombre que has escrito y Apache busca el host que lo tenga.</li>
+    <li>Cada web tiene sus registros. Así no se mezclan los accesos de una con los de otra.</li>
+  </ul>
+
+  <h2 id="3-activalos">3. Actívalos</h2>
+  <pre data-lenguaje="bash"><code>sudo a2ensite principal prueba
+sudo apache2ctl configtest
+sudo systemctl reload apache2</code></pre>
+  <p><code>a2ensite</code> crea un enlace en <code>sites-enabled</code>. Para desactivar una web sin borrarla está <code>a2dissite</code>. Mira cómo lo ha entendido Apache:</p>
+  <pre data-lenguaje="bash"><code>sudo apache2ctl -S</code></pre>
+  <pre class="salida"><code>*:80                   is a NameVirtualHost
+         default server 127.0.1.1 (/etc/apache2/sites-enabled/000-default.conf:1)
+         port 80 namevhost 127.0.1.1 (/etc/apache2/sites-enabled/000-default.conf:1)
+         port 80 namevhost www.principal.com (/etc/apache2/sites-enabled/principal.conf:1)
+         port 80 namevhost www.prueba.com (/etc/apache2/sites-enabled/prueba.conf:1)</code></pre>
+  <p>El <code>default server</code> es el que contesta cuando nadie coincide, por ejemplo al entrar con la IP. Es el primero por orden alfabético, y por eso el de Ubuntu se llama <code>000-default</code>.</p>
+
+  <h2 id="4-el-archivo-hosts">4. El archivo hosts</h2>
+  <p>Esos dominios no son míos, así que hay que decirle al ordenador que los busque en mi servidor. Se hace en el <b>ordenador desde el que navegas</b>, no solo en el servidor.</p>
+  <p>En Windows, abre el <b>Bloc de notas como administrador</b> y edita <code>C:\Windows\System32\drivers\etc\hosts</code>. En Linux es <code>/etc/hosts</code>. Añade al final:</p>
+  <pre data-lenguaje="hosts"><code>192.168.50.20 www.principal.com
+192.168.50.20 www.prueba.com</code></pre>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/host-virtual.webp" width="1000" height="158" alt="Navegador con la dirección www.prueba.com, que muestra la web de pruebas del servidor" loading="lazy"><figcaption>Con el archivo hosts, <code>www.prueba.com</code> abre mi servidor.</figcaption></figure>
+  <p>Cuando termines la práctica, borra esas líneas. Si no, tu ordenador nunca llegará a las webs de verdad que tienen ese nombre.</p>
+
+  <h2 id="el-error-que-tuve-yo-el-nombre-dentro-de-virtualhost">El error que tuve yo: el nombre dentro de VirtualHost</h2>
+  <p>En clase no puse <code>ServerName</code>. Escribí el dominio en la primera línea:</p>
+  <pre data-lenguaje="apache"><code>&lt;VirtualHost www.principal.com:80&gt;</code></pre>
+  <p>Funcionaba con el dominio y con la IP, pero al entrar con <code>localhost</code> salía <b>403 Forbidden</b>. Lo apañé añadiendo líneas al archivo <code>hosts</code>.</p>
+  <p>Ahora sé por qué. Ahí dentro no va un nombre, va una dirección. Apache lo traduce a la IP al arrancar, y esa web solo contesta en esa IP. <code>localhost</code> es la 127.0.0.1, y ahí no hay ninguna web mía. Se ve con <code>apache2ctl -S</code>:</p>
+  <pre class="salida"><code>192.168.50.20:80       is a NameVirtualHost
+         default server www.principal.com (/etc/apache2/sites-enabled/principal.conf:1)</code></pre>
+  <p>Pone la IP donde antes ponía <code>*:80</code>. En las demás direcciones Apache usa su carpeta de siempre, <code>/var/www/html</code>. Lo normal es que salga la página de bienvenida. A mí me salía el 403 porque en <code>apache2.conf</code> había cambiado <code>/var/www</code> por <code>/www/web</code>, y la carpeta de siempre se quedó sin permiso.</p>
+  <p>Lo correcto es <code>&lt;VirtualHost *:80&gt;</code> y el dominio en <code>ServerName</code>.</p>
+
+  <h2 id="si-sale-la-web-que-no-es">Si sale la web que no es</h2>
+  <ul>
+    <li><b>Siempre sale la misma.</b> El <code>ServerName</code> no coincide con lo que escribes. <code>principal.com</code> y <code>www.principal.com</code> son distintos. Para que valgan los dos, añade <code>ServerAlias principal.com</code>.</li>
+    <li><b>Sale la de Apache.</b> No has activado la tuya con <code>a2ensite</code> o no has recargado.</li>
+    <li><b>Sale una web de Internet o no se encuentra.</b> Falta la línea en el <code>hosts</code> del ordenador desde el que entras.</li>
+    <li><b>Sale 403.</b> Falta el <code>&lt;Directory&gt;</code> de esa carpeta. Está explicado en <a href="/guia-ubuntu-server/apache/#2-cambiar-la-carpeta-de-la-web">el capítulo de Apache</a>.</li>
+  </ul>
+
+  <h2 id="desde-webmin">Desde Webmin</h2>
+  <p>En <b>Servidores → Servidor Web Apache</b> están todos, con su carpeta y si están activos. También se pueden crear desde ahí.</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/webmin-apache.webp" width="1000" height="286" alt="Módulo de Apache en Webmin con la lista de hosts virtuales y si están activos" loading="lazy"><figcaption>Los mismos hosts virtuales, vistos desde Webmin.</figcaption></figure>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-ubuntu-server/apache/"><small>← Anterior</small>Servidor web Apache</a>
+    <a class="siguiente" href="/guia-ubuntu-server/ftp-proftpd/"><small>Siguiente →</small>Servidor FTP con ProFTPD</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Ubuntu Server en VirtualBox</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

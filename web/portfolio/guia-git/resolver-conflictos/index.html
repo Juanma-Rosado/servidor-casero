@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resolver un conflicto en Git paso a paso, y usar ramas</title>
+<meta name="description" content="Qué significan las marcas &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD y &gt;&gt;&gt;&gt;&gt;&gt;&gt; en un archivo, cómo resolver un conflicto de Git, cómo cancelarlo y cómo trabajar con ramas.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-git/resolver-conflictos/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Resolver un conflicto en Git paso a paso, y usar ramas">
+<meta property="og:description" content="Qué significan las marcas &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD y &gt;&gt;&gt;&gt;&gt;&gt;&gt; en un archivo, cómo resolver un conflicto de Git, cómo cancelarlo y cómo trabajar con ramas.">
+<meta property="og:url" content="https://juanmarosado.com/guia-git/resolver-conflictos/">
+<meta property="og:image" content="https://juanmarosado.com/guia-git/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: Git y GitHub para empezar, con los errores que salen">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Resolver un conflicto en Git paso a paso, y usar ramas",
+      "description": "Qué significan las marcas <<<<<<< HEAD y >>>>>>> en un archivo, cómo resolver un conflicto de Git, cómo cancelarlo y cómo trabajar con ramas.",
+      "image": "https://juanmarosado.com/guia-git/img/og.png",
+      "url": "https://juanmarosado.com/guia-git/resolver-conflictos/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-git/resolver-conflictos/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Git y GitHub",
+          "item": "https://juanmarosado.com/guia-git/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Conflictos y ramas",
+          "item": "https://juanmarosado.com/guia-git/resolver-conflictos/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224b">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Conflictos y ramas</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Git y GitHub</p>
+    <p class="lateral__subtitulo">Lo que se usa y los errores que salen</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-git/"><span class="numero">00</span><span>Empezar con Git</span></a></li>
+      <li><a href="/guia-git/deshacer-commit/"><span class="numero">01</span><span>Deshacer un commit</span></a></li>
+      <li><a href="/guia-git/failed-to-push-some-refs/"><span class="numero">02</span><span>Failed to push some refs</span></a></li>
+      <li><a href="/guia-git/resolver-conflictos/" aria-current="page"><span class="numero">03</span><span>Conflictos y ramas</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#como-se-ve-un-conflicto">Cómo se ve un conflicto</a></li>
+          <li><a href="#como-se-resuelve">Cómo se resuelve</a></li>
+          <li><a href="#cancelar-y-volver-a-como-estaba">Cancelar y volver a como estaba</a></li>
+          <li><a href="#trabajar-con-ramas">Trabajar con ramas</a></li>
+          <li><a href="#ver-las-ramas-dibujadas">Ver las ramas dibujadas</a></li>
+          <li><a href="#para-tener-menos-conflictos">Para tener menos conflictos</a></li>
+        </ol></li>
+      <li><a href="/guia-git/gitignore/"><span class="numero">04</span><span>El archivo .gitignore</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-git/">Git y GitHub</a> › Conflictos y ramas</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 3</p>
+  <h1>Resolver un conflicto en Git y trabajar con ramas</h1>
+  <p class="entradilla">Un conflicto sale cuando la misma parte de un archivo ha cambiado en dos sitios. No se ha roto nada: Git no sabe con cuál quedarse y te lo pregunta.</p>
+
+  <h2 id="como-se-ve-un-conflicto">Cómo se ve un conflicto</h2>
+  <p>En un ordenador he añadido «Cebolla» al final de la receta y en otro, «Aceite». Al juntarlos con <code>git pull</code>:</p>
+  <pre class="salida"><code>Auto-merging tortilla.txt
+CONFLICT (content): Merge conflict in tortilla.txt
+Automatic merge failed; fix conflicts and then commit the result.</code></pre>
+  <p>Git deja las dos versiones dentro del archivo, separadas por marcas:</p>
+  <pre class="salida"><code>Huevos
+Patatas
+Sal
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+Cebolla
+=======
+Aceite
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; 16a8c3042076fc4b782942988ccb9fa94a7ef40c</code></pre>
+  <ul>
+    <li>Entre <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> y <code>=======</code> está lo tuyo.</li>
+    <li>Entre <code>=======</code> y <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> está lo que venía de fuera.</li>
+  </ul>
+
+  <h2 id="como-se-resuelve">Cómo se resuelve</h2>
+  <ol class="pasos">
+    <li><strong>Mira qué archivos tienen conflicto</strong>
+      <p>Con <code>git status</code>. Salen en <b>Unmerged paths</b>, como <code>both modified</code>.</p>
+    </li>
+    <li><strong>Deja el archivo como tiene que quedar</strong>
+      <p>Puedes quedarte con una versión, con la otra o con las dos. Aquí quiero las dos, así que borro las tres marcas:</p>
+      <pre class="salida"><code>Huevos
+Patatas
+Sal
+Cebolla
+Aceite</code></pre>
+    </li>
+    <li><strong>Prepáralo y haz el commit</strong>
+      <pre data-lenguaje="powershell"><code>git add tortilla.txt
+git commit -m "Une los cambios de los dos ordenadores"
+git push</code></pre>
+    </li>
+  </ol>
+  <p>En Visual Studio Code salen unos botones encima del conflicto para elegir una versión, la otra o las dos. Hacen lo mismo que borrar las marcas a mano.</p>
+  <p>Antes de hacer el commit, busca <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> en todo el proyecto. Si se queda una marca dentro, el programa no compilará. Y si es código, ejecútalo: que no haya conflictos no quiere decir que las dos partes funcionen juntas.</p>
+
+  <h2 id="cancelar-y-volver-a-como-estaba">Cancelar y volver a como estaba</h2>
+  <p>Si te has liado, se puede dejar todo como antes del <code>pull</code>:</p>
+  <pre data-lenguaje="powershell"><code>git merge --abort</code></pre>
+
+  <h2 id="trabajar-con-ramas">Trabajar con ramas</h2>
+  <p>Una rama es una línea de trabajo aparte. Pruebas algo en ella y, si sale mal, la principal ni se entera.</p>
+  <pre data-lenguaje="powershell"><code>git switch -c postres</code></pre>
+  <pre class="salida"><code>Switched to a new branch 'postres'</code></pre>
+  <p>A partir de ahí, los commits van a <code>postres</code>. Al volver a la principal, los archivos nuevos desaparecen de la carpeta. No se han borrado: están en la otra rama.</p>
+  <pre data-lenguaje="powershell"><code>git switch main
+git merge postres
+git branch -d postres</code></pre>
+  <pre class="salida"><code>Updating f7e6fda..f4a40d3
+Fast-forward
+ flan.txt | 1 +
+ 1 file changed, 1 insertion(+)
+Deleted branch postres (was f4a40d3).</code></pre>
+  <p><code>merge</code> se hace desde la rama que recibe los cambios. <code>git branch -d</code> borra la que ya no hace falta, y solo te deja si está unida.</p>
+  <p>En tutoriales más antiguos verás <code>git checkout -b postres</code> y <code>git checkout main</code>. Hacen lo mismo. <code>switch</code> es más nuevo y solo sirve para cambiar de rama, así que es más difícil equivocarse.</p>
+
+  <h2 id="ver-las-ramas-dibujadas">Ver las ramas dibujadas</h2>
+  <pre data-lenguaje="powershell"><code>git log --oneline --graph --all</code></pre>
+  <pre class="salida"><code>*   53dcbd7 Une los cambios de los dos ordenadores
+|\
+| * 16a8c30 Aceite en la tortilla
+* | c9d868b Receta del pan
+* | cbdade9 Cebolla en la tortilla
+|/
+* 8f0e00d Receta de la tortilla
+* fa70f16 Primera versión</code></pre>
+  <p>Se lee de abajo arriba. En <code>8f0e00d</code> se separan los dos ordenadores y en <code>53dcbd7</code> se vuelven a juntar.</p>
+
+  <h2 id="para-tener-menos-conflictos">Para tener menos conflictos</h2>
+  <ul>
+    <li>Haz <code>git pull</code> antes de empezar, no al terminar.</li>
+    <li>Sube a menudo. Dos semanas de cambios son más difíciles de juntar que un día.</li>
+    <li>No cambies el formato de un archivo entero en el mismo commit que arregla algo.</li>
+  </ul>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-git/failed-to-push-some-refs/"><small>← Anterior</small>Failed to push some refs</a>
+    <a class="siguiente" href="/guia-git/gitignore/"><small>Siguiente →</small>El archivo .gitignore</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Git y GitHub para empezar</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

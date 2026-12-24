@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1.5452 5 619 419" width="619" height="419" role="img">
+<title>Cadena de cines: CINE tiene SALA, débil por identificación; SALA proyecta PELÍCULA (N:M) y una PELÍCULA es secuela de otra (1:1)</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .numero, .marca { fill: #b0442a; font-weight: bold; }
+  .parcial { text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 3px; }
+</style>
+<rect x="1.5452" y="5" width="619" height="419" style="fill: #fdfcf9; stroke: none"/>
+<polyline points="101.845,78 67.8452,78 67.8452,180 142,180"/>
+<polyline points="278.155,78 312.155,78 312.155,180 238,180"/>
+<line x1="194" y1="330" x2="128" y2="330"/>
+<line x1="306" y1="330" x2="377" y2="330"/>
+<polygon class="lleno" points="377,330 367,335 367,325"/>
+<line x1="430" y1="233" x2="430" y2="305"/>
+<polygon class="lleno" points="430,305 425,295 435,295"/>
+<line x1="368.443" y1="200" x2="238" y2="200"/>
+<polygon class="lleno" points="238,200 248,195 248,205"/>
+<line x1="491.557" y1="200" x2="517.557" y2="200"/>
+<polygon class="lleno" points="511.557,200 501.557,205 501.557,195"/>
+<line x1="50" y1="350" x2="50" y2="376"/>
+<line x1="114" y1="350" x2="114" y2="376"/>
+<line x1="396" y1="355" x2="396" y2="381"/>
+<line x1="460" y1="355" x2="460" y2="381"/>
+<line x1="166" y1="210" x2="166" y2="236"/>
+<line x1="232" y1="210" x2="232" y2="236"/>
+<rect x="32" y="310" width="96" height="40"/>
+<polygon points="194,330 250,290 306,330 250,370"/>
+<rect x="377" y="305" width="106" height="50"/>
+<rect x="382" y="310" width="96" height="40"/>
+<polygon points="368.443,200 430,167 491.557,200 430,233"/>
+<rect x="142" y="170" width="96" height="40"/>
+<polygon points="101.845,78 190,45 278.155,78 190,111"/>
+<circle cx="517.557" cy="200" r="6"/>
+<circle cx="50" cy="376" r="6" class="lleno"/>
+<circle cx="114" cy="376" r="6"/>
+<circle cx="396" cy="381" r="6"/>
+<circle cx="460" cy="381" r="6"/>
+<circle cx="166" cy="236" r="6" class="lleno"/>
+<circle cx="232" cy="236" r="6"/>
+<text x="80" y="335" text-anchor="middle" font-size="14">CINE</text>
+<text x="250" y="341" text-anchor="middle" font-size="13">Tiene</text>
+<text x="250" y="313" text-anchor="middle" font-size="11" class="marca">ID</text>
+<text x="430" y="335" text-anchor="middle" font-size="14">SALA</text>
+<text x="430" y="205" text-anchor="middle" font-size="13">Proyecta</text>
+<text x="190" y="195" text-anchor="middle" font-size="14">PELÍCULA</text>
+<text x="190" y="83" text-anchor="middle" font-size="13">Es secuela de</text>
+<text x="59.8452" y="146" text-anchor="end" font-size="13" class="numero">(0,1)</text>
+<text x="320.155" y="146" text-anchor="start" font-size="13" class="numero">(0,1)</text>
+<text x="190" y="36" text-anchor="middle" font-size="13" class="numero">1:1</text>
+<text x="142" y="321" text-anchor="start" font-size="13" class="numero">(1,1)</text>
+<text x="363" y="321" text-anchor="end" font-size="13" class="numero">(1,N)</text>
+<text x="250" y="278" text-anchor="middle" font-size="13" class="numero">1:N</text>
+<text x="439" y="293" text-anchor="start" font-size="13" class="numero">(0,N)</text>
+<text x="362.443" y="218" text-anchor="end" font-size="13" class="numero">(0,N)</text>
+<text x="430" y="158" text-anchor="middle" font-size="13" class="numero">N:M</text>
+<text x="528.557" y="204" text-anchor="start" font-size="12">fecha_hora</text>
+<text x="50" y="397" text-anchor="middle" font-size="12">cod_cine</text>
+<text x="114" y="397" text-anchor="middle" font-size="12">nombre</text>
+<text x="396" y="402" text-anchor="middle" font-size="12" class="parcial">num_sala</text>
+<text x="460" y="402" text-anchor="middle" font-size="12">aforo</text>
+<text x="166" y="257" text-anchor="middle" font-size="12">cod_película</text>
+<text x="232" y="257" text-anchor="middle" font-size="12">título</text>
+</svg>

@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configurar Apache en Ubuntu Server: carpeta, puerto, 404 y contraseña</title>
+<meta name="description" content="Cómo cambiar en Apache la carpeta de la web, la página de inicio, el puerto y el error 404, bloquear una IP y poner contraseña. Con el error 403 AH01630 explicado.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-ubuntu-server/apache/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Configurar Apache en Ubuntu Server: carpeta, puerto, 404 y contraseña">
+<meta property="og:description" content="Cómo cambiar en Apache la carpeta de la web, la página de inicio, el puerto y el error 404, bloquear una IP y poner contraseña. Con el error 403 AH01630 explicado.">
+<meta property="og:url" content="https://juanmarosado.com/guia-ubuntu-server/apache/">
+<meta property="og:image" content="https://juanmarosado.com/guia-ubuntu-server/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: montar un servidor con Ubuntu Server en VirtualBox">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Configurar Apache en Ubuntu Server: carpeta, puerto, 404 y contraseña",
+      "description": "Cómo cambiar en Apache la carpeta de la web, la página de inicio, el puerto y el error 404, bloquear una IP y poner contraseña. Con el error 403 AH01630 explicado.",
+      "image": "https://juanmarosado.com/guia-ubuntu-server/img/og.png",
+      "url": "https://juanmarosado.com/guia-ubuntu-server/apache/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-ubuntu-server/apache/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ubuntu Server",
+          "item": "https://juanmarosado.com/guia-ubuntu-server/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Servidor web Apache",
+          "item": "https://juanmarosado.com/guia-ubuntu-server/apache/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224b">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Servidor web Apache</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Ubuntu Server</p>
+    <p class="lateral__subtitulo">Ubuntu Server 26.04 LTS</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-ubuntu-server/"><span class="numero">00</span><span>Instalar Ubuntu Server</span></a></li>
+      <li><a href="/guia-ubuntu-server/ip-fija-netplan/"><span class="numero">01</span><span>IP fija con Netplan</span></a></li>
+      <li><a href="/guia-ubuntu-server/webmin/"><span class="numero">02</span><span>Instalar Webmin</span></a></li>
+      <li><a href="/guia-ubuntu-server/apache/" aria-current="page"><span class="numero">03</span><span>Servidor web Apache</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#1-instalar-y-comprobar">1. Instalar y comprobar</a></li>
+          <li><a href="#2-cambiar-la-carpeta-de-la-web">2. Cambiar la carpeta de la web</a></li>
+          <li><a href="#3-elegir-la-pagina-de-inicio">3. Elegir la página de inicio</a></li>
+          <li><a href="#4-cambiar-el-puerto">4. Cambiar el puerto</a></li>
+          <li><a href="#5-personalizar-el-error-404">5. Personalizar el error 404</a></li>
+          <li><a href="#6-bloquear-una-ip">6. Bloquear una IP</a></li>
+          <li><a href="#7-poner-contrasena-a-una-carpeta">7. Poner contraseña a una carpeta</a></li>
+          <li><a href="#8-alias-una-carpeta-que-esta-en-otro-sitio">8. Alias: una carpeta que está en otro sitio</a></li>
+          <li><a href="#9-leer-los-registros">9. Leer los registros</a></li>
+        </ol></li>
+      <li><a href="/guia-ubuntu-server/hosts-virtuales/"><span class="numero">04</span><span>Hosts virtuales en Apache</span></a></li>
+      <li><a href="/guia-ubuntu-server/ftp-proftpd/"><span class="numero">05</span><span>Servidor FTP con ProFTPD</span></a></li>
+      <li><a href="/guia-ubuntu-server/dhcp/"><span class="numero">06</span><span>Servidor DHCP</span></a></li>
+      <li><a href="/guia-ubuntu-server/wordpress/"><span class="numero">07</span><span>Pasar WordPress de XAMPP al servidor</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-ubuntu-server/">Ubuntu Server</a> › Servidor web Apache</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 3</p>
+  <h1>Configurar Apache en Ubuntu Server</h1>
+  <p class="entradilla">Apache es el programa que entrega las páginas cuando alguien entra en tu web. En esta práctica lo instalo y cambio lo que se suele pedir: dónde está la web, en qué puerto, qué sale cuando una página no existe y quién puede entrar.</p>
+
+  <h2 id="1-instalar-y-comprobar">1. Instalar y comprobar</h2>
+  <pre data-lenguaje="bash"><code>sudo apt update
+sudo apt install apache2
+systemctl status apache2</code></pre>
+  <p>Si pone <code>active (running)</code>, abre en el navegador <code>http://</code> y la IP de tu servidor. Sale la página de bienvenida de Apache. Algunos navegadores avisan antes de que el sitio no es seguro, porque va sin HTTPS. Dale a continuar.</p>
+  <p>Estos son los archivos que vas a tocar:</p>
+  <div class="tabla"><table>
+    <tr><th>Archivo</th><th>Para qué</th></tr>
+    <tr><td><code>/etc/apache2/apache2.conf</code></td><td>Configuración general y permisos de las carpetas</td></tr>
+    <tr><td><code>/etc/apache2/ports.conf</code></td><td>El puerto en el que escucha</td></tr>
+    <tr><td><code>/etc/apache2/sites-available/</code></td><td>Una configuración por cada web</td></tr>
+    <tr><td><code>/etc/apache2/sites-enabled/</code></td><td>Enlaces a las webs que están activas</td></tr>
+    <tr><td><code>/var/log/apache2/</code></td><td>Los registros de accesos y de errores</td></tr>
+  </table></div>
+  <p>Cada vez que cambies algo, comprueba que está bien escrito y recarga:</p>
+  <pre data-lenguaje="bash"><code>sudo apache2ctl configtest
+sudo systemctl reload apache2</code></pre>
+  <p>Si no sale <code>Syntax OK</code>, te dice el archivo y la línea del fallo. El aviso <code>Could not reliably determine the server's fully qualified domain name</code> no es un error. Se quita añadiendo <code>ServerName localhost</code> al final de <code>apache2.conf</code>.</p>
+
+  <h2 id="2-cambiar-la-carpeta-de-la-web">2. Cambiar la carpeta de la web</h2>
+  <p>La carpeta de siempre es <code>/var/www/html</code>. En la práctica había que usar otra, y yo elegí <code>/www/web</code>:</p>
+  <pre data-lenguaje="bash"><code>sudo mkdir -p /www/web
+sudo nano /www/web/principal.html
+sudo nano /etc/apache2/sites-available/000-default.conf</code></pre>
+  <p>En el segundo archivo cambia <code>DocumentRoot</code>:</p>
+  <pre data-lenguaje="apache"><code>&lt;VirtualHost *:80&gt;
+    ServerAdmin webmaster@localhost
+    DocumentRoot /www/web
+
+    ErrorLog ${APACHE_LOG_DIR}/error.log
+    CustomLog ${APACHE_LOG_DIR}/access.log combined
+&lt;/VirtualHost&gt;</code></pre>
+  <h3>403 Forbidden: You don't have permission to access this resource</h3>
+  <p>Al recargar sale este error. En el registro está el motivo:</p>
+  <pre data-lenguaje="bash"><code>sudo tail -1 /var/log/apache2/error.log</code></pre>
+  <pre class="salida"><code>[authz_core:error] [client ::1:51412] AH01630: client denied by server configuration: /www/web/</code></pre>
+  <p><code>AH01630</code> no habla de los permisos de Linux, sino de la configuración de Apache. Por defecto solo deja servir <code>/var/www</code> y <code>/usr/share</code>. Hay que darle permiso a la carpeta nueva al final de <code>/etc/apache2/apache2.conf</code>:</p>
+  <pre data-lenguaje="apache"><code>&lt;Directory /www/web&gt;
+    Options Indexes FollowSymLinks
+    AllowOverride None
+    Require all granted
+&lt;/Directory&gt;</code></pre>
+  <p>Si con eso sigue el 403 y en el registro pone <code>Permission denied</code>, entonces sí son los permisos de Linux. Apache entra con el usuario <code>www-data</code>, que tiene que poder pasar por todas las carpetas de la ruta.</p>
+
+  <h2 id="3-elegir-la-pagina-de-inicio">3. Elegir la página de inicio</h2>
+  <p>Ahora en vez de la página sale una lista de archivos con el título <code>Index of /</code>. Es porque Apache busca <code>index.html</code>, y mi archivo se llama <code>principal.html</code>. Díselo debajo de <code>DocumentRoot</code>:</p>
+  <pre data-lenguaje="apache"><code>DocumentRoot /www/web
+DirectoryIndex principal.html</code></pre>
+  <p>Si no quieres que se vea la lista cuando falte la página de inicio, quita <code>Indexes</code> de la línea <code>Options</code>.</p>
+
+  <h2 id="4-cambiar-el-puerto">4. Cambiar el puerto</h2>
+  <p>Se cambia en dos sitios. En <code>/etc/apache2/ports.conf</code>:</p>
+  <pre data-lenguaje="apache"><code>Listen 800</code></pre>
+  <p>Y en la primera línea de <code>000-default.conf</code>:</p>
+  <pre data-lenguaje="apache"><code>&lt;VirtualHost *:800&gt;</code></pre>
+  <p>Esta vez reinicia con <code>sudo systemctl restart apache2</code>. Para entrar hay que poner el puerto: <code>http://192.168.50.20:800</code>.</p>
+  <p>Si cambias solo <code>ports.conf</code>, Apache arranca, pero enseña la página de bienvenida en vez de la tuya. Ninguna web está puesta en el 800 y usa la carpeta por defecto.</p>
+  <h3>Address already in use: could not bind to address</h3>
+  <pre class="salida"><code>(98)Address already in use: AH00072: make_sock: could not bind to address 0.0.0.0:22
+no listening sockets available, shutting down</code></pre>
+  <p>Ese puerto ya lo usa otro programa y Apache no arranca. Aquí puse el 22 a propósito, que es el del SSH. Mira quién lo tiene con <code>sudo ss -tlnp</code> y elige otro.</p>
+
+  <h2 id="5-personalizar-el-error-404">5. Personalizar el error 404</h2>
+  <p>Al final de <code>apache2.conf</code> se puede poner una de estas tres líneas:</p>
+  <pre data-lenguaje="apache"><code># Un texto
+ErrorDocument 404 "Esta página no existe"
+# Una página tuya
+ErrorDocument 404 /error404.html
+# Otra web
+ErrorDocument 404 https://juanmarosado.com/</code></pre>
+  <p>La segunda es la mejor. La ruta empieza en la carpeta de la web, no en el disco: <code>/error404.html</code> es <code>/www/web/error404.html</code>. Si pones la ruta completa del disco, no la encuentra y sale esto:</p>
+  <pre class="salida"><code>Additionally, a 404 Not Found error was encountered while trying to use an ErrorDocument to handle the request.</code></pre>
+  <p>Con la tercera, el navegador recibe un <code>302</code> en lugar de un <code>404</code>. Google no se entera de que la página ya no existe.</p>
+
+  <h2 id="6-bloquear-una-ip">6. Bloquear una IP</h2>
+  <p>En la práctica bloqueé el ordenador de un compañero. Va dentro del <code>&lt;Directory&gt;</code> de la web:</p>
+  <pre data-lenguaje="apache"><code>&lt;Directory /www/web&gt;
+    Options Indexes FollowSymLinks
+    AllowOverride None
+    &lt;RequireAll&gt;
+        Require all granted
+        Require not ip 192.168.50.3
+    &lt;/RequireAll&gt;
+&lt;/Directory&gt;</code></pre>
+  <p>A esa IP le sale un 403 y los demás entran. Si quitas <code>RequireAll</code>, <code>configtest</code> da este error:</p>
+  <pre class="salida"><code>negative Require directive has no effect in &lt;RequireAny&gt; directive</code></pre>
+  <p>Sin él, Apache deja pasar a quien cumpla cualquiera de las líneas. Con <code>RequireAll</code> hay que cumplirlas todas.</p>
+
+  <h2 id="7-poner-contrasena-a-una-carpeta">7. Poner contraseña a una carpeta</h2>
+  <ol class="pasos">
+    <li><strong>Crea los usuarios</strong>
+      <p>El archivo de contraseñas, fuera de la carpeta de la web:</p>
+  <pre data-lenguaje="bash"><code>sudo htpasswd -c /etc/apache2/usuarios.htpasswd juanma
+sudo htpasswd /etc/apache2/usuarios.htpasswd ana</code></pre>
+      <p>La <code>-c</code> crea el archivo. Ponla solo la primera vez: si la repites, lo borra y pierdes los usuarios que había.</p>
+    </li>
+    <li><strong>Crea el .htaccess</strong>
+      <p>En la carpeta que quieres proteger, por ejemplo <code>/www/web/privado/.htaccess</code>:</p>
+  <pre data-lenguaje="apache"><code>AuthType Basic
+AuthName "Zona privada"
+AuthUserFile /etc/apache2/usuarios.htpasswd
+Require valid-user</code></pre>
+    </li>
+    <li><strong>Dile a Apache que lo lea</strong>
+      <p>En el <code>&lt;Directory /www/web&gt;</code> de <code>apache2.conf</code>, cambia <code>AllowOverride None</code> por <code>AllowOverride AuthConfig</code> y recarga.</p>
+    </li>
+  </ol>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/apache-clave.webp" width="1000" height="376" alt="El navegador pide usuario y contraseña para entrar en la carpeta privado" loading="lazy"><figcaption>La carpeta pide usuario y contraseña.</figcaption></figure>
+  <div class="aviso cuidado"><strong>Si entra sin pedir contraseña</strong>
+    <p>Falta el tercer paso. Con <code>AllowOverride None</code>, Apache no lee el <code>.htaccess</code> y tampoco avisa. Pruébalo siempre en una ventana de incógnito.</p>
+  </div>
+  <p>Con HTTP la contraseña viaja sin cifrar. Para algo de verdad hace falta HTTPS.</p>
+
+  <h2 id="8-alias-una-carpeta-que-esta-en-otro-sitio">8. Alias: una carpeta que está en otro sitio</h2>
+  <p>Con un alias, una dirección de la web abre una carpeta de fuera de <code>/www/web</code>. En el ejemplo es <code>/srv/apuntes</code>, que ya tiene que existir. Crea <code>/etc/apache2/conf-available/apuntes.conf</code>:</p>
+  <pre data-lenguaje="apache"><code>Alias /apuntes /srv/apuntes
+&lt;Directory /srv/apuntes&gt;
+    Options Indexes FollowSymLinks
+    Require all granted
+&lt;/Directory&gt;</code></pre>
+  <pre data-lenguaje="bash"><code>sudo a2enconf apuntes
+sudo systemctl reload apache2</code></pre>
+  <p>Ahora <code>http://192.168.50.20/apuntes/</code> abre <code>/srv/apuntes</code>. Sin el bloque <code>&lt;Directory&gt;</code> volvería a salir el 403 del principio.</p>
+
+  <h2 id="9-leer-los-registros">9. Leer los registros</h2>
+  <pre data-lenguaje="bash"><code>sudo tail -f /var/log/apache2/access.log</code></pre>
+  <p>Con <code>-f</code> se queda abierto y va enseñando lo que llega. Se sale con <b>Ctrl + C</b>. Cada línea es una petición:</p>
+  <pre class="salida"><code>192.168.50.20 - - [24/Dec/2026:18:57:58 +0100] "GET /nada HTTP/1.1" 404 596 "-" "curl/8.18.0"</code></pre>
+  <div class="tabla"><table>
+    <tr><th>Parte</th><th>Qué es</th></tr>
+    <tr><td><code>192.168.50.20</code></td><td>Quién la pide</td></tr>
+    <tr><td><code>24/Dec/2026:18:57:58 +0100</code></td><td>Cuándo</td></tr>
+    <tr><td><code>GET /nada</code></td><td>Qué página</td></tr>
+    <tr><td><code>404</code></td><td>Qué ha contestado el servidor: 200 bien, 401 falta la contraseña, 403 prohibido, 404 no existe</td></tr>
+    <tr><td><code>596</code></td><td>Cuántos bytes ha enviado</td></tr>
+    <tr><td><code>curl/8.18.0</code></td><td>Con qué programa. Aquí suele salir el navegador</td></tr>
+  </table></div>
+  <p>En <code>error.log</code> está el motivo de los fallos. Una contraseña mal puesta se ve así:</p>
+  <pre class="salida"><code>AH01617: user juanma: authentication failure for "/privado/": Password Mismatch</code></pre>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-ubuntu-server/webmin/"><small>← Anterior</small>Instalar Webmin</a>
+    <a class="siguiente" href="/guia-ubuntu-server/hosts-virtuales/"><small>Siguiente →</small>Hosts virtuales en Apache</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Ubuntu Server en VirtualBox</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

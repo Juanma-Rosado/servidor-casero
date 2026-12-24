@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>.gitignore no funciona: por qué y cómo dejar de subir archivos</title>
+<meta name="description" content="Cómo se escribe un .gitignore, por qué no hace caso a archivos que ya estaban subidos, cómo arreglarlo con git rm --cached y qué hacer si has subido una clave.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-git/gitignore/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content=".gitignore no funciona: por qué y cómo dejar de subir archivos">
+<meta property="og:description" content="Cómo se escribe un .gitignore, por qué no hace caso a archivos que ya estaban subidos, cómo arreglarlo con git rm --cached y qué hacer si has subido una clave.">
+<meta property="og:url" content="https://juanmarosado.com/guia-git/gitignore/">
+<meta property="og:image" content="https://juanmarosado.com/guia-git/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: Git y GitHub para empezar, con los errores que salen">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": ".gitignore no funciona: por qué y cómo dejar de subir archivos",
+      "description": "Cómo se escribe un .gitignore, por qué no hace caso a archivos que ya estaban subidos, cómo arreglarlo con git rm --cached y qué hacer si has subido una clave.",
+      "image": "https://juanmarosado.com/guia-git/img/og.png",
+      "url": "https://juanmarosado.com/guia-git/gitignore/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-git/gitignore/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Git y GitHub",
+          "item": "https://juanmarosado.com/guia-git/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "El archivo .gitignore",
+          "item": "https://juanmarosado.com/guia-git/gitignore/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224b">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">El archivo .gitignore</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Git y GitHub</p>
+    <p class="lateral__subtitulo">Lo que se usa y los errores que salen</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-git/"><span class="numero">00</span><span>Empezar con Git</span></a></li>
+      <li><a href="/guia-git/deshacer-commit/"><span class="numero">01</span><span>Deshacer un commit</span></a></li>
+      <li><a href="/guia-git/failed-to-push-some-refs/"><span class="numero">02</span><span>Failed to push some refs</span></a></li>
+      <li><a href="/guia-git/resolver-conflictos/"><span class="numero">03</span><span>Conflictos y ramas</span></a></li>
+      <li><a href="/guia-git/gitignore/" aria-current="page"><span class="numero">04</span><span>El archivo .gitignore</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#como-se-escribe">Cómo se escribe</a></li>
+          <li><a href="#por-que-no-funciona">Por qué no funciona</a></li>
+          <li><a href="#comprobar-que-regla-lo-ignora">Comprobar qué regla lo ignora</a></li>
+          <li><a href="#ya-he-subido-una-contrasena">Ya he subido una contraseña</a></li>
+        </ol></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-git/">Git y GitHub</a> › El archivo .gitignore</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 4</p>
+  <h1>El archivo .gitignore, y qué hacer cuando no funciona</h1>
+  <p class="entradilla">En <code>.gitignore</code> se apunta lo que Git tiene que ignorar. Si no te hace caso, casi seguro que el archivo ya estaba en un commit de antes.</p>
+
+  <h2 id="como-se-escribe">Cómo se escribe</h2>
+  <p>Es un archivo de texto en la carpeta principal del proyecto, y se llama así, con el punto y sin <code>.txt</code> detrás. Una regla por línea:</p>
+  <pre data-lenguaje=".gitignore"><code># Claves y contraseñas
+.env
+*.key
+
+# Lo que genera Eclipse al compilar
+bin/
+.metadata/
+
+# Copias y archivos grandes
+*.zip
+backups/
+
+# Cosas de Windows
+Thumbs.db</code></pre>
+  <div class="tabla"><table>
+    <tr><th>Regla</th><th>Qué ignora</th></tr>
+    <tr><td><code>notas.txt</code></td><td>Ese archivo, en cualquier carpeta</td></tr>
+    <tr><td><code>/notas.txt</code></td><td>Solo el de la carpeta principal</td></tr>
+    <tr><td><code>bin/</code></td><td>La carpeta entera</td></tr>
+    <tr><td><code>*.zip</code></td><td>Todos los que acaben en .zip</td></tr>
+    <tr><td><code>!ejemplo.zip</code></td><td>Una excepción: ese sí se sube</td></tr>
+  </table></div>
+  <p>Mejor crearlo antes del primer commit. En el repositorio de <a href="https://github.com/Juanma-Rosado/servidor-casero" target="_blank" rel="noopener">mi servidor</a> dejo fuera los <code>.env</code>, donde están las contraseñas, y subo un <code>.env.example</code> con los nombres y sin los valores.</p>
+
+  <h2 id="por-que-no-funciona">Por qué no funciona</h2>
+  <p>He añadido <code>.env</code> al <code>.gitignore</code> y Git sigue viendo sus cambios:</p>
+  <pre data-lenguaje="powershell"><code>git status --short</code></pre>
+  <pre class="salida"><code> M .env
+?? .gitignore</code></pre>
+  <p><code>.gitignore</code> solo sirve para los archivos que Git no sigue todavía. Este ya estaba en un commit, así que lo sigue. Hay que decirle que lo suelte:</p>
+  <pre data-lenguaje="powershell"><code>git rm --cached .env
+git add .gitignore
+git commit -m "Deja de subir el .env"</code></pre>
+  <p>Con <code>--cached</code> se quita de Git y se queda en tu carpeta. Sin él, se borra de los dos sitios. Para una carpeta entera, <code>git rm -r --cached bin</code>.</p>
+
+  <h2 id="comprobar-que-regla-lo-ignora">Comprobar qué regla lo ignora</h2>
+  <pre data-lenguaje="powershell"><code>git check-ignore -v .env</code></pre>
+  <pre class="salida"><code>.gitignore:1:.env	.env</code></pre>
+  <p>Dice el archivo, la línea y la regla. Si no sale nada, ninguna regla coincide. Suele ser por una de estas cosas:</p>
+  <ul>
+    <li>El archivo se llama <code>.gitignore.txt</code>. Windows esconde las extensiones: actívalas en el Explorador con <b>Ver → Mostrar → Extensiones de nombre de archivo</b>.</li>
+    <li>La regla lleva la barra al revés. Es <code>carpeta/archivo</code>, también en Windows.</li>
+    <li>El comentario está en la misma línea que la regla. Tiene que ir en la suya.</li>
+  </ul>
+
+  <h2 id="ya-he-subido-una-contrasena">Ya he subido una contraseña</h2>
+  <ol>
+    <li><b>Cámbiala ya</b>, antes de tocar Git. En un repositorio público hay programas buscando claves todo el rato.</li>
+    <li>Añade el archivo al <code>.gitignore</code> y quítalo con <code>git rm --cached</code>.</li>
+    <li>Recuerda que sigue en los commits de antes. Cualquiera que mire la historia la ve, y por eso lo importante es el primer paso.</li>
+  </ol>
+  <p>Si necesitas borrarla también de la historia, GitHub tiene una <a href="https://docs.github.com/es/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository" target="_blank" rel="noopener">guía para eliminar datos confidenciales</a>. Cambia todos los commits, así que hazlo con una copia al lado.</p>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-git/resolver-conflictos/"><small>← Anterior</small>Conflictos y ramas</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Git y GitHub para empezar</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

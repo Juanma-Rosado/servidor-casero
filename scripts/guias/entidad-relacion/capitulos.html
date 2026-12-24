@@ -1,0 +1,762 @@
+<!-- Capítulos de la guía del modelo entidad-relación, uno por página. Los monta scripts/guias/montar.py -->
+<!-- Los diagramas los dibuja diagramas.py, en esta misma carpeta -->
+
+<!-- Página principal: qué es, los símbolos y los pasos -->
+<article data-ruta="" data-nombre="Símbolos y pasos"
+  data-titulo="Modelo entidad-relación: símbolos, pasos y ejemplos"
+  data-descripcion="Qué es el modelo entidad-relación, qué significa cada símbolo de la notación de Chen y los pasos para ir del enunciado al diagrama, con un ejemplo.">
+  <p class="antetitulo">Bases de Datos · 1.º DAW</p>
+  <h1>Modelo entidad-relación: símbolos, pasos y ejemplos</h1>
+  <p class="entradilla">Un modelo entidad-relación es un dibujo de lo que va a guardar una base de datos. Se hace antes de crear las tablas, porque borrar un rombo cuesta mucho menos que rehacer una base de datos con datos dentro.</p>
+  <ul class="ficha">
+    <li><b>Notación:</b> Chen, con participación (mínimo, máximo)</li>
+    <li><b>Programa para dibujar:</b> Dia, que es gratis</li>
+    <li><b>Última revisión:</b> {{REVISION}}</li>
+  </ul>
+
+  <h2>Un diagrama entidad-relación de ejemplo</h2>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/ejemplo.svg" width="579" height="177" alt="Diagrama entidad-relación: un CLIENTE tiene una o varias BICICLETAS y cada BICICLETA es de un solo CLIENTE"></figure>
+  <p>Es una parte de la base de datos de un taller. Se lee así: un cliente tiene una o varias bicicletas, y cada bicicleta es de un solo cliente. Hay tres cosas:</p>
+  <ul>
+    <li><b>Entidades</b>, en rectángulos. Son las cosas de las que guardas datos: <code>CLIENTE</code> y <code>BICICLETA</code>. Cada cliente concreto es una <b>ocurrencia</b> de la entidad.</li>
+    <li><b>Relaciones</b>, en rombos. Unen entidades y su nombre es un verbo: <code>Tiene</code>.</li>
+    <li><b>Atributos</b>, en círculos. Son los datos que guardas de cada entidad: el nombre, la marca, el color.</li>
+  </ul>
+
+  <h2>Los símbolos</h2>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/simbolos.svg" width="721" height="229" alt="Símbolos de la notación de Chen que se usan en la guía: entidad fuerte, entidad débil, relación y los seis tipos de atributo" loading="lazy"></figure>
+  <p>En otros apuntes verás los atributos dentro de un óvalo, con la clave subrayada. Es el mismo modelo dibujado de otra forma. Usa la que te pidan y no mezcles las dos en el mismo diagrama.</p>
+
+  <h2>Tipos de atributos</h2>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/atributos.svg" width="435" height="237" alt="Entidad ALUMNO con un atributo de cada tipo: clave, alternativa, obligatorio, opcional, multivaluado, derivado y compuesto" loading="lazy"></figure>
+  <div class="tabla"><table>
+    <tr><th>Tipo</th><th>Qué es</th><th>En el dibujo</th></tr>
+    <tr><td>Clave principal</td><td>Identifica a cada ocurrencia. No se repite y no puede faltar</td><td><code>num_expediente</code></td></tr>
+    <tr><td>Clave alternativa</td><td>También podría identificar, pero no la has elegido como principal</td><td><code>dni</code></td></tr>
+    <tr><td>Obligatorio</td><td>Siempre tiene un valor</td><td><code>nombre</code></td></tr>
+    <tr><td>Opcional</td><td>Puede quedarse vacío</td><td><code>teléfono</code></td></tr>
+    <tr><td>Multivaluado</td><td>Puede tener varios valores a la vez</td><td><code>correos</code></td></tr>
+    <tr><td>Derivado</td><td>Se calcula a partir de otro</td><td><code>edad</code>, que sale de <code>fecha_nacimiento</code></td></tr>
+    <tr><td>Compuesto</td><td>Se divide en partes</td><td><code>dirección</code>: calle, número y código postal</td></tr>
+  </table></div>
+  <p>Si dudas entre atributo y entidad, pregúntate si vas a guardar algo más de eso. Si de la marca de la bicicleta solo quieres el nombre, es un atributo. Si también quieres su teléfono y su web, es una entidad.</p>
+
+  <h2>Los pasos para hacer un modelo entidad-relación</h2>
+  <p>El diagrama no sale de una sola lectura. Se lee el enunciado varias veces y en cada una se busca una cosa, de lo más fácil a lo más difícil:</p>
+  <ol>
+    <li><b>Entidades y atributos.</b> Subraya los nombres del enunciado. Decide cuáles son entidades, cuáles son datos de esas entidades y cuál es la clave de cada una.</li>
+    <li><b>Relaciones.</b> Busca los verbos que unen dos entidades y pon la <a href="/guia-entidad-relacion/cardinalidad/">participación y la cardinalidad</a>.</li>
+    <li><b>Atributos de las relaciones.</b> Son datos que no pertenecen a ninguna de las dos entidades, como la nota de un alumno en un módulo.</li>
+    <li><b>Jerarquías.</b> Aparecen cuando el enunciado dice que algo puede ser de varios tipos y cada tipo tiene datos propios.</li>
+    <li><b><a href="/guia-entidad-relacion/entidad-debil/">Entidades débiles</a>.</b> Son las que no existen o no se identifican sin otra.</li>
+    <li><b>Restricciones entre relaciones.</b> Por ejemplo, que no se pueda jugar y arbitrar el mismo partido.</li>
+    <li><b><a href="/guia-entidad-relacion/relacion-ternaria/">Relaciones de tres entidades</a>.</b> Comprueba si de verdad hacen falta las tres a la vez.</li>
+    <li><b>Relaciones que sobran.</b> Si un dato ya se puede sacar por otro camino, quita la relación repetida.</li>
+  </ol>
+  <p>Al terminar, lee el diagrama en voz alta y compáralo con el enunciado frase por frase. Si una frase no está en el dibujo, falta algo.</p>
+
+  <h2>Capítulos</h2>
+  <div class="tabla"><table>
+    <tr><th>Capítulo</th><th>Qué explica</th></tr>
+    <tr><td><a href="/guia-entidad-relacion/cardinalidad/">1. Participación y cardinalidad</a></td><td>Los pares (0,1), (1,N) y de qué lado va cada uno</td></tr>
+    <tr><td><a href="/guia-entidad-relacion/relacion-ternaria/">2. Relación ternaria</a></td><td>Cómo sacar sus cardinalidades y cuándo hace falta</td></tr>
+    <tr><td><a href="/guia-entidad-relacion/entidad-debil/">3. Entidad débil</a></td><td>Dependencia en existencia y en identificación</td></tr>
+    <tr><td><a href="/guia-entidad-relacion/modelo-extendido/">4. Modelo extendido</a></td><td>Jerarquías, exclusividad, exclusión, inclusividad e inclusión</td></tr>
+    <tr><td><a href="/guia-entidad-relacion/pasar-a-tablas/">5. Pasar a tablas</a></td><td>Las reglas para llegar al modelo relacional</td></tr>
+    <tr><td><a href="/guia-entidad-relacion/normalizacion/">6. Normalización</a></td><td>1FN, 2FN y 3FN con el mismo ejemplo</td></tr>
+    <tr><td><a href="/guia-entidad-relacion/ejercicios-resueltos/">7. Ejercicios resueltos</a></td><td>Seis enunciados con su diagrama y sus tablas</td></tr>
+  </table></div>
+
+  <h2>Fuentes</h2>
+  <ul>
+    <li>Lo que he dado en Bases de Datos, 1.º de DAW, IES Belén (Málaga). Los ejemplos y los enunciados de los ejercicios son míos.</li>
+    <li><a href="https://doi.org/10.1145/320434.320440" target="_blank" rel="noopener">The Entity-Relationship Model</a>, el artículo de Peter Chen de 1976 en el que se presentó este modelo.</li>
+    <li><a href="http://dia-installer.de/" target="_blank" rel="noopener">Dia</a>, el programa con el que dibujamos los diagramas en clase.</li>
+  </ul>
+</article>
+
+<!-- Capítulo 1: los pares (min,max) y los tipos 1:1, 1:N y N:M -->
+<article data-ruta="cardinalidad" data-nombre="Participación y cardinalidad"
+  data-titulo="Cardinalidad en el modelo entidad-relación: 1:1, 1:N y N:M"
+  data-descripcion="Cómo sacar la participación (0,1), (1,1), (0,N) o (1,N) y la cardinalidad 1:1, 1:N o N:M de una relación, de qué lado se escribe y qué pasa en una reflexiva.">
+  <p class="antetitulo">Capítulo 1</p>
+  <h1>Participación y cardinalidad: 1:1, 1:N y N:M</h1>
+  <p class="entradilla">La participación dice cuántas veces, como mínimo y como máximo, se relaciona una entidad con la otra. La cardinalidad se saca de ahí, quedándote solo con los máximos.</p>
+
+  <h2>Cómo sacar la participación</h2>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/participacion.svg" width="572" height="124" alt="Relación Repara entre TÉCNICO y EQUIPO con sus participaciones: (1,N) junto a TÉCNICO y (0,N) junto a EQUIPO"></figure>
+  <p>Se hacen dos preguntas, una desde cada lado, y siempre empezando por <b>uno solo</b>:</p>
+  <ol>
+    <li><b>Un</b> técnico, ¿cuántos equipos repara? Puede que ninguno, si acaba de llegar, y puede que muchos. Es <code>(0,N)</code> y se escribe al lado de <code>EQUIPO</code>.</li>
+    <li><b>Un</b> equipo, ¿cuántos técnicos lo reparan? Al menos uno, y pueden ser varios. Es <code>(1,N)</code> y se escribe al lado de <code>TÉCNICO</code>.</li>
+  </ol>
+  <p>El par se pone en el lado contrario al de la entidad por la que preguntas. Así el diagrama se lee seguido: un técnico repara de 0 a N equipos.</p>
+  <div class="aviso cuidado"><strong>Mira qué criterio usan en tu clase</strong><p>Hay libros que escriben el par en el otro lado, junto a la entidad por la que preguntas. El diagrama dice lo mismo, pero si mezclas los dos criterios sale al revés. En esta guía va siempre en el lado contrario, que es como lo he dado yo.</p></div>
+
+  <h2>Los cuatro pares posibles</h2>
+  <div class="tabla"><table>
+    <tr><th>Par</th><th>Se lee</th><th>Palabras del enunciado que lo delatan</th></tr>
+    <tr><td><code>(0,1)</code></td><td>Ninguno o uno</td><td>«puede tener un», «como mucho uno»</td></tr>
+    <tr><td><code>(1,1)</code></td><td>Uno y solo uno</td><td>«pertenece a un», «siempre tiene un»</td></tr>
+    <tr><td><code>(0,N)</code></td><td>Los que sean, o ninguno</td><td>«puede tener varios»</td></tr>
+    <tr><td><code>(1,N)</code></td><td>Uno por lo menos</td><td>«uno o varios», «al menos uno»</td></tr>
+  </table></div>
+  <p>Cuando el mínimo es 1, la participación es <b>total</b>: todas las ocurrencias están relacionadas. Cuando es 0, es <b>parcial</b>. Al pasar a tablas esto decide si hace falta una tabla más o no, así que no pongas el mínimo a ojo.</p>
+  <p>Si el enunciado no dice nada del mínimo, elige lo que tenga sentido y escríbelo al lado como suposición. Por ejemplo: «supongo que puede haber módulos sin alumnos».</p>
+
+  <h2>De la participación a la cardinalidad</h2>
+  <p>Coge el máximo de cada par. En el ejemplo son <code>N</code> y <code>N</code>. Como los dos números no tienen por qué ser iguales, se escribe <code>N:M</code>.</p>
+
+  <h2>Relación 1:1</h2>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/uno-a-uno.svg" width="572" height="124" alt="Relación 1:1: un PROFESOR es tutor de un GRUPO como mucho, y cada GRUPO tiene un tutor" loading="lazy"></figure>
+  <p>Un profesor es tutor de un grupo o de ninguno, y cada grupo tiene un tutor. Los máximos son 1 y 1.</p>
+
+  <h2>Relación 1:N</h2>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/uno-a-muchos.svg" width="572" height="124" alt="Relación 1:N: un GRUPO tiene varios ALUMNOS y cada ALUMNO está en un solo GRUPO" loading="lazy"></figure>
+  <p>Un grupo tiene muchos alumnos y un alumno está en un solo grupo. La flecha apunta al lado de muchos.</p>
+
+  <h2>Relación N:M y sus atributos</h2>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/muchos-a-muchos.svg" width="572" height="175" alt="Relación N:M: un ALUMNO cursa varios MÓDULOS y en un MÓDULO hay varios ALUMNOS. La nota es un atributo de la relación" loading="lazy"></figure>
+  <p>Un alumno cursa varios módulos y en un módulo hay varios alumnos. La nota no puede ir en <code>ALUMNO</code>, porque tiene una distinta en cada módulo. Tampoco en <code>MÓDULO</code>, porque cada alumno tiene la suya. Va en la relación.</p>
+  <p>Para saber si un atributo es de la relación, pregunta de quién es ese dato. Si necesitas nombrar las dos entidades para contestar («la nota <b>del alumno</b> en <b>ese módulo</b>»), es de la relación.</p>
+
+  <h2>Relaciones reflexivas</h2>
+  <p>Una relación es reflexiva cuando une a una entidad con ella misma. Se resuelve igual, pero hay que leerla con los dos papeles.</p>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/reflexiva.svg" width="716" height="231" alt="Dos relaciones reflexivas: EMPLEADO es jefe de EMPLEADO, 1:N, y MÓDULO es requisito de MÓDULO, N:M" loading="lazy"></figure>
+  <ul>
+    <li><b>Es jefe de.</b> Un empleado es jefe de ninguno o de varios: <code>(0,N)</code>. Un empleado tiene un jefe o ninguno, porque el que manda en la empresa no tiene: <code>(0,1)</code>. Es 1:N.</li>
+    <li><b>Es requisito de.</b> Un módulo puede ser requisito de varios, y puede tener varios requisitos. Los dos pares son <code>(0,N)</code> y la relación es N:M.</li>
+  </ul>
+  <p>En una reflexiva el mínimo casi nunca es 1. Si pusieras que todo empleado tiene jefe, el jefe de todos necesitaría otro, y ese otro, y no acabarías nunca.</p>
+
+  <h2>Practica</h2>
+  <p>Saca la participación y la cardinalidad antes de abrir la solución. Lo que no diga el enunciado, supónlo tú.</p>
+  <section class="ejercicio" id="ej-cinco-relaciones">
+    <h3>Ejercicio 1.1 · Cinco relaciones</h3>
+    <ol>
+      <li>Una persona puede tener un pasaporte en vigor. Un pasaporte es de una persona.</li>
+      <li>Un cantante graba uno o varios discos. Un disco es de uno o varios cantantes.</li>
+      <li>Un edificio tiene varias viviendas. Cada vivienda está en un edificio.</li>
+      <li>Un usuario puede bloquear a otros usuarios.</li>
+      <li>Un camarero atiende varias mesas. Una mesa la atiende un camarero, pero puede estar sin asignar.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <div class="tabla"><table>
+          <tr><th>Relación</th><th>Participación</th><th>Cardinalidad</th></tr>
+          <tr><td>1. PERSONA tiene PASAPORTE</td><td>PERSONA <code>(1,1)</code>, PASAPORTE <code>(0,1)</code></td><td>1:1</td></tr>
+          <tr><td>2. CANTANTE graba DISCO</td><td>CANTANTE <code>(1,N)</code>, DISCO <code>(1,N)</code></td><td>N:M</td></tr>
+          <tr><td>3. EDIFICIO tiene VIVIENDA</td><td>EDIFICIO <code>(1,1)</code>, VIVIENDA <code>(1,N)</code></td><td>1:N</td></tr>
+          <tr><td>4. USUARIO bloquea a USUARIO</td><td><code>(0,N)</code> en los dos papeles</td><td>N:M</td></tr>
+          <tr><td>5. CAMARERO atiende MESA</td><td>CAMARERO <code>(0,1)</code>, MESA <code>(0,N)</code></td><td>1:N</td></tr>
+        </table></div>
+        <p>El par que pone al lado de cada entidad es el que se escribe junto a ella en el diagrama. En la 5, he supuesto que un camarero puede no tener mesas.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 2: relaciones de grado 3 -->
+<article data-ruta="relacion-ternaria" data-nombre="Relación ternaria"
+  data-titulo="Relación ternaria: cómo sacar la cardinalidad, con ejemplos"
+  data-descripcion="Cómo sacar las cardinalidades de una relación ternaria fijando dos entidades y preguntando por la tercera, y cómo saber si se puede hacer con relaciones binarias.">
+  <p class="antetitulo">Capítulo 2</p>
+  <h1>Relación ternaria: cómo sacar la cardinalidad</h1>
+  <p class="entradilla">Una relación ternaria une tres entidades a la vez. El truco para sacar las cardinalidades es fijar dos y preguntar por la tercera.</p>
+
+  <h2>Un ejemplo de relación ternaria</h2>
+  <p>Un festival dura varios días y tiene varios escenarios. Un grupo toca como mucho en un escenario cada día, aunque puede repetir otro día. En un escenario tocan varios grupos el mismo día.</p>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/ternaria.svg" width="612" height="241" alt="Relación ternaria Toca entre GRUPO, DÍA y ESCENARIO, con cardinalidad N:M:1"></figure>
+
+  <h2>Fija dos y pregunta por la tercera</h2>
+  <p>Son tres preguntas. La respuesta se escribe al lado de la entidad por la que preguntas.</p>
+  <div class="tabla"><table>
+    <tr><th>Fijas</th><th>Preguntas</th><th>Respuesta</th><th>Se escribe junto a</th></tr>
+    <tr><td>Un grupo y un día</td><td>¿En cuántos escenarios toca?</td><td>En uno o en ninguno: <code>(0,1)</code></td><td><code>ESCENARIO</code></td></tr>
+    <tr><td>Un grupo y un escenario</td><td>¿Cuántos días toca ahí?</td><td>Ninguno o varios: <code>(0,N)</code></td><td><code>DÍA</code></td></tr>
+    <tr><td>Un día y un escenario</td><td>¿Cuántos grupos tocan?</td><td>Ninguno o varios: <code>(0,N)</code></td><td><code>GRUPO</code></td></tr>
+  </table></div>
+  <p>La cardinalidad son los tres máximos: <code>N:M:1</code>. Si los tres fueran N, se escribiría <code>N:M:P</code>.</p>
+  <p>En una binaria preguntas por un cliente y buscas cuántas bicicletas tiene. Aquí es lo mismo, pero en vez de partir de uno partes de una pareja. Si preguntas solo «¿en cuántos escenarios toca un grupo?», la respuesta es N y te equivocas de clave al pasar a tablas.</p>
+
+  <h2>¿Y si uso tres relaciones binarias?</h2>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/tres-binarias.svg" width="628" height="272" alt="GRUPO, DÍA y ESCENARIO unidos de dos en dos con tres relaciones binarias" loading="lazy"></figure>
+  <p>Parece lo mismo, pero se pierde información. Imagina que guardas esto:</p>
+  <ul>
+    <li>Los Ruidosos actúan el viernes y el sábado.</li>
+    <li>Los Ruidosos han pisado el escenario A y el B.</li>
+    <li>El A y el B abren el viernes y el sábado.</li>
+  </ul>
+  <p>¿Dónde tocaron el viernes? No se puede saber. Las tres frases son verdad y aun así falta el dato, porque el dato es la combinación de las tres cosas: Los Ruidosos, el viernes, en el A.</p>
+  <p>Esa es la forma de decidirlo. Si para contar un hecho necesitas nombrar las tres entidades en la misma frase, la relación es ternaria.</p>
+
+  <h2>Cuándo no hace falta</h2>
+  <p>Si una de las tres queda decidida al saber otra, son dos binarias. Por ejemplo, <code>ALUMNO</code>, <code>GRUPO</code> y <code>TUTOR</code>: cada grupo tiene un solo tutor, así que sabiendo el grupo ya sabes el tutor. Basta con unir <code>ALUMNO</code> con <code>GRUPO</code> y <code>GRUPO</code> con <code>TUTOR</code>.</p>
+
+  <h2>Cómo pasa a tablas</h2>
+  <p>Una ternaria siempre crea una tabla nueva con la clave de las tres. Lo que cambia es cuáles forman la clave primaria:</p>
+  <div class="tabla"><table>
+    <tr><th>Cardinalidad</th><th>Clave primaria de la tabla nueva</th></tr>
+    <tr><td><code>N:M:P</code></td><td>Las claves de las tres entidades</td></tr>
+    <tr><td><code>N:M:1</code></td><td>Las claves de las dos entidades del lado N</td></tr>
+    <tr><td><code>N:1:1</code></td><td>La del lado N y una de las otras dos</td></tr>
+    <tr><td><code>1:1:1</code></td><td>Dos cualesquiera</td></tr>
+  </table></div>
+  <p>En el festival, el grupo y el día ya dicen el escenario:</p>
+  <pre data-lenguaje="modelo relacional"><code>TOCA (<b><u>nombre_grupo</u></b>, <b><u>fecha</u></b>, <b>cod_escenario</b>, hora)</code></pre>
+  <p>Subrayado va lo que forma la clave primaria y en negrita las claves foráneas. Con esa clave la base de datos no deja apuntar al mismo grupo dos veces el mismo día, que es justo lo que pide el enunciado.</p>
+
+  <h2>Practica</h2>
+  <section class="ejercicio" id="ej-gimnasio">
+    <h3>Ejercicio 2.1 · Las clases del gimnasio</h3>
+    <p>En un gimnasio se quiere guardar qué monitor da qué actividad en qué sala. Un monitor puede dar varias actividades en la misma sala. Una actividad en una sala la pueden dar varios monitores. Y un monitor puede dar la misma actividad en varias salas. Puede haber combinaciones que no se den nunca. Saca las participaciones, la cardinalidad y la clave primaria de la tabla.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ul>
+          <li>Un monitor y una sala: ¿cuántas actividades? <code>(0,N)</code>, junto a <code>ACTIVIDAD</code>.</li>
+          <li>Una actividad y una sala: ¿cuántos monitores? <code>(0,N)</code>, junto a <code>MONITOR</code>.</li>
+          <li>Un monitor y una actividad: ¿cuántas salas? <code>(0,N)</code>, junto a <code>SALA</code>.</li>
+        </ul>
+        <p>Es <code>N:M:P</code>, así que la clave primaria la forman las tres:</p>
+        <pre data-lenguaje="modelo relacional"><code>IMPARTE (<b><u>dni_monitor</u></b>, <b><u>cod_actividad</u></b>, <b><u>num_sala</u></b>)</code></pre>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 3: dependencia en existencia y en identificación -->
+<article data-ruta="entidad-debil" data-nombre="Entidad débil"
+  data-titulo="Entidad débil: por existencia y por identificación"
+  data-descripcion="Qué es una entidad débil en el modelo entidad-relación, en qué se diferencian la dependencia en existencia y en identificación, y cómo pasan a tablas.">
+  <p class="antetitulo">Capítulo 3</p>
+  <h1>Entidad débil: por existencia y por identificación</h1>
+  <p class="entradilla">Una entidad es débil cuando depende de otra. Hay dos casos y se distinguen con una pregunta: ¿tiene una clave propia o necesita la de la otra?</p>
+
+  <h2>Dependencia en existencia</h2>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/debil-existencia.svg" width="577" height="174" alt="Entidad débil por existencia: INVITADO tiene su propia clave, el dni, pero depende de un SOCIO"></figure>
+  <p>En un club, un socio puede llevar invitados. Cada invitado tiene su DNI, así que se identifica solo. Pero al club solo le interesa mientras lo invite un socio: si el socio se da de baja, el invitado se borra con él.</p>
+  <p>La entidad débil se dibuja con doble rectángulo y en el rombo se pone una <b>E</b>.</p>
+
+  <h2>Dependencia en identificación</h2>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/debil-identificacion.svg" width="577" height="174" alt="Entidad débil por identificación: SALA necesita el código de su CINE, porque num_sala se repite en todos" loading="lazy"></figure>
+  <p>Todos los cines tienen una sala 1. Si dices «la sala 1», falta saber de qué cine. El número de sala es una <b>clave parcial</b>: distingue las salas de un mismo cine, pero no las de todos. La clave completa es el código del cine más el número de sala.</p>
+  <p>En el rombo se pone <b>ID</b>.</p>
+
+  <h2>Cómo distinguirlas</h2>
+  <div class="tabla"><table>
+    <tr><th></th><th>Existencia (E)</th><th>Identificación (ID)</th></tr>
+    <tr><td>¿Tiene clave propia?</td><td>Sí</td><td>No, solo una clave parcial</td></tr>
+    <tr><td>Clave primaria de su tabla</td><td>La suya</td><td>La de la fuerte y la parcial juntas</td></tr>
+    <tr><td>Si se borra la fuerte</td><td>Se borra la débil</td><td>Se borra la débil</td></tr>
+    <tr><td>Ejemplos</td><td>Invitado de un socio</td><td>Sala de un cine, ejemplar de un libro, línea de un pedido</td></tr>
+  </table></div>
+  <p>Toda dependencia en identificación lo es también en existencia. Si no puedes identificar la sala sin el cine, tampoco puede existir sin él.</p>
+  <p>En los dos casos, el par que va junto a la entidad fuerte es <code>(1,1)</code>. Una sala que pudiera no tener cine no dependería de ninguno.</p>
+
+  <h2>Cómo pasan a tablas</h2>
+  <p>La débil se lleva la clave de la fuerte como clave foránea. En identificación, además, esa clave pasa a formar parte de la primaria:</p>
+  <pre data-lenguaje="modelo relacional"><code>SOCIO (<u>num_socio</u>, nombre)
+INVITADO (<u>dni</u>, nombre, <b>num_socio</b>)
+
+CINE (<u>cod_cine</u>, nombre)
+SALA (<b><u>cod_cine</u></b>, <u>num_sala</u>, aforo)</code></pre>
+  <p>La clave foránea no admite nulos, y el borrado y la modificación van en cascada: al borrar un cine se borran sus salas.</p>
+
+  <h2>Practica</h2>
+  <section class="ejercicio" id="ej-debiles">
+    <h3>Ejercicio 3.1 · ¿Fuerte o débil?</h3>
+    <p>Di si la segunda entidad es fuerte, débil por existencia o débil por identificación.</p>
+    <ol>
+      <li>Un hotel tiene habitaciones, numeradas desde la 101 en cada hotel.</li>
+      <li>Una serie tiene capítulos, numerados dentro de cada temporada.</li>
+      <li>Un coche tiene un propietario, que puede tener otros coches o ninguno.</li>
+      <li>Una factura tiene líneas, numeradas desde la 1.</li>
+      <li>Un empleado tiene un contrato con un número único en toda la empresa. Si se borra el empleado, se borra su contrato.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ol>
+          <li><b>Identificación.</b> La 101 existe en todos los hoteles. Clave: <code>cod_hotel</code> y <code>num_habitación</code>.</li>
+          <li><b>Identificación.</b> El capítulo 1 se repite en cada temporada y en cada serie. Clave: <code>cod_serie</code>, <code>temporada</code> y <code>num_capítulo</code>.</li>
+          <li><b>Fuerte.</b> El propietario tiene su DNI y sigue existiendo aunque venda el coche.</li>
+          <li><b>Identificación.</b> Todas las facturas tienen una línea 1. Clave: <code>num_factura</code> y <code>num_línea</code>.</li>
+          <li><b>Existencia.</b> El número de contrato lo identifica solo, pero depende del empleado.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 4: jerarquías y restricciones entre relaciones -->
+<article data-ruta="modelo-extendido" data-nombre="Modelo extendido"
+  data-titulo="Modelo entidad-relación extendido: jerarquías y restricciones"
+  data-descripcion="Jerarquías exclusivas, solapadas, totales y parciales, y las restricciones de exclusividad, exclusión, inclusividad e inclusión, con un ejemplo de cada una.">
+  <p class="antetitulo">Capítulo 4</p>
+  <h1>Modelo entidad-relación extendido</h1>
+  <p class="entradilla">El modelo extendido añade dos cosas al básico: las jerarquías, para cuando una entidad tiene varios tipos, y las restricciones entre relaciones.</p>
+
+  <h2>Jerarquías: supertipo y subtipos</h2>
+  <p>Una jerarquía sirve cuando varias entidades comparten datos y además cada una tiene los suyos. Un portátil y un sobremesa tienen los dos número de serie y marca, pero solo el portátil tiene batería. Lo común va en el <b>supertipo</b> (<code>EQUIPO</code>) y lo propio en cada <b>subtipo</b>.</p>
+  <p>Se dibuja con un triángulo hacia abajo, sin nombre, porque siempre se lee igual: un portátil <b>es un</b> equipo. Si hay un atributo que dice de qué tipo es cada uno, se llama <b>discriminante</b> y se une al triángulo.</p>
+  <p>Si los subtipos no tienen ni atributos ni relaciones propias, no hagas una jerarquía. Con un atributo <code>tipo</code> es suficiente.</p>
+
+  <h2>Los cuatro tipos de jerarquía</h2>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/jerarquias.svg" width="630" height="542" alt="Los cuatro tipos de jerarquía: exclusiva y total, exclusiva y parcial, solapada y total, y solapada y parcial"></figure>
+  <p>Salen de contestar dos preguntas:</p>
+  <ul>
+    <li><b>¿Puede ser de dos tipos a la vez?</b> Si no puede, es <b>exclusiva</b> y se dibuja un arco. Si puede, es <b>solapada</b>.</li>
+    <li><b>¿Tiene que ser de alguno?</b> Si es obligatorio, es <b>total</b> y se dibuja un círculo encima del triángulo. Si no, es <b>parcial</b>.</li>
+  </ul>
+  <div class="tabla"><table>
+    <tr><th>Tipo</th><th>Ejemplo del dibujo</th></tr>
+    <tr><td>Exclusiva y total</td><td>Todo equipo es portátil o sobremesa, y nunca las dos cosas</td></tr>
+    <tr><td>Exclusiva y parcial</td><td>Un producto puede ser un libro, un disco u otra cosa, como una taza</td></tr>
+    <tr><td>Solapada y total</td><td>Todo anuncio sale en la web, en papel o en los dos sitios</td></tr>
+    <tr><td>Solapada y parcial</td><td>Una persona puede ser socia, monitora, las dos cosas o ninguna</td></tr>
+  </table></div>
+  <p>La participación de una jerarquía es siempre la misma: <code>(1,1)</code> en el supertipo y <code>(0,1)</code> en cada subtipo. Por eso no suele escribirse.</p>
+
+  <h2>Exclusividad y exclusión</h2>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/restricciones.svg" width="712" height="342" alt="Exclusividad entre Alquila y Compra, marcada con un arco, y exclusión entre Juega y Arbitra, con una línea discontinua" loading="lazy"></figure>
+  <ul>
+    <li><b>Exclusividad</b> (arco). Una plaza de garaje se alquila o se compra. Si está en una de las dos relaciones, ya no puede estar en la otra, con ningún cliente.</li>
+    <li><b>Exclusión</b> (línea discontinua). Una persona no puede jugar y arbitrar <b>el mismo</b> partido. Sí puede jugar uno y arbitrar otro.</li>
+  </ul>
+
+  <h2>Inclusividad e inclusión</h2>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/restricciones-inclusion.svg" width="712" height="342" alt="Inclusividad entre Compra y Vende, con una flecha curva, e inclusión entre Compra y Valora, con una flecha recta discontinua" loading="lazy"></figure>
+  <ul>
+    <li><b>Inclusividad</b> (flecha curva). Para vender en una web de segunda mano, antes tienes que haber comprado algo. Vale cualquier producto.</li>
+    <li><b>Inclusión</b> (flecha recta discontinua). Para valorar un producto tienes que haber comprado <b>ese mismo</b> producto.</li>
+  </ul>
+  <p>La flecha apunta a la relación que se tiene que cumplir antes.</p>
+
+  <h2>Cómo no confundir las cuatro</h2>
+  <div class="tabla"><table>
+    <tr><th></th><th>Afecta a cualquier pareja</th><th>Afecta a la misma pareja</th></tr>
+    <tr><td><b>Una impide la otra</b></td><td>Exclusividad: arco</td><td>Exclusión: línea discontinua</td></tr>
+    <tr><td><b>Una obliga a la otra</b></td><td>Inclusividad: flecha curva</td><td>Inclusión: flecha recta discontinua</td></tr>
+  </table></div>
+  <p>Fíjate en las palabras «el mismo» o «ese» del enunciado. Si aparecen, es exclusión o inclusión, las de línea discontinua.</p>
+  <p>Estas restricciones no se ven en las tablas. Hay que apuntarlas aparte, porque luego se controlan con comprobaciones en la base de datos.</p>
+
+  <h2>Practica</h2>
+  <section class="ejercicio" id="ej-extendido">
+    <h3>Ejercicio 4.1 · ¿Qué hay en cada frase?</h3>
+    <ol>
+      <li>Los vehículos de una empresa son furgonetas o motos. No hay de otro tipo.</li>
+      <li>Un profesor no puede ser tutor y jefe de estudios a la vez, da igual de qué grupo.</li>
+      <li>Para reseñar un hotel tienes que haberte alojado en él.</li>
+      <li>Los trabajadores de un instituto pueden ser profesores. Los demás no nos interesan por separado.</li>
+      <li>Un alumno no puede corregir el trabajo que ha entregado, pero sí los de los demás.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ol>
+          <li>Jerarquía <b>exclusiva y total</b>: es una de las dos y no hay más.</li>
+          <li><b>Exclusividad</b>: estar en una relación impide estar en la otra.</li>
+          <li><b>Inclusión</b>: tiene que ser el mismo hotel.</li>
+          <li>Jerarquía con un solo subtipo, <b>parcial</b>: hay trabajadores que no son profesores.</li>
+          <li><b>Exclusión</b>: solo afecta al mismo trabajo.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 5: las reglas para llegar al modelo relacional -->
+<article data-ruta="pasar-a-tablas" data-nombre="Pasar a tablas"
+  data-titulo="Pasar del modelo entidad-relación al relacional, regla a regla"
+  data-descripcion="Las reglas para convertir un diagrama entidad-relación en tablas: 1:1, 1:N, N:M, ternarias, reflexivas, entidades débiles y jerarquías, con un ejemplo de cada una.">
+  <p class="antetitulo">Capítulo 5</p>
+  <h1>Pasar del modelo entidad-relación al relacional</h1>
+  <p class="entradilla">El modelo relacional son las tablas con sus claves. Se llega a él aplicando unas reglas fijas, y casi todas acaban igual: o se mueve una clave de una tabla a otra, o se crea una tabla nueva.</p>
+
+  <h2>Cómo se escriben las tablas</h2>
+  <pre data-lenguaje="modelo relacional"><code>ALUMNO (<u>num_expediente</u>, <u class="alterna">dni</u>, nombre, teléfono, <b>cod_grupo</b>)
+GRUPO (<u>cod_grupo</u>, curso)</code></pre>
+  <ul>
+    <li>Subrayada, la <b>clave primaria</b>.</li>
+    <li>Con doble subrayado, la <b>clave alternativa</b>: no se puede repetir.</li>
+    <li>En negrita, la <b>clave foránea</b>: su valor tiene que existir en la otra tabla.</li>
+  </ul>
+
+  <h2>Entidades y atributos</h2>
+  <p>Cada entidad es una tabla y cada atributo, una columna. Tres atributos necesitan algo más:</p>
+  <div class="tabla"><table>
+    <tr><th>Atributo</th><th>Qué se hace</th></tr>
+    <tr><td>Compuesto</td><td>Se guardan solo las partes: <code>calle</code>, <code>número</code> y <code>cp</code></td></tr>
+    <tr><td>Multivaluado</td><td>Tabla aparte con la clave de la entidad. Si siempre son pocos y fijos, varias columnas</td></tr>
+    <tr><td>Derivado</td><td>Se calcula cuando haga falta. Si lo guardas, hay que actualizarlo cada vez que cambie el dato del que sale</td></tr>
+  </table></div>
+  <p>Los correos de un alumno quedan así, suponiendo que dos alumnos no comparten el mismo:</p>
+  <pre data-lenguaje="modelo relacional"><code>CORREO (<u>correo</u>, <b>num_expediente</b>)</code></pre>
+
+  <h2>Relación N:M</h2>
+  <p>Siempre crea una tabla. Su clave primaria es la unión de las dos claves, y se lleva los atributos de la relación.</p>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/muchos-a-muchos.svg" width="572" height="175" alt="Relación N:M: un ALUMNO cursa varios MÓDULOS y en un MÓDULO hay varios ALUMNOS. La nota es un atributo de la relación" loading="lazy"></figure>
+  <pre data-lenguaje="modelo relacional"><code>ALUMNO (<u>num_expediente</u>, nombre)
+MÓDULO (<u>cod_módulo</u>, nombre)
+CURSA (<b><u>num_expediente</u></b>, <b><u>cod_módulo</u></b>, nota)</code></pre>
+
+  <h2>Relación 1:N</h2>
+  <p>Mira el par que hay junto a la entidad del lado 1:</p>
+  <ul>
+    <li><b>Si es <code>(1,1)</code></b>, la clave del lado 1 pasa a la tabla del lado N. Los atributos de la relación se van con ella.</li>
+    <li><b>Si es <code>(0,1)</code></b>, se crea una tabla para la relación. Su clave primaria es la del lado N.</li>
+  </ul>
+  <p>Con grupos y alumnos, cada alumno está siempre en un grupo:</p>
+  <pre data-lenguaje="modelo relacional"><code>GRUPO (<u>cod_grupo</u>, curso)
+ALUMNO (<u>num_expediente</u>, nombre, <b>cod_grupo</b>)</code></pre>
+  <p>Con camareros y mesas, una mesa puede estar sin camarero:</p>
+  <pre data-lenguaje="modelo relacional"><code>CAMARERO (<u>dni</u>, nombre)
+MESA (<u>num_mesa</u>, sitios)
+ATIENDE (<b><u>num_mesa</u></b>, <b>dni_camarero</b>)</code></pre>
+  <div class="aviso"><strong>También se ve de otra forma</strong><p>En el segundo caso, mucha gente pone <code>dni_camarero</code> en <code>MESA</code> y permite que quede vacío. Hay una tabla menos, pero salen valores nulos. En clase usamos la tabla nueva para que no los haya.</p></div>
+
+  <h2>Relación 1:1</h2>
+  <div class="tabla"><table>
+    <tr><th>Pares</th><th>Qué se hace</th></tr>
+    <tr><td><code>(1,1)</code> y <code>(1,1)</code></td><td>Una de las dos claves pasa a la otra tabla. Da igual cuál</td></tr>
+    <tr><td><code>(1,1)</code> y <code>(0,1)</code></td><td>La clave de la que tiene al lado el <code>(1,1)</code> pasa a la otra tabla</td></tr>
+    <tr><td><code>(0,1)</code> y <code>(0,1)</code></td><td>Tabla nueva con las dos claves: una es la primaria y la otra, alternativa</td></tr>
+  </table></div>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/uno-a-uno.svg" width="572" height="124" alt="Relación 1:1: un PROFESOR es tutor de un GRUPO como mucho, y cada GRUPO tiene un tutor" loading="lazy"></figure>
+  <p>Todos los grupos tienen tutor, pero no todos los profesores lo son. Por eso el DNI del profesor va en <code>GRUPO</code>, donde nunca queda vacío:</p>
+  <pre data-lenguaje="modelo relacional"><code>PROFESOR (<u>dni</u>, nombre)
+GRUPO (<u>cod_grupo</u>, curso, <b><u class="alterna">dni_tutor</u></b>)</code></pre>
+  <p>La clave que se mueve es foránea y también alternativa. Si se pudiera repetir, un profesor sería tutor de dos grupos y la relación ya no sería 1:1.</p>
+
+  <h2>Entidades débiles</h2>
+  <p>La débil se lleva la clave de la fuerte. Si es por existencia, su clave primaria es la suya. Si es por identificación, son las dos juntas. Está con ejemplos en el <a href="/guia-entidad-relacion/entidad-debil/#como-pasan-a-tablas">capítulo de entidades débiles</a>.</p>
+
+  <h2>Relaciones ternarias</h2>
+  <p>Siempre crean una tabla con las tres claves. Cuáles forman la primaria depende de la cardinalidad, y está en la <a href="/guia-entidad-relacion/relacion-ternaria/#como-pasa-a-tablas">tabla del capítulo de ternarias</a>.</p>
+
+  <h2>Relaciones reflexivas</h2>
+  <ul>
+    <li><b>1:N o 1:1 con mínimo 1</b>: se repite la clave en la misma tabla con otro nombre.</li>
+    <li><b>1:N o 1:1 con mínimo 0</b>: tabla nueva.</li>
+    <li><b>N:M</b>: tabla nueva con la clave dos veces. Las dos juntas son la primaria.</li>
+  </ul>
+  <pre data-lenguaje="modelo relacional"><code>EMPLEADO (<u>dni</u>, nombre)
+ES_JEFE_DE (<b><u>dni_empleado</u></b>, <b>dni_jefe</b>)
+
+MÓDULO (<u>cod_módulo</u>, nombre)
+ES_REQUISITO_DE (<b><u>cod_módulo</u></b>, <b><u>cod_requisito</u></b>)</code></pre>
+  <p>En la primera, la clave es solo el empleado, porque cada uno tiene un jefe como mucho. Ponle a cada columna el nombre de su papel. Dos columnas llamadas <code>dni</code> y <code>dni2</code> no dicen quién manda.</p>
+
+  <h2>Jerarquías</h2>
+  <p>Hay tres formas de hacerlo. Con equipos, portátiles y sobremesas:</p>
+  <p><b>1. Quitar el supertipo.</b> Sus atributos pasan a cada subtipo. Va bien si la jerarquía es exclusiva y total, y el supertipo tiene pocos atributos y relaciones.</p>
+  <pre data-lenguaje="modelo relacional"><code>PORTÁTIL (<u>num_serie</u>, marca, batería)
+SOBREMESA (<u>num_serie</u>, marca, tamaño_caja)</code></pre>
+  <p><b>2. Quitar los subtipos.</b> Todo va a una tabla, con una columna que dice el tipo. Es la más corta, pero deja muchos nulos: un sobremesa no tiene batería.</p>
+  <pre data-lenguaje="modelo relacional"><code>EQUIPO (<u>num_serie</u>, marca, tipo, batería, tamaño_caja)</code></pre>
+  <p><b>3. Dejar todas las tablas.</b> Cada subtipo se une al supertipo con una 1:1 y usa su misma clave. Sirve para cualquier jerarquía, a cambio de tener más tablas.</p>
+  <pre data-lenguaje="modelo relacional"><code>EQUIPO (<u>num_serie</u>, marca, tipo)
+PORTÁTIL (<b><u>num_serie</u></b>, batería)
+SOBREMESA (<b><u>num_serie</u></b>, tamaño_caja)</code></pre>
+  <p>Con la opción 2, si la jerarquía es solapada, un equipo podría ser de dos tipos. Entonces <code>tipo</code> entra también en la clave primaria y los datos comunes se repiten.</p>
+
+  <h2>Cuando la fecha tiene varios valores</h2>
+  <p>Un libro se puede prestar muchas veces al mismo socio. Si la clave de <code>PRÉSTAMO</code> fuera solo socio y ejemplar, no podría llevárselo dos veces. Hay que meter la fecha en la clave, pero sin que sobre nada:</p>
+  <pre data-lenguaje="modelo relacional"><code>PRÉSTAMO (<b><u>cod_ejemplar</u></b>, <u>fecha_préstamo</u>, <b>num_socio</b>, fecha_devolución)</code></pre>
+  <p>El socio no está en la clave porque un ejemplar solo se presta a una persona cada día. Con el ejemplar y la fecha ya sabes quién lo tiene.</p>
+
+  <h2>Resumen de las reglas</h2>
+  <div class="tabla"><table>
+    <tr><th>En el diagrama</th><th>¿Tabla nueva?</th><th>Clave primaria</th></tr>
+    <tr><td>Entidad</td><td>Sí</td><td>Su clave</td></tr>
+    <tr><td>Débil por identificación</td><td>Sí</td><td>La de la fuerte y la parcial</td></tr>
+    <tr><td>N:M</td><td>Sí</td><td>Las dos claves</td></tr>
+    <tr><td>1:N con <code>(1,1)</code></td><td>No, la clave del 1 pasa al N</td><td></td></tr>
+    <tr><td>1:N con <code>(0,1)</code></td><td>Sí</td><td>La del lado N</td></tr>
+    <tr><td>1:1 con algún <code>(1,1)</code></td><td>No, pasa una clave</td><td></td></tr>
+    <tr><td>1:1 con dos <code>(0,1)</code></td><td>Sí</td><td>Una de las dos</td></tr>
+    <tr><td>Ternaria</td><td>Sí</td><td>Las del lado N, y al menos dos</td></tr>
+  </table></div>
+  <p>Hay cosas del diagrama que se pierden en las tablas, como que un grupo tenga al menos un alumno o que dos relaciones sean excluyentes. Apúntalas debajo.</p>
+  <p>Para ver las reglas funcionando juntas, mira los <a href="/guia-entidad-relacion/ejercicios-resueltos/">ejercicios resueltos</a>.</p>
+</article>
+
+<!-- Capítulo 6: 1FN, 2FN y 3FN -->
+<article data-ruta="normalizacion" data-nombre="Normalización"
+  data-titulo="Normalización de bases de datos: 1FN, 2FN y 3FN con ejemplo"
+  data-descripcion="Las tres primeras formas normales explicadas con una misma tabla: qué falla en cada paso, cómo se arregla y dos ejercicios de normalización resueltos.">
+  <p class="antetitulo">Capítulo 6</p>
+  <h1>Normalización: 1FN, 2FN y 3FN con un ejemplo</h1>
+  <p class="entradilla">Normalizar es dividir una tabla para que cada dato esté una sola vez. Si el nombre de un cliente aparece en veinte filas, el día que cambie habrá que tocar las veinte.</p>
+
+  <h2>La tabla de partida</h2>
+  <p>Un taller de bicicletas apunta cada reparación en una hoja. Al pasarla tal cual al ordenador queda esto:</p>
+  <div class="tabla"><table>
+    <tr><th>num_parte</th><th>fecha</th><th>num_cliente</th><th>cliente</th><th>piezas</th></tr>
+    <tr><td>101</td><td>12/11</td><td>C1</td><td>Lucía</td><td>P1 cámara ×2, P4 zapata ×4</td></tr>
+    <tr><td>102</td><td>13/11</td><td>C2</td><td>Marcos</td><td>P1 cámara ×1</td></tr>
+    <tr><td>103</td><td>13/11</td><td>C1</td><td>Lucía</td><td>P7 cadena ×1</td></tr>
+  </table></div>
+  <p>Una tabla así da tres problemas:</p>
+  <ul>
+    <li><b>Al modificar.</b> Si Lucía estaba mal escrito, hay que corregirlo en todos sus partes.</li>
+    <li><b>Al insertar.</b> No puedes guardar una pieza nueva hasta que alguien la use.</li>
+    <li><b>Al borrar.</b> Si borras el parte 103, desaparece también que la P7 es una cadena.</li>
+  </ul>
+
+  <h2>Antes de empezar: la dependencia funcional</h2>
+  <p>Un dato depende de otro cuando, sabiendo el segundo, el primero solo puede tener un valor. Con <code>C1</code> siempre sale Lucía, así que <code>cliente</code> depende de <code>num_cliente</code>. Se escribe con una flecha:</p>
+  <pre data-lenguaje="dependencias"><code>num_cliente → cliente
+num_parte → fecha, num_cliente
+cod_pieza → pieza
+num_parte, cod_pieza → cantidad</code></pre>
+  <p>Al revés no funciona: puede haber dos clientas que se llamen Lucía. Escribe siempre esta lista antes de tocar la tabla, porque las tres formas normales se comprueban mirándola.</p>
+
+  <h2>Primera forma normal (1FN)</h2>
+  <p><b>En cada celda hay un solo valor.</b> La columna <code>piezas</code> tiene varios. Se arregla con una fila por pieza y separando sus datos en columnas:</p>
+  <div class="tabla"><table>
+    <tr><th>num_parte</th><th>cod_pieza</th><th>fecha</th><th>num_cliente</th><th>cliente</th><th>pieza</th><th>cantidad</th></tr>
+    <tr><td>101</td><td>P1</td><td>12/11</td><td>C1</td><td>Lucía</td><td>cámara</td><td>2</td></tr>
+    <tr><td>101</td><td>P4</td><td>12/11</td><td>C1</td><td>Lucía</td><td>zapata</td><td>4</td></tr>
+    <tr><td>102</td><td>P1</td><td>13/11</td><td>C2</td><td>Marcos</td><td>cámara</td><td>1</td></tr>
+    <tr><td>103</td><td>P7</td><td>13/11</td><td>C1</td><td>Lucía</td><td>cadena</td><td>1</td></tr>
+  </table></div>
+  <p>La clave ahora son dos columnas, porque el parte 101 sale dos veces:</p>
+  <pre data-lenguaje="modelo relacional"><code>REPARACIÓN (<u>num_parte</u>, <u>cod_pieza</u>, fecha, num_cliente, cliente, pieza, cantidad)</code></pre>
+  <p>Ya cumple la 1FN, aunque se repite más que antes. Eso lo arreglan las dos siguientes.</p>
+
+  <h2>Segunda forma normal (2FN)</h2>
+  <p><b>Está en 1FN y cada dato depende de la clave entera, no de un trozo.</b> Compara cada columna con la clave <code>num_parte, cod_pieza</code>:</p>
+  <div class="tabla"><table>
+    <tr><th>Columna</th><th>Depende de</th><th>¿Cumple?</th></tr>
+    <tr><td><code>cantidad</code></td><td>Parte y pieza</td><td>Sí</td></tr>
+    <tr><td><code>fecha</code>, <code>num_cliente</code>, <code>cliente</code></td><td>Solo del parte</td><td>No</td></tr>
+    <tr><td><code>pieza</code></td><td>Solo de la pieza</td><td>No</td></tr>
+  </table></div>
+  <p>Lo que depende de un trozo se va a otra tabla, con ese trozo como clave:</p>
+  <pre data-lenguaje="modelo relacional"><code>PARTE (<u>num_parte</u>, fecha, num_cliente, cliente)
+PIEZA (<u>cod_pieza</u>, pieza)
+USA (<b><u>num_parte</u></b>, <b><u>cod_pieza</u></b>, cantidad)</code></pre>
+  <p>Si la clave primaria es de una sola columna, no hay trozos y la tabla ya está en 2FN.</p>
+
+  <h2>Tercera forma normal (3FN)</h2>
+  <p><b>Está en 2FN y ningún dato depende de otro que no sea la clave.</b> En <code>PARTE</code>, el nombre del cliente depende de <code>num_cliente</code>, que no es la clave. Es una dependencia transitiva: del parte se llega al cliente, y del cliente a su nombre.</p>
+  <p>Se saca a otra tabla y <code>num_cliente</code> se queda como clave foránea:</p>
+  <pre data-lenguaje="modelo relacional"><code>CLIENTE (<u>num_cliente</u>, cliente)
+PARTE (<u>num_parte</u>, fecha, <b>num_cliente</b>)
+PIEZA (<u>cod_pieza</u>, pieza)
+USA (<b><u>num_parte</u></b>, <b><u>cod_pieza</u></b>, cantidad)</code></pre>
+  <p>Ahora Lucía está escrita una vez, puedes guardar piezas sin usar y al borrar un parte no pierdes nada más.</p>
+  <p>Estas tablas son las mismas que salen al <a href="/guia-entidad-relacion/ejercicios-resueltos/#ej-taller">hacer el diagrama del taller</a> y aplicar las reglas. Un buen modelo entidad-relación suele dar tablas que ya están en 3FN, y la normalización sirve para comprobarlo.</p>
+
+  <h2>Las tres formas normales en una tabla</h2>
+  <div class="tabla"><table>
+    <tr><th>Forma</th><th>Qué pide</th><th>Si no se cumple</th></tr>
+    <tr><td>1FN</td><td>Un solo valor por celda</td><td>Una fila por valor, o una tabla aparte</td></tr>
+    <tr><td>2FN</td><td>Depender de toda la clave</td><td>Tabla nueva con el trozo de clave</td></tr>
+    <tr><td>3FN</td><td>Depender solo de la clave</td><td>Tabla nueva con el dato del que depende</td></tr>
+  </table></div>
+  <p>No siempre se llega hasta el final. Si una consulta se hace miles de veces y obliga a juntar muchas tablas, a veces se repite un dato a propósito para que vaya más rápido.</p>
+
+  <h2>Ejercicios de normalización</h2>
+  <section class="ejercicio" id="ej-que-forma">
+    <h3>Ejercicio 6.1 · ¿En qué forma normal está?</h3>
+    <p>Di hasta qué forma normal llega cada tabla y por qué no pasa a la siguiente.</p>
+    <pre data-lenguaje="modelo relacional"><code>LIBRO (<u>isbn</u>, título, autores)
+NOTA (<u>num_alumno</u>, <u>cod_módulo</u>, nombre_módulo, nota)
+EMPLEADO (<u>dni</u>, nombre, cod_departamento, nombre_departamento)
+ALQUILER (<u>matrícula</u>, <u>fecha</u>, dni_cliente, precio)</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ul>
+          <li><code>LIBRO</code> no llega a 1FN, porque en <code>autores</code> hay varios valores.</li>
+          <li><code>NOTA</code> está en 1FN. No está en 2FN porque <code>nombre_módulo</code> depende solo de <code>cod_módulo</code>.</li>
+          <li><code>EMPLEADO</code> está en 2FN, porque su clave es una columna. No está en 3FN porque <code>nombre_departamento</code> depende de <code>cod_departamento</code>.</li>
+          <li><code>ALQUILER</code> está en 3FN, suponiendo que el precio se pacta en cada alquiler. Si cada coche tuviera un precio fijo, dependería solo de la matrícula y se quedaría en 1FN.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-cursos">
+    <h3>Ejercicio 6.2 · Inscripciones en cursos</h3>
+    <p>Una academia guarda las inscripciones en una sola tabla. Cada curso lo da un profesor, y un profesor puede dar varios cursos. Pásala a 3FN.</p>
+    <pre data-lenguaje="modelo relacional"><code>INSCRIPCIÓN (<u>num_alumno</u>, <u>cod_curso</u>, alumno, curso, cod_profesor, correo_profesor, fecha)</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>Primero, las dependencias:</p>
+        <pre data-lenguaje="dependencias"><code>num_alumno → alumno
+cod_curso → curso, cod_profesor
+cod_profesor → correo_profesor
+num_alumno, cod_curso → fecha</code></pre>
+        <p><b>1FN:</b> la cumple, hay un valor en cada celda.</p>
+        <p><b>2FN:</b> <code>alumno</code> depende solo del alumno. <code>curso</code>, <code>cod_profesor</code> y <code>correo_profesor</code>, solo del curso. Se separan:</p>
+        <pre data-lenguaje="modelo relacional"><code>ALUMNO (<u>num_alumno</u>, alumno)
+CURSO (<u>cod_curso</u>, curso, cod_profesor, correo_profesor)
+INSCRIPCIÓN (<b><u>num_alumno</u></b>, <b><u>cod_curso</u></b>, fecha)</code></pre>
+        <p><b>3FN:</b> en <code>CURSO</code>, el correo depende del profesor. Sale otra tabla:</p>
+        <pre data-lenguaje="modelo relacional"><code>ALUMNO (<u>num_alumno</u>, alumno)
+PROFESOR (<u>cod_profesor</u>, correo_profesor)
+CURSO (<u>cod_curso</u>, curso, <b>cod_profesor</b>)
+INSCRIPCIÓN (<b><u>num_alumno</u></b>, <b><u>cod_curso</u></b>, fecha)</code></pre>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 7: seis enunciados con su diagrama y sus tablas -->
+<article data-ruta="ejercicios-resueltos" data-nombre="Ejercicios resueltos"
+  data-titulo="Modelo entidad-relación: 6 ejercicios resueltos con diagrama"
+  data-descripcion="Seis ejercicios resueltos del modelo entidad-relación, de fácil a difícil, con el diagrama, las tablas y el porqué de cada decisión: taller, biblioteca, cine y más.">
+  <p class="antetitulo">Capítulo 7</p>
+  <h1>Ejercicios resueltos del modelo entidad-relación</h1>
+  <p class="entradilla">Seis enunciados, del más fácil al más difícil. Cada solución tiene el diagrama, las tablas y las decisiones que no están claras a la primera. Haz el tuyo en papel antes de abrirla.</p>
+  <p>Tu diagrama puede ser distinto y estar bien. Si el enunciado no aclara algo, lo que cuenta es que tus suposiciones estén escritas y que el diagrama las cumpla.</p>
+
+  <h2>Los seis ejercicios</h2>
+  <section class="ejercicio" id="ej-taller">
+    <h3>Ejercicio 7.1 · Taller de bicicletas</h3>
+    <p>Un taller guarda de cada cliente el DNI, el nombre y el teléfono. Cada cliente tiene una o varias bicicletas, y de cada bicicleta se guarda el número de bastidor y la marca. Una bicicleta es de un solo cliente.</p>
+    <p>Cada vez que se arregla una bicicleta se hace una reparación, con número de parte, fecha y avería. En una reparación se pueden usar varias piezas, y se apunta la cantidad de cada una. De las piezas se guarda el código, el nombre y el precio.</p>
+    <details class="solucion">
+      <summary>Ver mi solución <span>1:N y N:M</span></summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-entidad-relacion/img/ejercicio-taller.svg" width="646" height="480" alt="Taller de bicicletas: CLIENTE tiene BICICLETA (1:N), BICICLETA recibe REPARACIÓN (1:N) y REPARACIÓN usa PIEZA (N:M, con cantidad)" loading="lazy"></figure>
+        <ul>
+          <li><b>La cantidad va en <code>Usa</code>.</b> No es de la pieza ni de la reparación: es cuántas de esa pieza se usaron en esa reparación.</li>
+          <li><b>La reparación no se une al cliente.</b> Se llega a él por la bicicleta. Si añades esa relación, guardas lo mismo dos veces.</li>
+          <li><b>He supuesto</b> que puede haber reparaciones sin piezas, como un ajuste de frenos, y piezas que todavía no se han usado.</li>
+        </ul>
+        <pre data-lenguaje="modelo relacional"><code>CLIENTE (<u>dni</u>, nombre, teléfono)
+BICICLETA (<u>num_bastidor</u>, marca, <b>dni_cliente</b>)
+REPARACIÓN (<u>num_parte</u>, fecha, avería, <b>num_bastidor</b>)
+PIEZA (<u>código</u>, nombre, precio)
+USA (<b><u>num_parte</u></b>, <b><u>cod_pieza</u></b>, cantidad)</code></pre>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-inventario">
+    <h3>Ejercicio 7.2 · Inventario de un instituto</h3>
+    <p>Un instituto quiere controlar sus ordenadores. De cada equipo se guarda el número de serie, la marca y la fecha de compra. Todos los equipos son portátiles o sobremesas. De los portátiles interesan las pulgadas y la duración de la batería. De los sobremesas, el tamaño de la caja y, si lo tienen, el modelo del monitor.</p>
+    <p>Cada equipo está en un aula. Las aulas tienen un número y una planta, y puede haber aulas sin equipos.</p>
+    <details class="solucion">
+      <summary>Ver mi solución <span>jerarquía</span></summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-entidad-relacion/img/ejercicio-equipos.svg" width="646" height="352" alt="Inventario: EQUIPO está en AULA (1:N) y se divide en PORTÁTIL y SOBREMESA, una jerarquía exclusiva y total" loading="lazy"></figure>
+        <ul>
+          <li><b>La jerarquía es exclusiva y total.</b> «Todos son portátiles o sobremesas» dice las dos cosas: no hay de otro tipo y ninguno es ambos.</li>
+          <li><b>El aula se une al supertipo.</b> Da igual el tipo de equipo, así que la relación se pone una vez y no dos.</li>
+          <li><b>El monitor es opcional</b>, con línea discontinua.</li>
+        </ul>
+        <p>Dejo las tres tablas, para no tener columnas vacías ni repetir la relación con el aula:</p>
+        <pre data-lenguaje="modelo relacional"><code>AULA (<u>número</u>, planta)
+EQUIPO (<u>num_serie</u>, marca, fecha_compra, tipo, <b>num_aula</b>)
+PORTÁTIL (<b><u>num_serie</u></b>, pulgadas, batería)
+SOBREMESA (<b><u>num_serie</u></b>, tamaño_caja, monitor)</code></pre>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-biblioteca">
+    <h3>Ejercicio 7.3 · Biblioteca</h3>
+    <p>De cada libro se guarda el ISBN y el título. Lo escriben uno o varios autores, de los que se guarda un código y el nombre. En la base de datos solo están los autores de los que hay algún libro.</p>
+    <p>La biblioteca tiene uno o varios ejemplares de cada libro, numerados desde el 1, y apunta el estado de cada uno. Los socios, con número y nombre, se llevan ejemplares en préstamo. Un socio puede llevarse el mismo ejemplar en fechas distintas, y un ejemplar solo se presta una vez al día. Se guarda la fecha de préstamo y la de devolución.</p>
+    <details class="solucion">
+      <summary>Ver mi solución <span>entidad débil y fechas</span></summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-entidad-relacion/img/ejercicio-biblioteca.svg" width="626" height="504" alt="Biblioteca: AUTOR escribe LIBRO (N:M), LIBRO tiene EJEMPLAR, que es débil por identificación, y EJEMPLAR se presta a SOCIO (N:M)" loading="lazy"></figure>
+        <ul>
+          <li><b>Libro y ejemplar son dos entidades.</b> El libro es el título. El ejemplar es el objeto que te llevas a casa y el que tiene un estado.</li>
+          <li><b>El ejemplar es débil por identificación.</b> Todos los libros tienen un ejemplar 1.</li>
+          <li><b>La fecha de préstamo es multivaluada</b>, porque el mismo socio puede llevarse el mismo ejemplar varias veces. Cada una tiene su fecha de devolución, que está vacía hasta que lo devuelve.</li>
+        </ul>
+        <pre data-lenguaje="modelo relacional"><code>AUTOR (<u>cod_autor</u>, nombre)
+LIBRO (<u>isbn</u>, título)
+ESCRIBE (<b><u>cod_autor</u></b>, <b><u>isbn</u></b>)
+EJEMPLAR (<b><u>isbn</u></b>, <u>num_ejemplar</u>, estado)
+SOCIO (<u>num_socio</u>, nombre)
+PRÉSTAMO (<b><u>isbn</u></b>, <b><u>num_ejemplar</u></b>, <u>fecha_préstamo</u>, <b>num_socio</b>, fecha_devolución)</code></pre>
+        <p>El socio se queda fuera de la clave de <code>PRÉSTAMO</code>. Como un ejemplar solo se presta una vez al día, con el ejemplar y la fecha ya hay bastante.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-festival">
+    <h3>Ejercicio 7.4 · Festival de música</h3>
+    <p>Un festival dura varios días y tiene varios escenarios, cada uno con un código y un aforo. De los grupos se guarda el nombre, que no se repite, y el estilo. Cada día, un grupo toca como mucho en un escenario, aunque puede volver a tocar otro día. En un escenario tocan varios grupos el mismo día. Se quiere saber a qué hora toca cada uno.</p>
+    <details class="solucion">
+      <summary>Ver mi solución <span>relación ternaria</span></summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-entidad-relacion/img/ejercicio-festival.svg" width="616" height="256" alt="Festival: relación ternaria Toca entre GRUPO, DÍA y ESCENARIO, N:M:1, con la hora como atributo" loading="lazy"></figure>
+        <ul>
+          <li><b>Es ternaria</b> porque el hecho es «este grupo toca este día en este escenario». Con relaciones de dos en dos no se sabría dónde tocó cada día. Lo explico en el <a href="/guia-entidad-relacion/relacion-ternaria/">capítulo de ternarias</a>.</li>
+          <li><b>Junto a <code>ESCENARIO</code> va <code>(0,1)</code></b>: un grupo y un día dan un escenario como mucho.</li>
+          <li><b>La hora es de la relación.</b> Depende del grupo, del día y del escenario.</li>
+        </ul>
+        <pre data-lenguaje="modelo relacional"><code>GRUPO (<u>nombre</u>, estilo)
+ESCENARIO (<u>cod_escenario</u>, aforo)
+DÍA (<u>fecha</u>)
+TOCA (<b><u>nombre_grupo</u></b>, <b><u>fecha</u></b>, <b>cod_escenario</b>, hora)</code></pre>
+        <p>La tabla <code>DÍA</code> solo tiene la fecha. Si no vas a guardar nada más de cada día, se puede quitar y dejar la fecha en <code>TOCA</code>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-red-social">
+    <h3>Ejercicio 7.5 · Red social de fotos</h3>
+    <p>Los usuarios se registran con un alias, que no se repite, y un correo, que tampoco se repite. Un usuario puede seguir a otros y que otros le sigan. Cada foto la sube un usuario y tiene un código, una fecha y, si quiere, un texto. A un usuario le pueden gustar muchas fotos, y una foto puede gustar a muchos.</p>
+    <details class="solucion">
+      <summary>Ver mi solución <span>reflexiva N:M</span></summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-entidad-relacion/img/ejercicio-red-social.svg" width="540" height="404" alt="Red social: USUARIO sigue a USUARIO (N:M), sube FOTO (1:N) y a un USUARIO le gusta una FOTO (N:M)" loading="lazy"></figure>
+        <ul>
+          <li><b>Seguir es una reflexiva N:M.</b> Que yo te siga no quiere decir que tú me sigas, así que hay dos papeles: el que sigue y al que siguen.</li>
+          <li><b>Hay dos relaciones entre usuario y foto</b>, porque significan cosas distintas. Subir es 1:N y gustar es N:M.</li>
+          <li><b>El correo es clave alternativa.</b> Tampoco se repite, pero he elegido el alias.</li>
+        </ul>
+        <pre data-lenguaje="modelo relacional"><code>USUARIO (<u>alias</u>, <u class="alterna">correo</u>)
+SIGUE_A (<b><u>alias_seguidor</u></b>, <b><u>alias_seguido</u></b>)
+FOTO (<u>cod_foto</u>, fecha, texto, <b>alias_autor</b>)
+LE_GUSTA (<b><u>alias</u></b>, <b><u>cod_foto</u></b>)</code></pre>
+        <p>Con esta clave, <code>LE_GUSTA</code> no deja dar dos veces a me gusta en la misma foto. Lo que no impide <code>SIGUE_A</code> es que alguien se siga a sí mismo: eso hay que comprobarlo aparte.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-cines">
+    <h3>Ejercicio 7.6 · Cadena de cines</h3>
+    <p>Una cadena tiene varios cines, con un código y un nombre. Cada cine tiene una o varias salas, numeradas desde la 1, y de cada sala se guarda el aforo.</p>
+    <p>En las salas se proyectan películas. Una película se proyecta muchas veces, en varias salas y a distintas horas, incluso varias veces en la misma. Se guarda la fecha y la hora de cada proyección. De las películas se guarda un código y el título, y también si una es la secuela de otra. Una película es secuela de una como mucho, y tiene como mucho una secuela directa.</p>
+    <details class="solucion">
+      <summary>Ver mi solución <span>débil, reflexiva y fechas</span></summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-entidad-relacion/img/ejercicio-cine.svg" width="619" height="419" alt="Cadena de cines: CINE tiene SALA, débil por identificación; SALA proyecta PELÍCULA (N:M) y una PELÍCULA es secuela de otra (1:1)" loading="lazy"></figure>
+        <ul>
+          <li><b>La sala es débil por identificación.</b> Todos los cines tienen una sala 1.</li>
+          <li><b>La fecha y hora es multivaluada.</b> La misma película se pone varias veces en la misma sala.</li>
+          <li><b>La secuela es una reflexiva 1:1 con los dos mínimos a 0.</b> Hay películas sin secuela y películas que no lo son de ninguna. Por eso sale una tabla.</li>
+        </ul>
+        <pre data-lenguaje="modelo relacional"><code>CINE (<u>cod_cine</u>, nombre)
+SALA (<b><u>cod_cine</u></b>, <u>num_sala</u>, aforo)
+PELÍCULA (<u>cod_película</u>, título)
+ES_SECUELA_DE (<b><u>cod_secuela</u></b>, <b><u class="alterna">cod_anterior</u></b>)
+PROYECTA (<b><u>cod_cine</u></b>, <b><u>num_sala</u></b>, <u>fecha_hora</u>, <b>cod_película</b>)</code></pre>
+        <p>La película no está en la clave de <code>PROYECTA</code>: en una sala y a una hora solo puede haber una. Si la metieras, la base de datos dejaría poner dos películas a la vez en la misma sala.</p>
+      </div>
+    </details>
+  </section>
+
+  <h2>Antes de dar un ejercicio por terminado</h2>
+  <ul>
+    <li>Todas las entidades fuertes tienen clave.</li>
+    <li>Todas las relaciones tienen sus pares y su cardinalidad.</li>
+    <li>Ningún atributo es la clave de otra entidad. Si en <code>BICICLETA</code> has puesto <code>dni_cliente</code>, sobra: para eso está la relación. En las tablas sí aparecerá.</li>
+    <li>Cada frase del enunciado está en el diagrama o apuntada debajo.</li>
+    <li>Las suposiciones están escritas.</li>
+  </ul>
+</article>

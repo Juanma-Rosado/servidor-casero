@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardinalidad en el modelo entidad-relación: 1:1, 1:N y N:M</title>
+<meta name="description" content="Cómo sacar la participación (0,1), (1,1), (0,N) o (1,N) y la cardinalidad 1:1, 1:N o N:M de una relación, de qué lado se escribe y qué pasa en una reflexiva.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-entidad-relacion/cardinalidad/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Cardinalidad en el modelo entidad-relación: 1:1, 1:N y N:M">
+<meta property="og:description" content="Cómo sacar la participación (0,1), (1,1), (0,N) o (1,N) y la cardinalidad 1:1, 1:N o N:M de una relación, de qué lado se escribe y qué pasa en una reflexiva.">
+<meta property="og:url" content="https://juanmarosado.com/guia-entidad-relacion/cardinalidad/">
+<meta property="og:image" content="https://juanmarosado.com/guia-entidad-relacion/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: modelo entidad-relación, del enunciado a las tablas">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Cardinalidad en el modelo entidad-relación: 1:1, 1:N y N:M",
+      "description": "Cómo sacar la participación (0,1), (1,1), (0,N) o (1,N) y la cardinalidad 1:1, 1:N o N:M de una relación, de qué lado se escribe y qué pasa en una reflexiva.",
+      "image": "https://juanmarosado.com/guia-entidad-relacion/img/og.png",
+      "url": "https://juanmarosado.com/guia-entidad-relacion/cardinalidad/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-entidad-relacion/cardinalidad/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Modelo entidad-relación",
+          "item": "https://juanmarosado.com/guia-entidad-relacion/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Participación y cardinalidad",
+          "item": "https://juanmarosado.com/guia-entidad-relacion/cardinalidad/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224b">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Participación y cardinalidad</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Modelo entidad-relación</p>
+    <p class="lateral__subtitulo">Del enunciado a las tablas</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-entidad-relacion/"><span class="numero">00</span><span>Símbolos y pasos</span></a></li>
+      <li><a href="/guia-entidad-relacion/cardinalidad/" aria-current="page"><span class="numero">01</span><span>Participación y cardinalidad</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#como-sacar-la-participacion">Cómo sacar la participación</a></li>
+          <li><a href="#los-cuatro-pares-posibles">Los cuatro pares posibles</a></li>
+          <li><a href="#de-la-participacion-a-la-cardinalidad">De la participación a la cardinalidad</a></li>
+          <li><a href="#relacion-1-1">Relación 1:1</a></li>
+          <li><a href="#relacion-1-n">Relación 1:N</a></li>
+          <li><a href="#relacion-n-m-y-sus-atributos">Relación N:M y sus atributos</a></li>
+          <li><a href="#relaciones-reflexivas">Relaciones reflexivas</a></li>
+          <li><a href="#practica">Practica</a></li>
+          <li><a href="#ej-cinco-relaciones">1.1 · Cinco relaciones</a></li>
+        </ol></li>
+      <li><a href="/guia-entidad-relacion/relacion-ternaria/"><span class="numero">02</span><span>Relación ternaria</span></a></li>
+      <li><a href="/guia-entidad-relacion/entidad-debil/"><span class="numero">03</span><span>Entidad débil</span></a></li>
+      <li><a href="/guia-entidad-relacion/modelo-extendido/"><span class="numero">04</span><span>Modelo extendido</span></a></li>
+      <li><a href="/guia-entidad-relacion/pasar-a-tablas/"><span class="numero">05</span><span>Pasar a tablas</span></a></li>
+      <li><a href="/guia-entidad-relacion/normalizacion/"><span class="numero">06</span><span>Normalización</span></a></li>
+      <li><a href="/guia-entidad-relacion/ejercicios-resueltos/"><span class="numero">07</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-entidad-relacion/">Modelo entidad-relación</a> › Participación y cardinalidad</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 1</p>
+  <h1>Participación y cardinalidad: 1:1, 1:N y N:M</h1>
+  <p class="entradilla">La participación dice cuántas veces, como mínimo y como máximo, se relaciona una entidad con la otra. La cardinalidad se saca de ahí, quedándote solo con los máximos.</p>
+
+  <h2 id="como-sacar-la-participacion">Cómo sacar la participación</h2>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/participacion.svg" width="572" height="124" alt="Relación Repara entre TÉCNICO y EQUIPO con sus participaciones: (1,N) junto a TÉCNICO y (0,N) junto a EQUIPO"></figure>
+  <p>Se hacen dos preguntas, una desde cada lado, y siempre empezando por <b>uno solo</b>:</p>
+  <ol>
+    <li><b>Un</b> técnico, ¿cuántos equipos repara? Puede que ninguno, si acaba de llegar, y puede que muchos. Es <code>(0,N)</code> y se escribe al lado de <code>EQUIPO</code>.</li>
+    <li><b>Un</b> equipo, ¿cuántos técnicos lo reparan? Al menos uno, y pueden ser varios. Es <code>(1,N)</code> y se escribe al lado de <code>TÉCNICO</code>.</li>
+  </ol>
+  <p>El par se pone en el lado contrario al de la entidad por la que preguntas. Así el diagrama se lee seguido: un técnico repara de 0 a N equipos.</p>
+  <div class="aviso cuidado"><strong>Mira qué criterio usan en tu clase</strong><p>Hay libros que escriben el par en el otro lado, junto a la entidad por la que preguntas. El diagrama dice lo mismo, pero si mezclas los dos criterios sale al revés. En esta guía va siempre en el lado contrario, que es como lo he dado yo.</p></div>
+
+  <h2 id="los-cuatro-pares-posibles">Los cuatro pares posibles</h2>
+  <div class="tabla"><table>
+    <tr><th>Par</th><th>Se lee</th><th>Palabras del enunciado que lo delatan</th></tr>
+    <tr><td><code>(0,1)</code></td><td>Ninguno o uno</td><td>«puede tener un», «como mucho uno»</td></tr>
+    <tr><td><code>(1,1)</code></td><td>Uno y solo uno</td><td>«pertenece a un», «siempre tiene un»</td></tr>
+    <tr><td><code>(0,N)</code></td><td>Los que sean, o ninguno</td><td>«puede tener varios»</td></tr>
+    <tr><td><code>(1,N)</code></td><td>Uno por lo menos</td><td>«uno o varios», «al menos uno»</td></tr>
+  </table></div>
+  <p>Cuando el mínimo es 1, la participación es <b>total</b>: todas las ocurrencias están relacionadas. Cuando es 0, es <b>parcial</b>. Al pasar a tablas esto decide si hace falta una tabla más o no, así que no pongas el mínimo a ojo.</p>
+  <p>Si el enunciado no dice nada del mínimo, elige lo que tenga sentido y escríbelo al lado como suposición. Por ejemplo: «supongo que puede haber módulos sin alumnos».</p>
+
+  <h2 id="de-la-participacion-a-la-cardinalidad">De la participación a la cardinalidad</h2>
+  <p>Coge el máximo de cada par. En el ejemplo son <code>N</code> y <code>N</code>. Como los dos números no tienen por qué ser iguales, se escribe <code>N:M</code>.</p>
+
+  <h2 id="relacion-1-1">Relación 1:1</h2>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/uno-a-uno.svg" width="572" height="124" alt="Relación 1:1: un PROFESOR es tutor de un GRUPO como mucho, y cada GRUPO tiene un tutor" loading="lazy"></figure>
+  <p>Un profesor es tutor de un grupo o de ninguno, y cada grupo tiene un tutor. Los máximos son 1 y 1.</p>
+
+  <h2 id="relacion-1-n">Relación 1:N</h2>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/uno-a-muchos.svg" width="572" height="124" alt="Relación 1:N: un GRUPO tiene varios ALUMNOS y cada ALUMNO está en un solo GRUPO" loading="lazy"></figure>
+  <p>Un grupo tiene muchos alumnos y un alumno está en un solo grupo. La flecha apunta al lado de muchos.</p>
+
+  <h2 id="relacion-n-m-y-sus-atributos">Relación N:M y sus atributos</h2>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/muchos-a-muchos.svg" width="572" height="175" alt="Relación N:M: un ALUMNO cursa varios MÓDULOS y en un MÓDULO hay varios ALUMNOS. La nota es un atributo de la relación" loading="lazy"></figure>
+  <p>Un alumno cursa varios módulos y en un módulo hay varios alumnos. La nota no puede ir en <code>ALUMNO</code>, porque tiene una distinta en cada módulo. Tampoco en <code>MÓDULO</code>, porque cada alumno tiene la suya. Va en la relación.</p>
+  <p>Para saber si un atributo es de la relación, pregunta de quién es ese dato. Si necesitas nombrar las dos entidades para contestar («la nota <b>del alumno</b> en <b>ese módulo</b>»), es de la relación.</p>
+
+  <h2 id="relaciones-reflexivas">Relaciones reflexivas</h2>
+  <p>Una relación es reflexiva cuando une a una entidad con ella misma. Se resuelve igual, pero hay que leerla con los dos papeles.</p>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/reflexiva.svg" width="716" height="231" alt="Dos relaciones reflexivas: EMPLEADO es jefe de EMPLEADO, 1:N, y MÓDULO es requisito de MÓDULO, N:M" loading="lazy"></figure>
+  <ul>
+    <li><b>Es jefe de.</b> Un empleado es jefe de ninguno o de varios: <code>(0,N)</code>. Un empleado tiene un jefe o ninguno, porque el que manda en la empresa no tiene: <code>(0,1)</code>. Es 1:N.</li>
+    <li><b>Es requisito de.</b> Un módulo puede ser requisito de varios, y puede tener varios requisitos. Los dos pares son <code>(0,N)</code> y la relación es N:M.</li>
+  </ul>
+  <p>En una reflexiva el mínimo casi nunca es 1. Si pusieras que todo empleado tiene jefe, el jefe de todos necesitaría otro, y ese otro, y no acabarías nunca.</p>
+
+  <h2 id="practica">Practica</h2>
+  <p>Saca la participación y la cardinalidad antes de abrir la solución. Lo que no diga el enunciado, supónlo tú.</p>
+  <section class="ejercicio" id="ej-cinco-relaciones">
+    <h3>Ejercicio 1.1 · Cinco relaciones</h3>
+    <ol>
+      <li>Una persona puede tener un pasaporte en vigor. Un pasaporte es de una persona.</li>
+      <li>Un cantante graba uno o varios discos. Un disco es de uno o varios cantantes.</li>
+      <li>Un edificio tiene varias viviendas. Cada vivienda está en un edificio.</li>
+      <li>Un usuario puede bloquear a otros usuarios.</li>
+      <li>Un camarero atiende varias mesas. Una mesa la atiende un camarero, pero puede estar sin asignar.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <div class="tabla"><table>
+          <tr><th>Relación</th><th>Participación</th><th>Cardinalidad</th></tr>
+          <tr><td>1. PERSONA tiene PASAPORTE</td><td>PERSONA <code>(1,1)</code>, PASAPORTE <code>(0,1)</code></td><td>1:1</td></tr>
+          <tr><td>2. CANTANTE graba DISCO</td><td>CANTANTE <code>(1,N)</code>, DISCO <code>(1,N)</code></td><td>N:M</td></tr>
+          <tr><td>3. EDIFICIO tiene VIVIENDA</td><td>EDIFICIO <code>(1,1)</code>, VIVIENDA <code>(1,N)</code></td><td>1:N</td></tr>
+          <tr><td>4. USUARIO bloquea a USUARIO</td><td><code>(0,N)</code> en los dos papeles</td><td>N:M</td></tr>
+          <tr><td>5. CAMARERO atiende MESA</td><td>CAMARERO <code>(0,1)</code>, MESA <code>(0,N)</code></td><td>1:N</td></tr>
+        </table></div>
+        <p>El par que pone al lado de cada entidad es el que se escribe junto a ella en el diagrama. En la 5, he supuesto que un camarero puede no tener mesas.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-entidad-relacion/"><small>← Anterior</small>Símbolos y pasos</a>
+    <a class="siguiente" href="/guia-entidad-relacion/relacion-ternaria/"><small>Siguiente →</small>Relación ternaria</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Modelo entidad-relación con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

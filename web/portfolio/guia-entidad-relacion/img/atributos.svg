@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="58.84 34 435 237" width="435" height="237" role="img">
+<title>Entidad ALUMNO con un atributo de cada tipo: clave, alternativa, obligatorio, opcional, multivaluado, derivado y compuesto</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .numero, .marca { fill: #b0442a; font-weight: bold; }
+  .parcial { text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 3px; }
+</style>
+<rect x="58.84" y="34" width="435" height="237" style="fill: #fdfcf9; stroke: none"/>
+<line x1="252" y1="118" x2="192" y2="118"/>
+<line x1="252" y1="142" x2="192" y2="142"/>
+<line x1="266" y1="110" x2="266" y2="76"/>
+<line x1="334" y1="110" x2="334" y2="76" stroke-dasharray="5 4"/>
+<line x1="348" y1="118" x2="408" y2="118"/>
+<polygon class="lleno" points="402,118 392,123 392,113"/>
+<line x1="348" y1="142" x2="408" y2="142"/>
+<line x1="266" y1="150" x2="266" y2="228"/>
+<line x1="334" y1="150" x2="334" y2="184"/>
+<line x1="340" y1="184" x2="420" y2="170"/>
+<line x1="340" y1="184" x2="420" y2="188"/>
+<line x1="340" y1="184" x2="420" y2="206"/>
+<rect x="252" y="110" width="96" height="40"/>
+<circle cx="192" cy="118" r="6" class="lleno"/>
+<circle cx="192" cy="142" r="6"/>
+<path class="lleno" d="M192 136 A6 6 0 0 1 192 148 Z"/>
+<circle cx="266" cy="76" r="6"/>
+<circle cx="334" cy="76" r="6"/>
+<circle cx="408" cy="118" r="6"/>
+<circle cx="408" cy="142" r="6" stroke-dasharray="3 2"/>
+<circle cx="266" cy="228" r="6"/>
+<circle cx="334" cy="184" r="6"/>
+<circle cx="420" cy="170" r="6"/>
+<circle cx="420" cy="188" r="6"/>
+<circle cx="420" cy="206" r="6"/>
+<text x="300" y="135" text-anchor="middle" font-size="14">ALUMNO</text>
+<text x="181" y="122" text-anchor="end" font-size="12">num_expediente</text>
+<text x="181" y="146" text-anchor="end" font-size="12">dni</text>
+<text x="266" y="64" text-anchor="middle" font-size="12">nombre</text>
+<text x="334" y="64" text-anchor="middle" font-size="12">teléfono</text>
+<text x="419" y="122" text-anchor="start" font-size="12">correos</text>
+<text x="419" y="146" text-anchor="start" font-size="12">edad</text>
+<text x="266" y="249" text-anchor="middle" font-size="12">fecha_nacimiento</text>
+<text x="334" y="205" text-anchor="middle" font-size="12"></text>
+<text x="322" y="189" text-anchor="end" font-size="12">dirección</text>
+<text x="431" y="174" text-anchor="start" font-size="12">calle</text>
+<text x="431" y="192" text-anchor="start" font-size="12">número</text>
+<text x="431" y="210" text-anchor="start" font-size="12">cp</text>
+</svg>

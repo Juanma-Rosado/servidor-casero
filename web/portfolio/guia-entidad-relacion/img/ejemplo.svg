@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 12 579 177" width="579" height="177" role="img">
+<title>Diagrama entidad-relación: un CLIENTE tiene una o varias BICICLETAS y cada BICICLETA es de un solo CLIENTE</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .numero, .marca { fill: #b0442a; font-weight: bold; }
+  .parcial { text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 3px; }
+</style>
+<rect x="14" y="12" width="579" height="177" style="fill: #fdfcf9; stroke: none"/>
+<line x1="244" y1="100" x2="128" y2="100"/>
+<line x1="356" y1="100" x2="467.94" y2="100"/>
+<polygon class="lleno" points="467.94,100 457.94,105 457.94,95"/>
+<line x1="50" y1="80" x2="50" y2="54"/>
+<line x1="108" y1="80" x2="108" y2="54"/>
+<line x1="80" y1="120" x2="80" y2="146" stroke-dasharray="5 4"/>
+<line x1="486" y1="80" x2="486" y2="54"/>
+<line x1="556" y1="80" x2="556" y2="54"/>
+<line x1="520" y1="120" x2="520" y2="146"/>
+<rect x="32" y="80" width="96" height="40"/>
+<polygon points="244,100 300,67 356,100 300,133"/>
+<rect x="467.94" y="80" width="104.12" height="40"/>
+<circle cx="50" cy="54" r="6" class="lleno"/>
+<circle cx="108" cy="54" r="6"/>
+<circle cx="80" cy="146" r="6"/>
+<circle cx="486" cy="54" r="6" class="lleno"/>
+<circle cx="556" cy="54" r="6"/>
+<circle cx="520" cy="146" r="6"/>
+<text x="80" y="105" text-anchor="middle" font-size="14">CLIENTE</text>
+<text x="300" y="105" text-anchor="middle" font-size="13">Tiene</text>
+<text x="520" y="105" text-anchor="middle" font-size="14">BICICLETA</text>
+<text x="142" y="91" text-anchor="start" font-size="13" class="numero">(1,1)</text>
+<text x="453.94" y="91" text-anchor="end" font-size="13" class="numero">(1,N)</text>
+<text x="300" y="58" text-anchor="middle" font-size="13" class="numero">1:N</text>
+<text x="50" y="42" text-anchor="middle" font-size="12">dni</text>
+<text x="108" y="42" text-anchor="middle" font-size="12">nombre</text>
+<text x="80" y="167" text-anchor="middle" font-size="12">teléfono</text>
+<text x="486" y="42" text-anchor="middle" font-size="12">num_bastidor</text>
+<text x="556" y="42" text-anchor="middle" font-size="12">marca</text>
+<text x="520" y="167" text-anchor="middle" font-size="12">color</text>
+</svg>

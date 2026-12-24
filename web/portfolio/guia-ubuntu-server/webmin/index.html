@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instalar Webmin en Ubuntu Server 26.04 y entrar desde el navegador</title>
+<meta name="description" content="Cómo instalar Webmin en Ubuntu Server con el paquete .deb, arreglar el error de dependencias, entrar por el puerto 10000 y qué hacer si no encuentra MySQL.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-ubuntu-server/webmin/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Instalar Webmin en Ubuntu Server 26.04 y entrar desde el navegador">
+<meta property="og:description" content="Cómo instalar Webmin en Ubuntu Server con el paquete .deb, arreglar el error de dependencias, entrar por el puerto 10000 y qué hacer si no encuentra MySQL.">
+<meta property="og:url" content="https://juanmarosado.com/guia-ubuntu-server/webmin/">
+<meta property="og:image" content="https://juanmarosado.com/guia-ubuntu-server/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: montar un servidor con Ubuntu Server en VirtualBox">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Instalar Webmin en Ubuntu Server 26.04 y entrar desde el navegador",
+      "description": "Cómo instalar Webmin en Ubuntu Server con el paquete .deb, arreglar el error de dependencias, entrar por el puerto 10000 y qué hacer si no encuentra MySQL.",
+      "image": "https://juanmarosado.com/guia-ubuntu-server/img/og.png",
+      "url": "https://juanmarosado.com/guia-ubuntu-server/webmin/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-ubuntu-server/webmin/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ubuntu Server",
+          "item": "https://juanmarosado.com/guia-ubuntu-server/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Instalar Webmin",
+          "item": "https://juanmarosado.com/guia-ubuntu-server/webmin/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224b">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Instalar Webmin</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Ubuntu Server</p>
+    <p class="lateral__subtitulo">Ubuntu Server 26.04 LTS</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-ubuntu-server/"><span class="numero">00</span><span>Instalar Ubuntu Server</span></a></li>
+      <li><a href="/guia-ubuntu-server/ip-fija-netplan/"><span class="numero">01</span><span>IP fija con Netplan</span></a></li>
+      <li><a href="/guia-ubuntu-server/webmin/" aria-current="page"><span class="numero">02</span><span>Instalar Webmin</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#1-descargar-e-instalar">1. Descargar e instalar</a></li>
+          <li><a href="#2-entrar-desde-el-navegador">2. Entrar desde el navegador</a></li>
+          <li><a href="#3-instalar-un-servicio-desde-webmin">3. Instalar un servicio desde Webmin</a></li>
+          <li><a href="#webmin-no-encuentra-mysql-en-ubuntu-26-04">Webmin no encuentra MySQL en Ubuntu 26.04</a></li>
+          <li><a href="#no-lo-abras-a-internet">No lo abras a Internet</a></li>
+        </ol></li>
+      <li><a href="/guia-ubuntu-server/apache/"><span class="numero">03</span><span>Servidor web Apache</span></a></li>
+      <li><a href="/guia-ubuntu-server/hosts-virtuales/"><span class="numero">04</span><span>Hosts virtuales en Apache</span></a></li>
+      <li><a href="/guia-ubuntu-server/ftp-proftpd/"><span class="numero">05</span><span>Servidor FTP con ProFTPD</span></a></li>
+      <li><a href="/guia-ubuntu-server/dhcp/"><span class="numero">06</span><span>Servidor DHCP</span></a></li>
+      <li><a href="/guia-ubuntu-server/wordpress/"><span class="numero">07</span><span>Pasar WordPress de XAMPP al servidor</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-ubuntu-server/">Ubuntu Server</a> › Instalar Webmin</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 2</p>
+  <h1>Instalar Webmin en Ubuntu Server</h1>
+  <p class="entradilla">Webmin es una página web desde la que se maneja el servidor: usuarios, servicios, discos y archivos de configuración. En clase lo usé en casi todas las prácticas, porque enseña de un vistazo lo que por la consola hay que ir buscando.</p>
+
+  <h2 id="1-descargar-e-instalar">1. Descargar e instalar</h2>
+  <p>Webmin no está en los repositorios de Ubuntu. Se descarga el <code>.deb</code> de su página. Esta es la versión que he usado; en <a href="https://webmin.com/download/" target="_blank" rel="noopener">webmin.com</a> tienes la última:</p>
+  <pre data-lenguaje="bash"><code>wget https://github.com/webmin/webmin/releases/download/2.680/webmin_2.680_all.deb
+sudo dpkg -i webmin_2.680_all.deb</code></pre>
+  <p>Y sale un error, igual que en clase:</p>
+  <pre class="salida"><code>dpkg: problemas de dependencias impiden la configuración de webmin:
+ webmin depende de libnet-ssleay-perl; sin embargo:
+  El paquete `libnet-ssleay-perl' no está instalado.
+ webmin depende de unzip; sin embargo:
+  El paquete `unzip' no está instalado.</code></pre>
+  <p><code>dpkg</code> instala solo ese archivo y no busca lo que le falta. Eso lo hace <code>apt</code>, que descarga las dependencias y termina de configurar Webmin:</p>
+  <pre data-lenguaje="bash"><code>sudo apt install -f</code></pre>
+  <div class="aviso consejo"><strong>En un solo paso</strong>
+    <p>Con <code>sudo apt install ./webmin_2.680_all.deb</code> se instala todo a la vez. El <code>./</code> es para que <code>apt</code> sepa que es un archivo de esa carpeta.</p>
+  </div>
+  <p>Comprueba que está en marcha:</p>
+  <pre data-lenguaje="bash"><code>systemctl status webmin</code></pre>
+  <pre class="salida"><code>● webmin.service - Webmin server daemon
+     Active: active (running) since Thu 2026-12-24 18:59:06 CET; 3s ago</code></pre>
+
+  <h2 id="2-entrar-desde-el-navegador">2. Entrar desde el navegador</h2>
+  <p>Abre <code>https://192.168.50.20:10000</code> con la IP de tu servidor. Hay que escribir la <code>https</code> y el puerto.</p>
+  <p>El navegador avisa de que la conexión no es privada. Es normal: el certificado lo ha creado tu servidor y no lo firma nadie. Pulsa <b>Avanzado</b> y continúa. Entra con el usuario de Ubuntu, el que puede usar <code>sudo</code>.</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/webmin-tablero.webp" width="1000" height="530" alt="Tablero de Webmin con el uso de CPU, memoria y disco y los datos del sistema" loading="lazy"><figcaption>El tablero. A la izquierda, el menú.</figcaption></figure>
+  <p>Para ponerlo en español, ve a <b>Webmin → Change Language and Theme</b> y elige el idioma.</p>
+  <h3>Si la página no carga</h3>
+  <ul>
+    <li>Has puesto <code>http</code> en vez de <code>https</code>.</li>
+    <li>Tu Windows no llega a la red del servidor. Con red NAT hace falta el reenvío del puerto 10000, como con <a href="/guia-ubuntu-server/#entrar-por-ssh-desde-windows">el SSH</a>.</li>
+    <li>El cortafuegos de Ubuntu está activado. Viene apagado, pero si lo has encendido, abre el puerto con <code>sudo ufw allow 10000/tcp</code>.</li>
+  </ul>
+
+  <h2 id="3-instalar-un-servicio-desde-webmin">3. Instalar un servicio desde Webmin</h2>
+  <p>En clase instalé así Apache para probar que Webmin funcionaba:</p>
+  <ol>
+    <li>Abre <b>Módulos sin usar → Servidor Web Apache</b>.</li>
+    <li>Pulsa <b>Instalar ahora</b>. Te enseña los paquetes y lo vuelves a confirmar.</li>
+    <li>Al terminar, pulsa <b>Reajusta módulos</b> en el menú.</li>
+  </ol>
+  <p>El tercer paso es el que se olvida. Si has instalado algo por la consola, tampoco aparece hasta que reajustas.</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/webmin-servidores.webp" width="700" height="640" alt="Menú Servidores de Webmin con DHCP, ProFTPD, SSH y Apache, después de reajustar los módulos" loading="lazy"><figcaption>Después de reajustar, cada servicio instalado aparece en Servidores.</figcaption></figure>
+  <p>Dentro de cada módulo puedes cambiar opciones con formularios o abrir el archivo de configuración con <b>Editar archivos de configuración</b>. Webmin toca los mismos archivos que editarías con <code>nano</code>, así que puedes mezclar las dos formas.</p>
+
+  <h2 id="webmin-no-encuentra-mysql-en-ubuntu-26-04">Webmin no encuentra MySQL en Ubuntu 26.04</h2>
+  <p>Con MySQL instalado y funcionando, el módulo dice que no está:</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/webmin-mysql-error.webp" width="1000" height="132" alt="Webmin avisa de que no encuentra el programa /usr/bin/mariadb-admin" loading="lazy"><figcaption>No pulses «Instalar ahora»: pondría MariaDB encima de tu MySQL.</figcaption></figure>
+  <p>Busca <code>mariadb-admin</code>, que es el programa de MariaDB, y yo tengo MySQL. La configuración del módulo viene con las rutas de MariaDB. Se cambian todas de una vez:</p>
+  <pre data-lenguaje="bash"><code>sudo sed -i 's/mariadb-/mysql/; s/mariadb/mysql/' /etc/webmin/mysql/config</code></pre>
+  <p>Recarga la página y ya entra. Si prefieres hacerlo con el ratón, las rutas están en el enlace <b>configuración del módulo</b> de ese mismo mensaje. En la 24.04 de clase no me hizo falta.</p>
+
+  <h2 id="no-lo-abras-a-internet">No lo abras a Internet</h2>
+  <p>Desde Webmin se puede hacer cualquier cosa en el servidor. Úsalo dentro de tu red y no abras el puerto 10000 en el router.</p>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-ubuntu-server/ip-fija-netplan/"><small>← Anterior</small>IP fija con Netplan</a>
+    <a class="siguiente" href="/guia-ubuntu-server/apache/"><small>Siguiente →</small>Servidor web Apache</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Ubuntu Server en VirtualBox</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

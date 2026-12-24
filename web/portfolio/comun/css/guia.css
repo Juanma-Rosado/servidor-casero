@@ -520,6 +520,25 @@ figcaption {
   height: auto;
 }
 
+/* Los diagramas guardados en un fichero aparte. En el móvil se mueven de lado dentro de la caja */
+.diagrama img {
+  display: block;
+  max-width: 100%;
+  min-width: 460px;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* Claves en las tablas del modelo relacional: el subrayado va más abajo para que no tape el guion bajo */
+pre u {
+  text-underline-offset: 4px;
+}
+
+/* Clave alternativa */
+u.alterna {
+  text-decoration-style: double;
+}
+
 /* Las pequeñas se quedan a su tamaño: estiradas se ven borrosas */
 .captura img {
   display: block;
@@ -692,6 +711,10 @@ svg .detalle {
 svg .dato {
   fill: var(--suave);
   font: 11px var(--mono);
+}
+
+svg .dato.grande {
+  font-size: 14px;
 }
 
 svg .linea {

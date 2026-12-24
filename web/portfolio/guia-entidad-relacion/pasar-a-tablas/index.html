@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasar del modelo entidad-relación al relacional, regla a regla</title>
+<meta name="description" content="Las reglas para convertir un diagrama entidad-relación en tablas: 1:1, 1:N, N:M, ternarias, reflexivas, entidades débiles y jerarquías, con un ejemplo de cada una.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-entidad-relacion/pasar-a-tablas/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Pasar del modelo entidad-relación al relacional, regla a regla">
+<meta property="og:description" content="Las reglas para convertir un diagrama entidad-relación en tablas: 1:1, 1:N, N:M, ternarias, reflexivas, entidades débiles y jerarquías, con un ejemplo de cada una.">
+<meta property="og:url" content="https://juanmarosado.com/guia-entidad-relacion/pasar-a-tablas/">
+<meta property="og:image" content="https://juanmarosado.com/guia-entidad-relacion/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: modelo entidad-relación, del enunciado a las tablas">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Pasar del modelo entidad-relación al relacional, regla a regla",
+      "description": "Las reglas para convertir un diagrama entidad-relación en tablas: 1:1, 1:N, N:M, ternarias, reflexivas, entidades débiles y jerarquías, con un ejemplo de cada una.",
+      "image": "https://juanmarosado.com/guia-entidad-relacion/img/og.png",
+      "url": "https://juanmarosado.com/guia-entidad-relacion/pasar-a-tablas/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-entidad-relacion/pasar-a-tablas/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Modelo entidad-relación",
+          "item": "https://juanmarosado.com/guia-entidad-relacion/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Pasar a tablas",
+          "item": "https://juanmarosado.com/guia-entidad-relacion/pasar-a-tablas/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224b">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Pasar a tablas</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Modelo entidad-relación</p>
+    <p class="lateral__subtitulo">Del enunciado a las tablas</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-entidad-relacion/"><span class="numero">00</span><span>Símbolos y pasos</span></a></li>
+      <li><a href="/guia-entidad-relacion/cardinalidad/"><span class="numero">01</span><span>Participación y cardinalidad</span></a></li>
+      <li><a href="/guia-entidad-relacion/relacion-ternaria/"><span class="numero">02</span><span>Relación ternaria</span></a></li>
+      <li><a href="/guia-entidad-relacion/entidad-debil/"><span class="numero">03</span><span>Entidad débil</span></a></li>
+      <li><a href="/guia-entidad-relacion/modelo-extendido/"><span class="numero">04</span><span>Modelo extendido</span></a></li>
+      <li><a href="/guia-entidad-relacion/pasar-a-tablas/" aria-current="page"><span class="numero">05</span><span>Pasar a tablas</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#como-se-escriben-las-tablas">Cómo se escriben las tablas</a></li>
+          <li><a href="#entidades-y-atributos">Entidades y atributos</a></li>
+          <li><a href="#relacion-n-m">Relación N:M</a></li>
+          <li><a href="#relacion-1-n">Relación 1:N</a></li>
+          <li><a href="#relacion-1-1">Relación 1:1</a></li>
+          <li><a href="#entidades-debiles">Entidades débiles</a></li>
+          <li><a href="#relaciones-ternarias">Relaciones ternarias</a></li>
+          <li><a href="#relaciones-reflexivas">Relaciones reflexivas</a></li>
+          <li><a href="#jerarquias">Jerarquías</a></li>
+          <li><a href="#cuando-la-fecha-tiene-varios-valores">Cuando la fecha tiene varios valores</a></li>
+          <li><a href="#resumen-de-las-reglas">Resumen de las reglas</a></li>
+        </ol></li>
+      <li><a href="/guia-entidad-relacion/normalizacion/"><span class="numero">06</span><span>Normalización</span></a></li>
+      <li><a href="/guia-entidad-relacion/ejercicios-resueltos/"><span class="numero">07</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-entidad-relacion/">Modelo entidad-relación</a> › Pasar a tablas</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 5</p>
+  <h1>Pasar del modelo entidad-relación al relacional</h1>
+  <p class="entradilla">El modelo relacional son las tablas con sus claves. Se llega a él aplicando unas reglas fijas, y casi todas acaban igual: o se mueve una clave de una tabla a otra, o se crea una tabla nueva.</p>
+
+  <h2 id="como-se-escriben-las-tablas">Cómo se escriben las tablas</h2>
+  <pre data-lenguaje="modelo relacional"><code>ALUMNO (<u>num_expediente</u>, <u class="alterna">dni</u>, nombre, teléfono, <b>cod_grupo</b>)
+GRUPO (<u>cod_grupo</u>, curso)</code></pre>
+  <ul>
+    <li>Subrayada, la <b>clave primaria</b>.</li>
+    <li>Con doble subrayado, la <b>clave alternativa</b>: no se puede repetir.</li>
+    <li>En negrita, la <b>clave foránea</b>: su valor tiene que existir en la otra tabla.</li>
+  </ul>
+
+  <h2 id="entidades-y-atributos">Entidades y atributos</h2>
+  <p>Cada entidad es una tabla y cada atributo, una columna. Tres atributos necesitan algo más:</p>
+  <div class="tabla"><table>
+    <tr><th>Atributo</th><th>Qué se hace</th></tr>
+    <tr><td>Compuesto</td><td>Se guardan solo las partes: <code>calle</code>, <code>número</code> y <code>cp</code></td></tr>
+    <tr><td>Multivaluado</td><td>Tabla aparte con la clave de la entidad. Si siempre son pocos y fijos, varias columnas</td></tr>
+    <tr><td>Derivado</td><td>Se calcula cuando haga falta. Si lo guardas, hay que actualizarlo cada vez que cambie el dato del que sale</td></tr>
+  </table></div>
+  <p>Los correos de un alumno quedan así, suponiendo que dos alumnos no comparten el mismo:</p>
+  <pre data-lenguaje="modelo relacional"><code>CORREO (<u>correo</u>, <b>num_expediente</b>)</code></pre>
+
+  <h2 id="relacion-n-m">Relación N:M</h2>
+  <p>Siempre crea una tabla. Su clave primaria es la unión de las dos claves, y se lleva los atributos de la relación.</p>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/muchos-a-muchos.svg" width="572" height="175" alt="Relación N:M: un ALUMNO cursa varios MÓDULOS y en un MÓDULO hay varios ALUMNOS. La nota es un atributo de la relación" loading="lazy"></figure>
+  <pre data-lenguaje="modelo relacional"><code>ALUMNO (<u>num_expediente</u>, nombre)
+MÓDULO (<u>cod_módulo</u>, nombre)
+CURSA (<b><u>num_expediente</u></b>, <b><u>cod_módulo</u></b>, nota)</code></pre>
+
+  <h2 id="relacion-1-n">Relación 1:N</h2>
+  <p>Mira el par que hay junto a la entidad del lado 1:</p>
+  <ul>
+    <li><b>Si es <code>(1,1)</code></b>, la clave del lado 1 pasa a la tabla del lado N. Los atributos de la relación se van con ella.</li>
+    <li><b>Si es <code>(0,1)</code></b>, se crea una tabla para la relación. Su clave primaria es la del lado N.</li>
+  </ul>
+  <p>Con grupos y alumnos, cada alumno está siempre en un grupo:</p>
+  <pre data-lenguaje="modelo relacional"><code>GRUPO (<u>cod_grupo</u>, curso)
+ALUMNO (<u>num_expediente</u>, nombre, <b>cod_grupo</b>)</code></pre>
+  <p>Con camareros y mesas, una mesa puede estar sin camarero:</p>
+  <pre data-lenguaje="modelo relacional"><code>CAMARERO (<u>dni</u>, nombre)
+MESA (<u>num_mesa</u>, sitios)
+ATIENDE (<b><u>num_mesa</u></b>, <b>dni_camarero</b>)</code></pre>
+  <div class="aviso"><strong>También se ve de otra forma</strong><p>En el segundo caso, mucha gente pone <code>dni_camarero</code> en <code>MESA</code> y permite que quede vacío. Hay una tabla menos, pero salen valores nulos. En clase usamos la tabla nueva para que no los haya.</p></div>
+
+  <h2 id="relacion-1-1">Relación 1:1</h2>
+  <div class="tabla"><table>
+    <tr><th>Pares</th><th>Qué se hace</th></tr>
+    <tr><td><code>(1,1)</code> y <code>(1,1)</code></td><td>Una de las dos claves pasa a la otra tabla. Da igual cuál</td></tr>
+    <tr><td><code>(1,1)</code> y <code>(0,1)</code></td><td>La clave de la que tiene al lado el <code>(1,1)</code> pasa a la otra tabla</td></tr>
+    <tr><td><code>(0,1)</code> y <code>(0,1)</code></td><td>Tabla nueva con las dos claves: una es la primaria y la otra, alternativa</td></tr>
+  </table></div>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/uno-a-uno.svg" width="572" height="124" alt="Relación 1:1: un PROFESOR es tutor de un GRUPO como mucho, y cada GRUPO tiene un tutor" loading="lazy"></figure>
+  <p>Todos los grupos tienen tutor, pero no todos los profesores lo son. Por eso el DNI del profesor va en <code>GRUPO</code>, donde nunca queda vacío:</p>
+  <pre data-lenguaje="modelo relacional"><code>PROFESOR (<u>dni</u>, nombre)
+GRUPO (<u>cod_grupo</u>, curso, <b><u class="alterna">dni_tutor</u></b>)</code></pre>
+  <p>La clave que se mueve es foránea y también alternativa. Si se pudiera repetir, un profesor sería tutor de dos grupos y la relación ya no sería 1:1.</p>
+
+  <h2 id="entidades-debiles">Entidades débiles</h2>
+  <p>La débil se lleva la clave de la fuerte. Si es por existencia, su clave primaria es la suya. Si es por identificación, son las dos juntas. Está con ejemplos en el <a href="/guia-entidad-relacion/entidad-debil/#como-pasan-a-tablas">capítulo de entidades débiles</a>.</p>
+
+  <h2 id="relaciones-ternarias">Relaciones ternarias</h2>
+  <p>Siempre crean una tabla con las tres claves. Cuáles forman la primaria depende de la cardinalidad, y está en la <a href="/guia-entidad-relacion/relacion-ternaria/#como-pasa-a-tablas">tabla del capítulo de ternarias</a>.</p>
+
+  <h2 id="relaciones-reflexivas">Relaciones reflexivas</h2>
+  <ul>
+    <li><b>1:N o 1:1 con mínimo 1</b>: se repite la clave en la misma tabla con otro nombre.</li>
+    <li><b>1:N o 1:1 con mínimo 0</b>: tabla nueva.</li>
+    <li><b>N:M</b>: tabla nueva con la clave dos veces. Las dos juntas son la primaria.</li>
+  </ul>
+  <pre data-lenguaje="modelo relacional"><code>EMPLEADO (<u>dni</u>, nombre)
+ES_JEFE_DE (<b><u>dni_empleado</u></b>, <b>dni_jefe</b>)
+
+MÓDULO (<u>cod_módulo</u>, nombre)
+ES_REQUISITO_DE (<b><u>cod_módulo</u></b>, <b><u>cod_requisito</u></b>)</code></pre>
+  <p>En la primera, la clave es solo el empleado, porque cada uno tiene un jefe como mucho. Ponle a cada columna el nombre de su papel. Dos columnas llamadas <code>dni</code> y <code>dni2</code> no dicen quién manda.</p>
+
+  <h2 id="jerarquias">Jerarquías</h2>
+  <p>Hay tres formas de hacerlo. Con equipos, portátiles y sobremesas:</p>
+  <p><b>1. Quitar el supertipo.</b> Sus atributos pasan a cada subtipo. Va bien si la jerarquía es exclusiva y total, y el supertipo tiene pocos atributos y relaciones.</p>
+  <pre data-lenguaje="modelo relacional"><code>PORTÁTIL (<u>num_serie</u>, marca, batería)
+SOBREMESA (<u>num_serie</u>, marca, tamaño_caja)</code></pre>
+  <p><b>2. Quitar los subtipos.</b> Todo va a una tabla, con una columna que dice el tipo. Es la más corta, pero deja muchos nulos: un sobremesa no tiene batería.</p>
+  <pre data-lenguaje="modelo relacional"><code>EQUIPO (<u>num_serie</u>, marca, tipo, batería, tamaño_caja)</code></pre>
+  <p><b>3. Dejar todas las tablas.</b> Cada subtipo se une al supertipo con una 1:1 y usa su misma clave. Sirve para cualquier jerarquía, a cambio de tener más tablas.</p>
+  <pre data-lenguaje="modelo relacional"><code>EQUIPO (<u>num_serie</u>, marca, tipo)
+PORTÁTIL (<b><u>num_serie</u></b>, batería)
+SOBREMESA (<b><u>num_serie</u></b>, tamaño_caja)</code></pre>
+  <p>Con la opción 2, si la jerarquía es solapada, un equipo podría ser de dos tipos. Entonces <code>tipo</code> entra también en la clave primaria y los datos comunes se repiten.</p>
+
+  <h2 id="cuando-la-fecha-tiene-varios-valores">Cuando la fecha tiene varios valores</h2>
+  <p>Un libro se puede prestar muchas veces al mismo socio. Si la clave de <code>PRÉSTAMO</code> fuera solo socio y ejemplar, no podría llevárselo dos veces. Hay que meter la fecha en la clave, pero sin que sobre nada:</p>
+  <pre data-lenguaje="modelo relacional"><code>PRÉSTAMO (<b><u>cod_ejemplar</u></b>, <u>fecha_préstamo</u>, <b>num_socio</b>, fecha_devolución)</code></pre>
+  <p>El socio no está en la clave porque un ejemplar solo se presta a una persona cada día. Con el ejemplar y la fecha ya sabes quién lo tiene.</p>
+
+  <h2 id="resumen-de-las-reglas">Resumen de las reglas</h2>
+  <div class="tabla"><table>
+    <tr><th>En el diagrama</th><th>¿Tabla nueva?</th><th>Clave primaria</th></tr>
+    <tr><td>Entidad</td><td>Sí</td><td>Su clave</td></tr>
+    <tr><td>Débil por identificación</td><td>Sí</td><td>La de la fuerte y la parcial</td></tr>
+    <tr><td>N:M</td><td>Sí</td><td>Las dos claves</td></tr>
+    <tr><td>1:N con <code>(1,1)</code></td><td>No, la clave del 1 pasa al N</td><td></td></tr>
+    <tr><td>1:N con <code>(0,1)</code></td><td>Sí</td><td>La del lado N</td></tr>
+    <tr><td>1:1 con algún <code>(1,1)</code></td><td>No, pasa una clave</td><td></td></tr>
+    <tr><td>1:1 con dos <code>(0,1)</code></td><td>Sí</td><td>Una de las dos</td></tr>
+    <tr><td>Ternaria</td><td>Sí</td><td>Las del lado N, y al menos dos</td></tr>
+  </table></div>
+  <p>Hay cosas del diagrama que se pierden en las tablas, como que un grupo tenga al menos un alumno o que dos relaciones sean excluyentes. Apúntalas debajo.</p>
+  <p>Para ver las reglas funcionando juntas, mira los <a href="/guia-entidad-relacion/ejercicios-resueltos/">ejercicios resueltos</a>.</p>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-entidad-relacion/modelo-extendido/"><small>← Anterior</small>Modelo extendido</a>
+    <a class="siguiente" href="/guia-entidad-relacion/normalizacion/"><small>Siguiente →</small>Normalización</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Modelo entidad-relación con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

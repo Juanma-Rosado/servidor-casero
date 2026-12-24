@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entidad débil: por existencia y por identificación</title>
+<meta name="description" content="Qué es una entidad débil en el modelo entidad-relación, en qué se diferencian la dependencia en existencia y en identificación, y cómo pasan a tablas.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-entidad-relacion/entidad-debil/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Entidad débil: por existencia y por identificación">
+<meta property="og:description" content="Qué es una entidad débil en el modelo entidad-relación, en qué se diferencian la dependencia en existencia y en identificación, y cómo pasan a tablas.">
+<meta property="og:url" content="https://juanmarosado.com/guia-entidad-relacion/entidad-debil/">
+<meta property="og:image" content="https://juanmarosado.com/guia-entidad-relacion/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: modelo entidad-relación, del enunciado a las tablas">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Entidad débil: por existencia y por identificación",
+      "description": "Qué es una entidad débil en el modelo entidad-relación, en qué se diferencian la dependencia en existencia y en identificación, y cómo pasan a tablas.",
+      "image": "https://juanmarosado.com/guia-entidad-relacion/img/og.png",
+      "url": "https://juanmarosado.com/guia-entidad-relacion/entidad-debil/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-entidad-relacion/entidad-debil/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Modelo entidad-relación",
+          "item": "https://juanmarosado.com/guia-entidad-relacion/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Entidad débil",
+          "item": "https://juanmarosado.com/guia-entidad-relacion/entidad-debil/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224b">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Entidad débil</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Modelo entidad-relación</p>
+    <p class="lateral__subtitulo">Del enunciado a las tablas</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-entidad-relacion/"><span class="numero">00</span><span>Símbolos y pasos</span></a></li>
+      <li><a href="/guia-entidad-relacion/cardinalidad/"><span class="numero">01</span><span>Participación y cardinalidad</span></a></li>
+      <li><a href="/guia-entidad-relacion/relacion-ternaria/"><span class="numero">02</span><span>Relación ternaria</span></a></li>
+      <li><a href="/guia-entidad-relacion/entidad-debil/" aria-current="page"><span class="numero">03</span><span>Entidad débil</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#dependencia-en-existencia">Dependencia en existencia</a></li>
+          <li><a href="#dependencia-en-identificacion">Dependencia en identificación</a></li>
+          <li><a href="#como-distinguirlas">Cómo distinguirlas</a></li>
+          <li><a href="#como-pasan-a-tablas">Cómo pasan a tablas</a></li>
+          <li><a href="#practica">Practica</a></li>
+          <li><a href="#ej-debiles">3.1 · ¿Fuerte o débil?</a></li>
+        </ol></li>
+      <li><a href="/guia-entidad-relacion/modelo-extendido/"><span class="numero">04</span><span>Modelo extendido</span></a></li>
+      <li><a href="/guia-entidad-relacion/pasar-a-tablas/"><span class="numero">05</span><span>Pasar a tablas</span></a></li>
+      <li><a href="/guia-entidad-relacion/normalizacion/"><span class="numero">06</span><span>Normalización</span></a></li>
+      <li><a href="/guia-entidad-relacion/ejercicios-resueltos/"><span class="numero">07</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-entidad-relacion/">Modelo entidad-relación</a> › Entidad débil</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 3</p>
+  <h1>Entidad débil: por existencia y por identificación</h1>
+  <p class="entradilla">Una entidad es débil cuando depende de otra. Hay dos casos y se distinguen con una pregunta: ¿tiene una clave propia o necesita la de la otra?</p>
+
+  <h2 id="dependencia-en-existencia">Dependencia en existencia</h2>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/debil-existencia.svg" width="577" height="174" alt="Entidad débil por existencia: INVITADO tiene su propia clave, el dni, pero depende de un SOCIO"></figure>
+  <p>En un club, un socio puede llevar invitados. Cada invitado tiene su DNI, así que se identifica solo. Pero al club solo le interesa mientras lo invite un socio: si el socio se da de baja, el invitado se borra con él.</p>
+  <p>La entidad débil se dibuja con doble rectángulo y en el rombo se pone una <b>E</b>.</p>
+
+  <h2 id="dependencia-en-identificacion">Dependencia en identificación</h2>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/debil-identificacion.svg" width="577" height="174" alt="Entidad débil por identificación: SALA necesita el código de su CINE, porque num_sala se repite en todos" loading="lazy"></figure>
+  <p>Todos los cines tienen una sala 1. Si dices «la sala 1», falta saber de qué cine. El número de sala es una <b>clave parcial</b>: distingue las salas de un mismo cine, pero no las de todos. La clave completa es el código del cine más el número de sala.</p>
+  <p>En el rombo se pone <b>ID</b>.</p>
+
+  <h2 id="como-distinguirlas">Cómo distinguirlas</h2>
+  <div class="tabla"><table>
+    <tr><th></th><th>Existencia (E)</th><th>Identificación (ID)</th></tr>
+    <tr><td>¿Tiene clave propia?</td><td>Sí</td><td>No, solo una clave parcial</td></tr>
+    <tr><td>Clave primaria de su tabla</td><td>La suya</td><td>La de la fuerte y la parcial juntas</td></tr>
+    <tr><td>Si se borra la fuerte</td><td>Se borra la débil</td><td>Se borra la débil</td></tr>
+    <tr><td>Ejemplos</td><td>Invitado de un socio</td><td>Sala de un cine, ejemplar de un libro, línea de un pedido</td></tr>
+  </table></div>
+  <p>Toda dependencia en identificación lo es también en existencia. Si no puedes identificar la sala sin el cine, tampoco puede existir sin él.</p>
+  <p>En los dos casos, el par que va junto a la entidad fuerte es <code>(1,1)</code>. Una sala que pudiera no tener cine no dependería de ninguno.</p>
+
+  <h2 id="como-pasan-a-tablas">Cómo pasan a tablas</h2>
+  <p>La débil se lleva la clave de la fuerte como clave foránea. En identificación, además, esa clave pasa a formar parte de la primaria:</p>
+  <pre data-lenguaje="modelo relacional"><code>SOCIO (<u>num_socio</u>, nombre)
+INVITADO (<u>dni</u>, nombre, <b>num_socio</b>)
+
+CINE (<u>cod_cine</u>, nombre)
+SALA (<b><u>cod_cine</u></b>, <u>num_sala</u>, aforo)</code></pre>
+  <p>La clave foránea no admite nulos, y el borrado y la modificación van en cascada: al borrar un cine se borran sus salas.</p>
+
+  <h2 id="practica">Practica</h2>
+  <section class="ejercicio" id="ej-debiles">
+    <h3>Ejercicio 3.1 · ¿Fuerte o débil?</h3>
+    <p>Di si la segunda entidad es fuerte, débil por existencia o débil por identificación.</p>
+    <ol>
+      <li>Un hotel tiene habitaciones, numeradas desde la 101 en cada hotel.</li>
+      <li>Una serie tiene capítulos, numerados dentro de cada temporada.</li>
+      <li>Un coche tiene un propietario, que puede tener otros coches o ninguno.</li>
+      <li>Una factura tiene líneas, numeradas desde la 1.</li>
+      <li>Un empleado tiene un contrato con un número único en toda la empresa. Si se borra el empleado, se borra su contrato.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ol>
+          <li><b>Identificación.</b> La 101 existe en todos los hoteles. Clave: <code>cod_hotel</code> y <code>num_habitación</code>.</li>
+          <li><b>Identificación.</b> El capítulo 1 se repite en cada temporada y en cada serie. Clave: <code>cod_serie</code>, <code>temporada</code> y <code>num_capítulo</code>.</li>
+          <li><b>Fuerte.</b> El propietario tiene su DNI y sigue existiendo aunque venda el coche.</li>
+          <li><b>Identificación.</b> Todas las facturas tienen una línea 1. Clave: <code>num_factura</code> y <code>num_línea</code>.</li>
+          <li><b>Existencia.</b> El número de contrato lo identifica solo, pero depende del empleado.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-entidad-relacion/relacion-ternaria/"><small>← Anterior</small>Relación ternaria</a>
+    <a class="siguiente" href="/guia-entidad-relacion/modelo-extendido/"><small>Siguiente →</small>Modelo extendido</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Modelo entidad-relación con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

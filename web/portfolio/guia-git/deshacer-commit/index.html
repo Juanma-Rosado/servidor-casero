@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deshacer un commit en Git: qué comando usar en cada caso</title>
+<meta name="description" content="Cómo deshacer el último commit en Git sin perder los cambios, cambiar el mensaje, revertir uno ya subido con git revert y recuperar uno borrado con reflog.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-git/deshacer-commit/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Deshacer un commit en Git: qué comando usar en cada caso">
+<meta property="og:description" content="Cómo deshacer el último commit en Git sin perder los cambios, cambiar el mensaje, revertir uno ya subido con git revert y recuperar uno borrado con reflog.">
+<meta property="og:url" content="https://juanmarosado.com/guia-git/deshacer-commit/">
+<meta property="og:image" content="https://juanmarosado.com/guia-git/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: Git y GitHub para empezar, con los errores que salen">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Deshacer un commit en Git: qué comando usar en cada caso",
+      "description": "Cómo deshacer el último commit en Git sin perder los cambios, cambiar el mensaje, revertir uno ya subido con git revert y recuperar uno borrado con reflog.",
+      "image": "https://juanmarosado.com/guia-git/img/og.png",
+      "url": "https://juanmarosado.com/guia-git/deshacer-commit/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-git/deshacer-commit/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Git y GitHub",
+          "item": "https://juanmarosado.com/guia-git/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Deshacer un commit",
+          "item": "https://juanmarosado.com/guia-git/deshacer-commit/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224b">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Deshacer un commit</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Git y GitHub</p>
+    <p class="lateral__subtitulo">Lo que se usa y los errores que salen</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-git/"><span class="numero">00</span><span>Empezar con Git</span></a></li>
+      <li><a href="/guia-git/deshacer-commit/" aria-current="page"><span class="numero">01</span><span>Deshacer un commit</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#que-comando-necesitas">Qué comando necesitas</a></li>
+          <li><a href="#deshacer-el-ultimo-commit-sin-perder-los-cambios">Deshacer el último commit sin perder los cambios</a></li>
+          <li><a href="#cambiar-el-mensaje-del-ultimo-commit">Cambiar el mensaje del último commit</a></li>
+          <li><a href="#deshacer-un-commit-que-ya-esta-en-github">Deshacer un commit que ya está en GitHub</a></li>
+          <li><a href="#he-hecho-reset-hard-y-queria-ese-commit">He hecho reset --hard y quería ese commit</a></li>
+          <li><a href="#si-lo-que-has-subido-es-una-contrasena">Si lo que has subido es una contraseña</a></li>
+        </ol></li>
+      <li><a href="/guia-git/failed-to-push-some-refs/"><span class="numero">02</span><span>Failed to push some refs</span></a></li>
+      <li><a href="/guia-git/resolver-conflictos/"><span class="numero">03</span><span>Conflictos y ramas</span></a></li>
+      <li><a href="/guia-git/gitignore/"><span class="numero">04</span><span>El archivo .gitignore</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-git/">Git y GitHub</a> › Deshacer un commit</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 1</p>
+  <h1>Deshacer un commit en Git</h1>
+  <p class="entradilla">Depende de una sola cosa: si ya lo has subido o no. Si no lo has subido, puedes borrarlo. Si ya está en GitHub, haz otro que lo anule.</p>
+
+  <h2 id="que-comando-necesitas">Qué comando necesitas</h2>
+  <div class="tabla"><table>
+    <tr><th>Quieres</th><th>Comando</th><th>¿Pierdes cambios?</th></tr>
+    <tr><td>Cambiar el mensaje del último</td><td><code>git commit --amend -m "Mensaje nuevo"</code></td><td>No</td></tr>
+    <tr><td>Añadir un archivo olvidado al último</td><td><code>git add archivo</code> y <code>git commit --amend --no-edit</code></td><td>No</td></tr>
+    <tr><td>Deshacer el último y quedarte los cambios</td><td><code>git reset --soft HEAD~1</code></td><td>No</td></tr>
+    <tr><td>Deshacer uno ya subido</td><td><code>git revert HEAD</code> y <code>git push</code></td><td>No</td></tr>
+    <tr><td>Borrar el último con sus cambios</td><td><code>git reset --hard HEAD~1</code></td><td><b>Sí</b></td></tr>
+    <tr><td>Descartar lo que has tocado sin guardar</td><td><code>git restore archivo</code></td><td><b>Sí</b></td></tr>
+    <tr><td>Sacar un archivo de los preparados</td><td><code>git restore --staged archivo</code></td><td>No</td></tr>
+  </table></div>
+  <p><code>HEAD</code> es el commit en el que estás y <code>HEAD~1</code>, el anterior. Para saber si lo has subido, <code>git status</code> dice <code>Your branch is ahead of 'origin/main' by 1 commit</code> cuando hay uno sin subir.</p>
+
+  <h2 id="deshacer-el-ultimo-commit-sin-perder-los-cambios">Deshacer el último commit sin perder los cambios</h2>
+  <pre data-lenguaje="powershell"><code>git reset --soft HEAD~1
+git status --short</code></pre>
+  <pre class="salida"><code>A  gazpacho.txt
+A  olvidado.txt</code></pre>
+  <p>El commit ya no está, pero los archivos siguen igual y preparados. Corriges lo que sea y vuelves a hacer el commit. Es el que más se usa.</p>
+  <p>Con <code>--mixed</code>, o sin poner nada, hace lo mismo, pero te deja los cambios sin preparar.</p>
+
+  <h2 id="cambiar-el-mensaje-del-ultimo-commit">Cambiar el mensaje del último commit</h2>
+  <pre data-lenguaje="powershell"><code>git commit --amend -m "Receta del gazpacho"</code></pre>
+  <pre class="salida"><code>[main 42017de] Receta del gazpacho</code></pre>
+  <p>El identificador cambia: <code>--amend</code> no edita el commit, hace uno nuevo y quita el viejo. Por eso solo se usa con los que no has subido.</p>
+  <p>Si se te olvidó un archivo, prepáralo con <code>git add</code> y usa <code>--no-edit</code> para dejar el mismo mensaje.</p>
+
+  <h2 id="deshacer-un-commit-que-ya-esta-en-github">Deshacer un commit que ya está en GitHub</h2>
+  <pre data-lenguaje="powershell"><code>git revert HEAD
+git push</code></pre>
+  <pre class="salida"><code>[main 2d10c46] Revert "Receta del gazpacho"
+ 2 files changed, 2 deletions(-)</code></pre>
+  <p><code>revert</code> no borra nada. Hace un commit nuevo con lo contrario del que quieres anular, así que los dos se quedan en la historia. Si se abre un editor para el mensaje, guarda y cierra; o ponle <code>--no-edit</code> para que use el que propone.</p>
+  <p>También vale con uno más antiguo, poniendo su identificador: <code>git revert 8f0e00d</code>.</p>
+  <div class="aviso cuidado"><strong>Por qué no usar reset con lo ya subido</strong>
+    <p>Tu historia y la de GitHub dejarían de coincidir y solo podrías subirla con <code>--force</code>, que machaca lo que hay. Si alguien más lo usa, o tú desde otro ordenador, se pierde trabajo.</p>
+  </div>
+
+  <h2 id="he-hecho-reset-hard-y-queria-ese-commit">He hecho reset --hard y quería ese commit</h2>
+  <p>Todavía está. Git apunta todos los movimientos y los guarda unas semanas:</p>
+  <pre data-lenguaje="powershell"><code>git reflog</code></pre>
+  <pre class="salida"><code>2d10c46 HEAD@{0}: reset: moving to HEAD~1
+5717c93 HEAD@{1}: commit: Receta de la sopa
+2d10c46 HEAD@{2}: revert: Revert "Receta del gazpacho"</code></pre>
+  <p>Busca el commit que has perdido, aquí el <code>5717c93</code>, y vuelve a él:</p>
+  <pre data-lenguaje="powershell"><code>git reset --hard 5717c93</code></pre>
+  <pre class="salida"><code>HEAD is now at 5717c93 Receta de la sopa</code></pre>
+  <p>Lo que no se puede recuperar es lo que nunca llegó a un commit. Si haces <code>reset --hard</code> o <code>restore</code> con cambios sin guardar, se van. Ante la duda, haz antes un commit, aunque el mensaje sea «prueba».</p>
+
+  <h2 id="si-lo-que-has-subido-es-una-contrasena">Si lo que has subido es una contraseña</h2>
+  <p>Ninguno de estos comandos la arregla: sigue en la historia y ya la puede haber visto alguien. Cámbiala primero en el servicio que sea, y después mira el <a href="/guia-git/gitignore/#ya-he-subido-una-contrasena">capítulo de .gitignore</a>.</p>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-git/"><small>← Anterior</small>Empezar con Git</a>
+    <a class="siguiente" href="/guia-git/failed-to-push-some-refs/"><small>Siguiente →</small>Failed to push some refs</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Git y GitHub para empezar</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

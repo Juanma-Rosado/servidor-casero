@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herencia e interfaces en Java, con ejemplos y 2 ejercicios</title>
+<meta name="description" content="Cómo funciona la herencia en Java: extends, super, cambiar un método con @Override, instanceof y cuándo usar una interfaz. Con 2 ejercicios resueltos.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-java/herencia/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Herencia e interfaces en Java, con ejemplos y 2 ejercicios">
+<meta property="og:description" content="Cómo funciona la herencia en Java: extends, super, cambiar un método con @Override, instanceof y cuándo usar una interfaz. Con 2 ejercicios resueltos.">
+<meta property="og:url" content="https://juanmarosado.com/guia-java/herencia/">
+<meta property="og:image" content="https://juanmarosado.com/guia-java/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: aprender Java desde cero, con ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Herencia e interfaces en Java, con ejemplos y 2 ejercicios",
+      "description": "Cómo funciona la herencia en Java: extends, super, cambiar un método con @Override, instanceof y cuándo usar una interfaz. Con 2 ejercicios resueltos.",
+      "image": "https://juanmarosado.com/guia-java/img/og.png",
+      "url": "https://juanmarosado.com/guia-java/herencia/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-java/herencia/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Java desde cero",
+          "item": "https://juanmarosado.com/guia-java/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Herencia e interfaces",
+          "item": "https://juanmarosado.com/guia-java/herencia/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224b">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Herencia e interfaces</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Java desde cero</p>
+    <p class="lateral__subtitulo">Java 25 · 33 ejercicios resueltos</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-java/" data-antes="siguiente"><span class="numero">00</span><span>Cómo usar esta guía</span></a></li>
+      <li><a href="/guia-java/primer-programa/" data-antes="preparar"><span class="numero">01</span><span>El primer programa</span></a></li>
+      <li><a href="/guia-java/variables-y-operadores/" data-antes="datos"><span class="numero">02</span><span>Variables y operadores</span></a></li>
+      <li><a href="/guia-java/clases-y-objetos/" data-antes="objetos"><span class="numero">03</span><span>Clases y objetos</span></a></li>
+      <li><a href="/guia-java/condicionales/" data-antes="decisiones"><span class="numero">04</span><span>Condicionales</span></a></li>
+      <li><a href="/guia-java/bucles/" data-antes="bucles"><span class="numero">05</span><span>Bucles</span></a></li>
+      <li><a href="/guia-java/excepciones/" data-antes="errores"><span class="numero">06</span><span>Errores y excepciones</span></a></li>
+      <li><a href="/guia-java/crear-clases/"><span class="numero">07</span><span>Crear tus clases</span></a></li>
+      <li><a href="/guia-java/herencia/" aria-current="page"><span class="numero">08</span><span>Herencia e interfaces</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#extends-una-clase-que-parte-de-otra">extends: una clase que parte de otra</a></li>
+          <li><a href="#super-el-constructor-de-arriba">super: el constructor de arriba</a></li>
+          <li><a href="#cambiar-un-metodo-heredado">Cambiar un método heredado</a></li>
+          <li><a href="#usar-la-subclase-donde-se-pide-la-superclase">Usar la subclase donde se pide la superclase</a></li>
+          <li><a href="#instanceof-y-la-conversion">instanceof y la conversión</a></li>
+          <li><a href="#interfaces">Interfaces</a></li>
+          <li><a href="#herencia-o-interfaz">Herencia o interfaz</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-billetes">8.1 · Billetes de tren</a></li>
+          <li><a href="#ej-reproductor">8.2 · Un reproductor que acepta de todo</a></li>
+        </ol></li>
+      <li><a href="/guia-java/plan-de-pruebas/"><span class="numero">09</span><span>Plan de pruebas</span></a></li>
+      <li><a href="/guia-java/junit/"><span class="numero">10</span><span>JUnit en Eclipse</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-java/">Java desde cero</a> › Herencia e interfaces</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 8 · Tema 4</p>
+  <h1>Herencia e interfaces en Java</h1>
+  <p class="entradilla">Un portátil y un sobremesa tienen los dos marca y número de serie. La herencia sirve para escribir eso una vez y que cada clase añada solo lo suyo.</p>
+
+  <h2 id="extends-una-clase-que-parte-de-otra">extends: una clase que parte de otra</h2>
+  <p>La clase con lo común es la <b>superclase</b>:</p>
+  <details class="solucion">
+      <summary>Ver mi solución <span>Equipo.java</span></summary>
+      <pre data-lenguaje="java"><code>public class Equipo {
+
+  private final String numeroSerie;
+  private final String marca;
+
+  public Equipo(String numeroSerie, String marca) {
+    this.numeroSerie = numeroSerie;
+    this.marca = marca;
+  }
+
+  public String getNumeroSerie() {
+    return numeroSerie;
+  }
+
+  public String getMarca() {
+    return marca;
+  }
+
+  // Lo que se imprime en la etiqueta del equipo
+  public String describir() {
+    return marca + ", n.º " + numeroSerie;
+  }
+}</code></pre>
+    </details>
+  <p>Y la <b>subclase</b> la amplía con <code>extends</code>:</p>
+  <pre data-lenguaje="java"><code>public class Portatil extends Equipo {
+
+  private final int horasBateria;
+
+  public Portatil(String numeroSerie, String marca, int horasBateria) {
+    // Lo común lo prepara el constructor de Equipo
+    super(numeroSerie, marca);
+    this.horasBateria = horasBateria;
+  }
+
+  public int getHorasBateria() {
+    return horasBateria;
+  }
+}</code></pre>
+  <p>Un <code>Portatil</code> tiene <code>getMarca()</code> aunque no esté escrito en su clase, porque lo hereda. Para saber si toca usar herencia, di la frase en voz alta: un portátil <b>es un</b> equipo. Si no suena bien, no es herencia. Un equipo <b>tiene una</b> batería, así que la batería es un atributo.</p>
+  <p>Una clase solo puede heredar de otra. Si has visto las <a href="/guia-entidad-relacion/modelo-extendido/">jerarquías del modelo entidad-relación</a>, es la misma idea.</p>
+
+  <h2 id="super-el-constructor-de-arriba">super: el constructor de arriba</h2>
+  <p>El constructor de la subclase tiene que llamar al de la superclase. Si no lo pones, Java intenta llamar a uno sin parámetros, y como <code>Equipo</code> no lo tiene, sale este error:</p>
+  <pre class="salida"><code>error: constructor Equipo in class Equipo cannot be applied to given types;
+  required: String,String
+  found:    no arguments</code></pre>
+  <p>Los atributos <code>private</code> de la superclase existen en la subclase, pero no se pueden tocar directamente: <code>marca has private access in Equipo</code>. Se usa <code>getMarca()</code>.</p>
+
+  <h2 id="cambiar-un-metodo-heredado">Cambiar un método heredado</h2>
+  <p>Todos los equipos saben describirse, pero el portátil quiere añadir su batería. Se vuelve a escribir el método con <code>@Override</code>, y con <code>super.describir()</code> se aprovecha lo que ya hacía:</p>
+  <pre data-lenguaje="java"><code>@Override
+public String describir() {
+  return super.describir() + ", " + horasBateria + " h de batería";
+}</code></pre>
+  <p>No lo confundas con la sobrecarga. Sobrecargar es tener dos métodos con el mismo nombre y distintos parámetros. Aquí el nombre y los parámetros son iguales, y el de la subclase sustituye al otro.</p>
+
+  <h2 id="usar-la-subclase-donde-se-pide-la-superclase">Usar la subclase donde se pide la superclase</h2>
+  <p>Este método pide un <code>Equipo</code>, y le puedes pasar un portátil o un sobremesa:</p>
+  <pre data-lenguaje="java"><code>void main() {
+  Equipo portatil = new Portatil("P-01", "Lenovo", 9, 1.4);
+  Equipo sobremesa = new Sobremesa("S-01", "HP", true);
+  imprimirEtiqueta(portatil);
+  imprimirEtiqueta(sobremesa);
+}
+
+void imprimirEtiqueta(Equipo equipo) {
+  IO.println(equipo.describir());
+}</code></pre>
+  <pre class="salida"><code>Lenovo, n.º P-01, 9 h de batería
+HP, n.º S-01</code></pre>
+  <p>La variable es de tipo <code>Equipo</code> en los dos casos, pero se ejecuta el <code>describir</code> del objeto que hay dentro. Si mañana añades una tableta, <code>imprimirEtiqueta</code> no se toca.</p>
+  <p>El tipo de la variable decide <b>qué puedes pedir</b>. El tipo del objeto decide <b>qué se ejecuta</b>. Por eso <code>portatil.getHorasBateria()</code> no compila aquí: la variable es un <code>Equipo</code>, y los equipos en general no tienen batería.</p>
+
+  <h2 id="instanceof-y-la-conversion">instanceof y la conversión</h2>
+  <p>Para usar lo propio de la subclase, primero se comprueba de qué tipo es y después se convierte:</p>
+  <pre data-lenguaje="java"><code>if (equipo instanceof Portatil) {
+  Portatil portatil = (Portatil) equipo;
+  IO.println(portatil.getHorasBateria());
+}</code></pre>
+  <p>Si conviertes sin comprobar y no era un portátil, compila, pero al ejecutar se para:</p>
+  <pre class="salida"><code>Exception in thread "main" java.lang.ClassCastException: class Sobremesa cannot be cast to class Portatil</code></pre>
+  <p>Antes de escribir un <code>instanceof</code>, mira si se puede resolver con un método en la superclase que cada subclase cambie. Queda más corto y no hay que tocarlo al añadir tipos.</p>
+
+  <h2 id="interfaces">Interfaces</h2>
+  <p>Un portátil se puede transportar, y un proyector también. Pero un proyector no es un equipo de los nuestros, así que no comparten superclase. Lo que comparten es algo que saben hacer, y eso es una <b>interfaz</b>:</p>
+  <pre data-lenguaje="java"><code>public interface Transportable {
+
+  // Peso en kilos
+  double getPeso();
+}</code></pre>
+  <p>La interfaz dice qué métodos hay que tener, sin decir cómo se hacen. Cada clase lo escribe a su manera con <code>implements</code>:</p>
+  <pre data-lenguaje="java"><code>public class Proyector implements Transportable {
+
+  @Override
+  public double getPeso() {
+    return 3.2;
+  }
+}</code></pre>
+  <p>Si falta el método, el error es <code>is not abstract and does not override abstract method getPeso()</code>. Una clase puede heredar de otra y a la vez implementar interfaces, como el portátil completo:</p>
+  <details class="solucion">
+      <summary>Ver mi solución <span>Portatil.java</span></summary>
+      <pre data-lenguaje="java"><code>public class Portatil extends Equipo implements Transportable {
+
+  private final int horasBateria;
+  private final double peso;
+
+  public Portatil(String numeroSerie, String marca, int horasBateria, double peso) {
+    // Lo común lo prepara el constructor de Equipo
+    super(numeroSerie, marca);
+    this.horasBateria = horasBateria;
+    this.peso = peso;
+  }
+
+  public int getHorasBateria() {
+    return horasBateria;
+  }
+
+  // Lo mismo que cualquier equipo, y además la batería
+  @Override
+  public String describir() {
+    return super.describir() + ", " + horasBateria + " h de batería";
+  }
+
+  @Override
+  public double getPeso() {
+    return peso;
+  }
+}</code></pre>
+    </details>
+  <p>Ahora un método puede pedir cualquier cosa que se transporte:</p>
+  <pre data-lenguaje="java"><code>void avisarPeso(Transportable objeto) {
+  if (objeto.getPeso() &gt; 2) {
+    IO.println("Pesa " + objeto.getPeso() + " kg: usa el carrito");
+  }
+}</code></pre>
+
+  <h2 id="herencia-o-interfaz">Herencia o interfaz</h2>
+  <div class="tabla"><table>
+    <tr><th></th><th>Herencia</th><th>Interfaz</th></tr>
+    <tr><td>La frase</td><td>Es un equipo</td><td>Se puede transportar</td></tr>
+    <tr><td>Qué se comparte</td><td>Atributos y código</td><td>Los métodos que hay que tener</td></tr>
+    <tr><td>Cuántas por clase</td><td>Una</td><td>Las que quieras</td></tr>
+    <tr><td>Palabra</td><td><code>extends</code></td><td><code>implements</code></td></tr>
+  </table></div>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+
+  <section class="ejercicio" id="ej-billetes">
+    <h3>Ejercicio 8.1 · Billetes de tren</h3>
+    <p>Un <code>Billete</code> tiene un destino y un precio. El billete joven tiene un 25 % de descuento y el preferente, un suplemento de 12 €. Haz las tres clases. El <code>toString</code>, con el destino y el precio con dos decimales, tiene que estar escrito una sola vez.</p>
+    <pre data-lenguaje="java"><code>void main() {
+  IO.println(new Billete("Córdoba", 30));
+  IO.println(new BilleteJoven("Córdoba", 30));
+  IO.println(new BilletePreferente("Córdoba", 30));
+}</code></pre>
+    <pre class="salida"><code>Córdoba: 30,00 €
+Córdoba: 22,50 €
+Córdoba: 42,00 €</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>Billete.java</span></summary>
+      <pre data-lenguaje="java"><code>public class Billete {
+
+  private final String destino;
+  private final double precioBase;
+
+  public Billete(String destino, double precioBase) {
+    if (precioBase &lt; 0) {
+      throw new IllegalArgumentException("El precio no puede ser negativo");
+    }
+    this.destino = destino;
+    this.precioBase = precioBase;
+  }
+
+  public double getPrecio() {
+    return precioBase;
+  }
+
+  @Override
+  public String toString() {
+    return destino + ": " + String.format("%.2f", getPrecio()) + " €";
+  }
+}</code></pre>
+    </details>
+    <details class="solucion">
+      <summary>Ver mi solución <span>BilleteJoven.java</span></summary>
+      <pre data-lenguaje="java"><code>public class BilleteJoven extends Billete {
+
+  private static final double DESCUENTO = 0.25;
+
+  public BilleteJoven(String destino, double precioBase) {
+    super(destino, precioBase);
+  }
+
+  @Override
+  public double getPrecio() {
+    return super.getPrecio() * (1 - DESCUENTO);
+  }
+}</code></pre>
+    </details>
+    <details class="solucion">
+      <summary>Ver mi solución <span>BilletePreferente.java</span></summary>
+      <pre data-lenguaje="java"><code>public class BilletePreferente extends Billete {
+
+  private static final double SUPLEMENTO = 12;
+
+  public BilletePreferente(String destino, double precioBase) {
+    super(destino, precioBase);
+  }
+
+  @Override
+  public double getPrecio() {
+    return super.getPrecio() + SUPLEMENTO;
+  }
+}</code></pre>
+    </details>
+    <p>El truco está en que <code>toString</code> llama a <code>getPrecio()</code> en vez de usar <code>precioBase</code>. Como cada subclase cambia <code>getPrecio</code>, el mismo <code>toString</code> da tres precios.</p>
+  </section>
+
+  <section class="ejercicio" id="ej-reproductor">
+    <h3>Ejercicio 8.2 · Un reproductor que acepta de todo</h3>
+    <p>Un reproductor pone canciones y podcasts. De una canción se sabe el nombre, el artista y los segundos que dura. De un podcast, el programa, el número de episodio y los minutos. No tienen casi nada en común, pero los dos tienen un título que enseñar y una duración. Haz una interfaz <code>Reproducible</code> y las dos clases para que funcione este programa:</p>
+    <pre data-lenguaje="java"><code>void main() {
+  reproducir(new Cancion("Noche en vela", "Los Ruidosos", 187));
+  reproducir(new Podcast("Cables y café", 12, 45));
+}
+
+// Le da igual lo que sea, mientras se pueda reproducir
+void reproducir(Reproducible pista) {
+  int minutos = pista.getDuracion() / 60;
+  int segundos = pista.getDuracion() % 60;
+  IO.println("▶ " + pista.getTitulo() + " (" + minutos + ":" + String.format("%02d", segundos) + ")");
+}</code></pre>
+    <pre class="salida"><code>▶ Noche en vela · Los Ruidosos (3:07)
+▶ Cables y café, episodio 12 (45:00)</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>Reproducible.java</span></summary>
+      <pre data-lenguaje="java"><code>public interface Reproducible {
+
+  // Duración en segundos
+  int getDuracion();
+
+  // Lo que sale en la pantalla del reproductor
+  String getTitulo();
+}</code></pre>
+    </details>
+    <details class="solucion">
+      <summary>Ver mi solución <span>Cancion.java</span></summary>
+      <pre data-lenguaje="java"><code>public class Cancion implements Reproducible {
+
+  private final String nombre;
+  private final String artista;
+  private final int segundos;
+
+  public Cancion(String nombre, String artista, int segundos) {
+    this.nombre = nombre;
+    this.artista = artista;
+    this.segundos = segundos;
+  }
+
+  @Override
+  public int getDuracion() {
+    return segundos;
+  }
+
+  @Override
+  public String getTitulo() {
+    return nombre + " · " + artista;
+  }
+}</code></pre>
+    </details>
+    <details class="solucion">
+      <summary>Ver mi solución <span>Podcast.java</span></summary>
+      <pre data-lenguaje="java"><code>public class Podcast implements Reproducible {
+
+  private final String programa;
+  private final int episodio;
+  private final int minutos;
+
+  public Podcast(String programa, int episodio, int minutos) {
+    this.programa = programa;
+    this.episodio = episodio;
+    this.minutos = minutos;
+  }
+
+  @Override
+  public int getDuracion() {
+    return minutos * 60;
+  }
+
+  @Override
+  public String getTitulo() {
+    return programa + ", episodio " + episodio;
+  }
+}</code></pre>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-java/crear-clases/"><small>← Anterior</small>Crear tus clases</a>
+    <a class="siguiente" href="/guia-java/plan-de-pruebas/"><small>Siguiente →</small>Plan de pruebas</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Aprender Java desde cero</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. El código de las soluciones lo puedes copiar y usar como quieras.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

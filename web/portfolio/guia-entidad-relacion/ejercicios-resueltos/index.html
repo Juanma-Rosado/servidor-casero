@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo entidad-relación: 6 ejercicios resueltos con diagrama</title>
+<meta name="description" content="Seis ejercicios resueltos del modelo entidad-relación, de fácil a difícil, con el diagrama, las tablas y el porqué de cada decisión: taller, biblioteca, cine y más.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-entidad-relacion/ejercicios-resueltos/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Modelo entidad-relación: 6 ejercicios resueltos con diagrama">
+<meta property="og:description" content="Seis ejercicios resueltos del modelo entidad-relación, de fácil a difícil, con el diagrama, las tablas y el porqué de cada decisión: taller, biblioteca, cine y más.">
+<meta property="og:url" content="https://juanmarosado.com/guia-entidad-relacion/ejercicios-resueltos/">
+<meta property="og:image" content="https://juanmarosado.com/guia-entidad-relacion/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: modelo entidad-relación, del enunciado a las tablas">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Modelo entidad-relación: 6 ejercicios resueltos con diagrama",
+      "description": "Seis ejercicios resueltos del modelo entidad-relación, de fácil a difícil, con el diagrama, las tablas y el porqué de cada decisión: taller, biblioteca, cine y más.",
+      "image": "https://juanmarosado.com/guia-entidad-relacion/img/og.png",
+      "url": "https://juanmarosado.com/guia-entidad-relacion/ejercicios-resueltos/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-entidad-relacion/ejercicios-resueltos/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Modelo entidad-relación",
+          "item": "https://juanmarosado.com/guia-entidad-relacion/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Ejercicios resueltos",
+          "item": "https://juanmarosado.com/guia-entidad-relacion/ejercicios-resueltos/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224b">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Ejercicios resueltos</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Modelo entidad-relación</p>
+    <p class="lateral__subtitulo">Del enunciado a las tablas</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-entidad-relacion/"><span class="numero">00</span><span>Símbolos y pasos</span></a></li>
+      <li><a href="/guia-entidad-relacion/cardinalidad/"><span class="numero">01</span><span>Participación y cardinalidad</span></a></li>
+      <li><a href="/guia-entidad-relacion/relacion-ternaria/"><span class="numero">02</span><span>Relación ternaria</span></a></li>
+      <li><a href="/guia-entidad-relacion/entidad-debil/"><span class="numero">03</span><span>Entidad débil</span></a></li>
+      <li><a href="/guia-entidad-relacion/modelo-extendido/"><span class="numero">04</span><span>Modelo extendido</span></a></li>
+      <li><a href="/guia-entidad-relacion/pasar-a-tablas/"><span class="numero">05</span><span>Pasar a tablas</span></a></li>
+      <li><a href="/guia-entidad-relacion/normalizacion/"><span class="numero">06</span><span>Normalización</span></a></li>
+      <li><a href="/guia-entidad-relacion/ejercicios-resueltos/" aria-current="page"><span class="numero">07</span><span>Ejercicios resueltos</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#los-seis-ejercicios">Los seis ejercicios</a></li>
+          <li><a href="#ej-taller">7.1 · Taller de bicicletas</a></li>
+          <li><a href="#ej-inventario">7.2 · Inventario de un instituto</a></li>
+          <li><a href="#ej-biblioteca">7.3 · Biblioteca</a></li>
+          <li><a href="#ej-festival">7.4 · Festival de música</a></li>
+          <li><a href="#ej-red-social">7.5 · Red social de fotos</a></li>
+          <li><a href="#ej-cines">7.6 · Cadena de cines</a></li>
+          <li><a href="#antes-de-dar-un-ejercicio-por-terminado">Antes de dar un ejercicio por terminado</a></li>
+        </ol></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-entidad-relacion/">Modelo entidad-relación</a> › Ejercicios resueltos</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 7</p>
+  <h1>Ejercicios resueltos del modelo entidad-relación</h1>
+  <p class="entradilla">Seis enunciados, del más fácil al más difícil. Cada solución tiene el diagrama, las tablas y las decisiones que no están claras a la primera. Haz el tuyo en papel antes de abrirla.</p>
+  <p>Tu diagrama puede ser distinto y estar bien. Si el enunciado no aclara algo, lo que cuenta es que tus suposiciones estén escritas y que el diagrama las cumpla.</p>
+
+  <h2 id="los-seis-ejercicios">Los seis ejercicios</h2>
+  <section class="ejercicio" id="ej-taller">
+    <h3>Ejercicio 7.1 · Taller de bicicletas</h3>
+    <p>Un taller guarda de cada cliente el DNI, el nombre y el teléfono. Cada cliente tiene una o varias bicicletas, y de cada bicicleta se guarda el número de bastidor y la marca. Una bicicleta es de un solo cliente.</p>
+    <p>Cada vez que se arregla una bicicleta se hace una reparación, con número de parte, fecha y avería. En una reparación se pueden usar varias piezas, y se apunta la cantidad de cada una. De las piezas se guarda el código, el nombre y el precio.</p>
+    <details class="solucion">
+      <summary>Ver mi solución <span>1:N y N:M</span></summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-entidad-relacion/img/ejercicio-taller.svg" width="646" height="480" alt="Taller de bicicletas: CLIENTE tiene BICICLETA (1:N), BICICLETA recibe REPARACIÓN (1:N) y REPARACIÓN usa PIEZA (N:M, con cantidad)" loading="lazy"></figure>
+        <ul>
+          <li><b>La cantidad va en <code>Usa</code>.</b> No es de la pieza ni de la reparación: es cuántas de esa pieza se usaron en esa reparación.</li>
+          <li><b>La reparación no se une al cliente.</b> Se llega a él por la bicicleta. Si añades esa relación, guardas lo mismo dos veces.</li>
+          <li><b>He supuesto</b> que puede haber reparaciones sin piezas, como un ajuste de frenos, y piezas que todavía no se han usado.</li>
+        </ul>
+        <pre data-lenguaje="modelo relacional"><code>CLIENTE (<u>dni</u>, nombre, teléfono)
+BICICLETA (<u>num_bastidor</u>, marca, <b>dni_cliente</b>)
+REPARACIÓN (<u>num_parte</u>, fecha, avería, <b>num_bastidor</b>)
+PIEZA (<u>código</u>, nombre, precio)
+USA (<b><u>num_parte</u></b>, <b><u>cod_pieza</u></b>, cantidad)</code></pre>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-inventario">
+    <h3>Ejercicio 7.2 · Inventario de un instituto</h3>
+    <p>Un instituto quiere controlar sus ordenadores. De cada equipo se guarda el número de serie, la marca y la fecha de compra. Todos los equipos son portátiles o sobremesas. De los portátiles interesan las pulgadas y la duración de la batería. De los sobremesas, el tamaño de la caja y, si lo tienen, el modelo del monitor.</p>
+    <p>Cada equipo está en un aula. Las aulas tienen un número y una planta, y puede haber aulas sin equipos.</p>
+    <details class="solucion">
+      <summary>Ver mi solución <span>jerarquía</span></summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-entidad-relacion/img/ejercicio-equipos.svg" width="646" height="352" alt="Inventario: EQUIPO está en AULA (1:N) y se divide en PORTÁTIL y SOBREMESA, una jerarquía exclusiva y total" loading="lazy"></figure>
+        <ul>
+          <li><b>La jerarquía es exclusiva y total.</b> «Todos son portátiles o sobremesas» dice las dos cosas: no hay de otro tipo y ninguno es ambos.</li>
+          <li><b>El aula se une al supertipo.</b> Da igual el tipo de equipo, así que la relación se pone una vez y no dos.</li>
+          <li><b>El monitor es opcional</b>, con línea discontinua.</li>
+        </ul>
+        <p>Dejo las tres tablas, para no tener columnas vacías ni repetir la relación con el aula:</p>
+        <pre data-lenguaje="modelo relacional"><code>AULA (<u>número</u>, planta)
+EQUIPO (<u>num_serie</u>, marca, fecha_compra, tipo, <b>num_aula</b>)
+PORTÁTIL (<b><u>num_serie</u></b>, pulgadas, batería)
+SOBREMESA (<b><u>num_serie</u></b>, tamaño_caja, monitor)</code></pre>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-biblioteca">
+    <h3>Ejercicio 7.3 · Biblioteca</h3>
+    <p>De cada libro se guarda el ISBN y el título. Lo escriben uno o varios autores, de los que se guarda un código y el nombre. En la base de datos solo están los autores de los que hay algún libro.</p>
+    <p>La biblioteca tiene uno o varios ejemplares de cada libro, numerados desde el 1, y apunta el estado de cada uno. Los socios, con número y nombre, se llevan ejemplares en préstamo. Un socio puede llevarse el mismo ejemplar en fechas distintas, y un ejemplar solo se presta una vez al día. Se guarda la fecha de préstamo y la de devolución.</p>
+    <details class="solucion">
+      <summary>Ver mi solución <span>entidad débil y fechas</span></summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-entidad-relacion/img/ejercicio-biblioteca.svg" width="626" height="504" alt="Biblioteca: AUTOR escribe LIBRO (N:M), LIBRO tiene EJEMPLAR, que es débil por identificación, y EJEMPLAR se presta a SOCIO (N:M)" loading="lazy"></figure>
+        <ul>
+          <li><b>Libro y ejemplar son dos entidades.</b> El libro es el título. El ejemplar es el objeto que te llevas a casa y el que tiene un estado.</li>
+          <li><b>El ejemplar es débil por identificación.</b> Todos los libros tienen un ejemplar 1.</li>
+          <li><b>La fecha de préstamo es multivaluada</b>, porque el mismo socio puede llevarse el mismo ejemplar varias veces. Cada una tiene su fecha de devolución, que está vacía hasta que lo devuelve.</li>
+        </ul>
+        <pre data-lenguaje="modelo relacional"><code>AUTOR (<u>cod_autor</u>, nombre)
+LIBRO (<u>isbn</u>, título)
+ESCRIBE (<b><u>cod_autor</u></b>, <b><u>isbn</u></b>)
+EJEMPLAR (<b><u>isbn</u></b>, <u>num_ejemplar</u>, estado)
+SOCIO (<u>num_socio</u>, nombre)
+PRÉSTAMO (<b><u>isbn</u></b>, <b><u>num_ejemplar</u></b>, <u>fecha_préstamo</u>, <b>num_socio</b>, fecha_devolución)</code></pre>
+        <p>El socio se queda fuera de la clave de <code>PRÉSTAMO</code>. Como un ejemplar solo se presta una vez al día, con el ejemplar y la fecha ya hay bastante.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-festival">
+    <h3>Ejercicio 7.4 · Festival de música</h3>
+    <p>Un festival dura varios días y tiene varios escenarios, cada uno con un código y un aforo. De los grupos se guarda el nombre, que no se repite, y el estilo. Cada día, un grupo toca como mucho en un escenario, aunque puede volver a tocar otro día. En un escenario tocan varios grupos el mismo día. Se quiere saber a qué hora toca cada uno.</p>
+    <details class="solucion">
+      <summary>Ver mi solución <span>relación ternaria</span></summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-entidad-relacion/img/ejercicio-festival.svg" width="616" height="256" alt="Festival: relación ternaria Toca entre GRUPO, DÍA y ESCENARIO, N:M:1, con la hora como atributo" loading="lazy"></figure>
+        <ul>
+          <li><b>Es ternaria</b> porque el hecho es «este grupo toca este día en este escenario». Con relaciones de dos en dos no se sabría dónde tocó cada día. Lo explico en el <a href="/guia-entidad-relacion/relacion-ternaria/">capítulo de ternarias</a>.</li>
+          <li><b>Junto a <code>ESCENARIO</code> va <code>(0,1)</code></b>: un grupo y un día dan un escenario como mucho.</li>
+          <li><b>La hora es de la relación.</b> Depende del grupo, del día y del escenario.</li>
+        </ul>
+        <pre data-lenguaje="modelo relacional"><code>GRUPO (<u>nombre</u>, estilo)
+ESCENARIO (<u>cod_escenario</u>, aforo)
+DÍA (<u>fecha</u>)
+TOCA (<b><u>nombre_grupo</u></b>, <b><u>fecha</u></b>, <b>cod_escenario</b>, hora)</code></pre>
+        <p>La tabla <code>DÍA</code> solo tiene la fecha. Si no vas a guardar nada más de cada día, se puede quitar y dejar la fecha en <code>TOCA</code>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-red-social">
+    <h3>Ejercicio 7.5 · Red social de fotos</h3>
+    <p>Los usuarios se registran con un alias, que no se repite, y un correo, que tampoco se repite. Un usuario puede seguir a otros y que otros le sigan. Cada foto la sube un usuario y tiene un código, una fecha y, si quiere, un texto. A un usuario le pueden gustar muchas fotos, y una foto puede gustar a muchos.</p>
+    <details class="solucion">
+      <summary>Ver mi solución <span>reflexiva N:M</span></summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-entidad-relacion/img/ejercicio-red-social.svg" width="540" height="404" alt="Red social: USUARIO sigue a USUARIO (N:M), sube FOTO (1:N) y a un USUARIO le gusta una FOTO (N:M)" loading="lazy"></figure>
+        <ul>
+          <li><b>Seguir es una reflexiva N:M.</b> Que yo te siga no quiere decir que tú me sigas, así que hay dos papeles: el que sigue y al que siguen.</li>
+          <li><b>Hay dos relaciones entre usuario y foto</b>, porque significan cosas distintas. Subir es 1:N y gustar es N:M.</li>
+          <li><b>El correo es clave alternativa.</b> Tampoco se repite, pero he elegido el alias.</li>
+        </ul>
+        <pre data-lenguaje="modelo relacional"><code>USUARIO (<u>alias</u>, <u class="alterna">correo</u>)
+SIGUE_A (<b><u>alias_seguidor</u></b>, <b><u>alias_seguido</u></b>)
+FOTO (<u>cod_foto</u>, fecha, texto, <b>alias_autor</b>)
+LE_GUSTA (<b><u>alias</u></b>, <b><u>cod_foto</u></b>)</code></pre>
+        <p>Con esta clave, <code>LE_GUSTA</code> no deja dar dos veces a me gusta en la misma foto. Lo que no impide <code>SIGUE_A</code> es que alguien se siga a sí mismo: eso hay que comprobarlo aparte.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-cines">
+    <h3>Ejercicio 7.6 · Cadena de cines</h3>
+    <p>Una cadena tiene varios cines, con un código y un nombre. Cada cine tiene una o varias salas, numeradas desde la 1, y de cada sala se guarda el aforo.</p>
+    <p>En las salas se proyectan películas. Una película se proyecta muchas veces, en varias salas y a distintas horas, incluso varias veces en la misma. Se guarda la fecha y la hora de cada proyección. De las películas se guarda un código y el título, y también si una es la secuela de otra. Una película es secuela de una como mucho, y tiene como mucho una secuela directa.</p>
+    <details class="solucion">
+      <summary>Ver mi solución <span>débil, reflexiva y fechas</span></summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-entidad-relacion/img/ejercicio-cine.svg" width="619" height="419" alt="Cadena de cines: CINE tiene SALA, débil por identificación; SALA proyecta PELÍCULA (N:M) y una PELÍCULA es secuela de otra (1:1)" loading="lazy"></figure>
+        <ul>
+          <li><b>La sala es débil por identificación.</b> Todos los cines tienen una sala 1.</li>
+          <li><b>La fecha y hora es multivaluada.</b> La misma película se pone varias veces en la misma sala.</li>
+          <li><b>La secuela es una reflexiva 1:1 con los dos mínimos a 0.</b> Hay películas sin secuela y películas que no lo son de ninguna. Por eso sale una tabla.</li>
+        </ul>
+        <pre data-lenguaje="modelo relacional"><code>CINE (<u>cod_cine</u>, nombre)
+SALA (<b><u>cod_cine</u></b>, <u>num_sala</u>, aforo)
+PELÍCULA (<u>cod_película</u>, título)
+ES_SECUELA_DE (<b><u>cod_secuela</u></b>, <b><u class="alterna">cod_anterior</u></b>)
+PROYECTA (<b><u>cod_cine</u></b>, <b><u>num_sala</u></b>, <u>fecha_hora</u>, <b>cod_película</b>)</code></pre>
+        <p>La película no está en la clave de <code>PROYECTA</code>: en una sala y a una hora solo puede haber una. Si la metieras, la base de datos dejaría poner dos películas a la vez en la misma sala.</p>
+      </div>
+    </details>
+  </section>
+
+  <h2 id="antes-de-dar-un-ejercicio-por-terminado">Antes de dar un ejercicio por terminado</h2>
+  <ul>
+    <li>Todas las entidades fuertes tienen clave.</li>
+    <li>Todas las relaciones tienen sus pares y su cardinalidad.</li>
+    <li>Ningún atributo es la clave de otra entidad. Si en <code>BICICLETA</code> has puesto <code>dni_cliente</code>, sobra: para eso está la relación. En las tablas sí aparecerá.</li>
+    <li>Cada frase del enunciado está en el diagrama o apuntada debajo.</li>
+    <li>Las suposiciones están escritas.</li>
+  </ul>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-entidad-relacion/normalizacion/"><small>← Anterior</small>Normalización</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Modelo entidad-relación con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

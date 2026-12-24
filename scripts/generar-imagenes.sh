@@ -4,6 +4,9 @@
 #  - web/portfolio/img/og.png              imagen al compartir la web (1200 × 630)
 #  - web/portfolio/guia-dual-w11-mint/img/og.png  la de la guía de dual boot (1200 × 630)
 #  - web/portfolio/guia-active-directory/img/og.png  la de la guía de Active Directory (1200 × 630)
+#  - web/portfolio/guia-entidad-relacion/img/og.png  la del modelo entidad-relación (1200 × 630)
+#  - web/portfolio/guia-git/img/og.png     la de la guía de Git (1200 × 630)
+#  - web/portfolio/guia-ubuntu-server/img/og.png  la de Ubuntu Server (1200 × 630)
 #  - web/portfolio/guia-java/img/og.png    la de la guía de Java (1200 × 630)
 #  - web/portfolio/guia-html/img/og.png    la de la guía de HTML (1200 × 630)
 #  - web/portfolio/guia-html/ejemplos/     fotos y PDF de los ejercicios de la guía de HTML
@@ -106,6 +109,12 @@ capturar "og.html" 1200 630 "$carpetaImagenes/og.png"
 capturar "og-guia-dual.html" 1200 630 "$raiz/web/portfolio/guia-dual-w11-mint/img/og.png"
 mkdir -p "$raiz/web/portfolio/guia-active-directory/img"
 capturar "og-guia-active-directory.html" 1200 630 "$raiz/web/portfolio/guia-active-directory/img/og.png"
+mkdir -p "$raiz/web/portfolio/guia-entidad-relacion/img"
+capturar "og-guia-entidad-relacion.html" 1200 630 "$raiz/web/portfolio/guia-entidad-relacion/img/og.png"
+mkdir -p "$raiz/web/portfolio/guia-git/img"
+capturar "og-guia-git.html" 1200 630 "$raiz/web/portfolio/guia-git/img/og.png"
+mkdir -p "$raiz/web/portfolio/guia-ubuntu-server/img"
+capturar "og-guia-ubuntu-server.html" 1200 630 "$raiz/web/portfolio/guia-ubuntu-server/img/og.png"
 mkdir -p "$raiz/web/portfolio/guia-java/img"
 capturar "og-guia-java.html" 1200 630 "$raiz/web/portfolio/guia-java/img/og.png"
 mkdir -p "$raiz/web/portfolio/guia-html/img"

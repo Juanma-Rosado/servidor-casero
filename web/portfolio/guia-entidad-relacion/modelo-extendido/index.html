@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo entidad-relación extendido: jerarquías y restricciones</title>
+<meta name="description" content="Jerarquías exclusivas, solapadas, totales y parciales, y las restricciones de exclusividad, exclusión, inclusividad e inclusión, con un ejemplo de cada una.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-entidad-relacion/modelo-extendido/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Modelo entidad-relación extendido: jerarquías y restricciones">
+<meta property="og:description" content="Jerarquías exclusivas, solapadas, totales y parciales, y las restricciones de exclusividad, exclusión, inclusividad e inclusión, con un ejemplo de cada una.">
+<meta property="og:url" content="https://juanmarosado.com/guia-entidad-relacion/modelo-extendido/">
+<meta property="og:image" content="https://juanmarosado.com/guia-entidad-relacion/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: modelo entidad-relación, del enunciado a las tablas">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Modelo entidad-relación extendido: jerarquías y restricciones",
+      "description": "Jerarquías exclusivas, solapadas, totales y parciales, y las restricciones de exclusividad, exclusión, inclusividad e inclusión, con un ejemplo de cada una.",
+      "image": "https://juanmarosado.com/guia-entidad-relacion/img/og.png",
+      "url": "https://juanmarosado.com/guia-entidad-relacion/modelo-extendido/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-entidad-relacion/modelo-extendido/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Modelo entidad-relación",
+          "item": "https://juanmarosado.com/guia-entidad-relacion/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Modelo extendido",
+          "item": "https://juanmarosado.com/guia-entidad-relacion/modelo-extendido/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224b">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Modelo extendido</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Modelo entidad-relación</p>
+    <p class="lateral__subtitulo">Del enunciado a las tablas</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-entidad-relacion/"><span class="numero">00</span><span>Símbolos y pasos</span></a></li>
+      <li><a href="/guia-entidad-relacion/cardinalidad/"><span class="numero">01</span><span>Participación y cardinalidad</span></a></li>
+      <li><a href="/guia-entidad-relacion/relacion-ternaria/"><span class="numero">02</span><span>Relación ternaria</span></a></li>
+      <li><a href="/guia-entidad-relacion/entidad-debil/"><span class="numero">03</span><span>Entidad débil</span></a></li>
+      <li><a href="/guia-entidad-relacion/modelo-extendido/" aria-current="page"><span class="numero">04</span><span>Modelo extendido</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#jerarquias-supertipo-y-subtipos">Jerarquías: supertipo y subtipos</a></li>
+          <li><a href="#los-cuatro-tipos-de-jerarquia">Los cuatro tipos de jerarquía</a></li>
+          <li><a href="#exclusividad-y-exclusion">Exclusividad y exclusión</a></li>
+          <li><a href="#inclusividad-e-inclusion">Inclusividad e inclusión</a></li>
+          <li><a href="#como-no-confundir-las-cuatro">Cómo no confundir las cuatro</a></li>
+          <li><a href="#practica">Practica</a></li>
+          <li><a href="#ej-extendido">4.1 · ¿Qué hay en cada frase?</a></li>
+        </ol></li>
+      <li><a href="/guia-entidad-relacion/pasar-a-tablas/"><span class="numero">05</span><span>Pasar a tablas</span></a></li>
+      <li><a href="/guia-entidad-relacion/normalizacion/"><span class="numero">06</span><span>Normalización</span></a></li>
+      <li><a href="/guia-entidad-relacion/ejercicios-resueltos/"><span class="numero">07</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-entidad-relacion/">Modelo entidad-relación</a> › Modelo extendido</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 4</p>
+  <h1>Modelo entidad-relación extendido</h1>
+  <p class="entradilla">El modelo extendido añade dos cosas al básico: las jerarquías, para cuando una entidad tiene varios tipos, y las restricciones entre relaciones.</p>
+
+  <h2 id="jerarquias-supertipo-y-subtipos">Jerarquías: supertipo y subtipos</h2>
+  <p>Una jerarquía sirve cuando varias entidades comparten datos y además cada una tiene los suyos. Un portátil y un sobremesa tienen los dos número de serie y marca, pero solo el portátil tiene batería. Lo común va en el <b>supertipo</b> (<code>EQUIPO</code>) y lo propio en cada <b>subtipo</b>.</p>
+  <p>Se dibuja con un triángulo hacia abajo, sin nombre, porque siempre se lee igual: un portátil <b>es un</b> equipo. Si hay un atributo que dice de qué tipo es cada uno, se llama <b>discriminante</b> y se une al triángulo.</p>
+  <p>Si los subtipos no tienen ni atributos ni relaciones propias, no hagas una jerarquía. Con un atributo <code>tipo</code> es suficiente.</p>
+
+  <h2 id="los-cuatro-tipos-de-jerarquia">Los cuatro tipos de jerarquía</h2>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/jerarquias.svg" width="630" height="542" alt="Los cuatro tipos de jerarquía: exclusiva y total, exclusiva y parcial, solapada y total, y solapada y parcial"></figure>
+  <p>Salen de contestar dos preguntas:</p>
+  <ul>
+    <li><b>¿Puede ser de dos tipos a la vez?</b> Si no puede, es <b>exclusiva</b> y se dibuja un arco. Si puede, es <b>solapada</b>.</li>
+    <li><b>¿Tiene que ser de alguno?</b> Si es obligatorio, es <b>total</b> y se dibuja un círculo encima del triángulo. Si no, es <b>parcial</b>.</li>
+  </ul>
+  <div class="tabla"><table>
+    <tr><th>Tipo</th><th>Ejemplo del dibujo</th></tr>
+    <tr><td>Exclusiva y total</td><td>Todo equipo es portátil o sobremesa, y nunca las dos cosas</td></tr>
+    <tr><td>Exclusiva y parcial</td><td>Un producto puede ser un libro, un disco u otra cosa, como una taza</td></tr>
+    <tr><td>Solapada y total</td><td>Todo anuncio sale en la web, en papel o en los dos sitios</td></tr>
+    <tr><td>Solapada y parcial</td><td>Una persona puede ser socia, monitora, las dos cosas o ninguna</td></tr>
+  </table></div>
+  <p>La participación de una jerarquía es siempre la misma: <code>(1,1)</code> en el supertipo y <code>(0,1)</code> en cada subtipo. Por eso no suele escribirse.</p>
+
+  <h2 id="exclusividad-y-exclusion">Exclusividad y exclusión</h2>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/restricciones.svg" width="712" height="342" alt="Exclusividad entre Alquila y Compra, marcada con un arco, y exclusión entre Juega y Arbitra, con una línea discontinua" loading="lazy"></figure>
+  <ul>
+    <li><b>Exclusividad</b> (arco). Una plaza de garaje se alquila o se compra. Si está en una de las dos relaciones, ya no puede estar en la otra, con ningún cliente.</li>
+    <li><b>Exclusión</b> (línea discontinua). Una persona no puede jugar y arbitrar <b>el mismo</b> partido. Sí puede jugar uno y arbitrar otro.</li>
+  </ul>
+
+  <h2 id="inclusividad-e-inclusion">Inclusividad e inclusión</h2>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/restricciones-inclusion.svg" width="712" height="342" alt="Inclusividad entre Compra y Vende, con una flecha curva, e inclusión entre Compra y Valora, con una flecha recta discontinua" loading="lazy"></figure>
+  <ul>
+    <li><b>Inclusividad</b> (flecha curva). Para vender en una web de segunda mano, antes tienes que haber comprado algo. Vale cualquier producto.</li>
+    <li><b>Inclusión</b> (flecha recta discontinua). Para valorar un producto tienes que haber comprado <b>ese mismo</b> producto.</li>
+  </ul>
+  <p>La flecha apunta a la relación que se tiene que cumplir antes.</p>
+
+  <h2 id="como-no-confundir-las-cuatro">Cómo no confundir las cuatro</h2>
+  <div class="tabla"><table>
+    <tr><th></th><th>Afecta a cualquier pareja</th><th>Afecta a la misma pareja</th></tr>
+    <tr><td><b>Una impide la otra</b></td><td>Exclusividad: arco</td><td>Exclusión: línea discontinua</td></tr>
+    <tr><td><b>Una obliga a la otra</b></td><td>Inclusividad: flecha curva</td><td>Inclusión: flecha recta discontinua</td></tr>
+  </table></div>
+  <p>Fíjate en las palabras «el mismo» o «ese» del enunciado. Si aparecen, es exclusión o inclusión, las de línea discontinua.</p>
+  <p>Estas restricciones no se ven en las tablas. Hay que apuntarlas aparte, porque luego se controlan con comprobaciones en la base de datos.</p>
+
+  <h2 id="practica">Practica</h2>
+  <section class="ejercicio" id="ej-extendido">
+    <h3>Ejercicio 4.1 · ¿Qué hay en cada frase?</h3>
+    <ol>
+      <li>Los vehículos de una empresa son furgonetas o motos. No hay de otro tipo.</li>
+      <li>Un profesor no puede ser tutor y jefe de estudios a la vez, da igual de qué grupo.</li>
+      <li>Para reseñar un hotel tienes que haberte alojado en él.</li>
+      <li>Los trabajadores de un instituto pueden ser profesores. Los demás no nos interesan por separado.</li>
+      <li>Un alumno no puede corregir el trabajo que ha entregado, pero sí los de los demás.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ol>
+          <li>Jerarquía <b>exclusiva y total</b>: es una de las dos y no hay más.</li>
+          <li><b>Exclusividad</b>: estar en una relación impide estar en la otra.</li>
+          <li><b>Inclusión</b>: tiene que ser el mismo hotel.</li>
+          <li>Jerarquía con un solo subtipo, <b>parcial</b>: hay trabajadores que no son profesores.</li>
+          <li><b>Exclusión</b>: solo afecta al mismo trabajo.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-entidad-relacion/entidad-debil/"><small>← Anterior</small>Entidad débil</a>
+    <a class="siguiente" href="/guia-entidad-relacion/pasar-a-tablas/"><small>Siguiente →</small>Pasar a tablas</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Modelo entidad-relación con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="29.8 5 540 404" width="540" height="404" role="img">
+<title>Red social: USUARIO sigue a USUARIO (N:M), sube FOTO (1:N) y a un USUARIO le gusta una FOTO (N:M)</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .numero, .marca { fill: #b0442a; font-weight: bold; }
+  .parcial { text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 3px; }
+</style>
+<rect x="29.8" y="5" width="540" height="404" style="fill: #fdfcf9; stroke: none"/>
+<polyline points="143.763,78 109.763,78 109.763,180 152,180"/>
+<polyline points="256.237,78 290.237,78 290.237,180 248,180"/>
+<line x1="200" y1="287" x2="200" y2="210"/>
+<line x1="256" y1="320" x2="382" y2="320"/>
+<polygon class="lleno" points="382,320 372,325 372,315"/>
+<line x1="368.443" y1="200" x2="248" y2="200"/>
+<polygon class="lleno" points="248,200 258,195 258,205"/>
+<line x1="430" y1="233" x2="430" y2="300"/>
+<polygon class="lleno" points="430,300 425,290 435,290"/>
+<line x1="152" y1="202" x2="96" y2="202"/>
+<line x1="164" y1="210" x2="164" y2="224"/>
+<line x1="396" y1="340" x2="396" y2="366"/>
+<line x1="454" y1="340" x2="454" y2="366"/>
+<line x1="478" y1="320" x2="504" y2="320" stroke-dasharray="5 4"/>
+<rect x="152" y="170" width="96" height="40"/>
+<polygon points="143.763,78 200,45 256.237,78 200,111"/>
+<polygon points="144,320 200,287 256,320 200,353"/>
+<rect x="382" y="300" width="96" height="40"/>
+<polygon points="368.443,200 430,167 491.557,200 430,233"/>
+<circle cx="96" cy="202" r="6" class="lleno"/>
+<circle cx="164" cy="224" r="6"/>
+<path class="lleno" d="M164 218 A6 6 0 0 1 164 230 Z"/>
+<circle cx="396" cy="366" r="6" class="lleno"/>
+<circle cx="454" cy="366" r="6"/>
+<circle cx="504" cy="320" r="6"/>
+<text x="200" y="195" text-anchor="middle" font-size="14">USUARIO</text>
+<text x="200" y="83" text-anchor="middle" font-size="13">Sigue a</text>
+<text x="101.763" y="146" text-anchor="end" font-size="13" class="numero">(0,N)</text>
+<text x="298.237" y="146" text-anchor="start" font-size="13" class="numero">(0,N)</text>
+<text x="200" y="36" text-anchor="middle" font-size="13" class="numero">N:M</text>
+<text x="200" y="325" text-anchor="middle" font-size="13">Sube</text>
+<text x="430" y="325" text-anchor="middle" font-size="14">FOTO</text>
+<text x="430" y="205" text-anchor="middle" font-size="13">Le gusta</text>
+<text x="209" y="227" text-anchor="start" font-size="13" class="numero">(1,1)</text>
+<text x="368" y="311" text-anchor="end" font-size="13" class="numero">(0,N)</text>
+<text x="362.443" y="218" text-anchor="end" font-size="13" class="numero">(0,N)</text>
+<text x="439" y="288" text-anchor="start" font-size="13" class="numero">(0,N)</text>
+<text x="430" y="158" text-anchor="middle" font-size="13" class="numero">N:M</text>
+<text x="128" y="325" text-anchor="end" font-size="13" class="numero">1:N</text>
+<text x="85" y="206" text-anchor="end" font-size="12">alias</text>
+<text x="164" y="245" text-anchor="middle" font-size="12">correo</text>
+<text x="396" y="387" text-anchor="middle" font-size="12">cod_foto</text>
+<text x="454" y="387" text-anchor="middle" font-size="12">fecha</text>
+<text x="515" y="324" text-anchor="start" font-size="12">texto</text>
+</svg>

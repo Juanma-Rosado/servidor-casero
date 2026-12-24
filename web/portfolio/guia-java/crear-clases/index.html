@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crear una clase en Java: atributos, constructor y métodos</title>
+<meta name="description" content="Cómo se escribe una clase en Java paso a paso: atributos privados, constructores, this, static, excepciones propias, toString y equals. Con 3 ejercicios.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-java/crear-clases/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Crear una clase en Java: atributos, constructor y métodos">
+<meta property="og:description" content="Cómo se escribe una clase en Java paso a paso: atributos privados, constructores, this, static, excepciones propias, toString y equals. Con 3 ejercicios.">
+<meta property="og:url" content="https://juanmarosado.com/guia-java/crear-clases/">
+<meta property="og:image" content="https://juanmarosado.com/guia-java/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: aprender Java desde cero, con ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Crear una clase en Java: atributos, constructor y métodos",
+      "description": "Cómo se escribe una clase en Java paso a paso: atributos privados, constructores, this, static, excepciones propias, toString y equals. Con 3 ejercicios.",
+      "image": "https://juanmarosado.com/guia-java/img/og.png",
+      "url": "https://juanmarosado.com/guia-java/crear-clases/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-java/crear-clases/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Java desde cero",
+          "item": "https://juanmarosado.com/guia-java/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Crear tus clases",
+          "item": "https://juanmarosado.com/guia-java/crear-clases/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224b">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Crear tus clases</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Java desde cero</p>
+    <p class="lateral__subtitulo">Java 25 · 33 ejercicios resueltos</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-java/" data-antes="siguiente"><span class="numero">00</span><span>Cómo usar esta guía</span></a></li>
+      <li><a href="/guia-java/primer-programa/" data-antes="preparar"><span class="numero">01</span><span>El primer programa</span></a></li>
+      <li><a href="/guia-java/variables-y-operadores/" data-antes="datos"><span class="numero">02</span><span>Variables y operadores</span></a></li>
+      <li><a href="/guia-java/clases-y-objetos/" data-antes="objetos"><span class="numero">03</span><span>Clases y objetos</span></a></li>
+      <li><a href="/guia-java/condicionales/" data-antes="decisiones"><span class="numero">04</span><span>Condicionales</span></a></li>
+      <li><a href="/guia-java/bucles/" data-antes="bucles"><span class="numero">05</span><span>Bucles</span></a></li>
+      <li><a href="/guia-java/excepciones/" data-antes="errores"><span class="numero">06</span><span>Errores y excepciones</span></a></li>
+      <li><a href="/guia-java/crear-clases/" aria-current="page"><span class="numero">07</span><span>Crear tus clases</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#una-clase-con-lo-minimo">Una clase con lo mínimo</a></li>
+          <li><a href="#por-que-los-atributos-son-private">Por qué los atributos son private</a></li>
+          <li><a href="#getters-y-setters">Getters y setters</a></li>
+          <li><a href="#el-constructor">El constructor</a></li>
+          <li><a href="#para-que-sirve-this">Para qué sirve this</a></li>
+          <li><a href="#static-lo-que-es-de-la-clase">static: lo que es de la clase</a></li>
+          <li><a href="#lanzar-excepciones">Lanzar excepciones</a></li>
+          <li><a href="#tostring-y-equals">toString y equals</a></li>
+          <li><a href="#la-clase-entera">La clase entera</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-marcador">7.1 · Marcador de un partido</a></li>
+          <li><a href="#ej-dado">7.2 · Un dado de las caras que quieras</a></li>
+          <li><a href="#ej-aparcamiento">7.3 · Aparcamiento con su propia excepción</a></li>
+        </ol></li>
+      <li><a href="/guia-java/herencia/"><span class="numero">08</span><span>Herencia e interfaces</span></a></li>
+      <li><a href="/guia-java/plan-de-pruebas/"><span class="numero">09</span><span>Plan de pruebas</span></a></li>
+      <li><a href="/guia-java/junit/"><span class="numero">10</span><span>JUnit en Eclipse</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-java/">Java desde cero</a> › Crear tus clases</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 7 · Tema 4</p>
+  <h1>Crear una clase en Java: atributos, constructor y métodos</h1>
+  <p class="entradilla">En el <a href="/guia-java/clases-y-objetos/">capítulo 3</a> usamos clases hechas por otros. Ahora toca escribir las nuestras. El ejemplo de todo el capítulo es una botella: tiene una capacidad, se llena y se bebe de ella.</p>
+
+  <h2 id="una-clase-con-lo-minimo">Una clase con lo mínimo</h2>
+  <p>Cada clase va en su propio archivo, con su mismo nombre: <code>Botella.java</code>.</p>
+  <pre data-lenguaje="java"><code>public class Botella {
+
+  // Atributos: los datos que guarda cada botella
+  private final int capacidad;
+  private int contenido;
+
+  // Constructor: prepara el objeto cuando se hace new
+  public Botella(int capacidad) {
+    this.capacidad = capacidad;
+    contenido = 0;
+  }
+
+  // Métodos: lo que se le puede pedir a una botella
+  public int getContenido() {
+    return contenido;
+  }
+
+  public void llenar() {
+    contenido = capacidad;
+  }
+}</code></pre>
+  <p>Y se usa desde otro archivo, <code>PruebaBotella.java</code>:</p>
+  <pre data-lenguaje="java"><code>void main() {
+  Botella botella = new Botella(500);
+  IO.println(botella.getContenido());
+  botella.llenar();
+  IO.println(botella.getContenido());
+}</code></pre>
+  <pre class="salida"><code>0
+500</code></pre>
+  <p>Si tienes los dos archivos en la misma carpeta, <code>java PruebaBotella.java</code> encuentra <code>Botella</code> sin compilar nada antes. La clase <code>Botella</code> no tiene <code>main</code> porque no es un programa: es una pieza que usan otros.</p>
+
+  <h2 id="por-que-los-atributos-son-private">Por qué los atributos son private</h2>
+  <p>Con <code>private</code>, el atributo solo se toca desde dentro de la clase. Si alguien intenta meter nueve litros en una botella de medio, no compila:</p>
+  <pre data-lenguaje="java"><code>Botella botella = new Botella(500);
+botella.contenido = 9000;</code></pre>
+  <pre class="salida"><code>error: contenido has private access in Botella</code></pre>
+  <p>El contenido solo cambia con los métodos que tú escribas, y en ellos puedes comprobar que el dato tiene sentido.</p>
+  <div class="tabla"><table>
+    <tr><th>Palabra</th><th>Quién lo puede usar</th></tr>
+    <tr><td><code>private</code></td><td>Solo la propia clase</td></tr>
+    <tr><td>Sin poner nada</td><td>Las clases del mismo paquete</td></tr>
+    <tr><td><code>protected</code></td><td>Las del mismo paquete y las que heredan de ella</td></tr>
+    <tr><td><code>public</code></td><td>Todas</td></tr>
+  </table></div>
+
+  <h2 id="getters-y-setters">Getters y setters</h2>
+  <p>Un <b>getter</b> devuelve el valor de un atributo y un <b>setter</b> lo cambia. Eclipse los escribe solos con <b>Source → Generate Getters and Setters</b>, pero no los pongas todos por costumbre. La botella tiene <code>getContenido</code> y no tiene <code>setContenido</code>, porque el contenido cambia al llenarla o al beber, no porque sí.</p>
+  <p>La capacidad es <code>final</code>: se le da valor en el constructor y ya no se puede cambiar.</p>
+
+  <h2 id="el-constructor">El constructor</h2>
+  <p>Se llama igual que la clase y no lleva tipo, ni siquiera <code>void</code>. Sirve para que el objeto nazca con todos sus datos. Puede haber varios si reciben cosas distintas, y uno puede llamar a otro con <code>this(...)</code>:</p>
+  <pre data-lenguaje="java"><code>// Crea una botella vacía de medio litro
+public Botella() {
+  this(500);
+}</code></pre>
+  <p>Así, <code>new Botella()</code> hace una de 500 ml y no repites el código del otro. El <code>this(...)</code> va en la primera línea.</p>
+  <div class="aviso cuidado"><strong>El constructor vacío desaparece</strong>
+    <p>Si no escribes ningún constructor, Java pone uno sin parámetros. En cuanto escribes el tuyo, ese ya no está, y <code>new Botella()</code> deja de compilar hasta que lo añadas tú.</p>
+  </div>
+
+  <h2 id="para-que-sirve-this">Para qué sirve this</h2>
+  <p><code>this</code> es el objeto con el que estás trabajando. Hace falta cuando el parámetro se llama igual que el atributo. Mira qué pasa si se te olvida en una clase con el atributo sin <code>final</code>:</p>
+  <pre data-lenguaje="java"><code>Vaso(int capacidad) {
+  capacidad = capacidad;
+}</code></pre>
+  <p>Compila y no da ningún error, pero <code>new Vaso(300)</code> tiene capacidad 0. La línea copia el parámetro en sí mismo y el atributo se queda como estaba. Con <code>this.capacidad = capacidad</code> se arregla. Si el atributo es <code>final</code>, Java sí avisa: <code>variable capacidad might not have been initialized</code>.</p>
+
+  <h2 id="static-lo-que-es-de-la-clase">static: lo que es de la clase</h2>
+  <p>Un atributo normal existe una vez por objeto. Uno <code>static</code> existe una sola vez y lo comparten todos. Sirve para contar cuántas botellas se han creado:</p>
+  <pre data-lenguaje="java"><code>private static int botellasCreadas = 0;
+
+public static int getBotellasCreadas() {
+  return botellasCreadas;
+}</code></pre>
+  <p>El constructor hace <code>botellasCreadas++</code>, y se pregunta a la clase, no a una botella: <code>Botella.getBotellasCreadas()</code>.</p>
+  <p>Desde un método <code>static</code> no puedes usar los atributos normales, porque no sabría de qué objeto. El error es <code>non-static variable puntos cannot be referenced from a static context</code>.</p>
+
+  <h2 id="lanzar-excepciones">Lanzar excepciones</h2>
+  <p>¿Qué hace la botella si le pides beber más de lo que tiene? No debe imprimir un mensaje, porque no sabe si la usa un programa de consola o una web. Tiene que avisar a quien la llama, y para eso se lanza una excepción:</p>
+  <pre data-lenguaje="java"><code>public void beber(int mililitros) {
+  if (mililitros &lt; 0) {
+    throw new IllegalArgumentException("No se puede beber una cantidad negativa");
+  }
+  if (mililitros &gt; contenido) {
+    throw new ContenidoInsuficienteException("Solo quedan " + contenido + " ml");
+  }
+  contenido -= mililitros;
+}</code></pre>
+  <p><code>throw</code> corta el método ahí mismo. Por eso las comprobaciones van antes de cambiar nada: si falla, la botella se queda como estaba.</p>
+  <p><code>IllegalArgumentException</code> ya viene con Java y es la adecuada para un parámetro que no vale. La otra la he creado yo, y es así de corta:</p>
+  <details class="solucion">
+      <summary>Ver mi solución <span>ContenidoInsuficienteException.java</span></summary>
+      <pre data-lenguaje="java"><code>public class ContenidoInsuficienteException extends RuntimeException {
+
+  public ContenidoInsuficienteException(String mensaje) {
+    super(mensaje);
+  }
+}</code></pre>
+    </details>
+  <p>Hay dos familias, según de quién herede:</p>
+  <div class="tabla"><table>
+    <tr><th></th><th><code>extends Exception</code></th><th><code>extends RuntimeException</code></th></tr>
+    <tr><td>Nombre</td><td>Comprobada (<i>checked</i>)</td><td>No comprobada (<i>unchecked</i>)</td></tr>
+    <tr><td>Java te obliga a capturarla o a declararla</td><td>Sí</td><td>No</td></tr>
+    <tr><td>En el método</td><td>Hay que poner <code>throws NombreException</code></td><td>No hace falta</td></tr>
+    <tr><td>Cuándo</td><td>Cuando quien llama tiene que decidir qué hacer</td><td>Cuando es un error de quien ha escrito el código</td></tr>
+  </table></div>
+  <p>Si lanzas una comprobada y se te olvida el <code>throws</code>, sale <code>unreported exception Exception; must be caught or declared to be thrown</code>.</p>
+
+  <h2 id="tostring-y-equals">toString y equals</h2>
+  <p>Si imprimes un objeto sin más, sale algo como <code>Vaso@44a3ec6b</code>. Para que salga algo útil, escribe <code>toString</code>:</p>
+  <pre data-lenguaje="java"><code>@Override
+public String toString() {
+  return "Botella de " + capacidad + " ml con " + contenido + " ml";
+}</code></pre>
+  <p>Con <code>equals</code> decides cuándo dos objetos son iguales. Si no lo escribes, dos botellas con los mismos datos son distintas, porque <code>equals</code> compara las flechas igual que <code>==</code>.</p>
+  <pre data-lenguaje="java"><code>@Override
+public boolean equals(Object objeto) {
+  // Si no es una botella, no puede ser igual
+  if (!(objeto instanceof Botella)) {
+    return false;
+  }
+  Botella otra = (Botella) objeto;
+  return capacidad == otra.capacidad &amp;&amp; contenido == otra.contenido;
+}</code></pre>
+  <p><code>@Override</code> le dice a Java que estás cambiando un método que ya existía. Si te equivocas al escribir el nombre, no compila y te enteras.</p>
+
+  <h2 id="la-clase-entera">La clase entera</h2>
+  <p>Con todo junto queda así, y la uso también en el <a href="/guia-java/junit/">capítulo de JUnit</a>:</p>
+  <details class="solucion">
+      <summary>Ver mi solución <span>Botella.java</span></summary>
+      <pre data-lenguaje="java"><code>public class Botella {
+
+  // Cuántas botellas se han creado. Es de la clase, no de cada botella
+  private static int botellasCreadas = 0;
+
+  // La capacidad no cambia nunca. El contenido sí
+  private final int capacidad;
+  private int contenido;
+
+  // Crea una botella vacía. La capacidad va en mililitros
+  public Botella(int capacidad) {
+    if (capacidad &lt;= 0) {
+      throw new IllegalArgumentException("La capacidad tiene que ser mayor que cero");
+    }
+    this.capacidad = capacidad;
+    contenido = 0;
+    botellasCreadas++;
+  }
+
+  // Crea una botella vacía de medio litro
+  public Botella() {
+    this(500);
+  }
+
+  public int getCapacidad() {
+    return capacidad;
+  }
+
+  public int getContenido() {
+    return contenido;
+  }
+
+  public static int getBotellasCreadas() {
+    return botellasCreadas;
+  }
+
+  // Llena la botella hasta arriba
+  public void llenar() {
+    contenido = capacidad;
+  }
+
+  // Quita de la botella los mililitros que se beben
+  public void beber(int mililitros) {
+    if (mililitros &lt; 0) {
+      throw new IllegalArgumentException("No se puede beber una cantidad negativa");
+    }
+    if (mililitros &gt; contenido) {
+      throw new ContenidoInsuficienteException("Solo quedan " + contenido + " ml");
+    }
+    contenido -= mililitros;
+  }
+
+  // Dos botellas son iguales si tienen la misma capacidad y el mismo contenido
+  @Override
+  public boolean equals(Object objeto) {
+    if (!(objeto instanceof Botella)) {
+      return false;
+    }
+    Botella otra = (Botella) objeto;
+    return capacidad == otra.capacidad &amp;&amp; contenido == otra.contenido;
+  }
+
+  @Override
+  public String toString() {
+    return "Botella de " + capacidad + " ml con " + contenido + " ml";
+  }
+}</code></pre>
+    </details>
+  <pre data-lenguaje="java"><code>void main() {
+  Botella grande = new Botella(1500);
+  Botella normal = new Botella();
+
+  grande.llenar();
+  grande.beber(400);
+  IO.println(grande);
+  IO.println("Botellas creadas: " + Botella.getBotellasCreadas());
+
+  try {
+    normal.beber(100);
+  } catch (ContenidoInsuficienteException error) {
+    IO.println("No se puede: " + error.getMessage());
+  }
+}</code></pre>
+  <pre class="salida"><code>Botella de 1500 ml con 1100 ml
+Botellas creadas: 2
+No se puede: Solo quedan 0 ml</code></pre>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+
+  <section class="ejercicio" id="ej-marcador">
+    <h3>Ejercicio 7.1 · Marcador de un partido</h3>
+    <p>Crea la clase <code>Marcador</code>. Se construye con el nombre de los dos equipos y empieza 0 a 0. Tiene un método para que marque cada equipo, otro que dice quién va ganando (o «Empate») y un <code>toString</code>. No debe haber forma de poner un resultado a mano.</p>
+    <pre data-lenguaje="java"><code>void main() {
+  Marcador partido = new Marcador("Málaga", "Cádiz");
+  IO.println(partido + " → " + partido.getGanador());
+  partido.marcaVisitante();
+  IO.println(partido + " → " + partido.getGanador());
+  partido.marcaLocal();
+  partido.marcaLocal();
+  IO.println(partido + " → " + partido.getGanador());
+}</code></pre>
+    <pre class="salida"><code>Málaga 0 - 0 Cádiz → Empate
+Málaga 0 - 1 Cádiz → Cádiz
+Málaga 2 - 1 Cádiz → Málaga</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>Marcador.java</span></summary>
+      <pre data-lenguaje="java"><code>public class Marcador {
+
+  private final String local;
+  private final String visitante;
+  private int golesLocal;
+  private int golesVisitante;
+
+  // Crea un marcador que empieza 0 a 0
+  public Marcador(String local, String visitante) {
+    this.local = local;
+    this.visitante = visitante;
+    golesLocal = 0;
+    golesVisitante = 0;
+  }
+
+  public void marcaLocal() {
+    golesLocal++;
+  }
+
+  public void marcaVisitante() {
+    golesVisitante++;
+  }
+
+  // Devuelve el nombre del que va ganando o "Empate"
+  public String getGanador() {
+    if (golesLocal &gt; golesVisitante) {
+      return local;
+    } else if (golesVisitante &gt; golesLocal) {
+      return visitante;
+    } else {
+      return "Empate";
+    }
+  }
+
+  @Override
+  public String toString() {
+    return local + " " + golesLocal + " - " + golesVisitante + " " + visitante;
+  }
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-dado">
+    <h3>Ejercicio 7.2 · Un dado de las caras que quieras</h3>
+    <p>Crea la clase <code>Dado</code>. Con <code>new Dado(20)</code> tiene 20 caras y con <code>new Dado()</code>, seis. Menos de dos caras no vale. Tiene un método para tirarlo, que devuelve un número entre 1 y sus caras, y otro que dice cuántas veces se ha tirado.</p>
+    <p>El generador de números al azar no hace falta crearlo en cada dado: con uno para toda la clase es suficiente.</p>
+    <details class="solucion">
+      <summary>Ver mi solución <span>Dado.java</span></summary>
+      <pre data-lenguaje="java"><code>import java.util.Random;
+
+public class Dado {
+
+  // El mismo generador sirve para todos los dados
+  private static final Random GENERADOR = new Random();
+
+  private final int caras;
+  private int tiradas;
+
+  // Crea un dado con las caras indicadas. Tiene que tener dos por lo menos
+  public Dado(int caras) {
+    if (caras &lt; 2) {
+      throw new IllegalArgumentException("Un dado necesita dos caras o más");
+    }
+    this.caras = caras;
+    tiradas = 0;
+  }
+
+  // Crea un dado normal, de seis caras
+  public Dado() {
+    this(6);
+  }
+
+  // Tira el dado y devuelve un número entre 1 y el número de caras
+  public int tirar() {
+    tiradas++;
+    return GENERADOR.nextInt(1, caras + 1);
+  }
+
+  public int getTiradas() {
+    return tiradas;
+  }
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-aparcamiento">
+    <h3>Ejercicio 7.3 · Aparcamiento con su propia excepción</h3>
+    <p>Crea la clase <code>Aparcamiento</code>, con un número fijo de plazas. Los coches entran y salen de uno en uno. Si está lleno, <code>entrar</code> lanza <code>AparcamientoCompletoException</code>, que tiene que ser comprobada para que quien lo use esté obligado a tratarla. Añade un método que diga cuántas plazas quedan libres.</p>
+    <pre data-lenguaje="java"><code>void main() {
+  Aparcamiento aparcamiento = new Aparcamiento(2);
+  try {
+    aparcamiento.entrar();
+    aparcamiento.entrar();
+    IO.println("Libres: " + aparcamiento.getLibres());
+    aparcamiento.entrar();
+    IO.println("Esto no llega a salir");
+  } catch (AparcamientoCompletoException error) {
+    IO.println(error.getMessage());
+  }
+  aparcamiento.salir();
+  IO.println("Libres: " + aparcamiento.getLibres());
+}</code></pre>
+    <pre class="salida"><code>Libres: 0
+No quedan plazas libres
+Libres: 1</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>AparcamientoCompletoException.java</span></summary>
+      <pre data-lenguaje="java"><code>public class AparcamientoCompletoException extends Exception {
+
+  public AparcamientoCompletoException() {
+    super("No quedan plazas libres");
+  }
+}</code></pre>
+    </details>
+    <details class="solucion">
+      <summary>Ver mi solución <span>Aparcamiento.java</span></summary>
+      <pre data-lenguaje="java"><code>public class Aparcamiento {
+
+  private final int plazas;
+  private int ocupadas;
+
+  // Crea un aparcamiento vacío
+  public Aparcamiento(int plazas) {
+    if (plazas &lt;= 0) {
+      throw new IllegalArgumentException("Tiene que haber alguna plaza");
+    }
+    this.plazas = plazas;
+    ocupadas = 0;
+  }
+
+  // Entra un coche. Si está lleno, lanza la excepción y no cambia nada
+  public void entrar() throws AparcamientoCompletoException {
+    if (ocupadas == plazas) {
+      throw new AparcamientoCompletoException();
+    }
+    ocupadas++;
+  }
+
+  // Sale un coche, si hay alguno
+  public void salir() {
+    if (ocupadas == 0) {
+      throw new IllegalStateException("No hay coches dentro");
+    }
+    ocupadas--;
+  }
+
+  public int getLibres() {
+    return plazas - ocupadas;
+  }
+}</code></pre>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-java/excepciones/"><small>← Anterior</small>Errores y excepciones</a>
+    <a class="siguiente" href="/guia-java/herencia/"><small>Siguiente →</small>Herencia e interfaces</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Aprender Java desde cero</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. El código de las soluciones lo puedes copiar y usar como quieras.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git y GitHub desde cero: subir tu proyecto paso a paso</title>
+<meta name="description" content="Cómo instalar Git en Windows, hacer tu primer commit y subir un proyecto a GitHub con git push, con lo que sale en la consola en cada paso.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-git/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Git y GitHub desde cero: subir tu proyecto paso a paso">
+<meta property="og:description" content="Cómo instalar Git en Windows, hacer tu primer commit y subir un proyecto a GitHub con git push, con lo que sale en la consola en cada paso.">
+<meta property="og:url" content="https://juanmarosado.com/guia-git/">
+<meta property="og:image" content="https://juanmarosado.com/guia-git/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: Git y GitHub para empezar, con los errores que salen">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Git y GitHub desde cero: subir tu proyecto paso a paso",
+      "description": "Cómo instalar Git en Windows, hacer tu primer commit y subir un proyecto a GitHub con git push, con lo que sale en la consola en cada paso.",
+      "image": "https://juanmarosado.com/guia-git/img/og.png",
+      "url": "https://juanmarosado.com/guia-git/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-git/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Git y GitHub",
+          "item": "https://juanmarosado.com/guia-git/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224b">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Empezar con Git</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Git y GitHub</p>
+    <p class="lateral__subtitulo">Lo que se usa y los errores que salen</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-git/" aria-current="page"><span class="numero">00</span><span>Empezar con Git</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#git-no-es-github">Git no es GitHub</a></li>
+          <li><a href="#instalar-git-en-windows">Instalar Git en Windows</a></li>
+          <li><a href="#los-tres-sitios-donde-puede-estar-un-cambio">Los tres sitios donde puede estar un cambio</a></li>
+          <li><a href="#tu-primer-commit">Tu primer commit</a></li>
+          <li><a href="#subirlo-a-github">Subirlo a GitHub</a></li>
+          <li><a href="#el-dia-a-dia">El día a día</a></li>
+          <li><a href="#que-poner-en-el-mensaje">Qué poner en el mensaje</a></li>
+          <li><a href="#capitulos">Capítulos</a></li>
+          <li><a href="#fuentes">Fuentes</a></li>
+        </ol></li>
+      <li><a href="/guia-git/deshacer-commit/"><span class="numero">01</span><span>Deshacer un commit</span></a></li>
+      <li><a href="/guia-git/failed-to-push-some-refs/"><span class="numero">02</span><span>Failed to push some refs</span></a></li>
+      <li><a href="/guia-git/resolver-conflictos/"><span class="numero">03</span><span>Conflictos y ramas</span></a></li>
+      <li><a href="/guia-git/gitignore/"><span class="numero">04</span><span>El archivo .gitignore</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › Git y GitHub</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Git 2.56 · Windows 11</p>
+  <h1>Git y GitHub desde cero: subir tu proyecto paso a paso</h1>
+  <p class="entradilla">Git guarda la historia de una carpeta: qué cambiaste, cuándo y por qué. GitHub es una web donde subir esa historia. Con siete u ocho comandos se hace casi todo, y son los que uso yo para <a href="https://github.com/Juanma-Rosado" target="_blank" rel="noopener">mis proyectos</a> y para esta web.</p>
+  <ul class="ficha">
+    <li><b>Para quién:</b> si no has usado Git nunca o solo has copiado comandos</li>
+    <li><b>Necesitas:</b> una cuenta gratis en GitHub</li>
+    <li><b>Última revisión:</b> 24 de diciembre de 2026</li>
+  </ul>
+
+  <h2 id="git-no-es-github">Git no es GitHub</h2>
+  <div class="tabla"><table>
+    <tr><th></th><th>Git</th><th>GitHub</th></tr>
+    <tr><td>Qué es</td><td>Un programa en tu ordenador</td><td>Una web</td></tr>
+    <tr><td>Qué hace</td><td>Guarda las versiones</td><td>Tiene una copia en Internet y la enseña</td></tr>
+    <tr><td>Sin conexión</td><td>Funciona</td><td>No</td></tr>
+  </table></div>
+  <p>Puedes usar Git años sin subir nada. Lo de subirlo sirve para tener una copia, trabajar desde dos ordenadores y enseñar lo que haces.</p>
+
+  <h2 id="instalar-git-en-windows">Instalar Git en Windows</h2>
+  <p>En PowerShell:</p>
+  <pre data-lenguaje="powershell"><code>winget install --id Git.Git -e</code></pre>
+  <p>Cierra la ventana, abre otra y comprueba que está:</p>
+  <pre data-lenguaje="powershell"><code>git --version</code></pre>
+  <p>Ahora dile quién eres. Este nombre y este correo salen en cada commit, y si el repositorio es público los ve todo el mundo:</p>
+  <pre data-lenguaje="powershell"><code>git config --global user.name "Tu nombre"
+git config --global user.email "tu-correo"
+git config --global init.defaultBranch main</code></pre>
+  <p>Si no quieres enseñar tu correo, GitHub te da uno que acaba en <code>users.noreply.github.com</code>. Está en <b>Settings → Emails</b>. La tercera línea hace que la rama principal se llame <code>main</code>, como en GitHub. Sin ella, Git 2 la llama <code>master</code> y luego hay que cambiarla.</p>
+
+  <h2 id="los-tres-sitios-donde-puede-estar-un-cambio">Los tres sitios donde puede estar un cambio</h2>
+  <figure>
+    <div class="diagrama">
+      <svg viewBox="0 0 720 150" role="img" aria-label="Un cambio pasa de la carpeta a la lista de preparados con git add, de ahí al historial con git commit y del historial a GitHub con git push">
+        <!-- Los cuatro sitios -->
+        <rect class="caja" x="10" y="50" width="130" height="56"/>
+        <text class="rotulo" x="75" y="83" text-anchor="middle">Tu carpeta</text>
+        <rect class="caja" x="200" y="50" width="130" height="56"/>
+        <text class="rotulo" x="265" y="83" text-anchor="middle">Preparado</text>
+        <rect class="caja" x="390" y="50" width="130" height="56"/>
+        <text class="rotulo" x="455" y="83" text-anchor="middle">Historial</text>
+        <rect class="destacado" x="580" y="50" width="130" height="56"/>
+        <text class="rotulo" x="645" y="83" text-anchor="middle">GitHub</text>
+        <!-- Las flechas -->
+        <path class="linea" d="M140 78 H190"/>
+        <path class="flecha" d="M200 78 l-12 -6 v12 z"/>
+        <path class="linea" d="M330 78 H380"/>
+        <path class="flecha" d="M390 78 l-12 -6 v12 z"/>
+        <path class="linea" d="M520 78 H570"/>
+        <path class="flecha" d="M580 78 l-12 -6 v12 z"/>
+        <text class="dato" x="170" y="36" text-anchor="middle">git add</text>
+        <text class="dato" x="360" y="36" text-anchor="middle">git commit</text>
+        <text class="dato" x="550" y="36" text-anchor="middle">git push</text>
+      </svg>
+    </div>
+    <figcaption>Hasta el historial todo pasa en tu ordenador. Solo git push sale a Internet.</figcaption>
+  </figure>
+  <p>El sitio del medio, el de los cambios preparados, es el que más lía al principio. Sirve para elegir qué entra en el commit. Si has tocado cinco archivos y tres son de una cosa y dos de otra, haces dos commits.</p>
+
+  <h2 id="tu-primer-commit">Tu primer commit</h2>
+  <p>Entra en la carpeta de tu proyecto y conviértela en un repositorio:</p>
+  <pre data-lenguaje="powershell"><code>cd recetas
+git init</code></pre>
+  <p>El comando que más vas a usar es <code>git status</code>. Dice cómo está todo y qué puedes hacer:</p>
+  <pre data-lenguaje="powershell"><code>git status</code></pre>
+  <pre class="salida"><code>On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add &lt;file&gt;..." to include in what will be committed)
+	README.md
+
+nothing added to commit but untracked files present (use "git add" to track)</code></pre>
+  <p><b>Untracked</b> quiere decir que el archivo está en la carpeta pero Git todavía no lo sigue. Prepáralo y guárdalo:</p>
+  <pre data-lenguaje="powershell"><code>git add README.md
+git commit -m "Primera versión"</code></pre>
+  <pre class="salida"><code>[main (root-commit) fa70f16] Primera versión
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.md</code></pre>
+  <p>Ese <code>fa70f16</code> es el identificador del commit. Con <code>git add .</code> preparas todos los cambios de la carpeta de una vez. Mira antes el <code>git status</code>, para no meter algo que no querías.</p>
+
+  <h2 id="subirlo-a-github">Subirlo a GitHub</h2>
+  <ol class="pasos">
+    <li><strong>Crea el repositorio vacío</strong>
+      <p>En GitHub, botón <b>+ → New repository</b>. Ponle nombre y <b>no marques</b> nada más: ni README, ni .gitignore, ni licencia. Si lo creas con archivos, la primera subida falla porque las dos historias no se conocen.</p>
+    </li>
+    <li><strong>Une tu carpeta con él</strong>
+      <pre data-lenguaje="powershell"><code>git remote add origin https://github.com/TU-USUARIO/recetas.git</code></pre>
+    </li>
+    <li><strong>Sube la rama</strong>
+      <pre data-lenguaje="powershell"><code>git push -u origin main</code></pre>
+      <p>La primera vez se abre el navegador para que inicies sesión. El <code>-u</code> deja apuntado dónde se sube, y a partir de ahí basta con <code>git push</code>.</p>
+    </li>
+  </ol>
+  <pre class="salida"><code> * [new branch]      main -&gt; main
+branch 'main' set up to track 'origin/main'.</code></pre>
+
+  <h2 id="el-dia-a-dia">El día a día</h2>
+  <p>Cuando ya está montado, siempre es lo mismo:</p>
+  <pre data-lenguaje="powershell"><code>git pull
+git status
+git add .
+git commit -m "Receta de la tortilla"
+git push</code></pre>
+  <p>Empieza por <code>git pull</code>, que trae lo que haya nuevo en GitHub. Si trabajas en clase y en casa, te ahorra casi todos los <a href="/guia-git/failed-to-push-some-refs/">errores al subir</a>.</p>
+  <div class="tabla"><table>
+    <tr><th>Para</th><th>Comando</th></tr>
+    <tr><td>Ver qué has cambiado línea a línea</td><td><code>git diff</code></td></tr>
+    <tr><td>Ver los commits, uno por línea</td><td><code>git log --oneline</code></td></tr>
+    <tr><td>Ver qué cambió un commit</td><td><code>git show fa70f16</code></td></tr>
+    <tr><td>Traerte un repositorio de GitHub</td><td><code>git clone DIRECCIÓN</code></td></tr>
+  </table></div>
+
+  <h2 id="que-poner-en-el-mensaje">Qué poner en el mensaje</h2>
+  <p>Lo que cambia y, si no se ve, por qué. «Cambios» o «arreglado» no te dirán nada dentro de un mes. Uno mío de esta web: «Guías: que Cloudflare no cambie los comandos que parecen un correo».</p>
+  <p>Haz commits pequeños, cada uno con una cosa. Si algo se rompe, es más fácil encontrar cuál fue y <a href="/guia-git/deshacer-commit/">deshacer solo ese</a>.</p>
+
+  <h2 id="capitulos">Capítulos</h2>
+  <div class="tabla"><table>
+    <tr><th>Capítulo</th><th>Cuándo te hace falta</th></tr>
+    <tr><td><a href="/guia-git/deshacer-commit/">1. Deshacer un commit</a></td><td>Te has equivocado y quieres volver atrás sin perder nada</td></tr>
+    <tr><td><a href="/guia-git/failed-to-push-some-refs/">2. Failed to push some refs</a></td><td><code>git push</code> da error</td></tr>
+    <tr><td><a href="/guia-git/resolver-conflictos/">3. Conflictos y ramas</a></td><td>Han salido <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> en un archivo, o quieres probar algo aparte</td></tr>
+    <tr><td><a href="/guia-git/gitignore/">4. El archivo .gitignore</a></td><td>Hay archivos que no quieres subir, o ya los has subido</td></tr>
+  </table></div>
+
+  <h2 id="fuentes">Fuentes</h2>
+  <ul>
+    <li>Los comandos están probados con Git 2.56 en Windows 11, y lo que sale en los bloques claros es lo que me ha salido a mí.</li>
+    <li><a href="https://git-scm.com/book/es/v2" target="_blank" rel="noopener">Pro Git</a>, el libro oficial, gratis y en español.</li>
+    <li><a href="https://docs.github.com/es" target="_blank" rel="noopener">Documentación de GitHub</a> en español.</li>
+  </ul>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <span></span>
+    <a class="siguiente" href="/guia-git/deshacer-commit/"><small>Siguiente →</small>Deshacer un commit</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Git y GitHub para empezar</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

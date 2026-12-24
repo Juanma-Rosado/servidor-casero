@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 17 612 241" width="612" height="241" role="img">
+<title>Relación ternaria Toca entre GRUPO, DÍA y ESCENARIO, con cardinalidad N:M:1</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .numero, .marca { fill: #b0442a; font-weight: bold; }
+  .parcial { text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 3px; }
+</style>
+<rect x="24" y="17" width="612" height="241" style="fill: #fdfcf9; stroke: none"/>
+<line x1="274" y1="90" x2="138" y2="90"/>
+<line x1="386" y1="90" x2="522" y2="90"/>
+<line x1="330" y1="123" x2="330" y2="200"/>
+<polygon points="274,90 330,57 386,90 330,123"/>
+<rect x="42" y="70" width="96" height="40"/>
+<rect x="522" y="70" width="96" height="40"/>
+<rect x="277.94" y="200" width="104.12" height="40"/>
+<text x="330" y="95" text-anchor="middle" font-size="13">Toca</text>
+<text x="90" y="95" text-anchor="middle" font-size="14">GRUPO</text>
+<text x="570" y="95" text-anchor="middle" font-size="14">DÍA</text>
+<text x="330" y="225" text-anchor="middle" font-size="14">ESCENARIO</text>
+<text x="152" y="81" text-anchor="start" font-size="13" class="numero">(0,N)</text>
+<text x="508" y="81" text-anchor="end" font-size="13" class="numero">(0,N)</text>
+<text x="339" y="188" text-anchor="start" font-size="13" class="numero">(0,1)</text>
+<text x="330" y="48" text-anchor="middle" font-size="13" class="numero">N:M:1</text>
+</svg>

@@ -2,14 +2,14 @@
 
 <!-- Página principal: presentación, capítulos y fuentes -->
 <article data-ruta="" data-nombre="Cómo usar esta guía" data-antes="siguiente"
-  data-titulo="Aprender Java desde cero, con 25 ejercicios resueltos"
-  data-descripcion="Aprende Java desde cero con Java 25: el primer programa, variables, objetos, condicionales, bucles y excepciones, con 25 ejercicios y mis soluciones.">
-  <p class="antetitulo">Programación · 1.º DAW · Temas 1 a 3</p>
+  data-titulo="Aprender Java desde cero, con 33 ejercicios resueltos"
+  data-descripcion="Aprende Java desde cero con Java 25: el primer programa, variables, objetos, condicionales, bucles, clases, herencia y JUnit, con 33 ejercicios resueltos.">
+  <p class="antetitulo">Programación · 1.º DAW · Temas 1 a 4</p>
   <h1>Aprender Java desde cero</h1>
   <p class="entradilla">Lo que he aprendido de Java en primero de DAW, contado desde el principio y con los ejercicios que hice en clase. Cada ejercicio tiene mi solución, probada con Java 25, y un botón para copiarla.</p>
   <ul class="ficha">
     <li><b>Versión de Java:</b> 25 (la última con soporte largo)</li>
-    <li><b>Temas:</b> 1 a 3 de Programación. Iré añadiendo los siguientes según los termine</li>
+    <li><b>Temas:</b> 1 a 4 de Programación. Iré añadiendo los siguientes según los termine</li>
     <li><b>Última revisión:</b> {{REVISION}}</li>
   </ul>
 
@@ -24,7 +24,11 @@
     <tr><td><a href="/guia-java/clases-y-objetos/">3. Clases y objetos</a></td><td>Crear objetos, referencias, <code>String</code>, <code>Math</code> y <code>Random</code></td><td>3</td></tr>
     <tr><td><a href="/guia-java/condicionales/">4. Condicionales</a></td><td><code>if</code>, <code>else if</code>, el ternario y <code>switch</code></td><td>4</td></tr>
     <tr><td><a href="/guia-java/bucles/">5. Bucles</a></td><td><code>for</code>, <code>while</code>, <code>do-while</code> y bucles dentro de otros</td><td>8</td></tr>
-    <tr><td><a href="/guia-java/excepciones/">6. Errores y excepciones</a></td><td><code>try</code> y <code>catch</code>, depurar y planes de prueba</td><td>3</td></tr>
+    <tr><td><a href="/guia-java/excepciones/">6. Errores y excepciones</a></td><td><code>try</code> y <code>catch</code>, leer el error y depurar</td><td>3</td></tr>
+    <tr><td><a href="/guia-java/crear-clases/">7. Crear tus clases</a></td><td>Atributos, constructores, <code>static</code>, excepciones propias y <code>equals</code></td><td>3</td></tr>
+    <tr><td><a href="/guia-java/herencia/">8. Herencia e interfaces</a></td><td><code>extends</code>, <code>super</code>, <code>instanceof</code> e <code>implements</code></td><td>2</td></tr>
+    <tr><td><a href="/guia-java/plan-de-pruebas/">9. Plan de pruebas</a></td><td>Caja negra, caja blanca y valores límite</td><td>2</td></tr>
+    <tr><td><a href="/guia-java/junit/">10. JUnit en Eclipse</a></td><td>Pasar los test y entender por qué fallan</td><td>1</td></tr>
   </table></div>
 
   <div class="aviso consejo"><strong>Cómo leer esta guía</strong>
@@ -33,7 +37,7 @@
 
   <div class="aviso">
     <strong>De dónde salen los ejercicios</strong>
-    <p>Son las prácticas de Programación del IES Belén, contadas con mis palabras. Las soluciones son mías. En el capítulo 3 he cambiado las clases que nos dio el profesor por clases que ya trae Java, para que puedas hacerlos sin ellas. Los programas tal como los hice en clase están en <a href="https://github.com/Juanma-Rosado/programacion-1DAW" target="_blank" rel="noopener">mi repositorio de GitHub</a>.</p>
+    <p>Hasta el capítulo 6 son las prácticas de Programación del IES Belén, contadas con mis palabras. Los del 7 al 10 me los he inventado para la guía. Las soluciones son mías. En el capítulo 3 he cambiado las clases que nos dio el profesor por clases que ya trae Java, para que puedas hacerlos sin ellas. Los programas tal como los hice en clase están en <a href="https://github.com/Juanma-Rosado/programacion-1DAW" target="_blank" rel="noopener">mi repositorio de GitHub</a>.</p>
   </div>
 
   <h2>Lo que me ha servido</h2>
@@ -45,12 +49,12 @@
   </ul>
 
   <h2>Próximos capítulos</h2>
-  <p>Iré añadiendo cada tema cuando lo termine en clase. El siguiente es el tema 4: escribir clases propias con atributos, métodos y constructores, para que los objetos del capítulo 3 dejen de venir hechos.</p>
+  <p>Iré añadiendo cada tema cuando lo termine en clase.</p>
 
   <h2>Fuentes</h2>
   <ul>
-    <li>Material de clase: Programación, temas 1 a 3, 1.º DAW, IES Belén (Málaga).</li>
-    <li>Documentación oficial: <a href="https://docs.oracle.com/en/java/javase/25/docs/api/" target="_blank" rel="noopener">API de Java 25</a> y <a href="https://openjdk.org/jeps/512" target="_blank" rel="noopener">JEP 512</a>, que explica la forma corta con <code>void main()</code>.</li>
+    <li>Material de clase: Programación, temas 1 a 4, 1.º DAW, IES Belén (Málaga).</li>
+    <li>Documentación oficial: <a href="https://docs.oracle.com/en/java/javase/25/docs/api/" target="_blank" rel="noopener">API de Java 25</a> <a href="https://openjdk.org/jeps/512" target="_blank" rel="noopener">JEP 512</a>, que explica la forma corta con <code>void main()</code>, y la <a href="https://docs.junit.org/current/user-guide/" target="_blank" rel="noopener">guía de JUnit</a>.</li>
   </ul>
 </article>
 
@@ -1069,16 +1073,8 @@ Esto sale siempre</code></pre>
     </li>
   </ol>
 
-  <h2>Plan de pruebas</h2>
-  <p>Probar un programa con un solo dato no demuestra nada. Un plan de pruebas es una tabla con los casos que vas a probar y lo que debería salir, escrita antes de mirar el resultado. Para el <a href="/guia-java/bucles/#ej-mayor-menor">ejercicio 5.4</a> podría ser:</p>
-  <div class="tabla"><table>
-    <tr><th>Caso</th><th>Datos</th><th>Resultado esperado</th></tr>
-    <tr><td>Normal</td><td>4 números: 7, -2, 10.5, 3</td><td>Mayor 10.5, menor -2, media 4.625</td></tr>
-    <tr><td>Un solo número</td><td>1 número: 8</td><td>Mayor, menor y media 8</td></tr>
-    <tr><td>Todos negativos</td><td>3 números: -5, -1, -9</td><td>Mayor -1, menor -9</td></tr>
-    <tr><td>Cantidad no válida</td><td>0</td><td>Mensaje de error</td></tr>
-    <tr><td>Texto en vez de número</td><td>«cuatro»</td><td>Ahora se para; con el ejercicio 6.2, mensaje y se vuelve a pedir</td></tr>
-  </table></div>
+  <h2>Probar con más de un dato</h2>
+  <p>Que funcione una vez no demuestra que esté bien. Antes de dar un programa por terminado, prueba los límites, los negativos, el texto donde va un número y la entrada vacía. En el capítulo 9 está cómo hacer un <a href="/guia-java/plan-de-pruebas/">plan de pruebas</a> completo.</p>
 
   <h2>Ejercicios</h2>
 
@@ -1132,5 +1128,680 @@ El importe de la compra es de: 105.75
 La compra tiene un descuento del 10.0% que es de 10.575000000000001
 El importe total de la compra es de: 95.175</code></pre>
     {{CODIGO:CajaRegistradoraApp}}
+  </section>
+</article>
+
+<!-- Capítulo 7: escribir clases propias. Es el tema 4 de clase -->
+<article data-ruta="crear-clases" data-nombre="Crear tus clases"
+  data-titulo="Crear una clase en Java: atributos, constructor y métodos"
+  data-descripcion="Cómo se escribe una clase en Java paso a paso: atributos privados, constructores, this, static, excepciones propias, toString y equals. Con 3 ejercicios.">
+  <p class="antetitulo">Capítulo 7 · Tema 4</p>
+  <h1>Crear una clase en Java: atributos, constructor y métodos</h1>
+  <p class="entradilla">En el <a href="/guia-java/clases-y-objetos/">capítulo 3</a> usamos clases hechas por otros. Ahora toca escribir las nuestras. El ejemplo de todo el capítulo es una botella: tiene una capacidad, se llena y se bebe de ella.</p>
+
+  <h2>Una clase con lo mínimo</h2>
+  <p>Cada clase va en su propio archivo, con su mismo nombre: <code>Botella.java</code>.</p>
+  <pre data-lenguaje="java"><code>public class Botella {
+
+  // Atributos: los datos que guarda cada botella
+  private final int capacidad;
+  private int contenido;
+
+  // Constructor: prepara el objeto cuando se hace new
+  public Botella(int capacidad) {
+    this.capacidad = capacidad;
+    contenido = 0;
+  }
+
+  // Métodos: lo que se le puede pedir a una botella
+  public int getContenido() {
+    return contenido;
+  }
+
+  public void llenar() {
+    contenido = capacidad;
+  }
+}</code></pre>
+  <p>Y se usa desde otro archivo, <code>PruebaBotella.java</code>:</p>
+  <pre data-lenguaje="java"><code>void main() {
+  Botella botella = new Botella(500);
+  IO.println(botella.getContenido());
+  botella.llenar();
+  IO.println(botella.getContenido());
+}</code></pre>
+  <pre class="salida"><code>0
+500</code></pre>
+  <p>Si tienes los dos archivos en la misma carpeta, <code>java PruebaBotella.java</code> encuentra <code>Botella</code> sin compilar nada antes. La clase <code>Botella</code> no tiene <code>main</code> porque no es un programa: es una pieza que usan otros.</p>
+
+  <h2>Por qué los atributos son private</h2>
+  <p>Con <code>private</code>, el atributo solo se toca desde dentro de la clase. Si alguien intenta meter nueve litros en una botella de medio, no compila:</p>
+  <pre data-lenguaje="java"><code>Botella botella = new Botella(500);
+botella.contenido = 9000;</code></pre>
+  <pre class="salida"><code>error: contenido has private access in Botella</code></pre>
+  <p>El contenido solo cambia con los métodos que tú escribas, y en ellos puedes comprobar que el dato tiene sentido.</p>
+  <div class="tabla"><table>
+    <tr><th>Palabra</th><th>Quién lo puede usar</th></tr>
+    <tr><td><code>private</code></td><td>Solo la propia clase</td></tr>
+    <tr><td>Sin poner nada</td><td>Las clases del mismo paquete</td></tr>
+    <tr><td><code>protected</code></td><td>Las del mismo paquete y las que heredan de ella</td></tr>
+    <tr><td><code>public</code></td><td>Todas</td></tr>
+  </table></div>
+
+  <h2>Getters y setters</h2>
+  <p>Un <b>getter</b> devuelve el valor de un atributo y un <b>setter</b> lo cambia. Eclipse los escribe solos con <b>Source → Generate Getters and Setters</b>, pero no los pongas todos por costumbre. La botella tiene <code>getContenido</code> y no tiene <code>setContenido</code>, porque el contenido cambia al llenarla o al beber, no porque sí.</p>
+  <p>La capacidad es <code>final</code>: se le da valor en el constructor y ya no se puede cambiar.</p>
+
+  <h2>El constructor</h2>
+  <p>Se llama igual que la clase y no lleva tipo, ni siquiera <code>void</code>. Sirve para que el objeto nazca con todos sus datos. Puede haber varios si reciben cosas distintas, y uno puede llamar a otro con <code>this(...)</code>:</p>
+  <pre data-lenguaje="java"><code>// Crea una botella vacía de medio litro
+public Botella() {
+  this(500);
+}</code></pre>
+  <p>Así, <code>new Botella()</code> hace una de 500 ml y no repites el código del otro. El <code>this(...)</code> va en la primera línea.</p>
+  <div class="aviso cuidado"><strong>El constructor vacío desaparece</strong>
+    <p>Si no escribes ningún constructor, Java pone uno sin parámetros. En cuanto escribes el tuyo, ese ya no está, y <code>new Botella()</code> deja de compilar hasta que lo añadas tú.</p>
+  </div>
+
+  <h2>Para qué sirve this</h2>
+  <p><code>this</code> es el objeto con el que estás trabajando. Hace falta cuando el parámetro se llama igual que el atributo. Mira qué pasa si se te olvida en una clase con el atributo sin <code>final</code>:</p>
+  <pre data-lenguaje="java"><code>Vaso(int capacidad) {
+  capacidad = capacidad;
+}</code></pre>
+  <p>Compila y no da ningún error, pero <code>new Vaso(300)</code> tiene capacidad 0. La línea copia el parámetro en sí mismo y el atributo se queda como estaba. Con <code>this.capacidad = capacidad</code> se arregla. Si el atributo es <code>final</code>, Java sí avisa: <code>variable capacidad might not have been initialized</code>.</p>
+
+  <h2>static: lo que es de la clase</h2>
+  <p>Un atributo normal existe una vez por objeto. Uno <code>static</code> existe una sola vez y lo comparten todos. Sirve para contar cuántas botellas se han creado:</p>
+  <pre data-lenguaje="java"><code>private static int botellasCreadas = 0;
+
+public static int getBotellasCreadas() {
+  return botellasCreadas;
+}</code></pre>
+  <p>El constructor hace <code>botellasCreadas++</code>, y se pregunta a la clase, no a una botella: <code>Botella.getBotellasCreadas()</code>.</p>
+  <p>Desde un método <code>static</code> no puedes usar los atributos normales, porque no sabría de qué objeto. El error es <code>non-static variable puntos cannot be referenced from a static context</code>.</p>
+
+  <h2>Lanzar excepciones</h2>
+  <p>¿Qué hace la botella si le pides beber más de lo que tiene? No debe imprimir un mensaje, porque no sabe si la usa un programa de consola o una web. Tiene que avisar a quien la llama, y para eso se lanza una excepción:</p>
+  <pre data-lenguaje="java"><code>public void beber(int mililitros) {
+  if (mililitros &lt; 0) {
+    throw new IllegalArgumentException("No se puede beber una cantidad negativa");
+  }
+  if (mililitros &gt; contenido) {
+    throw new ContenidoInsuficienteException("Solo quedan " + contenido + " ml");
+  }
+  contenido -= mililitros;
+}</code></pre>
+  <p><code>throw</code> corta el método ahí mismo. Por eso las comprobaciones van antes de cambiar nada: si falla, la botella se queda como estaba.</p>
+  <p><code>IllegalArgumentException</code> ya viene con Java y es la adecuada para un parámetro que no vale. La otra la he creado yo, y es así de corta:</p>
+  {{CODIGO:ContenidoInsuficienteException}}
+  <p>Hay dos familias, según de quién herede:</p>
+  <div class="tabla"><table>
+    <tr><th></th><th><code>extends Exception</code></th><th><code>extends RuntimeException</code></th></tr>
+    <tr><td>Nombre</td><td>Comprobada (<i>checked</i>)</td><td>No comprobada (<i>unchecked</i>)</td></tr>
+    <tr><td>Java te obliga a capturarla o a declararla</td><td>Sí</td><td>No</td></tr>
+    <tr><td>En el método</td><td>Hay que poner <code>throws NombreException</code></td><td>No hace falta</td></tr>
+    <tr><td>Cuándo</td><td>Cuando quien llama tiene que decidir qué hacer</td><td>Cuando es un error de quien ha escrito el código</td></tr>
+  </table></div>
+  <p>Si lanzas una comprobada y se te olvida el <code>throws</code>, sale <code>unreported exception Exception; must be caught or declared to be thrown</code>.</p>
+
+  <h2>toString y equals</h2>
+  <p>Si imprimes un objeto sin más, sale algo como <code>Vaso@44a3ec6b</code>. Para que salga algo útil, escribe <code>toString</code>:</p>
+  <pre data-lenguaje="java"><code>@Override
+public String toString() {
+  return "Botella de " + capacidad + " ml con " + contenido + " ml";
+}</code></pre>
+  <p>Con <code>equals</code> decides cuándo dos objetos son iguales. Si no lo escribes, dos botellas con los mismos datos son distintas, porque <code>equals</code> compara las flechas igual que <code>==</code>.</p>
+  <pre data-lenguaje="java"><code>@Override
+public boolean equals(Object objeto) {
+  // Si no es una botella, no puede ser igual
+  if (!(objeto instanceof Botella)) {
+    return false;
+  }
+  Botella otra = (Botella) objeto;
+  return capacidad == otra.capacidad &amp;&amp; contenido == otra.contenido;
+}</code></pre>
+  <p><code>@Override</code> le dice a Java que estás cambiando un método que ya existía. Si te equivocas al escribir el nombre, no compila y te enteras.</p>
+
+  <h2>La clase entera</h2>
+  <p>Con todo junto queda así, y la uso también en el <a href="/guia-java/junit/">capítulo de JUnit</a>:</p>
+  {{CODIGO:Botella}}
+  <pre data-lenguaje="java"><code>void main() {
+  Botella grande = new Botella(1500);
+  Botella normal = new Botella();
+
+  grande.llenar();
+  grande.beber(400);
+  IO.println(grande);
+  IO.println("Botellas creadas: " + Botella.getBotellasCreadas());
+
+  try {
+    normal.beber(100);
+  } catch (ContenidoInsuficienteException error) {
+    IO.println("No se puede: " + error.getMessage());
+  }
+}</code></pre>
+  <pre class="salida"><code>Botella de 1500 ml con 1100 ml
+Botellas creadas: 2
+No se puede: Solo quedan 0 ml</code></pre>
+
+  <h2>Ejercicios</h2>
+
+  <section class="ejercicio" id="ej-marcador">
+    <h3>Ejercicio 7.1 · Marcador de un partido</h3>
+    <p>Crea la clase <code>Marcador</code>. Se construye con el nombre de los dos equipos y empieza 0 a 0. Tiene un método para que marque cada equipo, otro que dice quién va ganando (o «Empate») y un <code>toString</code>. No debe haber forma de poner un resultado a mano.</p>
+    <pre data-lenguaje="java"><code>void main() {
+  Marcador partido = new Marcador("Málaga", "Cádiz");
+  IO.println(partido + " → " + partido.getGanador());
+  partido.marcaVisitante();
+  IO.println(partido + " → " + partido.getGanador());
+  partido.marcaLocal();
+  partido.marcaLocal();
+  IO.println(partido + " → " + partido.getGanador());
+}</code></pre>
+    <pre class="salida"><code>Málaga 0 - 0 Cádiz → Empate
+Málaga 0 - 1 Cádiz → Cádiz
+Málaga 2 - 1 Cádiz → Málaga</code></pre>
+    {{CODIGO:Marcador}}
+  </section>
+
+  <section class="ejercicio" id="ej-dado">
+    <h3>Ejercicio 7.2 · Un dado de las caras que quieras</h3>
+    <p>Crea la clase <code>Dado</code>. Con <code>new Dado(20)</code> tiene 20 caras y con <code>new Dado()</code>, seis. Menos de dos caras no vale. Tiene un método para tirarlo, que devuelve un número entre 1 y sus caras, y otro que dice cuántas veces se ha tirado.</p>
+    <p>El generador de números al azar no hace falta crearlo en cada dado: con uno para toda la clase es suficiente.</p>
+    {{CODIGO:Dado}}
+  </section>
+
+  <section class="ejercicio" id="ej-aparcamiento">
+    <h3>Ejercicio 7.3 · Aparcamiento con su propia excepción</h3>
+    <p>Crea la clase <code>Aparcamiento</code>, con un número fijo de plazas. Los coches entran y salen de uno en uno. Si está lleno, <code>entrar</code> lanza <code>AparcamientoCompletoException</code>, que tiene que ser comprobada para que quien lo use esté obligado a tratarla. Añade un método que diga cuántas plazas quedan libres.</p>
+    <pre data-lenguaje="java"><code>void main() {
+  Aparcamiento aparcamiento = new Aparcamiento(2);
+  try {
+    aparcamiento.entrar();
+    aparcamiento.entrar();
+    IO.println("Libres: " + aparcamiento.getLibres());
+    aparcamiento.entrar();
+    IO.println("Esto no llega a salir");
+  } catch (AparcamientoCompletoException error) {
+    IO.println(error.getMessage());
+  }
+  aparcamiento.salir();
+  IO.println("Libres: " + aparcamiento.getLibres());
+}</code></pre>
+    <pre class="salida"><code>Libres: 0
+No quedan plazas libres
+Libres: 1</code></pre>
+    {{CODIGO:AparcamientoCompletoException}}
+    {{CODIGO:Aparcamiento}}
+  </section>
+</article>
+
+<!-- Capítulo 8: herencia, interfaces y qué método se ejecuta -->
+<article data-ruta="herencia" data-nombre="Herencia e interfaces"
+  data-titulo="Herencia e interfaces en Java, con ejemplos y 2 ejercicios"
+  data-descripcion="Cómo funciona la herencia en Java: extends, super, cambiar un método con @Override, instanceof y cuándo usar una interfaz. Con 2 ejercicios resueltos.">
+  <p class="antetitulo">Capítulo 8 · Tema 4</p>
+  <h1>Herencia e interfaces en Java</h1>
+  <p class="entradilla">Un portátil y un sobremesa tienen los dos marca y número de serie. La herencia sirve para escribir eso una vez y que cada clase añada solo lo suyo.</p>
+
+  <h2>extends: una clase que parte de otra</h2>
+  <p>La clase con lo común es la <b>superclase</b>:</p>
+  {{CODIGO:Equipo}}
+  <p>Y la <b>subclase</b> la amplía con <code>extends</code>:</p>
+  <pre data-lenguaje="java"><code>public class Portatil extends Equipo {
+
+  private final int horasBateria;
+
+  public Portatil(String numeroSerie, String marca, int horasBateria) {
+    // Lo común lo prepara el constructor de Equipo
+    super(numeroSerie, marca);
+    this.horasBateria = horasBateria;
+  }
+
+  public int getHorasBateria() {
+    return horasBateria;
+  }
+}</code></pre>
+  <p>Un <code>Portatil</code> tiene <code>getMarca()</code> aunque no esté escrito en su clase, porque lo hereda. Para saber si toca usar herencia, di la frase en voz alta: un portátil <b>es un</b> equipo. Si no suena bien, no es herencia. Un equipo <b>tiene una</b> batería, así que la batería es un atributo.</p>
+  <p>Una clase solo puede heredar de otra. Si has visto las <a href="/guia-entidad-relacion/modelo-extendido/">jerarquías del modelo entidad-relación</a>, es la misma idea.</p>
+
+  <h2>super: el constructor de arriba</h2>
+  <p>El constructor de la subclase tiene que llamar al de la superclase. Si no lo pones, Java intenta llamar a uno sin parámetros, y como <code>Equipo</code> no lo tiene, sale este error:</p>
+  <pre class="salida"><code>error: constructor Equipo in class Equipo cannot be applied to given types;
+  required: String,String
+  found:    no arguments</code></pre>
+  <p>Los atributos <code>private</code> de la superclase existen en la subclase, pero no se pueden tocar directamente: <code>marca has private access in Equipo</code>. Se usa <code>getMarca()</code>.</p>
+
+  <h2>Cambiar un método heredado</h2>
+  <p>Todos los equipos saben describirse, pero el portátil quiere añadir su batería. Se vuelve a escribir el método con <code>@Override</code>, y con <code>super.describir()</code> se aprovecha lo que ya hacía:</p>
+  <pre data-lenguaje="java"><code>@Override
+public String describir() {
+  return super.describir() + ", " + horasBateria + " h de batería";
+}</code></pre>
+  <p>No lo confundas con la sobrecarga. Sobrecargar es tener dos métodos con el mismo nombre y distintos parámetros. Aquí el nombre y los parámetros son iguales, y el de la subclase sustituye al otro.</p>
+
+  <h2>Usar la subclase donde se pide la superclase</h2>
+  <p>Este método pide un <code>Equipo</code>, y le puedes pasar un portátil o un sobremesa:</p>
+  <pre data-lenguaje="java"><code>void main() {
+  Equipo portatil = new Portatil("P-01", "Lenovo", 9, 1.4);
+  Equipo sobremesa = new Sobremesa("S-01", "HP", true);
+  imprimirEtiqueta(portatil);
+  imprimirEtiqueta(sobremesa);
+}
+
+void imprimirEtiqueta(Equipo equipo) {
+  IO.println(equipo.describir());
+}</code></pre>
+  <pre class="salida"><code>Lenovo, n.º P-01, 9 h de batería
+HP, n.º S-01</code></pre>
+  <p>La variable es de tipo <code>Equipo</code> en los dos casos, pero se ejecuta el <code>describir</code> del objeto que hay dentro. Si mañana añades una tableta, <code>imprimirEtiqueta</code> no se toca.</p>
+  <p>El tipo de la variable decide <b>qué puedes pedir</b>. El tipo del objeto decide <b>qué se ejecuta</b>. Por eso <code>portatil.getHorasBateria()</code> no compila aquí: la variable es un <code>Equipo</code>, y los equipos en general no tienen batería.</p>
+
+  <h2>instanceof y la conversión</h2>
+  <p>Para usar lo propio de la subclase, primero se comprueba de qué tipo es y después se convierte:</p>
+  <pre data-lenguaje="java"><code>if (equipo instanceof Portatil) {
+  Portatil portatil = (Portatil) equipo;
+  IO.println(portatil.getHorasBateria());
+}</code></pre>
+  <p>Si conviertes sin comprobar y no era un portátil, compila, pero al ejecutar se para:</p>
+  <pre class="salida"><code>Exception in thread "main" java.lang.ClassCastException: class Sobremesa cannot be cast to class Portatil</code></pre>
+  <p>Antes de escribir un <code>instanceof</code>, mira si se puede resolver con un método en la superclase que cada subclase cambie. Queda más corto y no hay que tocarlo al añadir tipos.</p>
+
+  <h2>Interfaces</h2>
+  <p>Un portátil se puede transportar, y un proyector también. Pero un proyector no es un equipo de los nuestros, así que no comparten superclase. Lo que comparten es algo que saben hacer, y eso es una <b>interfaz</b>:</p>
+  <pre data-lenguaje="java"><code>public interface Transportable {
+
+  // Peso en kilos
+  double getPeso();
+}</code></pre>
+  <p>La interfaz dice qué métodos hay que tener, sin decir cómo se hacen. Cada clase lo escribe a su manera con <code>implements</code>:</p>
+  <pre data-lenguaje="java"><code>public class Proyector implements Transportable {
+
+  @Override
+  public double getPeso() {
+    return 3.2;
+  }
+}</code></pre>
+  <p>Si falta el método, el error es <code>is not abstract and does not override abstract method getPeso()</code>. Una clase puede heredar de otra y a la vez implementar interfaces, como el portátil completo:</p>
+  {{CODIGO:Portatil}}
+  <p>Ahora un método puede pedir cualquier cosa que se transporte:</p>
+  <pre data-lenguaje="java"><code>void avisarPeso(Transportable objeto) {
+  if (objeto.getPeso() &gt; 2) {
+    IO.println("Pesa " + objeto.getPeso() + " kg: usa el carrito");
+  }
+}</code></pre>
+
+  <h2>Herencia o interfaz</h2>
+  <div class="tabla"><table>
+    <tr><th></th><th>Herencia</th><th>Interfaz</th></tr>
+    <tr><td>La frase</td><td>Es un equipo</td><td>Se puede transportar</td></tr>
+    <tr><td>Qué se comparte</td><td>Atributos y código</td><td>Los métodos que hay que tener</td></tr>
+    <tr><td>Cuántas por clase</td><td>Una</td><td>Las que quieras</td></tr>
+    <tr><td>Palabra</td><td><code>extends</code></td><td><code>implements</code></td></tr>
+  </table></div>
+
+  <h2>Ejercicios</h2>
+
+  <section class="ejercicio" id="ej-billetes">
+    <h3>Ejercicio 8.1 · Billetes de tren</h3>
+    <p>Un <code>Billete</code> tiene un destino y un precio. El billete joven tiene un 25 % de descuento y el preferente, un suplemento de 12 €. Haz las tres clases. El <code>toString</code>, con el destino y el precio con dos decimales, tiene que estar escrito una sola vez.</p>
+    <pre data-lenguaje="java"><code>void main() {
+  IO.println(new Billete("Córdoba", 30));
+  IO.println(new BilleteJoven("Córdoba", 30));
+  IO.println(new BilletePreferente("Córdoba", 30));
+}</code></pre>
+    <pre class="salida"><code>Córdoba: 30,00 €
+Córdoba: 22,50 €
+Córdoba: 42,00 €</code></pre>
+    {{CODIGO:Billete}}
+    {{CODIGO:BilleteJoven}}
+    {{CODIGO:BilletePreferente}}
+    <p>El truco está en que <code>toString</code> llama a <code>getPrecio()</code> en vez de usar <code>precioBase</code>. Como cada subclase cambia <code>getPrecio</code>, el mismo <code>toString</code> da tres precios.</p>
+  </section>
+
+  <section class="ejercicio" id="ej-reproductor">
+    <h3>Ejercicio 8.2 · Un reproductor que acepta de todo</h3>
+    <p>Un reproductor pone canciones y podcasts. De una canción se sabe el nombre, el artista y los segundos que dura. De un podcast, el programa, el número de episodio y los minutos. No tienen casi nada en común, pero los dos tienen un título que enseñar y una duración. Haz una interfaz <code>Reproducible</code> y las dos clases para que funcione este programa:</p>
+    <pre data-lenguaje="java"><code>void main() {
+  reproducir(new Cancion("Noche en vela", "Los Ruidosos", 187));
+  reproducir(new Podcast("Cables y café", 12, 45));
+}
+
+// Le da igual lo que sea, mientras se pueda reproducir
+void reproducir(Reproducible pista) {
+  int minutos = pista.getDuracion() / 60;
+  int segundos = pista.getDuracion() % 60;
+  IO.println("▶ " + pista.getTitulo() + " (" + minutos + ":" + String.format("%02d", segundos) + ")");
+}</code></pre>
+    <pre class="salida"><code>▶ Noche en vela · Los Ruidosos (3:07)
+▶ Cables y café, episodio 12 (45:00)</code></pre>
+    {{CODIGO:Reproducible}}
+    {{CODIGO:Cancion}}
+    {{CODIGO:Podcast}}
+  </section>
+</article>
+
+<!-- Capítulo 9: planes de pruebas, caja negra y caja blanca -->
+<article data-ruta="plan-de-pruebas" data-nombre="Plan de pruebas"
+  data-titulo="Plan de pruebas de un programa en Java, con ejemplo resuelto"
+  data-descripcion="Cómo hacer un plan de pruebas paso a paso: caja negra y caja blanca, clases de equivalencia, valores límite y una tabla completa ejecutada caso a caso.">
+  <p class="antetitulo">Capítulo 9 · Tema 3</p>
+  <h1>Plan de pruebas de un programa en Java</h1>
+  <p class="entradilla">Probar un programa con un dato y ver que va no demuestra casi nada. Un plan de pruebas es la lista de casos que vas a probar, con lo que debería salir en cada uno, escrita antes de ejecutar.</p>
+
+  <h2>El programa que vamos a probar</h2>
+  <p>Un museo cobra según la edad. Los menores de 6 años entran gratis. De 6 a 17 pagan 5 €, igual que a partir de los 65. El resto paga 10 €. La edad tiene que estar entre 0 y 120.</p>
+  <pre data-lenguaje="java"><code>void main() {
+  IO.println("ENTRADA AL MUSEO");
+
+  try {
+    int edad = Integer.parseInt(IO.readln("Introduce la edad: "));
+
+    // Comprobamos la edad y elegimos el precio
+    if (edad &lt; 0 || edad &gt; 120) {
+      IO.println("La edad tiene que estar entre 0 y 120");
+    } else if (edad &lt; 6) {
+      IO.println("Entrada gratis");
+    } else if (edad &lt; 18 || edad &gt;= 65) {
+      IO.println("Entrada reducida: 5 €");
+    } else {
+      IO.println("Entrada general: 10 €");
+    }
+  } catch (NumberFormatException error) {
+    IO.println("La edad tiene que ser un número entero");
+  }
+}</code></pre>
+  <p>No se puede probar con todas las edades y todos los textos posibles. Hay que elegir pocos casos que descubran muchos fallos.</p>
+
+  <h2>Caja negra: solo miras el enunciado</h2>
+  <p>En las pruebas de caja negra no importa cómo está hecho el programa. Se mira lo que entra y lo que sale. Hay dos formas de elegir los datos.</p>
+  <p><b>Clases de equivalencia.</b> Son grupos de datos que el programa trata igual. Si va bien con 30 años, irá bien con 31, así que basta con uno de cada grupo:</p>
+  <div class="tabla"><table>
+    <tr><th>Grupo</th><th>¿Válido?</th><th>Un ejemplo</th></tr>
+    <tr><td>De 0 a 5</td><td>Sí</td><td>3</td></tr>
+    <tr><td>De 6 a 17</td><td>Sí</td><td>12</td></tr>
+    <tr><td>De 18 a 64</td><td>Sí</td><td>30</td></tr>
+    <tr><td>De 65 a 120</td><td>Sí</td><td>80</td></tr>
+    <tr><td>Menos de 0</td><td>No</td><td>-4</td></tr>
+    <tr><td>Más de 120</td><td>No</td><td>200</td></tr>
+    <tr><td>Lo que no es un número entero</td><td>No</td><td>«doce»</td></tr>
+  </table></div>
+  <p><b>Valores límite.</b> Los fallos suelen estar en los bordes, donde se confunde <code>&lt;</code> con <code>&lt;=</code>. En cada frontera se prueba el último de un lado y el primero del otro: 5 y 6, 17 y 18, 64 y 65, -1 y 0, 120 y 121.</p>
+
+  <h2>Caja blanca: miras el código</h2>
+  <p>En las de caja blanca tienes el código delante y eliges los datos para pasar por todos sus caminos. Aquí hay cinco: las cuatro salidas del <code>if</code> y el <code>catch</code>.</p>
+  <p>Hay un detalle que solo se ve así. La entrada reducida sale por dos condiciones distintas, <code>edad &lt; 18</code> y <code>edad &gt;= 65</code>. Si solo pruebas con 12 años, la segunda se queda sin comprobar.</p>
+
+  <h2>La tabla del plan de pruebas</h2>
+  <p>Uso los límites, que ya dejan un caso en cada grupo válido, y añado los datos raros:</p>
+  <div class="tabla"><table>
+    <tr><th>Prueba</th><th>Datos</th><th>Resultado esperado</th><th>Resultado obtenido</th><th>¿Superada?</th></tr>
+    <tr><td>Por debajo del mínimo</td><td>-1</td><td>Mensaje de 0 a 120</td><td>La edad tiene que estar entre 0 y 120</td><td>Sí</td></tr>
+    <tr><td>La edad más baja</td><td>0</td><td>Gratis</td><td>Entrada gratis</td><td>Sí</td></tr>
+    <tr><td>Último año gratis</td><td>5</td><td>Gratis</td><td>Entrada gratis</td><td>Sí</td></tr>
+    <tr><td>Primer año reducido</td><td>6</td><td>5 €</td><td>Entrada reducida: 5 €</td><td>Sí</td></tr>
+    <tr><td>Último año reducido</td><td>17</td><td>5 €</td><td>Entrada reducida: 5 €</td><td>Sí</td></tr>
+    <tr><td>Primer año general</td><td>18</td><td>10 €</td><td>Entrada general: 10 €</td><td>Sí</td></tr>
+    <tr><td>Último año general</td><td>64</td><td>10 €</td><td>Entrada general: 10 €</td><td>Sí</td></tr>
+    <tr><td>Primer año de mayores</td><td>65</td><td>5 €</td><td>Entrada reducida: 5 €</td><td>Sí</td></tr>
+    <tr><td>La edad más alta</td><td>120</td><td>5 €</td><td>Entrada reducida: 5 €</td><td>Sí</td></tr>
+    <tr><td>Por encima del máximo</td><td>121</td><td>Mensaje de 0 a 120</td><td>La edad tiene que estar entre 0 y 120</td><td>Sí</td></tr>
+    <tr><td>Texto en vez de número</td><td>doce</td><td>Mensaje de número entero</td><td>La edad tiene que ser un número entero</td><td>Sí</td></tr>
+    <tr><td>Número con decimales</td><td>7.5</td><td>Mensaje de número entero</td><td>La edad tiene que ser un número entero</td><td>Sí</td></tr>
+    <tr><td>Solo Enter</td><td>(vacío)</td><td>Mensaje de número entero</td><td>La edad tiene que ser un número entero</td><td>Sí</td></tr>
+    <tr><td>Número que no cabe en un <code>int</code></td><td>3000000000</td><td>Mensaje de número entero</td><td>La edad tiene que ser un número entero</td><td>Sí</td></tr>
+  </table></div>
+  <p>El resultado esperado se saca del enunciado, no del programa. Si lo copias de la pantalla, todas las pruebas salen bien aunque el programa esté mal.</p>
+
+  <h2>Una fila mal hecha y la misma bien</h2>
+  <div class="tabla"><table>
+    <tr><th></th><th>Prueba</th><th>Datos</th><th>Resultado esperado</th></tr>
+    <tr><td>Mal</td><td>Prueba 3</td><td>un número raro</td><td>Que funcione</td></tr>
+    <tr><td>Bien</td><td>Número con decimales</td><td>7.5</td><td>La edad tiene que ser un número entero</td></tr>
+  </table></div>
+  <p>La primera no la puede repetir nadie. Con la segunda, cualquiera escribe lo mismo y sabe si está bien.</p>
+
+  <h2>Qué hacer cuando una falla</h2>
+  <p>Imagina que en el programa pone <code>edad &gt; 65</code> en lugar de <code>edad &gt;= 65</code>. Pasan los casos de 64 y de 66, y solo falla uno:</p>
+  <div class="tabla"><table>
+    <tr><th>Datos</th><th>Esperado</th><th>Obtenido</th><th>¿Superada?</th></tr>
+    <tr><td>64</td><td>10 €</td><td>Entrada general: 10 €</td><td>Sí</td></tr>
+    <tr><td>65</td><td>5 €</td><td>Entrada general: 10 €</td><td><b>No</b></td></tr>
+    <tr><td>66</td><td>5 €</td><td>Entrada reducida: 5 €</td><td>Sí</td></tr>
+  </table></div>
+  <ol>
+    <li>Comprueba que el resultado esperado está bien. A veces el fallo está en la prueba.</li>
+    <li>Si el fallo es del programa, <a href="/guia-java/excepciones/#depurar-con-eclipse">búscalo con el depurador</a> usando ese mismo dato.</li>
+    <li>Corrígelo y <b>repite el plan entero</b>. Al arreglar una cosa se puede romper otra que ya iba bien.</li>
+  </ol>
+  <p>Repetir catorce casos a mano cada vez cansa. Para eso está <a href="/guia-java/junit/">JUnit</a>, que los pasa todos con un clic.</p>
+
+  <h2>Casos que casi siempre hay que poner</h2>
+  <ul>
+    <li>Uno normal por cada opción del programa.</li>
+    <li>Los dos lados de cada límite.</li>
+    <li>El cero y los negativos, si pides números.</li>
+    <li>Texto donde va un número, un decimal donde va un entero y la entrada vacía.</li>
+    <li>Si hay un bucle: salir a la primera, y un dato malo entre dos buenos, para ver que el programa sigue.</li>
+  </ul>
+
+  <h2>Ejercicios</h2>
+
+  <section class="ejercicio" id="ej-plan-aparcamiento">
+    <h3>Ejercicio 9.1 · Plan de pruebas de un aparcamiento</h3>
+    <p>Un aparcamiento no cobra los primeros 30 minutos. Hasta 120 minutos cobra 2 €, y a partir de ahí, 6 €. El programa pide los minutos, que tienen que estar entre 1 y 1440. Escribe el plan de pruebas y después el programa.</p>
+    <details class="solucion">
+      <summary>Ver mi plan de pruebas</summary>
+      <div class="respuesta">
+        <div class="tabla"><table>
+          <tr><th>Prueba</th><th>Datos</th><th>Resultado esperado</th></tr>
+          <tr><td>Por debajo del mínimo</td><td>0</td><td>Mensaje de 1 a 1440</td></tr>
+          <tr><td>El mínimo</td><td>1</td><td>Gratis</td></tr>
+          <tr><td>Último minuto gratis</td><td>30</td><td>Gratis</td></tr>
+          <tr><td>Primer minuto de 2 €</td><td>31</td><td>Son 2 €</td></tr>
+          <tr><td>Último minuto de 2 €</td><td>120</td><td>Son 2 €</td></tr>
+          <tr><td>Primer minuto de 6 €</td><td>121</td><td>Son 6 €</td></tr>
+          <tr><td>El máximo</td><td>1440</td><td>Son 6 €</td></tr>
+          <tr><td>Por encima del máximo</td><td>1441</td><td>Mensaje de 1 a 1440</td></tr>
+          <tr><td>Negativo</td><td>-5</td><td>Mensaje de 1 a 1440</td></tr>
+          <tr><td>Texto</td><td>media</td><td>Mensaje de número entero</td></tr>
+          <tr><td>Decimal con coma</td><td>12,5</td><td>Mensaje de número entero</td></tr>
+          <tr><td>Solo Enter</td><td>(vacío)</td><td>Mensaje de número entero</td></tr>
+        </table></div>
+        <p>He pasado los doce con mi programa y salen todos.</p>
+      </div>
+    </details>
+    {{CODIGO:AparcamientoApp}}
+  </section>
+
+  <section class="ejercicio" id="ej-que-dato">
+    <h3>Ejercicio 9.2 · ¿Qué dato descubre el fallo?</h3>
+    <p>Cada trozo de código tiene un fallo. Di un dato con el que se vea.</p>
+    <ol>
+      <li>Aprobar es sacar 5 o más: <code>if (nota &gt; 5)</code></li>
+      <li>La media de dos números enteros: <code>double media = (primero + segundo) / 2;</code></li>
+      <li>Decir si un número es impar: <code>if (numero % 2 == 1)</code></li>
+      <li>El mayor de varios números: la variable empieza en <code>double mayor = 0;</code></li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ol>
+          <li><b>5.</b> Con 4 y con 6 parece que va bien.</li>
+          <li><b>3 y 4</b>, o cualquier pareja que sume impar. Da 3.0 en vez de 3.5, porque divide enteros. Se arregla con <code>/ 2.0</code>.</li>
+          <li><b>-3.</b> En Java, <code>-3 % 2</code> da <code>-1</code>. Se arregla con <code>numero % 2 != 0</code>.</li>
+          <li><b>Todos negativos</b>, como -5 y -2. Diría que el mayor es 0, que ni siquiera está.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 10: pasar y entender los test de JUnit -->
+<article data-ruta="junit" data-nombre="JUnit en Eclipse"
+  data-titulo="JUnit en Eclipse: cómo pasar y entender los test de Java"
+  data-descripcion="Cómo añadir JUnit a un proyecto de Eclipse, leer un test con assertEquals y assertThrows, pasarlo y entender por qué sale en rojo. Con ejemplos probados.">
+  <p class="antetitulo">Capítulo 10 · Tema 4</p>
+  <h1>JUnit en Eclipse: pasar y entender los test</h1>
+  <p class="entradilla">JUnit ejecuta un plan de pruebas por ti. Cada caso es un método que hace algo y comprueba el resultado. En clase nos dan los test junto con el enunciado, y sirven para comprobar tu clase antes de entregarla.</p>
+
+  <h2>Dónde van los test</h2>
+  <p>Los test no se mezclan con el programa. Se ponen en una carpeta de código aparte, <code>test</code>, pero con el mismo paquete que la clase que prueban:</p>
+  <pre class="salida"><code>BotellaProyecto
+├── src
+│   └── botella
+│       ├── Botella.java
+│       └── ContenidoInsuficienteException.java
+└── test
+    └── botella
+        └── BotellaTest.java</code></pre>
+  <p>Al estar en el mismo paquete, el test ve la clase sin importarla.</p>
+
+  <h2>Añadir JUnit al proyecto en Eclipse</h2>
+  <ol class="pasos">
+    <li><strong>Crea la carpeta de los test</strong>
+      <p>Clic derecho en el proyecto, <b>New → Source Folder</b>, y de nombre <code>test</code>. Tiene que ser <b>Source Folder</b>: en una carpeta normal, Eclipse no compila lo que hay dentro.</p>
+    </li>
+    <li><strong>Añade la librería</strong>
+      <p>Clic derecho en el proyecto, <b>Build Path → Add Libraries… → JUnit</b>. Ya viene con Eclipse y no hay que descargar nada. Si no te sale <b>Add Libraries…</b>, cambia a la perspectiva Java en <b>Window → Perspective → Open Perspective → Java</b>. Elige <b>JUnit 5</b> o <b>6</b>. Los test de este capítulo funcionan con las dos.</p>
+    </li>
+    <li><strong>Copia el test en su paquete</strong>
+      <p>Si te lo han dado hecho, arrástralo a <code>test</code> respetando el paquete. Si no, <b>New → JUnit Test Case</b>.</p>
+    </li>
+  </ol>
+  <figure class="captura"><img src="/guia-java/img/junit-libreria.webp" width="683" height="345" alt="Ventana Add Library de Eclipse con JUnit elegido en la lista" loading="lazy"><figcaption>En <b>Add Library</b>, elige JUnit. En la ventana siguiente se escoge la versión.</figcaption></figure>
+  <p>Si te sale <code>The import org.junit cannot be resolved</code>, falta el segundo paso.</p>
+
+  <h2>Leer un test</h2>
+  <p>Este prueba la clase <code>Botella</code> del <a href="/guia-java/crear-clases/">capítulo 7</a>. Tiene seis casos:</p>
+  <pre data-lenguaje="java"><code>package botella;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.Test;
+
+class BotellaTest {
+
+  // Caso: botella recién creada
+  // Resultado esperado: tiene su capacidad y está vacía
+  @Test
+  void creaLaBotellaVacia() {
+    Botella botella = new Botella(500);
+    assertEquals(500, botella.getCapacidad());
+    assertEquals(0, botella.getContenido());
+  }
+
+  // Caso: capacidad 0, que está justo fuera de lo permitido
+  // Resultado esperado: IllegalArgumentException
+  @Test
+  void noAceptaCapacidadCero() {
+    assertThrows(IllegalArgumentException.class, () -&gt; new Botella(0));
+  }
+
+  // Caso: beber una parte de una botella llena
+  // Resultado esperado: queda lo que falta
+  @Test
+  void beberQuitaContenido() {
+    Botella botella = new Botella(500);
+    botella.llenar();
+    botella.beber(200);
+    assertEquals(300, botella.getContenido());
+  }
+
+  // Caso: beber justo todo lo que hay
+  // Resultado esperado: se queda vacía
+  @Test
+  void sePuedeBeberTodo() {
+    Botella botella = new Botella(500);
+    botella.llenar();
+    botella.beber(500);
+    assertEquals(0, botella.getContenido());
+  }
+
+  // Caso: beber un mililitro más de lo que hay
+  // Resultado esperado: excepción y el contenido no cambia
+  @Test
+  void noSePuedeBeberDeMas() {
+    Botella botella = new Botella(500);
+    botella.llenar();
+    assertThrows(ContenidoInsuficienteException.class, () -&gt; botella.beber(501));
+    assertEquals(500, botella.getContenido());
+  }
+
+  // Caso: comparar botellas iguales y distintas
+  // Resultado esperado: iguales solo si coinciden capacidad y contenido
+  @Test
+  void comparaCapacidadYContenido() {
+    Botella botella = new Botella(500);
+    assertTrue(botella.equals(new Botella(500)));
+    assertFalse(botella.equals(new Botella(1000)));
+  }
+}</code></pre>
+  <p>Es el <a href="/guia-java/plan-de-pruebas/">plan de pruebas</a> del capítulo anterior escrito en Java: un caso normal, los límites (0, 500 y 501) y lo que tiene que fallar.</p>
+  <div class="tabla"><table>
+    <tr><th>Qué pone</th><th>Qué hace</th></tr>
+    <tr><td><code>@Test</code></td><td>Marca que ese método es un caso. Sin ella, JUnit no lo ejecuta</td></tr>
+    <tr><td><code>assertEquals(esperado, obtenido)</code></td><td>Pasa si los dos son iguales. Primero va el esperado</td></tr>
+    <tr><td><code>assertTrue(condición)</code></td><td>Pasa si la condición es verdadera. <code>assertFalse</code>, si es falsa</td></tr>
+    <tr><td><code>assertThrows(Excepción.class, () -&gt; …)</code></td><td>Pasa si lo que va detrás de la flecha lanza esa excepción</td></tr>
+  </table></div>
+  <p>En cada método se crea una botella nueva. Los casos no dependen unos de otros, y JUnit no los pasa en el orden en que están escritos.</p>
+  <p>Con decimales, <code>assertEquals</code> admite un tercer valor, que es la diferencia que perdonas: <code>assertEquals(0.3, 0.1 + 0.2, 0.001)</code>. Sin él falla, porque en Java <code>0.1 + 0.2</code> da <code>0.30000000000000004</code>.</p>
+
+  <h2>Pasar los test</h2>
+  <p>Clic derecho en <code>BotellaTest.java</code> y <b>Run As → JUnit Test</b>. Se abre la vista JUnit con una barra. Si está verde, han pasado todos.</p>
+  <figure class="captura"><img src="/guia-java/img/junit-verde.webp" width="914" height="300" alt="Vista JUnit de Eclipse con la barra verde: 6 de 6 test, 0 errores y 0 fallos" loading="lazy"><figcaption>Han pasado los seis: <b>Runs: 6/6</b>, <b>Errors: 0</b> y <b>Failures: 0</b>.</figcaption></figure>
+  <p>Si haces clic derecho en el proyecto en vez de en el archivo, se pasan los de todas las clases.</p>
+  <p>La primera vez, Windows puede preguntar si permites el acceso de Eclipse a la red. Yo le di a <b>Cancelar</b> y los test funcionan igual.</p>
+
+  <h2>Cuando sale en rojo</h2>
+  <p>Para verlo he roto la clase a propósito: en <code>beber</code> he cambiado <code>contenido -= mililitros</code> por <code>contenido += mililitros</code>. Fallan dos de los seis:</p>
+  <figure class="captura"><img src="/guia-java/img/junit-rojo.webp" width="914" height="300" alt="Vista JUnit de Eclipse con la barra roja, dos fallos y el mensaje expected 300 but was 700" loading="lazy"><figcaption>Los que fallan llevan una cruz azul. Al pulsar en uno, a la derecha sale el motivo.</figcaption></figure>
+  <pre class="salida"><code>beberQuitaContenido()
+org.opentest4j.AssertionFailedError: expected: &lt;300&gt; but was: &lt;700&gt;
+
+sePuedeBeberTodo()
+org.opentest4j.AssertionFailedError: expected: &lt;0&gt; but was: &lt;1000&gt;</code></pre>
+  <p><code>expected</code> es lo que el test esperaba y <code>was</code>, lo que ha dado tu clase. Había 500, se bebían 200 y han salido 700: está sumando en vez de restar. Muchas veces los números ya dicen cuál es el fallo.</p>
+  <p>Haz doble clic en el caso para ir a su línea. Lee el nombre del método y el comentario antes de tocar nada.</p>
+
+  <h2>Failures y Errors no son lo mismo</h2>
+  <p>La vista los cuenta por separado:</p>
+  <ul>
+    <li><b>Failure</b>: el test ha terminado, pero el resultado no es el esperado. Es el caso de arriba.</li>
+    <li><b>Error</b>: ha saltado una excepción que nadie esperaba y el test se ha quedado a medias.</li>
+  </ul>
+  <p>Si en <code>beber</code> pones <code>mililitros &gt;= contenido</code>, el caso de beberlo todo da un Error: <code>ContenidoInsuficienteException: Solo quedan 500 ml</code>. Los demás pasan, y por eso merece la pena probar los límites.</p>
+  <div class="aviso cuidado"><strong>No cambies el test para que pase</strong>
+    <p>Si los test te los han dado, el que está mal casi seguro es tu código. Si los has escrito tú, comprueba en el enunciado cuál de los dos tiene razón.</p>
+  </div>
+
+  <h2>Que esté verde no quiere decir que esté bien</h2>
+  <p>Solo quiere decir que pasa los casos que hay escritos. En este test nadie prueba <code>beber(-1)</code>. Si quitaras esa comprobación de la clase, seguiría todo en verde y se podría llenar la botella bebiendo una cantidad negativa.</p>
+
+  <h2>Ejercicio</h2>
+  <section class="ejercicio" id="ej-caso-que-falta">
+    <h3>Ejercicio 10.1 · Los casos que faltan</h3>
+    <p>Escribe los dos casos que faltan en <code>BotellaTest</code>: que no se pueda beber una cantidad negativa y que <code>new Botella()</code> haga una de 500 ml. Después quita la comprobación de los negativos en <code>Botella</code> y mira si tu test lo pilla.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <pre data-lenguaje="java"><code>// Caso: beber una cantidad negativa
+// Resultado esperado: excepción y el contenido no cambia
+@Test
+void noSePuedeBeberEnNegativo() {
+  Botella botella = new Botella(500);
+  assertThrows(IllegalArgumentException.class, () -&gt; botella.beber(-1));
+  assertEquals(0, botella.getContenido());
+}
+
+// Caso: constructor sin parámetros
+// Resultado esperado: capacidad de medio litro
+@Test
+void laBotellaNormalEsDeMedioLitro() {
+  assertEquals(500, new Botella().getCapacidad());
+}</code></pre>
+    </details>
   </section>
 </article>

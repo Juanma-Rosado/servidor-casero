@@ -45,9 +45,12 @@ MESES = [
 GUIAS = [
   ("/guia-java/", "aprender Java desde cero"),
   ("/guia-html/", "aprender HTML desde cero"),
+  ("/guia-entidad-relacion/", "modelo entidad-relación con ejercicios resueltos"),
+  ("/guia-git/", "Git y GitHub para empezar"),
   ("/servidor/", "servidor casero con Proxmox VE"),
   ("/guia-dual-w11-mint/", "dual boot de Windows 11 y Linux Mint"),
   ("/guia-active-directory/", "Active Directory en Windows Server 2025"),
+  ("/guia-ubuntu-server/", "Ubuntu Server en VirtualBox"),
 ]
 
 

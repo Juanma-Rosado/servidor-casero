@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4.52 22 626 504" width="626" height="504" role="img">
+<title>Biblioteca: AUTOR escribe LIBRO (N:M), LIBRO tiene EJEMPLAR, que es débil por identificación, y EJEMPLAR se presta a SOCIO (N:M)</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .numero, .marca { fill: #b0442a; font-weight: bold; }
+  .parcial { text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 3px; }
+</style>
+<rect x="4.52" y="22" width="626" height="504" style="fill: #fdfcf9; stroke: none"/>
+<line x1="243.763" y1="110" x2="138" y2="110"/>
+<polygon class="lleno" points="138,110 148,105 148,115"/>
+<line x1="356.237" y1="110" x2="472" y2="110"/>
+<polygon class="lleno" points="472,110 462,115 462,105"/>
+<line x1="520" y1="215" x2="520" y2="130"/>
+<line x1="520" y1="295" x2="520" y2="385"/>
+<polygon class="lleno" points="520,385 515,375 525,375"/>
+<line x1="377.516" y1="410" x2="467" y2="410"/>
+<polygon class="lleno" points="467,410 457,415 457,405"/>
+<line x1="222.484" y1="410" x2="138" y2="410"/>
+<polygon class="lleno" points="138,410 148,405 148,415"/>
+<line x1="56" y1="90" x2="56" y2="64"/>
+<line x1="124" y1="90" x2="124" y2="64"/>
+<line x1="490" y1="90" x2="490" y2="64"/>
+<line x1="546" y1="90" x2="546" y2="64"/>
+<line x1="490" y1="435" x2="490" y2="461"/>
+<line x1="562" y1="435" x2="562" y2="461"/>
+<line x1="264" y1="427.674" x2="264" y2="483"/>
+<polygon class="lleno" points="264,477 259,467 269,467"/>
+<line x1="336" y1="427.674" x2="336" y2="455" stroke-dasharray="5 4"/>
+<line x1="56" y1="430" x2="56" y2="456"/>
+<line x1="124" y1="430" x2="124" y2="456"/>
+<rect x="42" y="90" width="96" height="40"/>
+<polygon points="243.763,110 300,77 356.237,110 300,143"/>
+<rect x="472" y="90" width="96" height="40"/>
+<polygon points="464,255 520,215 576,255 520,295"/>
+<rect x="467" y="385" width="106" height="50"/>
+<rect x="472" y="390" width="96" height="40"/>
+<polygon points="222.484,410 300,377 377.516,410 300,443"/>
+<rect x="42" y="390" width="96" height="40"/>
+<circle cx="56" cy="64" r="6" class="lleno"/>
+<circle cx="124" cy="64" r="6"/>
+<circle cx="490" cy="64" r="6" class="lleno"/>
+<circle cx="546" cy="64" r="6"/>
+<circle cx="490" cy="461" r="6"/>
+<circle cx="562" cy="461" r="6"/>
+<circle cx="264" cy="483" r="6"/>
+<circle cx="336" cy="455" r="6"/>
+<circle cx="56" cy="456" r="6" class="lleno"/>
+<circle cx="124" cy="456" r="6"/>
+<text x="90" y="115" text-anchor="middle" font-size="14">AUTOR</text>
+<text x="300" y="115" text-anchor="middle" font-size="13">Escribe</text>
+<text x="520" y="115" text-anchor="middle" font-size="14">LIBRO</text>
+<text x="520" y="266" text-anchor="middle" font-size="13">Tiene</text>
+<text x="520" y="238" text-anchor="middle" font-size="11" class="marca">ID</text>
+<text x="520" y="415" text-anchor="middle" font-size="14">EJEMPLAR</text>
+<text x="300" y="415" text-anchor="middle" font-size="13">Se presta a</text>
+<text x="90" y="415" text-anchor="middle" font-size="14">SOCIO</text>
+<text x="152" y="101" text-anchor="start" font-size="13" class="numero">(1,N)</text>
+<text x="458" y="101" text-anchor="end" font-size="13" class="numero">(1,N)</text>
+<text x="529" y="147" text-anchor="start" font-size="13" class="numero">(1,1)</text>
+<text x="529" y="373" text-anchor="start" font-size="13" class="numero">(1,N)</text>
+<text x="453" y="401" text-anchor="end" font-size="13" class="numero">(0,N)</text>
+<text x="152" y="401" text-anchor="start" font-size="13" class="numero">(0,N)</text>
+<text x="300" y="68" text-anchor="middle" font-size="13" class="numero">N:M</text>
+<text x="300" y="368" text-anchor="middle" font-size="13" class="numero">N:M</text>
+<text x="588" y="260" text-anchor="start" font-size="13" class="numero">1:N</text>
+<text x="56" y="52" text-anchor="middle" font-size="12">cod_autor</text>
+<text x="124" y="52" text-anchor="middle" font-size="12">nombre</text>
+<text x="490" y="52" text-anchor="middle" font-size="12">isbn</text>
+<text x="546" y="52" text-anchor="middle" font-size="12">título</text>
+<text x="490" y="482" text-anchor="middle" font-size="12" class="parcial">num_ejemplar</text>
+<text x="562" y="482" text-anchor="middle" font-size="12">estado</text>
+<text x="264" y="504" text-anchor="middle" font-size="12">fecha_préstamo</text>
+<text x="336" y="476" text-anchor="middle" font-size="12">fecha_devolución</text>
+<text x="56" y="477" text-anchor="middle" font-size="12">num_socio</text>
+<text x="124" y="477" text-anchor="middle" font-size="12">nombre</text>
+</svg>

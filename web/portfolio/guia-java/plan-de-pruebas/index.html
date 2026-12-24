@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan de pruebas de un programa en Java, con ejemplo resuelto</title>
+<meta name="description" content="Cómo hacer un plan de pruebas paso a paso: caja negra y caja blanca, clases de equivalencia, valores límite y una tabla completa ejecutada caso a caso.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-java/plan-de-pruebas/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Plan de pruebas de un programa en Java, con ejemplo resuelto">
+<meta property="og:description" content="Cómo hacer un plan de pruebas paso a paso: caja negra y caja blanca, clases de equivalencia, valores límite y una tabla completa ejecutada caso a caso.">
+<meta property="og:url" content="https://juanmarosado.com/guia-java/plan-de-pruebas/">
+<meta property="og:image" content="https://juanmarosado.com/guia-java/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: aprender Java desde cero, con ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Plan de pruebas de un programa en Java, con ejemplo resuelto",
+      "description": "Cómo hacer un plan de pruebas paso a paso: caja negra y caja blanca, clases de equivalencia, valores límite y una tabla completa ejecutada caso a caso.",
+      "image": "https://juanmarosado.com/guia-java/img/og.png",
+      "url": "https://juanmarosado.com/guia-java/plan-de-pruebas/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-java/plan-de-pruebas/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Java desde cero",
+          "item": "https://juanmarosado.com/guia-java/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Plan de pruebas",
+          "item": "https://juanmarosado.com/guia-java/plan-de-pruebas/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224b">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Plan de pruebas</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Java desde cero</p>
+    <p class="lateral__subtitulo">Java 25 · 33 ejercicios resueltos</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-java/" data-antes="siguiente"><span class="numero">00</span><span>Cómo usar esta guía</span></a></li>
+      <li><a href="/guia-java/primer-programa/" data-antes="preparar"><span class="numero">01</span><span>El primer programa</span></a></li>
+      <li><a href="/guia-java/variables-y-operadores/" data-antes="datos"><span class="numero">02</span><span>Variables y operadores</span></a></li>
+      <li><a href="/guia-java/clases-y-objetos/" data-antes="objetos"><span class="numero">03</span><span>Clases y objetos</span></a></li>
+      <li><a href="/guia-java/condicionales/" data-antes="decisiones"><span class="numero">04</span><span>Condicionales</span></a></li>
+      <li><a href="/guia-java/bucles/" data-antes="bucles"><span class="numero">05</span><span>Bucles</span></a></li>
+      <li><a href="/guia-java/excepciones/" data-antes="errores"><span class="numero">06</span><span>Errores y excepciones</span></a></li>
+      <li><a href="/guia-java/crear-clases/"><span class="numero">07</span><span>Crear tus clases</span></a></li>
+      <li><a href="/guia-java/herencia/"><span class="numero">08</span><span>Herencia e interfaces</span></a></li>
+      <li><a href="/guia-java/plan-de-pruebas/" aria-current="page"><span class="numero">09</span><span>Plan de pruebas</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#el-programa-que-vamos-a-probar">El programa que vamos a probar</a></li>
+          <li><a href="#caja-negra-solo-miras-el-enunciado">Caja negra: solo miras el enunciado</a></li>
+          <li><a href="#caja-blanca-miras-el-codigo">Caja blanca: miras el código</a></li>
+          <li><a href="#la-tabla-del-plan-de-pruebas">La tabla del plan de pruebas</a></li>
+          <li><a href="#una-fila-mal-hecha-y-la-misma-bien">Una fila mal hecha y la misma bien</a></li>
+          <li><a href="#que-hacer-cuando-una-falla">Qué hacer cuando una falla</a></li>
+          <li><a href="#casos-que-casi-siempre-hay-que-poner">Casos que casi siempre hay que poner</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-plan-aparcamiento">9.1 · Plan de pruebas de un aparcamiento</a></li>
+          <li><a href="#ej-que-dato">9.2 · ¿Qué dato descubre el fallo?</a></li>
+        </ol></li>
+      <li><a href="/guia-java/junit/"><span class="numero">10</span><span>JUnit en Eclipse</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-java/">Java desde cero</a> › Plan de pruebas</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 9 · Tema 3</p>
+  <h1>Plan de pruebas de un programa en Java</h1>
+  <p class="entradilla">Probar un programa con un dato y ver que va no demuestra casi nada. Un plan de pruebas es la lista de casos que vas a probar, con lo que debería salir en cada uno, escrita antes de ejecutar.</p>
+
+  <h2 id="el-programa-que-vamos-a-probar">El programa que vamos a probar</h2>
+  <p>Un museo cobra según la edad. Los menores de 6 años entran gratis. De 6 a 17 pagan 5 €, igual que a partir de los 65. El resto paga 10 €. La edad tiene que estar entre 0 y 120.</p>
+  <pre data-lenguaje="java"><code>void main() {
+  IO.println("ENTRADA AL MUSEO");
+
+  try {
+    int edad = Integer.parseInt(IO.readln("Introduce la edad: "));
+
+    // Comprobamos la edad y elegimos el precio
+    if (edad &lt; 0 || edad &gt; 120) {
+      IO.println("La edad tiene que estar entre 0 y 120");
+    } else if (edad &lt; 6) {
+      IO.println("Entrada gratis");
+    } else if (edad &lt; 18 || edad &gt;= 65) {
+      IO.println("Entrada reducida: 5 €");
+    } else {
+      IO.println("Entrada general: 10 €");
+    }
+  } catch (NumberFormatException error) {
+    IO.println("La edad tiene que ser un número entero");
+  }
+}</code></pre>
+  <p>No se puede probar con todas las edades y todos los textos posibles. Hay que elegir pocos casos que descubran muchos fallos.</p>
+
+  <h2 id="caja-negra-solo-miras-el-enunciado">Caja negra: solo miras el enunciado</h2>
+  <p>En las pruebas de caja negra no importa cómo está hecho el programa. Se mira lo que entra y lo que sale. Hay dos formas de elegir los datos.</p>
+  <p><b>Clases de equivalencia.</b> Son grupos de datos que el programa trata igual. Si va bien con 30 años, irá bien con 31, así que basta con uno de cada grupo:</p>
+  <div class="tabla"><table>
+    <tr><th>Grupo</th><th>¿Válido?</th><th>Un ejemplo</th></tr>
+    <tr><td>De 0 a 5</td><td>Sí</td><td>3</td></tr>
+    <tr><td>De 6 a 17</td><td>Sí</td><td>12</td></tr>
+    <tr><td>De 18 a 64</td><td>Sí</td><td>30</td></tr>
+    <tr><td>De 65 a 120</td><td>Sí</td><td>80</td></tr>
+    <tr><td>Menos de 0</td><td>No</td><td>-4</td></tr>
+    <tr><td>Más de 120</td><td>No</td><td>200</td></tr>
+    <tr><td>Lo que no es un número entero</td><td>No</td><td>«doce»</td></tr>
+  </table></div>
+  <p><b>Valores límite.</b> Los fallos suelen estar en los bordes, donde se confunde <code>&lt;</code> con <code>&lt;=</code>. En cada frontera se prueba el último de un lado y el primero del otro: 5 y 6, 17 y 18, 64 y 65, -1 y 0, 120 y 121.</p>
+
+  <h2 id="caja-blanca-miras-el-codigo">Caja blanca: miras el código</h2>
+  <p>En las de caja blanca tienes el código delante y eliges los datos para pasar por todos sus caminos. Aquí hay cinco: las cuatro salidas del <code>if</code> y el <code>catch</code>.</p>
+  <p>Hay un detalle que solo se ve así. La entrada reducida sale por dos condiciones distintas, <code>edad &lt; 18</code> y <code>edad &gt;= 65</code>. Si solo pruebas con 12 años, la segunda se queda sin comprobar.</p>
+
+  <h2 id="la-tabla-del-plan-de-pruebas">La tabla del plan de pruebas</h2>
+  <p>Uso los límites, que ya dejan un caso en cada grupo válido, y añado los datos raros:</p>
+  <div class="tabla"><table>
+    <tr><th>Prueba</th><th>Datos</th><th>Resultado esperado</th><th>Resultado obtenido</th><th>¿Superada?</th></tr>
+    <tr><td>Por debajo del mínimo</td><td>-1</td><td>Mensaje de 0 a 120</td><td>La edad tiene que estar entre 0 y 120</td><td>Sí</td></tr>
+    <tr><td>La edad más baja</td><td>0</td><td>Gratis</td><td>Entrada gratis</td><td>Sí</td></tr>
+    <tr><td>Último año gratis</td><td>5</td><td>Gratis</td><td>Entrada gratis</td><td>Sí</td></tr>
+    <tr><td>Primer año reducido</td><td>6</td><td>5 €</td><td>Entrada reducida: 5 €</td><td>Sí</td></tr>
+    <tr><td>Último año reducido</td><td>17</td><td>5 €</td><td>Entrada reducida: 5 €</td><td>Sí</td></tr>
+    <tr><td>Primer año general</td><td>18</td><td>10 €</td><td>Entrada general: 10 €</td><td>Sí</td></tr>
+    <tr><td>Último año general</td><td>64</td><td>10 €</td><td>Entrada general: 10 €</td><td>Sí</td></tr>
+    <tr><td>Primer año de mayores</td><td>65</td><td>5 €</td><td>Entrada reducida: 5 €</td><td>Sí</td></tr>
+    <tr><td>La edad más alta</td><td>120</td><td>5 €</td><td>Entrada reducida: 5 €</td><td>Sí</td></tr>
+    <tr><td>Por encima del máximo</td><td>121</td><td>Mensaje de 0 a 120</td><td>La edad tiene que estar entre 0 y 120</td><td>Sí</td></tr>
+    <tr><td>Texto en vez de número</td><td>doce</td><td>Mensaje de número entero</td><td>La edad tiene que ser un número entero</td><td>Sí</td></tr>
+    <tr><td>Número con decimales</td><td>7.5</td><td>Mensaje de número entero</td><td>La edad tiene que ser un número entero</td><td>Sí</td></tr>
+    <tr><td>Solo Enter</td><td>(vacío)</td><td>Mensaje de número entero</td><td>La edad tiene que ser un número entero</td><td>Sí</td></tr>
+    <tr><td>Número que no cabe en un <code>int</code></td><td>3000000000</td><td>Mensaje de número entero</td><td>La edad tiene que ser un número entero</td><td>Sí</td></tr>
+  </table></div>
+  <p>El resultado esperado se saca del enunciado, no del programa. Si lo copias de la pantalla, todas las pruebas salen bien aunque el programa esté mal.</p>
+
+  <h2 id="una-fila-mal-hecha-y-la-misma-bien">Una fila mal hecha y la misma bien</h2>
+  <div class="tabla"><table>
+    <tr><th></th><th>Prueba</th><th>Datos</th><th>Resultado esperado</th></tr>
+    <tr><td>Mal</td><td>Prueba 3</td><td>un número raro</td><td>Que funcione</td></tr>
+    <tr><td>Bien</td><td>Número con decimales</td><td>7.5</td><td>La edad tiene que ser un número entero</td></tr>
+  </table></div>
+  <p>La primera no la puede repetir nadie. Con la segunda, cualquiera escribe lo mismo y sabe si está bien.</p>
+
+  <h2 id="que-hacer-cuando-una-falla">Qué hacer cuando una falla</h2>
+  <p>Imagina que en el programa pone <code>edad &gt; 65</code> en lugar de <code>edad &gt;= 65</code>. Pasan los casos de 64 y de 66, y solo falla uno:</p>
+  <div class="tabla"><table>
+    <tr><th>Datos</th><th>Esperado</th><th>Obtenido</th><th>¿Superada?</th></tr>
+    <tr><td>64</td><td>10 €</td><td>Entrada general: 10 €</td><td>Sí</td></tr>
+    <tr><td>65</td><td>5 €</td><td>Entrada general: 10 €</td><td><b>No</b></td></tr>
+    <tr><td>66</td><td>5 €</td><td>Entrada reducida: 5 €</td><td>Sí</td></tr>
+  </table></div>
+  <ol>
+    <li>Comprueba que el resultado esperado está bien. A veces el fallo está en la prueba.</li>
+    <li>Si el fallo es del programa, <a href="/guia-java/excepciones/#depurar-con-eclipse">búscalo con el depurador</a> usando ese mismo dato.</li>
+    <li>Corrígelo y <b>repite el plan entero</b>. Al arreglar una cosa se puede romper otra que ya iba bien.</li>
+  </ol>
+  <p>Repetir catorce casos a mano cada vez cansa. Para eso está <a href="/guia-java/junit/">JUnit</a>, que los pasa todos con un clic.</p>
+
+  <h2 id="casos-que-casi-siempre-hay-que-poner">Casos que casi siempre hay que poner</h2>
+  <ul>
+    <li>Uno normal por cada opción del programa.</li>
+    <li>Los dos lados de cada límite.</li>
+    <li>El cero y los negativos, si pides números.</li>
+    <li>Texto donde va un número, un decimal donde va un entero y la entrada vacía.</li>
+    <li>Si hay un bucle: salir a la primera, y un dato malo entre dos buenos, para ver que el programa sigue.</li>
+  </ul>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+
+  <section class="ejercicio" id="ej-plan-aparcamiento">
+    <h3>Ejercicio 9.1 · Plan de pruebas de un aparcamiento</h3>
+    <p>Un aparcamiento no cobra los primeros 30 minutos. Hasta 120 minutos cobra 2 €, y a partir de ahí, 6 €. El programa pide los minutos, que tienen que estar entre 1 y 1440. Escribe el plan de pruebas y después el programa.</p>
+    <details class="solucion">
+      <summary>Ver mi plan de pruebas</summary>
+      <div class="respuesta">
+        <div class="tabla"><table>
+          <tr><th>Prueba</th><th>Datos</th><th>Resultado esperado</th></tr>
+          <tr><td>Por debajo del mínimo</td><td>0</td><td>Mensaje de 1 a 1440</td></tr>
+          <tr><td>El mínimo</td><td>1</td><td>Gratis</td></tr>
+          <tr><td>Último minuto gratis</td><td>30</td><td>Gratis</td></tr>
+          <tr><td>Primer minuto de 2 €</td><td>31</td><td>Son 2 €</td></tr>
+          <tr><td>Último minuto de 2 €</td><td>120</td><td>Son 2 €</td></tr>
+          <tr><td>Primer minuto de 6 €</td><td>121</td><td>Son 6 €</td></tr>
+          <tr><td>El máximo</td><td>1440</td><td>Son 6 €</td></tr>
+          <tr><td>Por encima del máximo</td><td>1441</td><td>Mensaje de 1 a 1440</td></tr>
+          <tr><td>Negativo</td><td>-5</td><td>Mensaje de 1 a 1440</td></tr>
+          <tr><td>Texto</td><td>media</td><td>Mensaje de número entero</td></tr>
+          <tr><td>Decimal con coma</td><td>12,5</td><td>Mensaje de número entero</td></tr>
+          <tr><td>Solo Enter</td><td>(vacío)</td><td>Mensaje de número entero</td></tr>
+        </table></div>
+        <p>He pasado los doce con mi programa y salen todos.</p>
+      </div>
+    </details>
+    <details class="solucion">
+      <summary>Ver mi solución <span>AparcamientoApp.java</span></summary>
+      <pre data-lenguaje="java"><code>void main() {
+  // Imprimimos la cabecera
+  IO.println("TARIFA DEL APARCAMIENTO");
+
+  try {
+    int minutos = Integer.parseInt(IO.readln("Introduce los minutos: "));
+
+    // Comprobamos los minutos y elegimos la tarifa
+    if (minutos &lt;= 0 || minutos &gt; 1440) {
+      IO.println("Los minutos tienen que estar entre 1 y 1440");
+    } else if (minutos &lt;= 30) {
+      IO.println("Gratis");
+    } else if (minutos &lt;= 120) {
+      IO.println("Son 2 €");
+    } else {
+      IO.println("Son 6 €");
+    }
+  } catch (NumberFormatException error) {
+    IO.println("Los minutos tienen que ser un número entero");
+  }
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-que-dato">
+    <h3>Ejercicio 9.2 · ¿Qué dato descubre el fallo?</h3>
+    <p>Cada trozo de código tiene un fallo. Di un dato con el que se vea.</p>
+    <ol>
+      <li>Aprobar es sacar 5 o más: <code>if (nota &gt; 5)</code></li>
+      <li>La media de dos números enteros: <code>double media = (primero + segundo) / 2;</code></li>
+      <li>Decir si un número es impar: <code>if (numero % 2 == 1)</code></li>
+      <li>El mayor de varios números: la variable empieza en <code>double mayor = 0;</code></li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ol>
+          <li><b>5.</b> Con 4 y con 6 parece que va bien.</li>
+          <li><b>3 y 4</b>, o cualquier pareja que sume impar. Da 3.0 en vez de 3.5, porque divide enteros. Se arregla con <code>/ 2.0</code>.</li>
+          <li><b>-3.</b> En Java, <code>-3 % 2</code> da <code>-1</code>. Se arregla con <code>numero % 2 != 0</code>.</li>
+          <li><b>Todos negativos</b>, como -5 y -2. Diría que el mayor es 0, que ni siquiera está.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-java/herencia/"><small>← Anterior</small>Herencia e interfaces</a>
+    <a class="siguiente" href="/guia-java/junit/"><small>Siguiente →</small>JUnit en Eclipse</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Aprender Java desde cero</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. El código de las soluciones lo puedes copiar y usar como quieras.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

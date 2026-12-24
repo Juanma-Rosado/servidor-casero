@@ -1,0 +1,409 @@
+<!-- Capítulos de la guía de Git, uno por página. Los monta scripts/guias/montar.py -->
+
+<!-- Página principal: instalar, los tres sitios y el día a día -->
+<article data-ruta="" data-nombre="Empezar con Git"
+  data-titulo="Git y GitHub desde cero: subir tu proyecto paso a paso"
+  data-descripcion="Cómo instalar Git en Windows, hacer tu primer commit y subir un proyecto a GitHub con git push, con lo que sale en la consola en cada paso.">
+  <p class="antetitulo">Git 2.56 · Windows 11</p>
+  <h1>Git y GitHub desde cero: subir tu proyecto paso a paso</h1>
+  <p class="entradilla">Git guarda la historia de una carpeta: qué cambiaste, cuándo y por qué. GitHub es una web donde subir esa historia. Con siete u ocho comandos se hace casi todo, y son los que uso yo para <a href="https://github.com/Juanma-Rosado" target="_blank" rel="noopener">mis proyectos</a> y para esta web.</p>
+  <ul class="ficha">
+    <li><b>Para quién:</b> si no has usado Git nunca o solo has copiado comandos</li>
+    <li><b>Necesitas:</b> una cuenta gratis en GitHub</li>
+    <li><b>Última revisión:</b> {{REVISION}}</li>
+  </ul>
+
+  <h2>Git no es GitHub</h2>
+  <div class="tabla"><table>
+    <tr><th></th><th>Git</th><th>GitHub</th></tr>
+    <tr><td>Qué es</td><td>Un programa en tu ordenador</td><td>Una web</td></tr>
+    <tr><td>Qué hace</td><td>Guarda las versiones</td><td>Tiene una copia en Internet y la enseña</td></tr>
+    <tr><td>Sin conexión</td><td>Funciona</td><td>No</td></tr>
+  </table></div>
+  <p>Puedes usar Git años sin subir nada. Lo de subirlo sirve para tener una copia, trabajar desde dos ordenadores y enseñar lo que haces.</p>
+
+  <h2>Instalar Git en Windows</h2>
+  <p>En PowerShell:</p>
+  <pre data-lenguaje="powershell"><code>winget install --id Git.Git -e</code></pre>
+  <p>Cierra la ventana, abre otra y comprueba que está:</p>
+  <pre data-lenguaje="powershell"><code>git --version</code></pre>
+  <p>Ahora dile quién eres. Este nombre y este correo salen en cada commit, y si el repositorio es público los ve todo el mundo:</p>
+  <pre data-lenguaje="powershell"><code>git config --global user.name "Tu nombre"
+git config --global user.email "tu-correo"
+git config --global init.defaultBranch main</code></pre>
+  <p>Si no quieres enseñar tu correo, GitHub te da uno que acaba en <code>users.noreply.github.com</code>. Está en <b>Settings → Emails</b>. La tercera línea hace que la rama principal se llame <code>main</code>, como en GitHub. Sin ella, Git 2 la llama <code>master</code> y luego hay que cambiarla.</p>
+
+  <h2>Los tres sitios donde puede estar un cambio</h2>
+  <figure>
+    <div class="diagrama">
+      <svg viewBox="0 0 720 150" role="img" aria-label="Un cambio pasa de la carpeta a la lista de preparados con git add, de ahí al historial con git commit y del historial a GitHub con git push">
+        <!-- Los cuatro sitios -->
+        <rect class="caja" x="10" y="50" width="130" height="56"/>
+        <text class="rotulo" x="75" y="83" text-anchor="middle">Tu carpeta</text>
+        <rect class="caja" x="200" y="50" width="130" height="56"/>
+        <text class="rotulo" x="265" y="83" text-anchor="middle">Preparado</text>
+        <rect class="caja" x="390" y="50" width="130" height="56"/>
+        <text class="rotulo" x="455" y="83" text-anchor="middle">Historial</text>
+        <rect class="destacado" x="580" y="50" width="130" height="56"/>
+        <text class="rotulo" x="645" y="83" text-anchor="middle">GitHub</text>
+        <!-- Las flechas -->
+        <path class="linea" d="M140 78 H190"/>
+        <path class="flecha" d="M200 78 l-12 -6 v12 z"/>
+        <path class="linea" d="M330 78 H380"/>
+        <path class="flecha" d="M390 78 l-12 -6 v12 z"/>
+        <path class="linea" d="M520 78 H570"/>
+        <path class="flecha" d="M580 78 l-12 -6 v12 z"/>
+        <text class="dato" x="170" y="36" text-anchor="middle">git add</text>
+        <text class="dato" x="360" y="36" text-anchor="middle">git commit</text>
+        <text class="dato" x="550" y="36" text-anchor="middle">git push</text>
+      </svg>
+    </div>
+    <figcaption>Hasta el historial todo pasa en tu ordenador. Solo git push sale a Internet.</figcaption>
+  </figure>
+  <p>El sitio del medio, el de los cambios preparados, es el que más lía al principio. Sirve para elegir qué entra en el commit. Si has tocado cinco archivos y tres son de una cosa y dos de otra, haces dos commits.</p>
+
+  <h2>Tu primer commit</h2>
+  <p>Entra en la carpeta de tu proyecto y conviértela en un repositorio:</p>
+  <pre data-lenguaje="powershell"><code>cd recetas
+git init</code></pre>
+  <p>El comando que más vas a usar es <code>git status</code>. Dice cómo está todo y qué puedes hacer:</p>
+  <pre data-lenguaje="powershell"><code>git status</code></pre>
+  <pre class="salida"><code>On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add &lt;file&gt;..." to include in what will be committed)
+	README.md
+
+nothing added to commit but untracked files present (use "git add" to track)</code></pre>
+  <p><b>Untracked</b> quiere decir que el archivo está en la carpeta pero Git todavía no lo sigue. Prepáralo y guárdalo:</p>
+  <pre data-lenguaje="powershell"><code>git add README.md
+git commit -m "Primera versión"</code></pre>
+  <pre class="salida"><code>[main (root-commit) fa70f16] Primera versión
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.md</code></pre>
+  <p>Ese <code>fa70f16</code> es el identificador del commit. Con <code>git add .</code> preparas todos los cambios de la carpeta de una vez. Mira antes el <code>git status</code>, para no meter algo que no querías.</p>
+
+  <h2>Subirlo a GitHub</h2>
+  <ol class="pasos">
+    <li><strong>Crea el repositorio vacío</strong>
+      <p>En GitHub, botón <b>+ → New repository</b>. Ponle nombre y <b>no marques</b> nada más: ni README, ni .gitignore, ni licencia. Si lo creas con archivos, la primera subida falla porque las dos historias no se conocen.</p>
+    </li>
+    <li><strong>Une tu carpeta con él</strong>
+      <pre data-lenguaje="powershell"><code>git remote add origin https://github.com/TU-USUARIO/recetas.git</code></pre>
+    </li>
+    <li><strong>Sube la rama</strong>
+      <pre data-lenguaje="powershell"><code>git push -u origin main</code></pre>
+      <p>La primera vez se abre el navegador para que inicies sesión. El <code>-u</code> deja apuntado dónde se sube, y a partir de ahí basta con <code>git push</code>.</p>
+    </li>
+  </ol>
+  <pre class="salida"><code> * [new branch]      main -&gt; main
+branch 'main' set up to track 'origin/main'.</code></pre>
+
+  <h2>El día a día</h2>
+  <p>Cuando ya está montado, siempre es lo mismo:</p>
+  <pre data-lenguaje="powershell"><code>git pull
+git status
+git add .
+git commit -m "Receta de la tortilla"
+git push</code></pre>
+  <p>Empieza por <code>git pull</code>, que trae lo que haya nuevo en GitHub. Si trabajas en clase y en casa, te ahorra casi todos los <a href="/guia-git/failed-to-push-some-refs/">errores al subir</a>.</p>
+  <div class="tabla"><table>
+    <tr><th>Para</th><th>Comando</th></tr>
+    <tr><td>Ver qué has cambiado línea a línea</td><td><code>git diff</code></td></tr>
+    <tr><td>Ver los commits, uno por línea</td><td><code>git log --oneline</code></td></tr>
+    <tr><td>Ver qué cambió un commit</td><td><code>git show fa70f16</code></td></tr>
+    <tr><td>Traerte un repositorio de GitHub</td><td><code>git clone DIRECCIÓN</code></td></tr>
+  </table></div>
+
+  <h2>Qué poner en el mensaje</h2>
+  <p>Lo que cambia y, si no se ve, por qué. «Cambios» o «arreglado» no te dirán nada dentro de un mes. Uno mío de esta web: «Guías: que Cloudflare no cambie los comandos que parecen un correo».</p>
+  <p>Haz commits pequeños, cada uno con una cosa. Si algo se rompe, es más fácil encontrar cuál fue y <a href="/guia-git/deshacer-commit/">deshacer solo ese</a>.</p>
+
+  <h2>Capítulos</h2>
+  <div class="tabla"><table>
+    <tr><th>Capítulo</th><th>Cuándo te hace falta</th></tr>
+    <tr><td><a href="/guia-git/deshacer-commit/">1. Deshacer un commit</a></td><td>Te has equivocado y quieres volver atrás sin perder nada</td></tr>
+    <tr><td><a href="/guia-git/failed-to-push-some-refs/">2. Failed to push some refs</a></td><td><code>git push</code> da error</td></tr>
+    <tr><td><a href="/guia-git/resolver-conflictos/">3. Conflictos y ramas</a></td><td>Han salido <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> en un archivo, o quieres probar algo aparte</td></tr>
+    <tr><td><a href="/guia-git/gitignore/">4. El archivo .gitignore</a></td><td>Hay archivos que no quieres subir, o ya los has subido</td></tr>
+  </table></div>
+
+  <h2>Fuentes</h2>
+  <ul>
+    <li>Los comandos están probados con Git 2.56 en Windows 11, y lo que sale en los bloques claros es lo que me ha salido a mí.</li>
+    <li><a href="https://git-scm.com/book/es/v2" target="_blank" rel="noopener">Pro Git</a>, el libro oficial, gratis y en español.</li>
+    <li><a href="https://docs.github.com/es" target="_blank" rel="noopener">Documentación de GitHub</a> en español.</li>
+  </ul>
+</article>
+
+<!-- Capítulo 1: qué comando usar según lo que quieras deshacer -->
+<article data-ruta="deshacer-commit" data-nombre="Deshacer un commit"
+  data-titulo="Deshacer un commit en Git: qué comando usar en cada caso"
+  data-descripcion="Cómo deshacer el último commit en Git sin perder los cambios, cambiar el mensaje, revertir uno ya subido con git revert y recuperar uno borrado con reflog.">
+  <p class="antetitulo">Capítulo 1</p>
+  <h1>Deshacer un commit en Git</h1>
+  <p class="entradilla">Depende de una sola cosa: si ya lo has subido o no. Si no lo has subido, puedes borrarlo. Si ya está en GitHub, haz otro que lo anule.</p>
+
+  <h2>Qué comando necesitas</h2>
+  <div class="tabla"><table>
+    <tr><th>Quieres</th><th>Comando</th><th>¿Pierdes cambios?</th></tr>
+    <tr><td>Cambiar el mensaje del último</td><td><code>git commit --amend -m "Mensaje nuevo"</code></td><td>No</td></tr>
+    <tr><td>Añadir un archivo olvidado al último</td><td><code>git add archivo</code> y <code>git commit --amend --no-edit</code></td><td>No</td></tr>
+    <tr><td>Deshacer el último y quedarte los cambios</td><td><code>git reset --soft HEAD~1</code></td><td>No</td></tr>
+    <tr><td>Deshacer uno ya subido</td><td><code>git revert HEAD</code> y <code>git push</code></td><td>No</td></tr>
+    <tr><td>Borrar el último con sus cambios</td><td><code>git reset --hard HEAD~1</code></td><td><b>Sí</b></td></tr>
+    <tr><td>Descartar lo que has tocado sin guardar</td><td><code>git restore archivo</code></td><td><b>Sí</b></td></tr>
+    <tr><td>Sacar un archivo de los preparados</td><td><code>git restore --staged archivo</code></td><td>No</td></tr>
+  </table></div>
+  <p><code>HEAD</code> es el commit en el que estás y <code>HEAD~1</code>, el anterior. Para saber si lo has subido, <code>git status</code> dice <code>Your branch is ahead of 'origin/main' by 1 commit</code> cuando hay uno sin subir.</p>
+
+  <h2>Deshacer el último commit sin perder los cambios</h2>
+  <pre data-lenguaje="powershell"><code>git reset --soft HEAD~1
+git status --short</code></pre>
+  <pre class="salida"><code>A  gazpacho.txt
+A  olvidado.txt</code></pre>
+  <p>El commit ya no está, pero los archivos siguen igual y preparados. Corriges lo que sea y vuelves a hacer el commit. Es el que más se usa.</p>
+  <p>Con <code>--mixed</code>, o sin poner nada, hace lo mismo, pero te deja los cambios sin preparar.</p>
+
+  <h2>Cambiar el mensaje del último commit</h2>
+  <pre data-lenguaje="powershell"><code>git commit --amend -m "Receta del gazpacho"</code></pre>
+  <pre class="salida"><code>[main 42017de] Receta del gazpacho</code></pre>
+  <p>El identificador cambia: <code>--amend</code> no edita el commit, hace uno nuevo y quita el viejo. Por eso solo se usa con los que no has subido.</p>
+  <p>Si se te olvidó un archivo, prepáralo con <code>git add</code> y usa <code>--no-edit</code> para dejar el mismo mensaje.</p>
+
+  <h2>Deshacer un commit que ya está en GitHub</h2>
+  <pre data-lenguaje="powershell"><code>git revert HEAD
+git push</code></pre>
+  <pre class="salida"><code>[main 2d10c46] Revert "Receta del gazpacho"
+ 2 files changed, 2 deletions(-)</code></pre>
+  <p><code>revert</code> no borra nada. Hace un commit nuevo con lo contrario del que quieres anular, así que los dos se quedan en la historia. Si se abre un editor para el mensaje, guarda y cierra; o ponle <code>--no-edit</code> para que use el que propone.</p>
+  <p>También vale con uno más antiguo, poniendo su identificador: <code>git revert 8f0e00d</code>.</p>
+  <div class="aviso cuidado"><strong>Por qué no usar reset con lo ya subido</strong>
+    <p>Tu historia y la de GitHub dejarían de coincidir y solo podrías subirla con <code>--force</code>, que machaca lo que hay. Si alguien más lo usa, o tú desde otro ordenador, se pierde trabajo.</p>
+  </div>
+
+  <h2>He hecho reset --hard y quería ese commit</h2>
+  <p>Todavía está. Git apunta todos los movimientos y los guarda unas semanas:</p>
+  <pre data-lenguaje="powershell"><code>git reflog</code></pre>
+  <pre class="salida"><code>2d10c46 HEAD@{0}: reset: moving to HEAD~1
+5717c93 HEAD@{1}: commit: Receta de la sopa
+2d10c46 HEAD@{2}: revert: Revert "Receta del gazpacho"</code></pre>
+  <p>Busca el commit que has perdido, aquí el <code>5717c93</code>, y vuelve a él:</p>
+  <pre data-lenguaje="powershell"><code>git reset --hard 5717c93</code></pre>
+  <pre class="salida"><code>HEAD is now at 5717c93 Receta de la sopa</code></pre>
+  <p>Lo que no se puede recuperar es lo que nunca llegó a un commit. Si haces <code>reset --hard</code> o <code>restore</code> con cambios sin guardar, se van. Ante la duda, haz antes un commit, aunque el mensaje sea «prueba».</p>
+
+  <h2>Si lo que has subido es una contraseña</h2>
+  <p>Ninguno de estos comandos la arregla: sigue en la historia y ya la puede haber visto alguien. Cámbiala primero en el servicio que sea, y después mira el <a href="/guia-git/gitignore/#ya-he-subido-una-contrasena">capítulo de .gitignore</a>.</p>
+</article>
+
+<!-- Capítulo 2: los errores de git push -->
+<article data-ruta="failed-to-push-some-refs" data-nombre="Failed to push some refs"
+  data-titulo="Error «failed to push some refs» en Git: causas y solución"
+  data-descripcion="Por qué git push da «failed to push some refs to», «fetch first», «src refspec main does not match any» o «unrelated histories», y cómo se arregla cada uno.">
+  <p class="antetitulo">Capítulo 2</p>
+  <h1>Error «failed to push some refs»: causas y solución</h1>
+  <p class="entradilla">Ese mensaje solo dice que no se ha podido subir. El motivo está en la línea de encima. Busca la tuya en la tabla.</p>
+
+  <h2>Busca tu mensaje</h2>
+  <div class="tabla"><table>
+    <tr><th>Lo que sale</th><th>Qué pasa</th><th>Solución</th></tr>
+    <tr><td><code>! [rejected] main -&gt; main (fetch first)</code></td><td>En GitHub hay commits que tú no tienes</td><td><a href="#fetch-first-hay-commits-que-no-tienes">git pull y después git push</a></td></tr>
+    <tr><td><code>! [rejected] main -&gt; main (non-fast-forward)</code></td><td>Lo mismo, o has cambiado commits ya subidos</td><td><a href="#fetch-first-hay-commits-que-no-tienes">git pull y después git push</a></td></tr>
+    <tr><td><code>refusing to merge unrelated histories</code></td><td>Creaste el repositorio de GitHub con un README</td><td><a href="#refusing-to-merge-unrelated-histories">Unir las dos historias una vez</a></td></tr>
+    <tr><td><code>src refspec main does not match any</code></td><td>No tienes commits, o tu rama no se llama <code>main</code></td><td><a href="#src-refspec-main-does-not-match-any">Hacer el commit o cambiar el nombre</a></td></tr>
+    <tr><td><code>remote origin already exists</code></td><td>Ya estaba unido a un repositorio</td><td><code>git remote set-url origin DIRECCIÓN</code></td></tr>
+    <tr><td><code>not a git repository</code></td><td>Estás en otra carpeta</td><td>Entra con <code>cd</code> en la del proyecto</td></tr>
+  </table></div>
+
+  <h2>fetch first: hay commits que no tienes</h2>
+  <pre class="salida"><code> ! [rejected]        main -&gt; main (fetch first)
+error: failed to push some refs to 'https://github.com/TU-USUARIO/recetas.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally.</code></pre>
+  <p>Pasa cuando subes desde otro ordenador, cuando un compañero ha subido algo o cuando has editado un archivo en la web de GitHub. Git no te deja machacarlo. Primero lo traes y después subes:</p>
+  <pre data-lenguaje="powershell"><code>git pull --no-rebase
+git push</code></pre>
+  <p>Si los dos habéis tocado archivos distintos, se une solo. Si habéis tocado las mismas líneas, sale <code>CONFLICT</code> y hay que <a href="/guia-git/resolver-conflictos/">elegir a mano</a>.</p>
+
+  <h3>Al hacer git pull sale «divergent branches»</h3>
+  <pre class="salida"><code>hint: You have divergent branches and need to specify how to reconcile them.
+fatal: Need to specify how to reconcile divergent branches.</code></pre>
+  <p>Hay commits nuevos en los dos lados y Git te pregunta cómo juntarlos. Para que los una siempre con un commit de mezcla y no vuelva a preguntar:</p>
+  <pre data-lenguaje="powershell"><code>git config --global pull.rebase false</code></pre>
+  <p>Repite el <code>git pull</code> y funciona.</p>
+
+  <h2>refusing to merge unrelated histories</h2>
+  <p>Has creado el repositorio en GitHub marcando «Add README», y en tu carpeta ya tenías commits. Son dos historias que empiezan por separado y Git no las junta si no se lo pides:</p>
+  <pre data-lenguaje="powershell"><code>git pull origin main --no-rebase --allow-unrelated-histories
+git push -u origin main</code></pre>
+  <p>Solo hay que hacerlo una vez. Para que no pase, crea el repositorio vacío cuando ya tengas la carpeta, o al revés: créalo con README, haz <code>git clone</code> y trabaja dentro de esa carpeta.</p>
+
+  <h2>src refspec main does not match any</h2>
+  <pre class="salida"><code>error: src refspec main does not match any
+error: failed to push some refs to 'origin'</code></pre>
+  <p>Le has pedido que suba <code>main</code> y no la encuentra. Puede ser por dos cosas:</p>
+  <ul>
+    <li><b>No has hecho ningún commit.</b> Hasta el primero, la rama no existe. Haz <code>git add .</code> y <code>git commit -m "Primera versión"</code>.</li>
+    <li><b>Tu rama se llama <code>master</code>.</b> Compruébalo con <code>git branch</code> y cámbiale el nombre con <code>git branch -M main</code>.</li>
+  </ul>
+
+  <h2>No uses git push --force para salir del paso</h2>
+  <p>Es lo primero que aparece al buscar el error, y parece que funciona. Lo que hace es borrar de GitHub los commits que tú no tienes. Si eran de otra persona, o tuyos desde otro ordenador, se pierden.</p>
+  <p>Solo tiene sentido si has cambiado commits que ya habías subido, estás solo en el repositorio y sabes lo que hay. Y aun así, mejor <code>git push --force-with-lease</code>, que se para si hay algo nuevo que no has visto.</p>
+</article>
+
+<!-- Capítulo 3: conflictos y ramas -->
+<article data-ruta="resolver-conflictos" data-nombre="Conflictos y ramas"
+  data-titulo="Resolver un conflicto en Git paso a paso, y usar ramas"
+  data-descripcion="Qué significan las marcas &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD y &gt;&gt;&gt;&gt;&gt;&gt;&gt; en un archivo, cómo resolver un conflicto de Git, cómo cancelarlo y cómo trabajar con ramas.">
+  <p class="antetitulo">Capítulo 3</p>
+  <h1>Resolver un conflicto en Git y trabajar con ramas</h1>
+  <p class="entradilla">Un conflicto sale cuando la misma parte de un archivo ha cambiado en dos sitios. No se ha roto nada: Git no sabe con cuál quedarse y te lo pregunta.</p>
+
+  <h2>Cómo se ve un conflicto</h2>
+  <p>En un ordenador he añadido «Cebolla» al final de la receta y en otro, «Aceite». Al juntarlos con <code>git pull</code>:</p>
+  <pre class="salida"><code>Auto-merging tortilla.txt
+CONFLICT (content): Merge conflict in tortilla.txt
+Automatic merge failed; fix conflicts and then commit the result.</code></pre>
+  <p>Git deja las dos versiones dentro del archivo, separadas por marcas:</p>
+  <pre class="salida"><code>Huevos
+Patatas
+Sal
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+Cebolla
+=======
+Aceite
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; 16a8c3042076fc4b782942988ccb9fa94a7ef40c</code></pre>
+  <ul>
+    <li>Entre <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> y <code>=======</code> está lo tuyo.</li>
+    <li>Entre <code>=======</code> y <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> está lo que venía de fuera.</li>
+  </ul>
+
+  <h2>Cómo se resuelve</h2>
+  <ol class="pasos">
+    <li><strong>Mira qué archivos tienen conflicto</strong>
+      <p>Con <code>git status</code>. Salen en <b>Unmerged paths</b>, como <code>both modified</code>.</p>
+    </li>
+    <li><strong>Deja el archivo como tiene que quedar</strong>
+      <p>Puedes quedarte con una versión, con la otra o con las dos. Aquí quiero las dos, así que borro las tres marcas:</p>
+      <pre class="salida"><code>Huevos
+Patatas
+Sal
+Cebolla
+Aceite</code></pre>
+    </li>
+    <li><strong>Prepáralo y haz el commit</strong>
+      <pre data-lenguaje="powershell"><code>git add tortilla.txt
+git commit -m "Une los cambios de los dos ordenadores"
+git push</code></pre>
+    </li>
+  </ol>
+  <p>En Visual Studio Code salen unos botones encima del conflicto para elegir una versión, la otra o las dos. Hacen lo mismo que borrar las marcas a mano.</p>
+  <p>Antes de hacer el commit, busca <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> en todo el proyecto. Si se queda una marca dentro, el programa no compilará. Y si es código, ejecútalo: que no haya conflictos no quiere decir que las dos partes funcionen juntas.</p>
+
+  <h2>Cancelar y volver a como estaba</h2>
+  <p>Si te has liado, se puede dejar todo como antes del <code>pull</code>:</p>
+  <pre data-lenguaje="powershell"><code>git merge --abort</code></pre>
+
+  <h2>Trabajar con ramas</h2>
+  <p>Una rama es una línea de trabajo aparte. Pruebas algo en ella y, si sale mal, la principal ni se entera.</p>
+  <pre data-lenguaje="powershell"><code>git switch -c postres</code></pre>
+  <pre class="salida"><code>Switched to a new branch 'postres'</code></pre>
+  <p>A partir de ahí, los commits van a <code>postres</code>. Al volver a la principal, los archivos nuevos desaparecen de la carpeta. No se han borrado: están en la otra rama.</p>
+  <pre data-lenguaje="powershell"><code>git switch main
+git merge postres
+git branch -d postres</code></pre>
+  <pre class="salida"><code>Updating f7e6fda..f4a40d3
+Fast-forward
+ flan.txt | 1 +
+ 1 file changed, 1 insertion(+)
+Deleted branch postres (was f4a40d3).</code></pre>
+  <p><code>merge</code> se hace desde la rama que recibe los cambios. <code>git branch -d</code> borra la que ya no hace falta, y solo te deja si está unida.</p>
+  <p>En tutoriales más antiguos verás <code>git checkout -b postres</code> y <code>git checkout main</code>. Hacen lo mismo. <code>switch</code> es más nuevo y solo sirve para cambiar de rama, así que es más difícil equivocarse.</p>
+
+  <h2>Ver las ramas dibujadas</h2>
+  <pre data-lenguaje="powershell"><code>git log --oneline --graph --all</code></pre>
+  <pre class="salida"><code>*   53dcbd7 Une los cambios de los dos ordenadores
+|\
+| * 16a8c30 Aceite en la tortilla
+* | c9d868b Receta del pan
+* | cbdade9 Cebolla en la tortilla
+|/
+* 8f0e00d Receta de la tortilla
+* fa70f16 Primera versión</code></pre>
+  <p>Se lee de abajo arriba. En <code>8f0e00d</code> se separan los dos ordenadores y en <code>53dcbd7</code> se vuelven a juntar.</p>
+
+  <h2>Para tener menos conflictos</h2>
+  <ul>
+    <li>Haz <code>git pull</code> antes de empezar, no al terminar.</li>
+    <li>Sube a menudo. Dos semanas de cambios son más difíciles de juntar que un día.</li>
+    <li>No cambies el formato de un archivo entero en el mismo commit que arregla algo.</li>
+  </ul>
+</article>
+
+<!-- Capítulo 4: lo que no se sube -->
+<article data-ruta="gitignore" data-nombre="El archivo .gitignore"
+  data-titulo=".gitignore no funciona: por qué y cómo dejar de subir archivos"
+  data-descripcion="Cómo se escribe un .gitignore, por qué no hace caso a archivos que ya estaban subidos, cómo arreglarlo con git rm --cached y qué hacer si has subido una clave.">
+  <p class="antetitulo">Capítulo 4</p>
+  <h1>El archivo .gitignore, y qué hacer cuando no funciona</h1>
+  <p class="entradilla">En <code>.gitignore</code> se apunta lo que Git tiene que ignorar. Si no te hace caso, casi seguro que el archivo ya estaba en un commit de antes.</p>
+
+  <h2>Cómo se escribe</h2>
+  <p>Es un archivo de texto en la carpeta principal del proyecto, y se llama así, con el punto y sin <code>.txt</code> detrás. Una regla por línea:</p>
+  <pre data-lenguaje=".gitignore"><code># Claves y contraseñas
+.env
+*.key
+
+# Lo que genera Eclipse al compilar
+bin/
+.metadata/
+
+# Copias y archivos grandes
+*.zip
+backups/
+
+# Cosas de Windows
+Thumbs.db</code></pre>
+  <div class="tabla"><table>
+    <tr><th>Regla</th><th>Qué ignora</th></tr>
+    <tr><td><code>notas.txt</code></td><td>Ese archivo, en cualquier carpeta</td></tr>
+    <tr><td><code>/notas.txt</code></td><td>Solo el de la carpeta principal</td></tr>
+    <tr><td><code>bin/</code></td><td>La carpeta entera</td></tr>
+    <tr><td><code>*.zip</code></td><td>Todos los que acaben en .zip</td></tr>
+    <tr><td><code>!ejemplo.zip</code></td><td>Una excepción: ese sí se sube</td></tr>
+  </table></div>
+  <p>Mejor crearlo antes del primer commit. En el repositorio de <a href="https://github.com/Juanma-Rosado/servidor-casero" target="_blank" rel="noopener">mi servidor</a> dejo fuera los <code>.env</code>, donde están las contraseñas, y subo un <code>.env.example</code> con los nombres y sin los valores.</p>
+
+  <h2>Por qué no funciona</h2>
+  <p>He añadido <code>.env</code> al <code>.gitignore</code> y Git sigue viendo sus cambios:</p>
+  <pre data-lenguaje="powershell"><code>git status --short</code></pre>
+  <pre class="salida"><code> M .env
+?? .gitignore</code></pre>
+  <p><code>.gitignore</code> solo sirve para los archivos que Git no sigue todavía. Este ya estaba en un commit, así que lo sigue. Hay que decirle que lo suelte:</p>
+  <pre data-lenguaje="powershell"><code>git rm --cached .env
+git add .gitignore
+git commit -m "Deja de subir el .env"</code></pre>
+  <p>Con <code>--cached</code> se quita de Git y se queda en tu carpeta. Sin él, se borra de los dos sitios. Para una carpeta entera, <code>git rm -r --cached bin</code>.</p>
+
+  <h2>Comprobar qué regla lo ignora</h2>
+  <pre data-lenguaje="powershell"><code>git check-ignore -v .env</code></pre>
+  <pre class="salida"><code>.gitignore:1:.env	.env</code></pre>
+  <p>Dice el archivo, la línea y la regla. Si no sale nada, ninguna regla coincide. Suele ser por una de estas cosas:</p>
+  <ul>
+    <li>El archivo se llama <code>.gitignore.txt</code>. Windows esconde las extensiones: actívalas en el Explorador con <b>Ver → Mostrar → Extensiones de nombre de archivo</b>.</li>
+    <li>La regla lleva la barra al revés. Es <code>carpeta/archivo</code>, también en Windows.</li>
+    <li>El comentario está en la misma línea que la regla. Tiene que ir en la suya.</li>
+  </ul>
+
+  <h2>Ya he subido una contraseña</h2>
+  <ol>
+    <li><b>Cámbiala ya</b>, antes de tocar Git. En un repositorio público hay programas buscando claves todo el rato.</li>
+    <li>Añade el archivo al <code>.gitignore</code> y quítalo con <code>git rm --cached</code>.</li>
+    <li>Recuerda que sigue en los commits de antes. Cualquiera que mire la historia la ve, y por eso lo importante es el primer paso.</li>
+  </ol>
+  <p>Si necesitas borrarla también de la historia, GitHub tiene una <a href="https://docs.github.com/es/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository" target="_blank" rel="noopener">guía para eliminar datos confidenciales</a>. Cambia todos los commits, así que hazlo con una copia al lado.</p>
+</article>

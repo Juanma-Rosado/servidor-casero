@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo entidad-relación: símbolos, pasos y ejemplos</title>
+<meta name="description" content="Qué es el modelo entidad-relación, qué significa cada símbolo de la notación de Chen y los pasos para ir del enunciado al diagrama, con un ejemplo.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-entidad-relacion/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Modelo entidad-relación: símbolos, pasos y ejemplos">
+<meta property="og:description" content="Qué es el modelo entidad-relación, qué significa cada símbolo de la notación de Chen y los pasos para ir del enunciado al diagrama, con un ejemplo.">
+<meta property="og:url" content="https://juanmarosado.com/guia-entidad-relacion/">
+<meta property="og:image" content="https://juanmarosado.com/guia-entidad-relacion/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: modelo entidad-relación, del enunciado a las tablas">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Modelo entidad-relación: símbolos, pasos y ejemplos",
+      "description": "Qué es el modelo entidad-relación, qué significa cada símbolo de la notación de Chen y los pasos para ir del enunciado al diagrama, con un ejemplo.",
+      "image": "https://juanmarosado.com/guia-entidad-relacion/img/og.png",
+      "url": "https://juanmarosado.com/guia-entidad-relacion/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-entidad-relacion/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Modelo entidad-relación",
+          "item": "https://juanmarosado.com/guia-entidad-relacion/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224b">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Símbolos y pasos</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Modelo entidad-relación</p>
+    <p class="lateral__subtitulo">Del enunciado a las tablas</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-entidad-relacion/" aria-current="page"><span class="numero">00</span><span>Símbolos y pasos</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#un-diagrama-entidad-relacion-de-ejemplo">Un diagrama entidad-relación de ejemplo</a></li>
+          <li><a href="#los-simbolos">Los símbolos</a></li>
+          <li><a href="#tipos-de-atributos">Tipos de atributos</a></li>
+          <li><a href="#los-pasos-para-hacer-un-modelo-entidad-relacion">Los pasos para hacer un modelo entidad-relación</a></li>
+          <li><a href="#capitulos">Capítulos</a></li>
+          <li><a href="#fuentes">Fuentes</a></li>
+        </ol></li>
+      <li><a href="/guia-entidad-relacion/cardinalidad/"><span class="numero">01</span><span>Participación y cardinalidad</span></a></li>
+      <li><a href="/guia-entidad-relacion/relacion-ternaria/"><span class="numero">02</span><span>Relación ternaria</span></a></li>
+      <li><a href="/guia-entidad-relacion/entidad-debil/"><span class="numero">03</span><span>Entidad débil</span></a></li>
+      <li><a href="/guia-entidad-relacion/modelo-extendido/"><span class="numero">04</span><span>Modelo extendido</span></a></li>
+      <li><a href="/guia-entidad-relacion/pasar-a-tablas/"><span class="numero">05</span><span>Pasar a tablas</span></a></li>
+      <li><a href="/guia-entidad-relacion/normalizacion/"><span class="numero">06</span><span>Normalización</span></a></li>
+      <li><a href="/guia-entidad-relacion/ejercicios-resueltos/"><span class="numero">07</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › Modelo entidad-relación</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Bases de Datos · 1.º DAW</p>
+  <h1>Modelo entidad-relación: símbolos, pasos y ejemplos</h1>
+  <p class="entradilla">Un modelo entidad-relación es un dibujo de lo que va a guardar una base de datos. Se hace antes de crear las tablas, porque borrar un rombo cuesta mucho menos que rehacer una base de datos con datos dentro.</p>
+  <ul class="ficha">
+    <li><b>Notación:</b> Chen, con participación (mínimo, máximo)</li>
+    <li><b>Programa para dibujar:</b> Dia, que es gratis</li>
+    <li><b>Última revisión:</b> 24 de diciembre de 2026</li>
+  </ul>
+
+  <h2 id="un-diagrama-entidad-relacion-de-ejemplo">Un diagrama entidad-relación de ejemplo</h2>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/ejemplo.svg" width="579" height="177" alt="Diagrama entidad-relación: un CLIENTE tiene una o varias BICICLETAS y cada BICICLETA es de un solo CLIENTE"></figure>
+  <p>Es una parte de la base de datos de un taller. Se lee así: un cliente tiene una o varias bicicletas, y cada bicicleta es de un solo cliente. Hay tres cosas:</p>
+  <ul>
+    <li><b>Entidades</b>, en rectángulos. Son las cosas de las que guardas datos: <code>CLIENTE</code> y <code>BICICLETA</code>. Cada cliente concreto es una <b>ocurrencia</b> de la entidad.</li>
+    <li><b>Relaciones</b>, en rombos. Unen entidades y su nombre es un verbo: <code>Tiene</code>.</li>
+    <li><b>Atributos</b>, en círculos. Son los datos que guardas de cada entidad: el nombre, la marca, el color.</li>
+  </ul>
+
+  <h2 id="los-simbolos">Los símbolos</h2>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/simbolos.svg" width="721" height="229" alt="Símbolos de la notación de Chen que se usan en la guía: entidad fuerte, entidad débil, relación y los seis tipos de atributo" loading="lazy"></figure>
+  <p>En otros apuntes verás los atributos dentro de un óvalo, con la clave subrayada. Es el mismo modelo dibujado de otra forma. Usa la que te pidan y no mezcles las dos en el mismo diagrama.</p>
+
+  <h2 id="tipos-de-atributos">Tipos de atributos</h2>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/atributos.svg" width="435" height="237" alt="Entidad ALUMNO con un atributo de cada tipo: clave, alternativa, obligatorio, opcional, multivaluado, derivado y compuesto" loading="lazy"></figure>
+  <div class="tabla"><table>
+    <tr><th>Tipo</th><th>Qué es</th><th>En el dibujo</th></tr>
+    <tr><td>Clave principal</td><td>Identifica a cada ocurrencia. No se repite y no puede faltar</td><td><code>num_expediente</code></td></tr>
+    <tr><td>Clave alternativa</td><td>También podría identificar, pero no la has elegido como principal</td><td><code>dni</code></td></tr>
+    <tr><td>Obligatorio</td><td>Siempre tiene un valor</td><td><code>nombre</code></td></tr>
+    <tr><td>Opcional</td><td>Puede quedarse vacío</td><td><code>teléfono</code></td></tr>
+    <tr><td>Multivaluado</td><td>Puede tener varios valores a la vez</td><td><code>correos</code></td></tr>
+    <tr><td>Derivado</td><td>Se calcula a partir de otro</td><td><code>edad</code>, que sale de <code>fecha_nacimiento</code></td></tr>
+    <tr><td>Compuesto</td><td>Se divide en partes</td><td><code>dirección</code>: calle, número y código postal</td></tr>
+  </table></div>
+  <p>Si dudas entre atributo y entidad, pregúntate si vas a guardar algo más de eso. Si de la marca de la bicicleta solo quieres el nombre, es un atributo. Si también quieres su teléfono y su web, es una entidad.</p>
+
+  <h2 id="los-pasos-para-hacer-un-modelo-entidad-relacion">Los pasos para hacer un modelo entidad-relación</h2>
+  <p>El diagrama no sale de una sola lectura. Se lee el enunciado varias veces y en cada una se busca una cosa, de lo más fácil a lo más difícil:</p>
+  <ol>
+    <li><b>Entidades y atributos.</b> Subraya los nombres del enunciado. Decide cuáles son entidades, cuáles son datos de esas entidades y cuál es la clave de cada una.</li>
+    <li><b>Relaciones.</b> Busca los verbos que unen dos entidades y pon la <a href="/guia-entidad-relacion/cardinalidad/">participación y la cardinalidad</a>.</li>
+    <li><b>Atributos de las relaciones.</b> Son datos que no pertenecen a ninguna de las dos entidades, como la nota de un alumno en un módulo.</li>
+    <li><b>Jerarquías.</b> Aparecen cuando el enunciado dice que algo puede ser de varios tipos y cada tipo tiene datos propios.</li>
+    <li><b><a href="/guia-entidad-relacion/entidad-debil/">Entidades débiles</a>.</b> Son las que no existen o no se identifican sin otra.</li>
+    <li><b>Restricciones entre relaciones.</b> Por ejemplo, que no se pueda jugar y arbitrar el mismo partido.</li>
+    <li><b><a href="/guia-entidad-relacion/relacion-ternaria/">Relaciones de tres entidades</a>.</b> Comprueba si de verdad hacen falta las tres a la vez.</li>
+    <li><b>Relaciones que sobran.</b> Si un dato ya se puede sacar por otro camino, quita la relación repetida.</li>
+  </ol>
+  <p>Al terminar, lee el diagrama en voz alta y compáralo con el enunciado frase por frase. Si una frase no está en el dibujo, falta algo.</p>
+
+  <h2 id="capitulos">Capítulos</h2>
+  <div class="tabla"><table>
+    <tr><th>Capítulo</th><th>Qué explica</th></tr>
+    <tr><td><a href="/guia-entidad-relacion/cardinalidad/">1. Participación y cardinalidad</a></td><td>Los pares (0,1), (1,N) y de qué lado va cada uno</td></tr>
+    <tr><td><a href="/guia-entidad-relacion/relacion-ternaria/">2. Relación ternaria</a></td><td>Cómo sacar sus cardinalidades y cuándo hace falta</td></tr>
+    <tr><td><a href="/guia-entidad-relacion/entidad-debil/">3. Entidad débil</a></td><td>Dependencia en existencia y en identificación</td></tr>
+    <tr><td><a href="/guia-entidad-relacion/modelo-extendido/">4. Modelo extendido</a></td><td>Jerarquías, exclusividad, exclusión, inclusividad e inclusión</td></tr>
+    <tr><td><a href="/guia-entidad-relacion/pasar-a-tablas/">5. Pasar a tablas</a></td><td>Las reglas para llegar al modelo relacional</td></tr>
+    <tr><td><a href="/guia-entidad-relacion/normalizacion/">6. Normalización</a></td><td>1FN, 2FN y 3FN con el mismo ejemplo</td></tr>
+    <tr><td><a href="/guia-entidad-relacion/ejercicios-resueltos/">7. Ejercicios resueltos</a></td><td>Seis enunciados con su diagrama y sus tablas</td></tr>
+  </table></div>
+
+  <h2 id="fuentes">Fuentes</h2>
+  <ul>
+    <li>Lo que he dado en Bases de Datos, 1.º de DAW, IES Belén (Málaga). Los ejemplos y los enunciados de los ejercicios son míos.</li>
+    <li><a href="https://doi.org/10.1145/320434.320440" target="_blank" rel="noopener">The Entity-Relationship Model</a>, el artículo de Peter Chen de 1976 en el que se presentó este modelo.</li>
+    <li><a href="http://dia-installer.de/" target="_blank" rel="noopener">Dia</a>, el programa con el que dibujamos los diagramas en clase.</li>
+  </ul>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <span></span>
+    <a class="siguiente" href="/guia-entidad-relacion/cardinalidad/"><small>Siguiente →</small>Participación y cardinalidad</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Modelo entidad-relación con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

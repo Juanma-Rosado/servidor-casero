@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instalar Ubuntu Server en VirtualBox y entrar por SSH</title>
+<meta name="description" content="Cómo instalar Ubuntu Server 26.04 en VirtualBox paso a paso, qué elegir en cada pantalla y cómo entrar por SSH desde Windows. Con capturas.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-ubuntu-server/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Instalar Ubuntu Server en VirtualBox y entrar por SSH">
+<meta property="og:description" content="Cómo instalar Ubuntu Server 26.04 en VirtualBox paso a paso, qué elegir en cada pantalla y cómo entrar por SSH desde Windows. Con capturas.">
+<meta property="og:url" content="https://juanmarosado.com/guia-ubuntu-server/">
+<meta property="og:image" content="https://juanmarosado.com/guia-ubuntu-server/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: montar un servidor con Ubuntu Server en VirtualBox">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Instalar Ubuntu Server en VirtualBox y entrar por SSH",
+      "description": "Cómo instalar Ubuntu Server 26.04 en VirtualBox paso a paso, qué elegir en cada pantalla y cómo entrar por SSH desde Windows. Con capturas.",
+      "image": "https://juanmarosado.com/guia-ubuntu-server/img/og.png",
+      "url": "https://juanmarosado.com/guia-ubuntu-server/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-ubuntu-server/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ubuntu Server",
+          "item": "https://juanmarosado.com/guia-ubuntu-server/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224b">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Instalar Ubuntu Server</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Ubuntu Server</p>
+    <p class="lateral__subtitulo">Ubuntu Server 26.04 LTS</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-ubuntu-server/" aria-current="page"><span class="numero">00</span><span>Instalar Ubuntu Server</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#que-tiene-de-distinto">Qué tiene de distinto</a></li>
+          <li><a href="#crear-la-maquina">Crear la máquina</a></li>
+          <li><a href="#el-instalador-pantalla-a-pantalla">El instalador, pantalla a pantalla</a></li>
+          <li><a href="#el-primer-arranque">El primer arranque</a></li>
+          <li><a href="#entrar-por-ssh-desde-windows">Entrar por SSH desde Windows</a></li>
+          <li><a href="#actualizar-antes-de-instalar-nada">Actualizar antes de instalar nada</a></li>
+          <li><a href="#los-capitulos">Los capítulos</a></li>
+          <li><a href="#fuentes">Fuentes</a></li>
+        </ol></li>
+      <li><a href="/guia-ubuntu-server/ip-fija-netplan/"><span class="numero">01</span><span>IP fija con Netplan</span></a></li>
+      <li><a href="/guia-ubuntu-server/webmin/"><span class="numero">02</span><span>Instalar Webmin</span></a></li>
+      <li><a href="/guia-ubuntu-server/apache/"><span class="numero">03</span><span>Servidor web Apache</span></a></li>
+      <li><a href="/guia-ubuntu-server/hosts-virtuales/"><span class="numero">04</span><span>Hosts virtuales en Apache</span></a></li>
+      <li><a href="/guia-ubuntu-server/ftp-proftpd/"><span class="numero">05</span><span>Servidor FTP con ProFTPD</span></a></li>
+      <li><a href="/guia-ubuntu-server/dhcp/"><span class="numero">06</span><span>Servidor DHCP</span></a></li>
+      <li><a href="/guia-ubuntu-server/wordpress/"><span class="numero">07</span><span>Pasar WordPress de XAMPP al servidor</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › Ubuntu Server</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Servicios en Red · 2.º SMR</p>
+  <h1>Instalar Ubuntu Server en VirtualBox y entrar por SSH</h1>
+  <p class="entradilla">En 2.º de SMR monté un servidor con Ubuntu y le fui poniendo servicios: una web con Apache, un FTP, un DHCP y un WordPress. Aquí están esas prácticas en orden, repetidas con Ubuntu Server 26.04 para que los comandos y las capturas sean de la versión de ahora.</p>
+  <ul class="ficha">
+    <li><b>Servidor:</b> Ubuntu Server 26.04 LTS</li>
+    <li><b>Desde dónde lo manejo:</b> Windows 11, con PowerShell y el navegador</li>
+    <li><b>Última revisión:</b> 24 de diciembre de 2026</li>
+  </ul>
+
+  <h2 id="que-tiene-de-distinto">Qué tiene de distinto</h2>
+  <p>Ubuntu Server no trae ventanas ni ratón, solo una consola. Así gasta poco y se maneja desde otro ordenador. Después de instalarlo, casi no vuelves a tocar la ventana de VirtualBox.</p>
+  <p>Las versiones que acaban en <b>LTS</b> tienen cinco años de actualizaciones de seguridad. Para un servidor, elige siempre una de esas.</p>
+
+  <h2 id="crear-la-maquina">Crear la máquina</h2>
+  <p>Descarga la ISO de la <a href="https://ubuntu.com/download/server" target="_blank" rel="noopener">web de Ubuntu</a> y crea una máquina nueva en VirtualBox:</p>
+  <div class="tabla"><table>
+    <tr><th>Opción</th><th>Qué he puesto</th></tr>
+    <tr><td>Tipo y versión</td><td>Linux, Ubuntu (64-bit)</td></tr>
+    <tr><td>Instalación desatendida</td><td>Desmarcada, para ver las pantallas</td></tr>
+    <tr><td>RAM</td><td>3 GB</td></tr>
+    <tr><td>Disco</td><td>40 GB, dinámico</td></tr>
+    <tr><td>Red</td><td>Red NAT, con el rango <code>192.168.50.0/24</code></td></tr>
+  </table></div>
+  <p>La red NAT se crea en <b>Archivo → Herramientas → Administrador de red → Redes NAT</b>. Las máquinas que metas en ella se ven entre sí y tienen Internet. En clase usé <b>adaptador puente</b>, que le da al servidor una IP de la red del aula y deja que entren los demás ordenadores. Si solo tienes una máquina virtual, el puente es más cómodo, porque la ves desde tu Windows sin configurar nada más.</p>
+
+  <h2 id="el-instalador-pantalla-a-pantalla">El instalador, pantalla a pantalla</h2>
+  <p>Se maneja con las flechas, el tabulador, la barra espaciadora y Enter.</p>
+  <ol class="pasos">
+    <li><strong>Idioma y teclado</strong>
+      <p>Elige <b>Español</b> en los dos. Aun así, muchas pantallas siguen en inglés.</p>
+    </li>
+    <li><strong>Tipo de instalación</strong>
+      <p>Deja <b>Ubuntu Server</b>. La otra, <i>minimized</i>, viene sin cosas tan básicas como un editor de texto.</p>
+    </li>
+    <li><strong>Red</strong>
+      <p>Tiene que salir una IP al lado de <code>DHCPv4</code>. Si no sale, revisa la red de la máquina en VirtualBox. Apunta el nombre de la tarjeta, aquí <code>enp0s3</code>, porque hace falta en el <a href="/guia-ubuntu-server/ip-fija-netplan/">capítulo siguiente</a>.</p>
+      <figure class="captura"><img src="/guia-ubuntu-server/img/red.webp" width="910" height="195" alt="Instalador de Ubuntu Server con la tarjeta enp0s3 y la IP 192.168.50.6 dada por DHCP" loading="lazy"><figcaption>Esta IP la da el DHCP. La fija la pongo después.</figcaption></figure>
+    </li>
+    <li><strong>Proxy y repositorio</strong>
+      <p>El proxy, vacío. En el repositorio espera a que ponga <code>This mirror location passed tests</code> antes de seguir.</p>
+    </li>
+    <li><strong>Disco</strong>
+      <p>Deja <b>Use an entire disk</b>. Es el disco virtual, no el de tu ordenador. Al confirmar sale un aviso de que se borra todo y hay que elegir <b>Continuar</b>.</p>
+      <figure class="captura"><img src="/guia-ubuntu-server/img/disco.webp" width="910" height="400" alt="Instalador de Ubuntu Server con la opción de usar el disco entero marcada" loading="lazy"><figcaption>Con esta opción las particiones se hacen solas.</figcaption></figure>
+    </li>
+    <li><strong>Usuario</strong>
+      <p>El nombre del servidor es con el que lo verás en la consola. El usuario va en minúsculas y es el que puede usar <code>sudo</code>, que sirve para ejecutar algo como administrador.</p>
+      <figure class="captura"><img src="/guia-ubuntu-server/img/perfil.webp" width="910" height="320" alt="Pantalla del perfil con el nombre, el nombre del servidor, el usuario y la contraseña" loading="lazy"><figcaption>Aquí el servidor se llama <code>servidor</code> y el usuario, <code>juanma</code>.</figcaption></figure>
+    </li>
+    <li><strong>Ubuntu Pro</strong>
+      <p><b>Skip for now</b>. No hace falta.</p>
+    </li>
+    <li><strong>SSH</strong>
+      <p>Marca <b>Instalar servidor OpenSSH</b> con la barra espaciadora. Es lo que te deja manejarlo desde Windows.</p>
+      <figure class="captura"><img src="/guia-ubuntu-server/img/ssh.webp" width="910" height="280" alt="Instalador de Ubuntu Server con la casilla Instalar servidor OpenSSH marcada" loading="lazy"><figcaption>En mi práctica no lo marqué y lo instalé después a mano.</figcaption></figure>
+    </li>
+    <li><strong>Programas opcionales</strong>
+      <p>Ninguno. Sigue y espera a que termine.</p>
+    </li>
+  </ol>
+  <h2 id="el-primer-arranque">El primer arranque</h2>
+  <p>Durante la instalación también se descargan las actualizaciones de seguridad, así que tarda unos minutos. Al terminar elige <b>Reiniciar ahora</b>. Se queda parado en este mensaje:</p>
+  <pre class="salida"><code>Please remove the installation medium, then press ENTER:</code></pre>
+  <p>Pulsa Enter. Si vuelve a salir el instalador, quita la ISO en <b>Configuración → Almacenamiento</b>.</p>
+  <p>La primera vez aparecen mensajes de <code>cloud-init</code> encima de la línea de <code>login</code> y parece que se ha quedado colgado. Pulsa Enter otra vez y vuelve a salir. Escribe tu usuario y la contraseña, que no se ve mientras la tecleas. Después mira qué IP tienes:</p>
+  <pre data-lenguaje="bash"><code>ip -br a</code></pre>
+  <pre class="salida"><code>lo               UNKNOWN        127.0.0.1/8 ::1/128
+enp0s3           UP             192.168.50.6/24 metric 100</code></pre>
+
+  <h2 id="entrar-por-ssh-desde-windows">Entrar por SSH desde Windows</h2>
+  <p>Con SSH abres la consola del servidor en una ventana de tu ordenador. Puedes copiar y pegar comandos, que en la ventana de VirtualBox no se puede. Windows ya trae el programa. Abre PowerShell y escribe tu usuario y la IP del servidor:</p>
+  <pre data-lenguaje="powershell"><code>ssh <!--email_off-->juanma@192.168.50.20<!--/email_off--></code></pre>
+  <p>La primera vez pregunta si te fías de ese servidor. Hay que escribir <code>yes</code> entero.</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/ssh-powershell.webp" width="1000" height="641" alt="PowerShell de Windows conectado por SSH al servidor, con la bienvenida de Ubuntu 26.04" loading="lazy"><figcaption>Dentro del servidor, desde el PowerShell de Windows. La contraseña no se ve mientras la escribes.</figcaption></figure>
+  <p>En clase lo hice con <b>Bitvise SSH Client</b>, que hace lo mismo y además te deja pasar archivos arrastrándolos. Para salir, escribe <code>exit</code>.</p>
+  <h3>Si no conecta</h3>
+  <ul>
+    <li><b>Estás en red NAT.</b> Tu Windows no llega a esa red, solo las otras máquinas virtuales. Pon la red en adaptador puente, o añade un reenvío de puertos en el mismo sitio donde creaste la red NAT: puerto del anfitrión <code>2222</code>, IP invitada la del servidor y puerto invitado <code>22</code>. Entonces se entra con <code>ssh -p 2222 <!--email_off-->juanma@127.0.0.1<!--/email_off--></code>.</li>
+    <li><b>No marcaste OpenSSH.</b> Instálalo en el servidor con <code>sudo apt install openssh-server</code>.</li>
+    <li><b>Has reinstalado el servidor.</b> Sale <code>REMOTE HOST IDENTIFICATION HAS CHANGED</code>, porque Windows recuerda el de antes. Bórralo con <code>ssh-keygen -R 192.168.50.20</code>.</li>
+  </ul>
+
+  <h2 id="actualizar-antes-de-instalar-nada">Actualizar antes de instalar nada</h2>
+  <pre data-lenguaje="bash"><code>sudo apt update
+sudo apt upgrade</code></pre>
+  <p>El primero descarga la lista de paquetes y el segundo los actualiza. Hazlo siempre antes de instalar un servicio. Si <code>apt install</code> dice que no encuentra un paquete, casi siempre es porque falta el <code>update</code>.</p>
+  <p>Con el servidor apagado, haz una <b>instantánea</b> en VirtualBox. Si rompes algo en los capítulos siguientes, vuelves aquí en un minuto.</p>
+
+  <h2 id="los-capitulos">Los capítulos</h2>
+  <div class="tabla"><table>
+    <tr><th>Capítulo</th><th>Qué se monta</th></tr>
+    <tr><td><a href="/guia-ubuntu-server/ip-fija-netplan/">1. IP fija con Netplan</a></td><td>Que el servidor tenga siempre la misma dirección</td></tr>
+    <tr><td><a href="/guia-ubuntu-server/webmin/">2. Webmin</a></td><td>Manejar el servidor desde el navegador</td></tr>
+    <tr><td><a href="/guia-ubuntu-server/apache/">3. Apache</a></td><td>Una web: carpeta, puerto, error 404, contraseña y registros</td></tr>
+    <tr><td><a href="/guia-ubuntu-server/hosts-virtuales/">4. Hosts virtuales</a></td><td>Varias webs en el mismo servidor</td></tr>
+    <tr><td><a href="/guia-ubuntu-server/ftp-proftpd/">5. FTP con ProFTPD</a></td><td>Usuarios enjaulados, anónimo y límites</td></tr>
+    <tr><td><a href="/guia-ubuntu-server/dhcp/">6. DHCP</a></td><td>Repartir direcciones y dar Internet a una red interna</td></tr>
+    <tr><td><a href="/guia-ubuntu-server/wordpress/">7. WordPress</a></td><td>Pasar una web de XAMPP al servidor</td></tr>
+  </table></div>
+  <p>El 1 es el que necesitan todos los demás. Los otros los puedes hacer en el orden que quieras, menos el 4 y el 7, que parten de Apache.</p>
+
+  <h2 id="fuentes">Fuentes</h2>
+  <ul>
+    <li>Mis prácticas de Servicios en Red, 2.º de SMR, IES Belén (Málaga).</li>
+    <li><a href="https://documentation.ubuntu.com/server/" target="_blank" rel="noopener">Documentación de Ubuntu Server</a>.</li>
+    <li><a href="https://netplan.readthedocs.io/" target="_blank" rel="noopener">Documentación de Netplan</a>, <a href="https://httpd.apache.org/docs/2.4/" target="_blank" rel="noopener">de Apache</a> y <a href="http://www.proftpd.org/docs/" target="_blank" rel="noopener">de ProFTPD</a>.</li>
+  </ul>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <span></span>
+    <a class="siguiente" href="/guia-ubuntu-server/ip-fija-netplan/"><small>Siguiente →</small>IP fija con Netplan</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Ubuntu Server en VirtualBox</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

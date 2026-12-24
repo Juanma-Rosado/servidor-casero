@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Error «failed to push some refs» en Git: causas y solución</title>
+<meta name="description" content="Por qué git push da «failed to push some refs to», «fetch first», «src refspec main does not match any» o «unrelated histories», y cómo se arregla cada uno.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-git/failed-to-push-some-refs/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Error «failed to push some refs» en Git: causas y solución">
+<meta property="og:description" content="Por qué git push da «failed to push some refs to», «fetch first», «src refspec main does not match any» o «unrelated histories», y cómo se arregla cada uno.">
+<meta property="og:url" content="https://juanmarosado.com/guia-git/failed-to-push-some-refs/">
+<meta property="og:image" content="https://juanmarosado.com/guia-git/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: Git y GitHub para empezar, con los errores que salen">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Error «failed to push some refs» en Git: causas y solución",
+      "description": "Por qué git push da «failed to push some refs to», «fetch first», «src refspec main does not match any» o «unrelated histories», y cómo se arregla cada uno.",
+      "image": "https://juanmarosado.com/guia-git/img/og.png",
+      "url": "https://juanmarosado.com/guia-git/failed-to-push-some-refs/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-git/failed-to-push-some-refs/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Git y GitHub",
+          "item": "https://juanmarosado.com/guia-git/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Failed to push some refs",
+          "item": "https://juanmarosado.com/guia-git/failed-to-push-some-refs/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224b">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Failed to push some refs</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Git y GitHub</p>
+    <p class="lateral__subtitulo">Lo que se usa y los errores que salen</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-git/"><span class="numero">00</span><span>Empezar con Git</span></a></li>
+      <li><a href="/guia-git/deshacer-commit/"><span class="numero">01</span><span>Deshacer un commit</span></a></li>
+      <li><a href="/guia-git/failed-to-push-some-refs/" aria-current="page"><span class="numero">02</span><span>Failed to push some refs</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#busca-tu-mensaje">Busca tu mensaje</a></li>
+          <li><a href="#fetch-first-hay-commits-que-no-tienes">fetch first: hay commits que no tienes</a></li>
+          <li><a href="#refusing-to-merge-unrelated-histories">refusing to merge unrelated histories</a></li>
+          <li><a href="#src-refspec-main-does-not-match-any">src refspec main does not match any</a></li>
+          <li><a href="#no-uses-git-push-force-para-salir-del-paso">No uses git push --force para salir del paso</a></li>
+        </ol></li>
+      <li><a href="/guia-git/resolver-conflictos/"><span class="numero">03</span><span>Conflictos y ramas</span></a></li>
+      <li><a href="/guia-git/gitignore/"><span class="numero">04</span><span>El archivo .gitignore</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-git/">Git y GitHub</a> › Failed to push some refs</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 2</p>
+  <h1>Error «failed to push some refs»: causas y solución</h1>
+  <p class="entradilla">Ese mensaje solo dice que no se ha podido subir. El motivo está en la línea de encima. Busca la tuya en la tabla.</p>
+
+  <h2 id="busca-tu-mensaje">Busca tu mensaje</h2>
+  <div class="tabla"><table>
+    <tr><th>Lo que sale</th><th>Qué pasa</th><th>Solución</th></tr>
+    <tr><td><code>! [rejected] main -&gt; main (fetch first)</code></td><td>En GitHub hay commits que tú no tienes</td><td><a href="#fetch-first-hay-commits-que-no-tienes">git pull y después git push</a></td></tr>
+    <tr><td><code>! [rejected] main -&gt; main (non-fast-forward)</code></td><td>Lo mismo, o has cambiado commits ya subidos</td><td><a href="#fetch-first-hay-commits-que-no-tienes">git pull y después git push</a></td></tr>
+    <tr><td><code>refusing to merge unrelated histories</code></td><td>Creaste el repositorio de GitHub con un README</td><td><a href="#refusing-to-merge-unrelated-histories">Unir las dos historias una vez</a></td></tr>
+    <tr><td><code>src refspec main does not match any</code></td><td>No tienes commits, o tu rama no se llama <code>main</code></td><td><a href="#src-refspec-main-does-not-match-any">Hacer el commit o cambiar el nombre</a></td></tr>
+    <tr><td><code>remote origin already exists</code></td><td>Ya estaba unido a un repositorio</td><td><code>git remote set-url origin DIRECCIÓN</code></td></tr>
+    <tr><td><code>not a git repository</code></td><td>Estás en otra carpeta</td><td>Entra con <code>cd</code> en la del proyecto</td></tr>
+  </table></div>
+
+  <h2 id="fetch-first-hay-commits-que-no-tienes">fetch first: hay commits que no tienes</h2>
+  <pre class="salida"><code> ! [rejected]        main -&gt; main (fetch first)
+error: failed to push some refs to 'https://github.com/TU-USUARIO/recetas.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally.</code></pre>
+  <p>Pasa cuando subes desde otro ordenador, cuando un compañero ha subido algo o cuando has editado un archivo en la web de GitHub. Git no te deja machacarlo. Primero lo traes y después subes:</p>
+  <pre data-lenguaje="powershell"><code>git pull --no-rebase
+git push</code></pre>
+  <p>Si los dos habéis tocado archivos distintos, se une solo. Si habéis tocado las mismas líneas, sale <code>CONFLICT</code> y hay que <a href="/guia-git/resolver-conflictos/">elegir a mano</a>.</p>
+
+  <h3>Al hacer git pull sale «divergent branches»</h3>
+  <pre class="salida"><code>hint: You have divergent branches and need to specify how to reconcile them.
+fatal: Need to specify how to reconcile divergent branches.</code></pre>
+  <p>Hay commits nuevos en los dos lados y Git te pregunta cómo juntarlos. Para que los una siempre con un commit de mezcla y no vuelva a preguntar:</p>
+  <pre data-lenguaje="powershell"><code>git config --global pull.rebase false</code></pre>
+  <p>Repite el <code>git pull</code> y funciona.</p>
+
+  <h2 id="refusing-to-merge-unrelated-histories">refusing to merge unrelated histories</h2>
+  <p>Has creado el repositorio en GitHub marcando «Add README», y en tu carpeta ya tenías commits. Son dos historias que empiezan por separado y Git no las junta si no se lo pides:</p>
+  <pre data-lenguaje="powershell"><code>git pull origin main --no-rebase --allow-unrelated-histories
+git push -u origin main</code></pre>
+  <p>Solo hay que hacerlo una vez. Para que no pase, crea el repositorio vacío cuando ya tengas la carpeta, o al revés: créalo con README, haz <code>git clone</code> y trabaja dentro de esa carpeta.</p>
+
+  <h2 id="src-refspec-main-does-not-match-any">src refspec main does not match any</h2>
+  <pre class="salida"><code>error: src refspec main does not match any
+error: failed to push some refs to 'origin'</code></pre>
+  <p>Le has pedido que suba <code>main</code> y no la encuentra. Puede ser por dos cosas:</p>
+  <ul>
+    <li><b>No has hecho ningún commit.</b> Hasta el primero, la rama no existe. Haz <code>git add .</code> y <code>git commit -m "Primera versión"</code>.</li>
+    <li><b>Tu rama se llama <code>master</code>.</b> Compruébalo con <code>git branch</code> y cámbiale el nombre con <code>git branch -M main</code>.</li>
+  </ul>
+
+  <h2 id="no-uses-git-push-force-para-salir-del-paso">No uses git push --force para salir del paso</h2>
+  <p>Es lo primero que aparece al buscar el error, y parece que funciona. Lo que hace es borrar de GitHub los commits que tú no tienes. Si eran de otra persona, o tuyos desde otro ordenador, se pierden.</p>
+  <p>Solo tiene sentido si has cambiado commits que ya habías subido, estás solo en el repositorio y sabes lo que hay. Y aun así, mejor <code>git push --force-with-lease</code>, que se para si hay algo nuevo que no has visto.</p>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-git/deshacer-commit/"><small>← Anterior</small>Deshacer un commit</a>
+    <a class="siguiente" href="/guia-git/resolver-conflictos/"><small>Siguiente →</small>Conflictos y ramas</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Git y GitHub para empezar</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

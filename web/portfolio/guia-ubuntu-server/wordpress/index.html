@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migrar WordPress de XAMPP a Ubuntu Server a mano, paso a paso</title>
+<meta name="description" content="Cómo pasar una web de WordPress hecha en XAMPP a un servidor Ubuntu con Apache, MySQL y phpMyAdmin: archivos, base de datos, wp-config.php y siteurl.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-ubuntu-server/wordpress/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Migrar WordPress de XAMPP a Ubuntu Server a mano, paso a paso">
+<meta property="og:description" content="Cómo pasar una web de WordPress hecha en XAMPP a un servidor Ubuntu con Apache, MySQL y phpMyAdmin: archivos, base de datos, wp-config.php y siteurl.">
+<meta property="og:url" content="https://juanmarosado.com/guia-ubuntu-server/wordpress/">
+<meta property="og:image" content="https://juanmarosado.com/guia-ubuntu-server/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: montar un servidor con Ubuntu Server en VirtualBox">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Migrar WordPress de XAMPP a Ubuntu Server a mano, paso a paso",
+      "description": "Cómo pasar una web de WordPress hecha en XAMPP a un servidor Ubuntu con Apache, MySQL y phpMyAdmin: archivos, base de datos, wp-config.php y siteurl.",
+      "image": "https://juanmarosado.com/guia-ubuntu-server/img/og.png",
+      "url": "https://juanmarosado.com/guia-ubuntu-server/wordpress/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-ubuntu-server/wordpress/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ubuntu Server",
+          "item": "https://juanmarosado.com/guia-ubuntu-server/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Pasar WordPress de XAMPP al servidor",
+          "item": "https://juanmarosado.com/guia-ubuntu-server/wordpress/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224b">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Pasar WordPress de XAMPP al servidor</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Ubuntu Server</p>
+    <p class="lateral__subtitulo">Ubuntu Server 26.04 LTS</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-ubuntu-server/"><span class="numero">00</span><span>Instalar Ubuntu Server</span></a></li>
+      <li><a href="/guia-ubuntu-server/ip-fija-netplan/"><span class="numero">01</span><span>IP fija con Netplan</span></a></li>
+      <li><a href="/guia-ubuntu-server/webmin/"><span class="numero">02</span><span>Instalar Webmin</span></a></li>
+      <li><a href="/guia-ubuntu-server/apache/"><span class="numero">03</span><span>Servidor web Apache</span></a></li>
+      <li><a href="/guia-ubuntu-server/hosts-virtuales/"><span class="numero">04</span><span>Hosts virtuales en Apache</span></a></li>
+      <li><a href="/guia-ubuntu-server/ftp-proftpd/"><span class="numero">05</span><span>Servidor FTP con ProFTPD</span></a></li>
+      <li><a href="/guia-ubuntu-server/dhcp/"><span class="numero">06</span><span>Servidor DHCP</span></a></li>
+      <li><a href="/guia-ubuntu-server/wordpress/" aria-current="page"><span class="numero">07</span><span>Pasar WordPress de XAMPP al servidor</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#que-hace-falta">Qué hace falta</a></li>
+          <li><a href="#1-instalar-mysql-php-y-phpmyadmin">1. Instalar MySQL, PHP y phpMyAdmin</a></li>
+          <li><a href="#2-crear-un-usuario-para-entrar">2. Crear un usuario para entrar</a></li>
+          <li><a href="#3-copiar-los-archivos">3. Copiar los archivos</a></li>
+          <li><a href="#4-importar-la-base-de-datos">4. Importar la base de datos</a></li>
+          <li><a href="#5-conectar-wordpress-con-la-base-de-datos">5. Conectar WordPress con la base de datos</a></li>
+          <li><a href="#6-cambiar-la-direccion-de-la-web">6. Cambiar la dirección de la web</a></li>
+          <li><a href="#hacerlo-con-un-plugin">Hacerlo con un plugin</a></li>
+        </ol></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-ubuntu-server/">Ubuntu Server</a> › Pasar WordPress de XAMPP al servidor</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 7</p>
+  <h1>Pasar un WordPress de XAMPP a Ubuntu Server</h1>
+  <p class="entradilla">Primero hice una web con WordPress en mi ordenador, con XAMPP, y después la pasé al servidor. Aquí está cómo hacerlo a mano: instalar lo que falta, copiar los archivos, importar la base de datos y cambiar la dirección de la web.</p>
+
+  <h2 id="que-hace-falta">Qué hace falta</h2>
+  <p>Dos cosas de la web que tienes en XAMPP:</p>
+  <ul>
+    <li><b>Los archivos.</b> La carpeta de la web, que está en <code>C:\xampp\htdocs</code>, comprimida en <code>.zip</code>.</li>
+    <li><b>La base de datos.</b> En el phpMyAdmin de XAMPP, entra en ella y pulsa <b>Exportar</b>. Te descarga un <code>.sql</code>.</li>
+  </ul>
+  <p>WordPress guarda las entradas, los usuarios y los ajustes en la base de datos. Las imágenes, los temas y los plugins son archivos. Si pasas solo una de las dos cosas, no funciona.</p>
+
+  <h2 id="1-instalar-mysql-php-y-phpmyadmin">1. Instalar MySQL, PHP y phpMyAdmin</h2>
+  <p>Apache ya está del <a href="/guia-ubuntu-server/apache/">capítulo 3</a>. Falta lo demás:</p>
+  <pre data-lenguaje="bash"><code>sudo apt update
+sudo apt install mysql-server php libapache2-mod-php php-mysql
+sudo apt install phpmyadmin php-mbstring php-zip php-gd php-curl unzip</code></pre>
+  <p>phpMyAdmin pregunta tres cosas mientras se instala.</p>
+  <ol class="pasos">
+    <li><strong>Qué servidor web tienes</strong>
+      <p>Marca <code>apache2</code> con la <b>barra espaciadora</b>, y después el tabulador y Enter. Si pulsas Enter directamente parece que está elegido, pero no lo está, y luego <code>/phpmyadmin</code> da un error 404.</p>
+      <figure class="captura"><img src="/guia-ubuntu-server/img/phpmyadmin-apache.webp" width="550" height="240" alt="Instalador de phpMyAdmin con la casilla apache2 marcada con un asterisco" loading="lazy"><figcaption>Tiene que verse el asterisco antes de pulsar Ok.</figcaption></figure>
+    </li>
+    <li><strong>Si quieres configurar su base de datos</strong>
+      <p>Contesta que sí.</p>
+    </li>
+    <li><strong>Una contraseña para phpMyAdmin</strong>
+      <p>Déjala vacía y se inventa una. Es para uso interno del programa, no para entrar tú.</p>
+    </li>
+  </ol>
+  <div class="aviso consejo"><strong>Si te saltaste la barra espaciadora</strong>
+    <p>Ejecuta <code>sudo dpkg-reconfigure phpmyadmin</code> y vuelve a contestar.</p>
+  </div>
+
+  <h2 id="2-crear-un-usuario-para-entrar">2. Crear un usuario para entrar</h2>
+  <p>El <code>root</code> de MySQL en Ubuntu solo entra desde la consola con <code>sudo</code>, así que en phpMyAdmin no sirve. Hay que crear otro usuario. Lo hice en Webmin, en <b>Servidores → Servidor de Base de Datos MySQL → Permisos de Usuario → Crear nuevo usuario</b>.</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/webmin-mysql.webp" width="1000" height="394" alt="Módulo de MySQL en Webmin con la lista de bases de datos y el botón Permisos de Usuario" loading="lazy"><figcaption>Ya encuentra MySQL. El usuario se crea en Permisos de Usuario.</figcaption></figure>
+  <p>Pon un nombre, una contraseña, <code>localhost</code> en <b>Máquinas</b> y todos los permisos.</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/webmin-mysql-usuario.webp" width="560" height="575" alt="Formulario de Webmin para crear un usuario de MySQL con todos los permisos marcados" loading="lazy"><figcaption>Pulsa en la lista de permisos y luego Ctrl + A para marcarlos todos.</figcaption></figure>
+  <p>Si Webmin dice que no encuentra MySQL, está resuelto en <a href="/guia-ubuntu-server/webmin/#webmin-no-encuentra-mysql-en-ubuntu-26-04">el capítulo de Webmin</a>.</p>
+
+  <h2 id="3-copiar-los-archivos">3. Copiar los archivos</h2>
+  <p>Pasa el <code>.zip</code> al servidor. Desde PowerShell, en la carpeta donde lo tengas:</p>
+  <pre data-lenguaje="powershell"><code>scp wordpress.zip <!--email_off-->juanma@192.168.50.20:<!--/email_off--></code></pre>
+  <p>Los dos puntos del final hacen falta. Ya en el servidor, descomprímelo y dale la carpeta a Apache:</p>
+  <pre data-lenguaje="bash"><code>sudo mkdir -p /www
+sudo unzip wordpress.zip -d /www
+sudo chown -R www-data:www-data /www/wordpress</code></pre>
+  <p>Con el <code>chown</code>, WordPress puede guardar imágenes y actualizarse. Crea <code>/etc/apache2/sites-available/wordpress.conf</code>:</p>
+  <pre data-lenguaje="apache"><code>&lt;VirtualHost *:80&gt;
+    DocumentRoot /www/wordpress
+
+    &lt;Directory /www/wordpress&gt;
+        Options FollowSymLinks
+        AllowOverride All
+        Require all granted
+    &lt;/Directory&gt;
+
+    ErrorLog ${APACHE_LOG_DIR}/error.log
+    CustomLog ${APACHE_LOG_DIR}/access.log combined
+&lt;/VirtualHost&gt;</code></pre>
+  <pre data-lenguaje="bash"><code>sudo a2dissite 000-default
+sudo a2ensite wordpress
+sudo a2enmod rewrite
+sudo systemctl restart apache2</code></pre>
+  <p><code>AllowOverride All</code> y el módulo <code>rewrite</code> son para los enlaces permanentes. Sin ellos se ve la portada, pero las entradas dan 404.</p>
+
+  <h2 id="4-importar-la-base-de-datos">4. Importar la base de datos</h2>
+  <p>Entra en <code>http://192.168.50.20/phpmyadmin</code> con el usuario que has creado. En <b>Bases de datos</b>, crea una que se llame <code>wordpress</code>.</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/phpmyadmin-crear.webp" width="763" height="240" alt="Creación de la base de datos wordpress en phpMyAdmin" loading="lazy"><figcaption>La base de datos se crea vacía.</figcaption></figure>
+  <p>Entra en ella, pulsa <b>Importar</b>, elige el <code>.sql</code> y dale al botón de abajo.</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/phpmyadmin-importar.webp" width="1000" height="424" alt="Pestaña Importar de phpMyAdmin con el archivo wordpress.sql elegido" loading="lazy"><figcaption>El tamaño máximo sale encima del botón.</figcaption></figure>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/phpmyadmin-importado.webp" width="800" height="570" alt="phpMyAdmin avisa de que la importación ha ido bien y muestra las doce tablas de WordPress" loading="lazy"><figcaption>Las doce tablas de WordPress ya están en el servidor.</figcaption></figure>
+  <h3>No se recibieron datos para importar</h3>
+  <pre class="salida"><code>No se recibieron datos para importar. O no se envió el nombre del archivo o el tamaño del archivo excedió el máximo permitido por su configuración PHP.</code></pre>
+  <p>El archivo pasa de 2 MB, que es el límite. Lo más rápido es comprimir el <code>.sql</code> en un <code>.zip</code> que se llame <code>wordpress.sql.zip</code>, que phpMyAdmin también acepta. Si aun así no cabe, sube el límite en <code>/etc/php/8.5/apache2/php.ini</code> (la versión de la ruta es la de tu PHP) y reinicia Apache:</p>
+  <pre data-lenguaje="ini"><code>upload_max_filesize = 64M
+post_max_size = 64M</code></pre>
+
+  <h2 id="5-conectar-wordpress-con-la-base-de-datos">5. Conectar WordPress con la base de datos</h2>
+  <p>La web viene con los datos de XAMPP, que son el usuario <code>root</code> y sin contraseña. Por eso ahora sale <b>Error al establecer una conexión con la base de datos</b>. Edita el archivo:</p>
+  <pre data-lenguaje="bash"><code>sudo nano /www/wordpress/wp-config.php</code></pre>
+  <pre data-lenguaje="php"><code>define( 'DB_NAME', 'wordpress' );
+define( 'DB_USER', 'juanma' );
+define( 'DB_PASSWORD', 'tu-contraseña' );
+define( 'DB_HOST', 'localhost' );</code></pre>
+  <p>Son los de los pasos 2 y 4. Si alguno no coincide, sigue saliendo el mismo error.</p>
+
+  <h2 id="6-cambiar-la-direccion-de-la-web">6. Cambiar la dirección de la web</h2>
+  <p>La portada ya carga, pero los enlaces no funcionan y al entrar en <code>/wp-admin</code> te manda a <code>http://localhost/wordpress</code>. Esa dirección es la de XAMPP y está guardada en la base de datos.</p>
+  <p>En phpMyAdmin, abre la tabla <code>wp_options</code>. Las filas <code>siteurl</code> y <code>home</code> están al principio. Haz doble clic en el valor, escribe la dirección nueva sin barra al final y pulsa Enter. Hay que cambiar <b>las dos</b>.</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/phpmyadmin-siteurl.webp" width="858" height="165" alt="Tabla wp_options de phpMyAdmin con la opción siteurl cambiada a la IP del servidor" loading="lazy"><figcaption>Doble clic en el valor, escribes la dirección nueva y Enter.</figcaption></figure>
+  <p>Recarga la web y ya está en el servidor.</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/wordpress.webp" width="1000" height="362" alt="La web de WordPress abierta desde el servidor nuevo" loading="lazy"><figcaption>La web, ya servida desde Ubuntu.</figcaption></figure>
+  <p>Si en alguna entrada no se ven las imágenes, es porque dentro del texto sigue la dirección antigua. Edita la entrada y vuelve a poner la imagen.</p>
+
+  <h2 id="hacerlo-con-un-plugin">Hacerlo con un plugin</h2>
+  <p>En la práctica probé también dos plugins que se encargan de todo:</p>
+  <div class="tabla"><table>
+    <tr><th>Plugin</th><th>Cómo va</th><th>Lo que vi</th></tr>
+    <tr><td><b>Duplicator</b></td><td>Crea un archivo con toda la web y un <code>installer.php</code>. Los copias al servidor y abres el instalador en el navegador</td><td>No necesita un WordPress instalado en el destino, pero sí la base de datos creada</td></tr>
+    <tr><td><b>All-in-One WP Migration</b></td><td>Exportas a un solo archivo y lo importas desde otro WordPress</td><td>Es el más fácil, pero la versión gratuita limita el tamaño. Mi web pasaba de 40 MB y no me dejó importarla</td></tr>
+  </table></div>
+  <p>Hacerlo a mano cuesta más la primera vez, pero no tiene límite y te enteras de dónde está cada cosa.</p>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-ubuntu-server/dhcp/"><small>← Anterior</small>Servidor DHCP</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Ubuntu Server en VirtualBox</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 27 572 124" width="572" height="124" role="img">
+<title>Relación 1:N: un GRUPO tiene varios ALUMNOS y cada ALUMNO está en un solo GRUPO</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .numero, .marca { fill: #b0442a; font-weight: bold; }
+  .parcial { text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 3px; }
+</style>
+<rect x="14" y="27" width="572" height="124" style="fill: #fdfcf9; stroke: none"/>
+<line x1="244" y1="100" x2="128" y2="100"/>
+<line x1="356" y1="100" x2="472" y2="100"/>
+<polygon class="lleno" points="472,100 462,105 462,95"/>
+<rect x="32" y="80" width="96" height="40"/>
+<polygon points="244,100 300,67 356,100 300,133"/>
+<rect x="472" y="80" width="96" height="40"/>
+<text x="80" y="105" text-anchor="middle" font-size="14">GRUPO</text>
+<text x="300" y="105" text-anchor="middle" font-size="13">Tiene</text>
+<text x="520" y="105" text-anchor="middle" font-size="14">ALUMNO</text>
+<text x="142" y="91" text-anchor="start" font-size="13" class="numero">(1,1)</text>
+<text x="458" y="91" text-anchor="end" font-size="13" class="numero">(1,N)</text>
+<text x="300" y="58" text-anchor="middle" font-size="13" class="numero">1:N</text>
+</svg>

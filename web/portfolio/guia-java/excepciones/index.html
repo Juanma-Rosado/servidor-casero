@@ -79,7 +79,7 @@
 <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
 <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/comun/css/fonts.css">
-<link rel="stylesheet" href="/comun/css/guia.css?v=20261224">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261224b">
 <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body>
@@ -92,7 +92,7 @@
       <button type="button" class="boton-tema"></button>
     </div>
     <p class="lateral__titulo">Java desde cero</p>
-    <p class="lateral__subtitulo">Java 25 · 25 ejercicios resueltos</p>
+    <p class="lateral__subtitulo">Java 25 · 33 ejercicios resueltos</p>
     <ol class="indice" id="indice">
       <li><a href="/guia-java/" data-antes="siguiente"><span class="numero">00</span><span>Cómo usar esta guía</span></a></li>
       <li><a href="/guia-java/primer-programa/" data-antes="preparar"><span class="numero">01</span><span>El primer programa</span></a></li>
@@ -109,12 +109,16 @@
           <li><a href="#varios-catch-y-finally">Varios catch y finally</a></li>
           <li><a href="#mejor-evitarla-que-recogerla">Mejor evitarla que recogerla</a></li>
           <li><a href="#depurar-con-eclipse">Depurar con Eclipse</a></li>
-          <li><a href="#plan-de-pruebas">Plan de pruebas</a></li>
+          <li><a href="#probar-con-mas-de-un-dato">Probar con más de un dato</a></li>
           <li><a href="#ejercicios">Ejercicios</a></li>
           <li><a href="#ej-numero-seguro">6.1 · Pedir un número sin que se rompa</a></li>
           <li><a href="#ej-mayor-menor-seguro">6.2 · Mayor, menor y media, a prueba de errores</a></li>
           <li><a href="#ej-caja">6.3 · Reto final: caja registradora</a></li>
         </ol></li>
+      <li><a href="/guia-java/crear-clases/"><span class="numero">07</span><span>Crear tus clases</span></a></li>
+      <li><a href="/guia-java/herencia/"><span class="numero">08</span><span>Herencia e interfaces</span></a></li>
+      <li><a href="/guia-java/plan-de-pruebas/"><span class="numero">09</span><span>Plan de pruebas</span></a></li>
+      <li><a href="/guia-java/junit/"><span class="numero">10</span><span>JUnit en Eclipse</span></a></li>
     </ol>
   </aside>
 
@@ -214,16 +218,8 @@ Esto sale siempre</code></pre>
     </li>
   </ol>
 
-  <h2 id="plan-de-pruebas">Plan de pruebas</h2>
-  <p>Probar un programa con un solo dato no demuestra nada. Un plan de pruebas es una tabla con los casos que vas a probar y lo que debería salir, escrita antes de mirar el resultado. Para el <a href="/guia-java/bucles/#ej-mayor-menor">ejercicio 5.4</a> podría ser:</p>
-  <div class="tabla"><table>
-    <tr><th>Caso</th><th>Datos</th><th>Resultado esperado</th></tr>
-    <tr><td>Normal</td><td>4 números: 7, -2, 10.5, 3</td><td>Mayor 10.5, menor -2, media 4.625</td></tr>
-    <tr><td>Un solo número</td><td>1 número: 8</td><td>Mayor, menor y media 8</td></tr>
-    <tr><td>Todos negativos</td><td>3 números: -5, -1, -9</td><td>Mayor -1, menor -9</td></tr>
-    <tr><td>Cantidad no válida</td><td>0</td><td>Mensaje de error</td></tr>
-    <tr><td>Texto en vez de número</td><td>«cuatro»</td><td>Ahora se para; con el ejercicio 6.2, mensaje y se vuelve a pedir</td></tr>
-  </table></div>
+  <h2 id="probar-con-mas-de-un-dato">Probar con más de un dato</h2>
+  <p>Que funcione una vez no demuestra que esté bien. Antes de dar un programa por terminado, prueba los límites, los negativos, el texto donde va un número y la entrada vacía. En el capítulo 9 está cómo hacer un <a href="/guia-java/plan-de-pruebas/">plan de pruebas</a> completo.</p>
 
   <h2 id="ejercicios">Ejercicios</h2>
 
@@ -451,6 +447,7 @@ El importe total de la compra es de: 95.175</code></pre>
 </article>
   <nav class="paginador" aria-label="Capítulo anterior y siguiente">
     <a href="/guia-java/bucles/"><small>← Anterior</small>Bucles</a>
+    <a class="siguiente" href="/guia-java/crear-clases/"><small>Siguiente →</small>Crear tus clases</a>
   </nav>
   <div class="pie">
     <p class="licencia">
@@ -467,7 +464,7 @@ El importe total de la compra es de: 95.175</code></pre>
       <span><i>Aprender Java desde cero</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. El código de las soluciones lo puedes copiar y usar como quieras.</span>
     </p>
     <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
-    <p>Otras guías: <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+    <p>Otras guías: <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
   </div>
   </div></main>
 </div>
