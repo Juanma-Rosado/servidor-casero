@@ -2,6 +2,9 @@
 
 Un resumen de lo que voy cambiando en el servidor y en la web. Cómo está montado cada paso lo explico en la guía: https://juanmarosado.com/servidor/
 
+## 2026-12-25 · La copia de Nextcloud avisa si falla
+- Si la base de datos no responde, la copia de la noche da error, no borra las anteriores y me llega un aviso. Antes se daba por buena aunque estuviera vacía.
+
 ## 2026-12-25 · Cuatro guías más y repaso de las que había
 - Guía nueva de comandos de Linux, con ejercicios resueltos y una calculadora de permisos.
 - Guía nueva de comandos de CMD, con ejercicios resueltos y un probador de comodines.

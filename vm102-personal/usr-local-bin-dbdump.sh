@@ -4,6 +4,9 @@
 
 umask 077
 
+# Si falla el volcado, falla el guion entero, aunque gzip vaya bien
+set -o pipefail
+
 DESTINO=/srv/data/dumps
 DIAS_GUARDADOS=7
 hoy=$(date +%F)
@@ -12,7 +15,7 @@ mkdir -p "$DESTINO" && chmod 700 "$DESTINO"
 
 # La contraseña se lee dentro del contenedor, así no aparece aquí
 docker exec nextcloud-db sh -c 'mariadb-dump -uroot -p"${MYSQL_ROOT_PASSWORD:-$MARIADB_ROOT_PASSWORD}" --all-databases --single-transaction' \
-    | gzip > "$DESTINO/nextcloud-$hoy.sql.gz"
+    | gzip > "$DESTINO/nextcloud-$hoy.sql.gz" || exit 1
 
 tar czf "$DESTINO/stacks-$hoy.tar.gz" /srv/data/stacks /srv/data/utilidades/homepage 2>/dev/null
 

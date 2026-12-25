@@ -1155,6 +1155,8 @@ tar czf "$DESTINO/stacks-$hoy.tar.gz" /srv/data/stacks /srv/data/utilidades/home
 # Borra los volcados de más de una semana
 find "$DESTINO" -mtime +$DIAS_GUARDADOS -type f -delete</code></pre>
 
+  <div class="aviso error"><strong>Error real: un volcado vacío que contaba como bueno</strong><p>Al principio este script no llevaba <code>set -o pipefail</code> ni <code>|| exit 1</code>. Lo probé con el nombre de un contenedor que no existe: terminó sin error y dejó un volcado de 20 bytes. Y como quitaba los de más de una semana, con muchos fallos seguidos habría borrado todos los buenos. Ahora se para antes de borrar y el nodo apunta el error. En la guía de Ubuntu Server explico <a href="/guia-ubuntu-server/copias-con-tar-y-cron/#un-fallo-que-no-se-ve-la-tuberia">por qué la tubería no avisa</a>. Un volcado entero termina en <code>Dump completed</code>: míralo con <code>zcat nextcloud-FECHA.sql.gz | tail -1</code>.</p></div>
+
   <h3 class="t2">Script de copia en el nodo Proxmox</h3>
   <p>Guarda <code>/etc/pve</code> (configuración de todas las máquinas), la red y sanoid, y llama al script anterior. Créalo en <code>/usr/local/bin/backup-config.sh</code>:</p>
 <pre data-lenguaje="bash"><code>#!/bin/bash
