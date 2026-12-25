@@ -1,0 +1,73 @@
+/* propio.css: estilos que solo usa la guía de Python.
+   El resto está en /comun/css/guia.css, compartido con las demás guías. */
+
+/* Las tablas y los bloques de las soluciones, separados del borde de la caja */
+.respuesta > .tabla,
+.respuesta > pre {
+  margin: 12px 0;
+}
+
+.tabla td code {
+  white-space: nowrap;
+}
+
+/* Lo que vale cada variable en cada vuelta */
+.traza td {
+  font-family: var(--mono);
+  font-size: .88rem;
+}
+
+/* LA LISTA DE EJERCICIOS */
+.lista-ejercicios td {
+  line-height: 1.9;
+}
+
+.lista-ejercicios td:first-child {
+  white-space: nowrap;
+}
+
+/* LAS FIGURAS */
+/* Con las líneas más juntas, la pirámide no sale estirada */
+.figura code {
+  line-height: 1.15;
+}
+
+/* EL VISOR DE SLICING */
+/* Inicio, fin y paso, en la misma línea también en el móvil */
+.cortador {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cortador__texto {
+  grid-column: 1 / -1;
+}
+
+.posiciones th,
+.posiciones td {
+  border-bottom: 0;
+}
+
+.posiciones td {
+  min-width: 34px;
+  padding: 6px 4px;
+  font-family: var(--mono);
+  text-align: center;
+  color: var(--suave);
+}
+
+.posiciones tr:nth-child(2) td {
+  font-size: 1.1rem;
+  color: var(--texto);
+  border: 1px solid var(--linea-fuerte);
+}
+
+.posiciones tr:nth-child(2) .coge {
+  font-weight: 700;
+  background: var(--bien-suave);
+}
+
+@media (max-width: 560px) {
+  .lista-ejercicios td:first-child {
+    white-space: normal;
+  }
+}

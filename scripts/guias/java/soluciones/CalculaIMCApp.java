@@ -16,13 +16,13 @@ void main() {
     IO.println("Su IMC es de " + imc + ", con un diagnóstico de ingreso en hospital por infrapeso");
   } else if (imc < 17) {
     IO.println("Su IMC es de " + imc + ", con un diagnóstico de infrapeso");
-  } else if (imc <= 18) {
+  } else if (imc < 18) {
     IO.println("Su IMC es de " + imc + ", con un diagnóstico de bajo peso");
-  } else if (imc <= 25) {
+  } else if (imc < 25) {
     IO.println("Su IMC es de " + imc + ", con un diagnóstico de peso normal (saludable)");
-  } else if (imc <= 30) {
+  } else if (imc < 30) {
     IO.println("Su IMC es de " + imc + ", con un diagnóstico de sobrepeso (obesidad de grado I)");
-  } else if (imc <= 35) {
+  } else if (imc < 35) {
     IO.println("Su IMC es de " + imc + ", con un diagnóstico de sobrepeso crónico (obesidad de grado II)");
   } else if (imc <= 40) {
     IO.println("Su IMC es de " + imc + ", con un diagnóstico de obesidad premórbida (obesidad de grado III)");

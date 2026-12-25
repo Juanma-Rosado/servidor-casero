@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>try y except en Python con ejercicios resueltos</title>
+<meta name="description" content="Cómo se usan try, except, else, finally y raise en Python, en qué orden se ejecuta cada parte y cómo pedir un número hasta que lo escriban bien. Con ejercicios.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-python/excepciones/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="try y except en Python con ejercicios resueltos">
+<meta property="og:description" content="Cómo se usan try, except, else, finally y raise en Python, en qué orden se ejecuta cada parte y cómo pedir un número hasta que lo escriban bien. Con ejercicios.">
+<meta property="og:url" content="https://juanmarosado.com/guia-python/excepciones/">
+<meta property="og:image" content="https://juanmarosado.com/guia-python/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: ejercicios de Python resueltos, de fácil a difícil">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "try y except en Python con ejercicios resueltos",
+      "description": "Cómo se usan try, except, else, finally y raise en Python, en qué orden se ejecuta cada parte y cómo pedir un número hasta que lo escriban bien. Con ejercicios.",
+      "image": "https://juanmarosado.com/guia-python/img/og.png",
+      "url": "https://juanmarosado.com/guia-python/excepciones/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-python/excepciones/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ejercicios de Python",
+          "item": "https://juanmarosado.com/guia-python/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Excepciones",
+          "item": "https://juanmarosado.com/guia-python/excepciones/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-python/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Excepciones</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Ejercicios de Python</p>
+    <p class="lateral__subtitulo">Resueltos y explicados</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-python/"><span class="numero">00</span><span>Lista de ejercicios</span></a></li>
+      <li><a href="/guia-python/variables-e-input/"><span class="numero">01</span><span>Variables e input</span></a></li>
+      <li><a href="/guia-python/condicionales/"><span class="numero">02</span><span>Condicionales</span></a></li>
+      <li><a href="/guia-python/bucle-for/"><span class="numero">03</span><span>Bucle for</span></a></li>
+      <li><a href="/guia-python/bucle-while/"><span class="numero">04</span><span>Bucle while</span></a></li>
+      <li><a href="/guia-python/piramide-de-asteriscos/"><span class="numero">05</span><span>Figuras con asteriscos</span></a></li>
+      <li><a href="/guia-python/funciones/"><span class="numero">06</span><span>Funciones</span></a></li>
+      <li><a href="/guia-python/listas-y-cadenas/"><span class="numero">07</span><span>Listas y cadenas</span></a></li>
+      <li><a href="/guia-python/slicing/"><span class="numero">08</span><span>Slicing</span></a></li>
+      <li><a href="/guia-python/diccionarios/"><span class="numero">09</span><span>Diccionarios</span></a></li>
+      <li><a href="/guia-python/excepciones/" aria-current="page"><span class="numero">10</span><span>Excepciones</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#como-se-escribe">Cómo se escribe</a></li>
+          <li><a href="#que-parte-se-ejecuta">Qué parte se ejecuta</a></li>
+          <li><a href="#except-sin-nada-detras">except sin nada detrás</a></li>
+          <li><a href="#lanzar-un-error-con-raise">Lanzar un error con raise</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-dividir">10.1 · Dividir sin que se pare</a></li>
+          <li><a href="#ej-pedir-entero">10.2 · Pedir un número hasta que esté bien</a></li>
+          <li><a href="#ej-poner-nota">10.3 · Una nota que no puede ser</a></li>
+        </ol></li>
+      <li><a href="/guia-python/clases-y-objetos/"><span class="numero">11</span><span>Clases y objetos</span></a></li>
+      <li><a href="/guia-python/errores/"><span class="numero">12</span><span>Errores de Python</span></a></li>
+      <li><a href="/guia-python/como-los-de-examen/"><span class="numero">13</span><span>Como los de examen</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-python/">Ejercicios de Python</a> › Excepciones</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 10</p>
+  <h1>try y except</h1>
+  <p class="entradilla">Cuando algo falla, Python lanza una excepción y el programa se para. Con <code>try</code> se puede hacer otra cosa en vez de pararse.</p>
+
+  <h2 id="como-se-escribe">Cómo se escribe</h2>
+  <pre data-lenguaje="python"><code>try:
+    numero = int(input("Número: "))
+    print("El doble es", numero * 2)
+except ValueError:
+    print("Eso no es un número")
+
+print("El programa sigue")</code></pre>
+  <pre class="salida"><code>Número: <kbd>hola</kbd>
+Eso no es un número
+El programa sigue</code></pre>
+  <p>Lo que puede fallar va dentro del <code>try</code>. En cuanto falla una línea, salta al <code>except</code> y las que quedaban del <code>try</code> no se ejecutan.</p>
+
+  <h2 id="que-parte-se-ejecuta">Qué parte se ejecuta</h2>
+  <div class="tabla"><table>
+    <tr><th>Parte</th><th>Si va bien</th><th>Si falla</th></tr>
+    <tr><td><code>try</code></td><td>Entera</td><td>Hasta la línea que falla</td></tr>
+    <tr><td><code>except</code></td><td>No</td><td>Sí, si es el error que dice</td></tr>
+    <tr><td><code>else</code></td><td>Sí</td><td>No</td></tr>
+    <tr><td><code>finally</code></td><td>Sí</td><td>Sí</td></tr>
+  </table></div>
+  <p><code>else</code> y <code>finally</code> no son obligatorios. El ejercicio 10.1 usa las cuatro.</p>
+
+  <h2 id="except-sin-nada-detras">except sin nada detrás</h2>
+  <div class="aviso error"><strong>Un except vacío esconde los fallos</strong><p>Con <code>except:</code> a secas entra cualquier error, también los tuyos. En este ejemplo he escrito mal <code>numero</code> y el programa le echa la culpa al que teclea.</p></div>
+  <pre data-lenguaje="python"><code>try:
+    numero = int(input("Número: "))
+    print(numer * 2)
+except:
+    print("Eso no es un número")</code></pre>
+  <pre class="salida"><code>Número: <kbd>5</kbd>
+Eso no es un número</code></pre>
+  <p>Pon siempre qué error esperas. Si quieres verlos todos, usa <code>except Exception as error:</code> y enseña <code>error</code>.</p>
+
+  <h2 id="lanzar-un-error-con-raise">Lanzar un error con raise</h2>
+  <p>Una función puede avisar de que le han dado un dato que no vale. No tiene que enseñar nada, solo lanza la excepción, y el que la ha llamado decide qué hacer. Está en el ejercicio 10.3.</p>
+
+  <p class="nota">En Java se hace parecido: <a href="/guia-java/excepciones/">try y catch</a>.</p>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-dividir">
+    <h3>Ejercicio 10.1 · Dividir sin que se pare</h3>
+    <p>Pide dos números enteros y divídelos. Avisa si alguno no es un número o si el segundo es 0. Al final di siempre «Fin del programa».</p>
+    <pre class="salida"><code>Dividendo: <kbd>9</kbd>
+Divisor: <kbd>2</kbd>
+El resultado es 4.5
+Fin del programa</code></pre>
+    <pre class="salida"><code>Dividendo: <kbd>9</kbd>
+Divisor: <kbd>0</kbd>
+No se puede dividir entre 0
+Fin del programa</code></pre>
+    <pre class="salida"><code>Dividendo: <kbd>nueve</kbd>
+Eso no es un número entero
+Fin del programa</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>dividir.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>try:
+    numero1 = int(input("Dividendo: "))
+    numero2 = int(input("Divisor: "))
+    resultado = numero1 / numero2
+except ValueError:
+    print("Eso no es un número entero")
+except ZeroDivisionError:
+    print("No se puede dividir entre 0")
+else:
+    print(f"El resultado es {resultado}")
+finally:
+    print("Fin del programa")</code></pre>
+        <p>Cada error tiene su <code>except</code> y su mensaje. En el tercer caso ni siquiera llega a pedir el divisor.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-pedir-entero">
+    <h3>Ejercicio 10.2 · Pedir un número hasta que esté bien</h3>
+    <p>Haz una función que pida un número entero y no pare hasta que lo sea. Úsala para pedir una edad.</p>
+    <pre class="salida"><code>Edad: <kbd>diez</kbd>
+Tiene que ser un número entero
+Edad: <kbd>9.5</kbd>
+Tiene que ser un número entero
+Edad: <kbd>19</kbd>
+El año que viene cumples 20</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>pedir_entero.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>def pedir_entero(mensaje):
+    while True:
+        try:
+            return int(input(mensaje))
+        except ValueError:
+            print("Tiene que ser un número entero")
+
+
+edad = pedir_entero("Edad: ")
+print(f"El año que viene cumples {edad + 1}")</code></pre>
+        <p><code>while True</code> repite sin parar, y el <code>return</code> es lo que lo corta. Si <code>int</code> falla, no llega a hacer el <code>return</code>. Esta función vale para casi todos los ejercicios de la guía.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-poner-nota">
+    <h3>Ejercicio 10.3 · Una nota que no puede ser</h3>
+    <p>Haz una función que guarde la nota de un alumno en un diccionario. Si no está entre 0 y 10, tiene que lanzar un <code>ValueError</code>. Prueba con un 7 y con un 15.</p>
+    <pre class="salida"><code>La nota tiene que estar entre 0 y 10
+{'Ana': 7}</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>poner_nota.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>def poner_nota(notas, nombre, nota):
+    if nota &lt; 0 or nota &gt; 10:
+        raise ValueError("La nota tiene que estar entre 0 y 10")
+    notas[nombre] = nota
+
+
+notas = {}
+
+try:
+    poner_nota(notas, "Ana", 7)
+    poner_nota(notas, "Hugo", 15)
+except ValueError as error:
+    print(error)
+
+print(notas)</code></pre>
+        <p>Después del <code>raise</code> no se ejecuta nada más de la función, así que el 15 no se guarda.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-python/diccionarios/"><small>← Anterior</small>Diccionarios</a>
+    <a class="siguiente" href="/guia-python/clases-y-objetos/"><small>Siguiente →</small>Clases y objetos</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Ejercicios de Python resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

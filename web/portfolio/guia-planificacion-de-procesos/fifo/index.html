@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algoritmo FIFO (FCFS) con un ejemplo resuelto</title>
+<meta name="description" content="El algoritmo FIFO o FCFS paso a paso: la secuencia en la CPU, el tiempo de retorno y el de espera de cada proceso, y qué pasa cuando llega uno muy largo.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-planificacion-de-procesos/fifo/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Algoritmo FIFO (FCFS) con un ejemplo resuelto">
+<meta property="og:description" content="El algoritmo FIFO o FCFS paso a paso: la secuencia en la CPU, el tiempo de retorno y el de espera de cada proceso, y qué pasa cuando llega uno muy largo.">
+<meta property="og:url" content="https://juanmarosado.com/guia-planificacion-de-procesos/fifo/">
+<meta property="og:image" content="https://juanmarosado.com/guia-planificacion-de-procesos/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: planificación de procesos paso a paso, con simulador y ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Algoritmo FIFO (FCFS) con un ejemplo resuelto",
+      "description": "El algoritmo FIFO o FCFS paso a paso: la secuencia en la CPU, el tiempo de retorno y el de espera de cada proceso, y qué pasa cuando llega uno muy largo.",
+      "image": "https://juanmarosado.com/guia-planificacion-de-procesos/img/og.png",
+      "url": "https://juanmarosado.com/guia-planificacion-de-procesos/fifo/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-planificacion-de-procesos/fifo/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Planificación de procesos",
+          "item": "https://juanmarosado.com/guia-planificacion-de-procesos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "FIFO",
+          "item": "https://juanmarosado.com/guia-planificacion-de-procesos/fifo/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-planificacion-de-procesos/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">FIFO</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Planificación de procesos</p>
+    <p class="lateral__subtitulo">Con simulador y ejercicios</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-planificacion-de-procesos/"><span class="numero">00</span><span>Qué es y cómo se hace</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/fifo/" aria-current="page"><span class="numero">01</span><span>FIFO</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#el-ejemplo-paso-a-paso">El ejemplo, paso a paso</a></li>
+          <li><a href="#las-cuentas">Las cuentas</a></li>
+          <li><a href="#el-problema-de-los-procesos-largos">El problema de los procesos largos</a></li>
+          <li><a href="#ejercicio">Ejercicio</a></li>
+          <li><a href="#ej-hueco">1.1 · Con la CPU parada</a></li>
+        </ol></li>
+      <li><a href="/guia-planificacion-de-procesos/round-robin/"><span class="numero">02</span><span>Round Robin</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/prioridades/"><span class="numero">03</span><span>Prioridades</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/srt/"><span class="numero">04</span><span>SRT</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/comparacion/"><span class="numero">05</span><span>Comparación</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/interbloqueo/"><span class="numero">06</span><span>Interbloqueo</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/procesos-en-linux/"><span class="numero">07</span><span>Procesos en Linux</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/ejercicios-resueltos/"><span class="numero">08</span><span>Ejercicios resueltos</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/simulador/"><span class="numero">09</span><span>Simulador</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-planificacion-de-procesos/">Planificación de procesos</a> › FIFO</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 1</p>
+  <h1>FIFO: el primero en llegar es el primero en entrar</h1>
+  <p class="entradilla">Funciona como la cola del supermercado. El proceso que está en la CPU no la suelta hasta que termina, aunque detrás haya otros mucho más cortos. También lo verás como FCFS, de <i>First Come, First Served</i>.</p>
+
+  <h2 id="el-ejemplo-paso-a-paso">El ejemplo, paso a paso</h2>
+  <p>Llegan A en el instante 0 (5 ciclos), B en el 1 (3 ciclos), C en el 4 (6 ciclos) y D en el 5 (2 ciclos).</p>
+  <ol>
+    <li><b>Instante 0.</b> Llega A y entra, porque no hay nadie.</li>
+    <li><b>Instantes 1 y 4.</b> Llegan B y C, y se ponen a la cola.</li>
+    <li><b>Instante 5.</b> Termina A y entra B. Justo entonces llega D, que se pone detrás de C.</li>
+    <li><b>Instante 8.</b> Termina B y entra C.</li>
+    <li><b>Instante 14.</b> Termina C y entra D, que acaba en el 16.</li>
+  </ol>
+  <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/fifo.svg" width="489" height="224" alt="Secuencia con FIFO: A del 0 al 5, B del 5 al 8, C del 8 al 14 y D del 14 al 16"></figure>
+
+  <h2 id="las-cuentas">Las cuentas</h2>
+  <div class="tabla"><table class="cuentas">
+    <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Fin</th><th>Retorno</th><th>Espera</th></tr>
+    <tr><td>A</td><td>0</td><td>5</td><td>5</td><td>5</td><td>0</td></tr>
+    <tr><td>B</td><td>1</td><td>3</td><td>8</td><td>7</td><td>4</td></tr>
+    <tr><td>C</td><td>4</td><td>6</td><td>14</td><td>10</td><td>4</td></tr>
+    <tr><td>D</td><td>5</td><td>2</td><td>16</td><td>11</td><td>9</td></tr>
+    <tr><td>Media</td><td></td><td></td><td></td><td>8,25</td><td>4,25</td></tr>
+  </table></div>
+  <p class="nota"><a href="/guia-planificacion-de-procesos/simulador/#fifo:0,5,3;1,3,1;4,6,2;5,2,1">Abrir este ejemplo en el simulador</a></p>
+
+  <h2 id="el-problema-de-los-procesos-largos">El problema de los procesos largos</h2>
+  <p>D solo necesita 2 ciclos y espera 9, porque le ha tocado detrás de C. Su penalización es 11 ÷ 2 = 5,5.</p>
+  <p>Con FIFO todo depende de quién llegue primero. Aquí llegan tres procesos en el instante 0, uno de 10 ciclos y dos de 1:</p>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Lo que espera cada uno</th><th>Espera media</th></tr>
+    <tr><td>El largo primero: 10, 1, 1</td><td>0, 10 y 11</td><td>7</td></tr>
+    <tr><td>El largo al final: 1, 1, 10</td><td>0, 1 y 2</td><td>1</td></tr>
+  </table></div>
+  <p>Son los mismos procesos y el mismo trabajo. En los libros lo llaman efecto convoy: todos van detrás del más lento.</p>
+
+  <h2 id="ejercicio">Ejercicio</h2>
+  <section class="ejercicio" id="ej-hueco">
+    <h3>Ejercicio 1.1 · Con la CPU parada</h3>
+    <p>Haz la secuencia con FIFO y las cuentas de estos procesos: A llega en el 0 y necesita 3 ciclos, B llega en el 2 y necesita 2, C llega en el 7 y necesita 4, y D llega en el 8 y necesita 1.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>B termina en el instante 5 y no hay nadie en la cola. La CPU se queda parada hasta que llega C, en el 7.</p>
+        <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/ej-hueco.svg" width="460" height="224" alt="Secuencia: A del 0 al 3, B del 3 al 5, la CPU parada del 5 al 7, C del 7 al 11 y D del 11 al 12" loading="lazy"></figure>
+        <div class="tabla"><table class="cuentas">
+          <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Fin</th><th>Retorno</th><th>Espera</th></tr>
+          <tr><td>A</td><td>0</td><td>3</td><td>3</td><td>3</td><td>0</td></tr>
+          <tr><td>B</td><td>2</td><td>2</td><td>5</td><td>3</td><td>1</td></tr>
+          <tr><td>C</td><td>7</td><td>4</td><td>11</td><td>4</td><td>0</td></tr>
+          <tr><td>D</td><td>8</td><td>1</td><td>12</td><td>4</td><td>3</td></tr>
+          <tr><td>Media</td><td></td><td></td><td></td><td>3,5</td><td>1</td></tr>
+        </table></div>
+        <p class="nota"><a href="/guia-planificacion-de-procesos/simulador/#fifo:0,3,1;2,2,1;7,4,1;8,1,1">Abrir este ejercicio en el simulador</a></p>
+        <p>Los ciclos suman 10 y la secuencia acaba en el 12. Los 2 de diferencia son los del hueco.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-planificacion-de-procesos/"><small>← Anterior</small>Qué es y cómo se hace</a>
+    <a class="siguiente" href="/guia-planificacion-de-procesos/round-robin/"><small>Siguiente →</small>Round Robin</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Planificación de procesos paso a paso</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "carpeta": "guia-cmd",
+  "nombre": "Comandos de CMD con ejercicios resueltos",
+  "nombreCorto": "Comandos de CMD",
+  "subtitulo": "Con ejercicios y probador de comodines",
+  "publicada": "2026-12-25",
+  "revisada": "2026-12-25",
+  "imagen": "/guia-cmd/img/og.png",
+  "textoImagen": "Guía: comandos de CMD con ejercicios resueltos y un probador de comodines",
+  "estilos": "/guia-cmd/css/propio.css?v=20261225"
+}

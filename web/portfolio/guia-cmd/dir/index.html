@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comando dir en CMD: opciones, orden y ejemplos</title>
+<meta name="description" content="El comando dir con todas sus opciones: ordenar por tamaño, fecha o extensión con /o, ver los ocultos o solo las carpetas con /a y buscar con /s. Con ejercicios.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-cmd/dir/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Comando dir en CMD: opciones, orden y ejemplos">
+<meta property="og:description" content="El comando dir con todas sus opciones: ordenar por tamaño, fecha o extensión con /o, ver los ocultos o solo las carpetas con /a y buscar con /s. Con ejercicios.">
+<meta property="og:url" content="https://juanmarosado.com/guia-cmd/dir/">
+<meta property="og:image" content="https://juanmarosado.com/guia-cmd/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: comandos de CMD con ejercicios resueltos y un probador de comodines">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Comando dir en CMD: opciones, orden y ejemplos",
+      "description": "El comando dir con todas sus opciones: ordenar por tamaño, fecha o extensión con /o, ver los ocultos o solo las carpetas con /a y buscar con /s. Con ejercicios.",
+      "image": "https://juanmarosado.com/guia-cmd/img/og.png",
+      "url": "https://juanmarosado.com/guia-cmd/dir/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-cmd/dir/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Comandos de CMD",
+          "item": "https://juanmarosado.com/guia-cmd/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "dir",
+          "item": "https://juanmarosado.com/guia-cmd/dir/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-cmd/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">dir</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Comandos de CMD</p>
+    <p class="lateral__subtitulo">Con ejercicios y probador de comodines</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-cmd/"><span class="numero">00</span><span>Qué es y lista</span></a></li>
+      <li><a href="/guia-cmd/rutas/"><span class="numero">01</span><span>Rutas y carpetas</span></a></li>
+      <li><a href="/guia-cmd/dir/" aria-current="page"><span class="numero">02</span><span>dir</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#lo-que-sale">Lo que sale</a></li>
+          <li><a href="#las-opciones">Las opciones</a></li>
+          <li><a href="#ordenar-con-o">Ordenar con /o</a></li>
+          <li><a href="#elegir-que-sale-con-a">Elegir qué sale con /a</a></li>
+          <li><a href="#juntar-opciones">Juntar opciones</a></li>
+          <li><a href="#ejercicio">Ejercicio</a></li>
+          <li><a href="#ej-dir-windows">2.1 · Con la carpeta de Windows</a></li>
+        </ol></li>
+      <li><a href="/guia-cmd/comodines/"><span class="numero">03</span><span>Comodines * y ?</span></a></li>
+      <li><a href="/guia-cmd/copiar-mover-y-borrar/"><span class="numero">04</span><span>Copiar, mover y borrar</span></a></li>
+      <li><a href="/guia-cmd/attrib/"><span class="numero">05</span><span>attrib</span></a></li>
+      <li><a href="/guia-cmd/buscar-y-ordenar/"><span class="numero">06</span><span>Buscar y ordenar</span></a></li>
+      <li><a href="/guia-cmd/path-y-sistema/"><span class="numero">07</span><span>PATH y sistema</span></a></li>
+      <li><a href="/guia-cmd/comandos-de-red/"><span class="numero">08</span><span>Comandos de red</span></a></li>
+      <li><a href="/guia-cmd/errores/"><span class="numero">09</span><span>Errores</span></a></li>
+      <li><a href="/guia-cmd/ejercicios-resueltos/"><span class="numero">10</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-cmd/">Comandos de CMD</a> › dir</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 2</p>
+  <h1>dir: ver lo que hay en una carpeta</h1>
+  <p class="entradilla"><code>dir</code> enseña los ficheros y las carpetas. Con sus opciones también los ordena, encuentra los ocultos o busca en todo el disco.</p>
+
+  <h2 id="lo-que-sale">Lo que sale</h2>
+  <pre data-lenguaje="cmd"><code>dir</code></pre>
+  <pre class="salida"><code> El volumen de la unidad C no tiene etiqueta.
+ El número de serie del volumen es: 1A2B-3C4D
+
+ Directorio de C:\TALLER
+
+14/12/2026  10:15    &lt;DIR&gt;          .
+14/12/2026  10:15    &lt;DIR&gt;          CLIENTES
+14/12/2026  10:15    &lt;DIR&gt;          DRIVERS
+14/12/2026  10:15               234 equipos.txt
+14/12/2026  10:15    &lt;DIR&gt;          FACTURAS
+               1 archivos            234 bytes
+               4 dirs  214.748.364.800 bytes libres</code></pre>
+  <ul>
+    <li>Primero van la fecha y la hora del último cambio.</li>
+    <li>Las carpetas llevan <code>&lt;DIR&gt;</code> y los ficheros, su tamaño en bytes.</li>
+    <li>El punto es la carpeta en la que estás. Dentro de otra carpeta salen también dos puntos, que son la de arriba.</li>
+  </ul>
+
+  <h2 id="las-opciones">Las opciones</h2>
+  <div class="tabla"><table>
+    <tr><th>Opción</th><th>Qué hace</th></tr>
+    <tr><td><code>/p</code></td><td>Para en cada pantalla hasta que pulsas una tecla</td></tr>
+    <tr><td><code>/w</code></td><td>Solo los nombres, en varias columnas</td></tr>
+    <tr><td><code>/b</code></td><td>Solo los nombres, uno por línea</td></tr>
+    <tr><td><code>/s</code></td><td>Busca también en todas las subcarpetas</td></tr>
+    <tr><td><code>/o</code></td><td>Ordena</td></tr>
+    <tr><td><code>/a</code></td><td>Elige por los atributos: ocultos, carpetas…</td></tr>
+  </table></div>
+
+  <h2 id="ordenar-con-o">Ordenar con /o</h2>
+  <div class="tabla"><table>
+    <tr><th>Opción</th><th>Ordena por</th><th>Al revés</th></tr>
+    <tr><td><code>/o:n</code></td><td>Nombre, de la A a la Z</td><td><code>/o:-n</code></td></tr>
+    <tr><td><code>/o:e</code></td><td>Extensión</td><td><code>/o:-e</code></td></tr>
+    <tr><td><code>/o:s</code></td><td>Tamaño, de menor a mayor</td><td><code>/o:-s</code></td></tr>
+    <tr><td><code>/o:d</code></td><td>Fecha, primero lo más antiguo</td><td><code>/o:-d</code></td></tr>
+    <tr><td><code>/o:g</code></td><td>Las carpetas primero</td><td><code>/o:-g</code></td></tr>
+  </table></div>
+  <p>Las letras vienen del inglés: <i>name</i>, <i>extension</i>, <i>size</i>, <i>date</i> y <i>group</i>. El guion le da la vuelta. Se pueden juntar varias: <code>/o:gn</code> pone las carpetas delante y lo ordena todo por nombre.</p>
+
+  <h2 id="elegir-que-sale-con-a">Elegir qué sale con /a</h2>
+  <div class="tabla"><table>
+    <tr><th>Opción</th><th>Solo salen</th><th>Con guion</th></tr>
+    <tr><td><code>/a:d</code></td><td>Las carpetas</td><td><code>/a:-d</code>, solo los ficheros</td></tr>
+    <tr><td><code>/a:h</code></td><td>Los ocultos</td><td><code>/a:-h</code>, los que no lo están</td></tr>
+    <tr><td><code>/a:r</code></td><td>Los de solo lectura</td><td><code>/a:-r</code>, los que se pueden cambiar</td></tr>
+    <tr><td><code>/a:s</code></td><td>Los del sistema</td><td><code>/a:-s</code>, los demás</td></tr>
+    <tr><td><code>/a:a</code></td><td>Los que tienen el atributo de archivo</td><td><code>/a:-a</code>, los que no</td></tr>
+    <tr><td><code>/a</code></td><td>Todo, también lo oculto</td><td></td></tr>
+  </table></div>
+  <p>Los atributos están en el capítulo de <a href="/guia-cmd/attrib/">attrib</a>.</p>
+  <div class="aviso error"><strong>dir no enseña los ficheros ocultos</strong><p>Si una carpeta parece vacía pero <code>rd</code> dice que no lo está, prueba con <code>dir /a</code>. Seguramente hay algo oculto.</p></div>
+
+  <h2 id="juntar-opciones">Juntar opciones</h2>
+  <p>Los ficheros de <code>FACTURAS</code>, sin las carpetas y del más grande al más pequeño:</p>
+  <pre data-lenguaje="cmd"><code>dir FACTURAS /a:-d /o:-s</code></pre>
+  <pre class="salida"><code> El volumen de la unidad C no tiene etiqueta.
+ El número de serie del volumen es: 1A2B-3C4D
+
+ Directorio de C:\TALLER\FACTURAS
+
+14/12/2026  10:15                20 febrero.txt
+14/12/2026  10:15                18 enero.txt
+14/12/2026  10:15                18 marzo.txt
+14/12/2026  10:15                18 enero.bak
+14/12/2026  10:15                 6 total.dat
+               5 archivos             80 bytes
+               0 dirs  214.748.364.800 bytes libres</code></pre>
+  <p>Todos los <code>.txt</code>, estén en la carpeta que estén:</p>
+  <pre data-lenguaje="cmd"><code>dir *.txt /s /b</code></pre>
+  <pre class="salida"><code>C:\TALLER\equipos.txt
+C:\TALLER\DRIVERS\RED\leeme.txt
+C:\TALLER\FACTURAS\enero.txt
+C:\TALLER\FACTURAS\febrero.txt
+C:\TALLER\FACTURAS\marzo.txt</code></pre>
+  <p>Con <code>/s</code> y <code>/b</code> juntos sale la ruta entera, y se puede copiar y pegar.</p>
+
+  <h2 id="ejercicio">Ejercicio</h2>
+  <section class="ejercicio" id="ej-dir-windows">
+    <h3>Ejercicio 2.1 · Con la carpeta de Windows</h3>
+    <p>Escribe la orden para ver en <code>C:\Windows</code>:</p>
+    <ol>
+      <li>Solo las carpetas, de la Z a la A.</li>
+      <li>Solo los ficheros, ordenados por extensión.</li>
+      <li>Los ficheros ocultos, en varias columnas.</li>
+      <li>Los <code>.exe</code> del más grande al más pequeño, parando en cada pantalla.</li>
+      <li>Todos los <code>.ini</code> de <code>C:\Windows</code> y de sus subcarpetas, solo con la ruta.</li>
+      <li>Lo último que ha cambiado, primero.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="cmd"><code>dir C:\Windows /a:d /o:-n
+dir C:\Windows /a:-d /o:e
+dir C:\Windows /a:h-d /w
+dir C:\Windows\*.exe /o:-s /p
+dir C:\Windows\*.ini /s /b
+dir C:\Windows /o:-d</code></pre>
+        <p>En el 3 hacen falta las dos letras juntas: <code>h</code> para los ocultos y <code>-d</code> para que no salgan las carpetas. En el 5 aparecen avisos de «Acceso denegado» si no abres el CMD como administrador.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-cmd/rutas/"><small>← Anterior</small>Rutas y carpetas</a>
+    <a class="siguiente" href="/guia-cmd/comodines/"><small>Siguiente →</small>Comodines * y ?</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Comandos de CMD con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

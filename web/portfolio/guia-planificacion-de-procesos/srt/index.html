@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algoritmo SRT (SRTF) con un ejemplo resuelto</title>
+<meta name="description" content="El algoritmo SRT o SRTF resuelto paso a paso, con lo que le queda a cada proceso en cada instante. Por qué da la espera media más baja y por qué no se usa.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-planificacion-de-procesos/srt/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Algoritmo SRT (SRTF) con un ejemplo resuelto">
+<meta property="og:description" content="El algoritmo SRT o SRTF resuelto paso a paso, con lo que le queda a cada proceso en cada instante. Por qué da la espera media más baja y por qué no se usa.">
+<meta property="og:url" content="https://juanmarosado.com/guia-planificacion-de-procesos/srt/">
+<meta property="og:image" content="https://juanmarosado.com/guia-planificacion-de-procesos/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: planificación de procesos paso a paso, con simulador y ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Algoritmo SRT (SRTF) con un ejemplo resuelto",
+      "description": "El algoritmo SRT o SRTF resuelto paso a paso, con lo que le queda a cada proceso en cada instante. Por qué da la espera media más baja y por qué no se usa.",
+      "image": "https://juanmarosado.com/guia-planificacion-de-procesos/img/og.png",
+      "url": "https://juanmarosado.com/guia-planificacion-de-procesos/srt/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-planificacion-de-procesos/srt/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Planificación de procesos",
+          "item": "https://juanmarosado.com/guia-planificacion-de-procesos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SRT",
+          "item": "https://juanmarosado.com/guia-planificacion-de-procesos/srt/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-planificacion-de-procesos/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">SRT</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Planificación de procesos</p>
+    <p class="lateral__subtitulo">Con simulador y ejercicios</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-planificacion-de-procesos/"><span class="numero">00</span><span>Qué es y cómo se hace</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/fifo/"><span class="numero">01</span><span>FIFO</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/round-robin/"><span class="numero">02</span><span>Round Robin</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/prioridades/"><span class="numero">03</span><span>Prioridades</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/srt/" aria-current="page"><span class="numero">04</span><span>SRT</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#el-ejemplo-paso-a-paso">El ejemplo, paso a paso</a></li>
+          <li><a href="#las-cuentas">Las cuentas</a></li>
+          <li><a href="#por-que-no-lo-usan-los-sistemas">Por qué no lo usan los sistemas</a></li>
+          <li><a href="#srt-y-sjf">SRT y SJF</a></li>
+          <li><a href="#ejercicio">Ejercicio</a></li>
+          <li><a href="#ej-srt-empate">4.1 · Un empate en el instante 2</a></li>
+        </ol></li>
+      <li><a href="/guia-planificacion-de-procesos/comparacion/"><span class="numero">05</span><span>Comparación</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/interbloqueo/"><span class="numero">06</span><span>Interbloqueo</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/procesos-en-linux/"><span class="numero">07</span><span>Procesos en Linux</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/ejercicios-resueltos/"><span class="numero">08</span><span>Ejercicios resueltos</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/simulador/"><span class="numero">09</span><span>Simulador</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-planificacion-de-procesos/">Planificación de procesos</a> › SRT</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 4</p>
+  <h1>SRT: entra al que le queda menos</h1>
+  <p class="entradilla">SRT significa <i>Shortest Remaining Time</i>, el tiempo restante más corto. Entra el proceso al que le faltan menos ciclos para terminar. Si llega uno más corto, le quita la CPU al que está. En algunos libros pone SRTF y es lo mismo.</p>
+
+  <h2 id="el-ejemplo-paso-a-paso">El ejemplo, paso a paso</h2>
+  <p>Hay que llevar la cuenta de los ciclos que le quedan a cada uno. Solo hace falta mirarla cuando llega un proceso o cuando termina otro. En negrita, el que entra:</p>
+  <div class="tabla"><table>
+    <tr><th>Instante</th><th>A</th><th>B</th><th>C</th><th>D</th><th>En la CPU</th></tr>
+    <tr><td>0</td><td><b>5</b></td><td></td><td></td><td></td><td>A</td></tr>
+    <tr><td>1</td><td>4</td><td><b>3</b></td><td></td><td></td><td>B</td></tr>
+    <tr><td>4</td><td><b>4</b></td><td>Fin</td><td>6</td><td></td><td>A</td></tr>
+    <tr><td>5</td><td>3</td><td></td><td>6</td><td><b>2</b></td><td>D</td></tr>
+    <tr><td>7</td><td><b>3</b></td><td></td><td>6</td><td>Fin</td><td>A</td></tr>
+    <tr><td>10</td><td>Fin</td><td></td><td><b>6</b></td><td></td><td>C</td></tr>
+    <tr><td>16</td><td></td><td></td><td>Fin</td><td></td><td>Nadie</td></tr>
+  </table></div>
+  <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/srt.svg" width="489" height="224" alt="Secuencia con SRT: A del 0 al 1, B del 1 al 4, A del 4 al 5, D del 5 al 7, A del 7 al 10 y C del 10 al 16"></figure>
+  <p>En el instante 5 llega D, que necesita 2, y a A le quedan 3. Por eso D le quita la CPU. Lo que se compara es lo que le queda a cada uno, no los ciclos que tenía al principio.</p>
+  <p>Si empatan, sigue el que ya está en la CPU. Cambiarlo no serviría de nada.</p>
+
+  <h2 id="las-cuentas">Las cuentas</h2>
+  <div class="tabla"><table class="cuentas">
+    <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Fin</th><th>Retorno</th><th>Espera</th></tr>
+    <tr><td>A</td><td>0</td><td>5</td><td>10</td><td>10</td><td>5</td></tr>
+    <tr><td>B</td><td>1</td><td>3</td><td>4</td><td>3</td><td>0</td></tr>
+    <tr><td>C</td><td>4</td><td>6</td><td>16</td><td>12</td><td>6</td></tr>
+    <tr><td>D</td><td>5</td><td>2</td><td>7</td><td>2</td><td>0</td></tr>
+    <tr><td>Media</td><td></td><td></td><td></td><td>6,75</td><td>2,75</td></tr>
+  </table></div>
+  <p class="nota"><a href="/guia-planificacion-de-procesos/simulador/#srt:0,5,3;1,3,1;4,6,2;5,2,1">Abrir este ejemplo en el simulador</a></p>
+  <p>Es la espera media más baja de los cuatro algoritmos. Pasa siempre, con cualquier ejercicio: si se quitan de en medio primero los más cortos, hacen esperar poco a los demás.</p>
+
+  <h2 id="por-que-no-lo-usan-los-sistemas">Por qué no lo usan los sistemas</h2>
+  <ul>
+    <li><b>No se sabe cuánto va a tardar un proceso.</b> En el ejercicio lo dice el enunciado. Un sistema operativo no tiene ese dato cuando abres el navegador.</li>
+    <li><b>Un proceso largo puede no entrar nunca</b>, si siguen llegando cortos. Es la <a href="/guia-planificacion-de-procesos/prioridades/#la-inanicion">inanición</a> otra vez.</li>
+  </ul>
+
+  <h2 id="srt-y-sjf">SRT y SJF</h2>
+  <p>En muchos apuntes sale otro que se llama SJF, <i>Shortest Job First</i>. También entra el más corto, pero se queda en la CPU hasta que termina. En mi clase solo dimos SRT. Si te piden SJF, el <a href="/guia-planificacion-de-procesos/simulador/#srt-no:0,5,3;1,3,1;4,6,2;5,2,1">simulador</a> lo hace: elige SRT y «Espera a que termine el otro».</p>
+
+  <h2 id="ejercicio">Ejercicio</h2>
+  <section class="ejercicio" id="ej-srt-empate">
+    <h3>Ejercicio 4.1 · Un empate en el instante 2</h3>
+    <p>Haz la secuencia con SRT. A llega en el 0 y necesita 6 ciclos, B llega en el 2 y necesita 4, C llega en el 3 y necesita 1, y D llega en el 8 y necesita 2.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>En el instante 2 llega B con 4 ciclos y a A le quedan otros 4. Es un empate, así que sigue A.</p>
+        <div class="tabla"><table>
+          <tr><th>Instante</th><th>Qué pasa</th><th>En la CPU</th><th>Esperan (lo que les queda)</th></tr>
+          <tr><td>0</td><td>Llega A.</td><td>A</td><td>Nadie</td></tr>
+          <tr><td>2</td><td>Llega B.</td><td>A</td><td>B (4)</td></tr>
+          <tr><td>3</td><td>Llega C. C le quita la CPU a A.</td><td>C</td><td>B (4), A (3)</td></tr>
+          <tr><td>4</td><td>Termina C.</td><td>A</td><td>B (4)</td></tr>
+          <tr><td>7</td><td>Termina A.</td><td>B</td><td>Nadie</td></tr>
+          <tr><td>8</td><td>Llega D. D le quita la CPU a B.</td><td>D</td><td>B (3)</td></tr>
+          <tr><td>10</td><td>Termina D.</td><td>B</td><td>Nadie</td></tr>
+          <tr><td>13</td><td>Termina B.</td><td>Nadie</td><td>Nadie</td></tr>
+        </table></div>
+        <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/ej-srt-empate.svg" width="460" height="224" alt="Secuencia: A del 0 al 3, C del 3 al 4, A del 4 al 7, B del 7 al 8, D del 8 al 10 y B del 10 al 13" loading="lazy"></figure>
+        <div class="tabla"><table class="cuentas">
+          <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Fin</th><th>Retorno</th><th>Espera</th></tr>
+          <tr><td>A</td><td>0</td><td>6</td><td>7</td><td>7</td><td>1</td></tr>
+          <tr><td>B</td><td>2</td><td>4</td><td>13</td><td>11</td><td>7</td></tr>
+          <tr><td>C</td><td>3</td><td>1</td><td>4</td><td>1</td><td>0</td></tr>
+          <tr><td>D</td><td>8</td><td>2</td><td>10</td><td>2</td><td>0</td></tr>
+          <tr><td>Media</td><td></td><td></td><td></td><td>5,25</td><td>2</td></tr>
+        </table></div>
+        <p class="nota"><a href="/guia-planificacion-de-procesos/simulador/#srt:0,6,1;2,4,1;3,1,1;8,2,1">Abrir este ejercicio en el simulador</a></p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-planificacion-de-procesos/prioridades/"><small>← Anterior</small>Prioridades</a>
+    <a class="siguiente" href="/guia-planificacion-de-procesos/comparacion/"><small>Siguiente →</small>Comparación</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Planificación de procesos paso a paso</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

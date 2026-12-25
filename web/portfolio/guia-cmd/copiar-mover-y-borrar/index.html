@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>copy, xcopy, move, ren y del en CMD con ejemplos</title>
+<meta name="description" content="Copiar, mover, renombrar y borrar ficheros en CMD: la diferencia entre copy y xcopy, unir varios ficheros en uno y las trampas de ren y copy. Con ejercicios.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-cmd/copiar-mover-y-borrar/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="copy, xcopy, move, ren y del en CMD con ejemplos">
+<meta property="og:description" content="Copiar, mover, renombrar y borrar ficheros en CMD: la diferencia entre copy y xcopy, unir varios ficheros en uno y las trampas de ren y copy. Con ejercicios.">
+<meta property="og:url" content="https://juanmarosado.com/guia-cmd/copiar-mover-y-borrar/">
+<meta property="og:image" content="https://juanmarosado.com/guia-cmd/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: comandos de CMD con ejercicios resueltos y un probador de comodines">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "copy, xcopy, move, ren y del en CMD con ejemplos",
+      "description": "Copiar, mover, renombrar y borrar ficheros en CMD: la diferencia entre copy y xcopy, unir varios ficheros en uno y las trampas de ren y copy. Con ejercicios.",
+      "image": "https://juanmarosado.com/guia-cmd/img/og.png",
+      "url": "https://juanmarosado.com/guia-cmd/copiar-mover-y-borrar/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-cmd/copiar-mover-y-borrar/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Comandos de CMD",
+          "item": "https://juanmarosado.com/guia-cmd/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Copiar, mover y borrar",
+          "item": "https://juanmarosado.com/guia-cmd/copiar-mover-y-borrar/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-cmd/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Copiar, mover y borrar</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Comandos de CMD</p>
+    <p class="lateral__subtitulo">Con ejercicios y probador de comodines</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-cmd/"><span class="numero">00</span><span>Qué es y lista</span></a></li>
+      <li><a href="/guia-cmd/rutas/"><span class="numero">01</span><span>Rutas y carpetas</span></a></li>
+      <li><a href="/guia-cmd/dir/"><span class="numero">02</span><span>dir</span></a></li>
+      <li><a href="/guia-cmd/comodines/"><span class="numero">03</span><span>Comodines * y ?</span></a></li>
+      <li><a href="/guia-cmd/copiar-mover-y-borrar/" aria-current="page"><span class="numero">04</span><span>Copiar, mover y borrar</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#copy">copy</a></li>
+          <li><a href="#xcopy">xcopy</a></li>
+          <li><a href="#move">move</a></li>
+          <li><a href="#ren">ren</a></li>
+          <li><a href="#del">del</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-copias">4.1 · Copias y nombres</a></li>
+          <li><a href="#ej-sin-copy">4.2 · Copiar sin copy</a></li>
+        </ol></li>
+      <li><a href="/guia-cmd/attrib/"><span class="numero">05</span><span>attrib</span></a></li>
+      <li><a href="/guia-cmd/buscar-y-ordenar/"><span class="numero">06</span><span>Buscar y ordenar</span></a></li>
+      <li><a href="/guia-cmd/path-y-sistema/"><span class="numero">07</span><span>PATH y sistema</span></a></li>
+      <li><a href="/guia-cmd/comandos-de-red/"><span class="numero">08</span><span>Comandos de red</span></a></li>
+      <li><a href="/guia-cmd/errores/"><span class="numero">09</span><span>Errores</span></a></li>
+      <li><a href="/guia-cmd/ejercicios-resueltos/"><span class="numero">10</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-cmd/">Comandos de CMD</a> › Copiar, mover y borrar</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 4</p>
+  <h1>Copiar, mover, renombrar y borrar</h1>
+  <p class="entradilla">Todos se escriben igual: el comando, lo que quieres copiar o mover y dónde. Casi todos tienen algo que no te esperas, y suele ser por el destino.</p>
+
+  <h2 id="copy">copy</h2>
+  <pre class="salida"><code>C:\TALLER\FACTURAS&gt;copy enero.txt copia.txt
+        1 archivo(s) copiado(s).
+
+C:\TALLER\FACTURAS&gt;copy *.txt ..\CLIENTES\2026
+copia.txt
+enero.txt
+febrero.txt
+marzo.txt
+        4 archivo(s) copiado(s).</code></pre>
+  <p>Si el destino es una carpeta que ya existe, los mete dentro. Si es un nombre, la copia se llama así. Si ya había un fichero con ese nombre, pregunta. Con <code>/y</code> no pregunta.</p>
+  <p>También une varios ficheros en uno, con el signo más:</p>
+  <pre data-lenguaje="cmd"><code>copy enero.txt+febrero.txt+marzo.txt trimestre.txt
+type trimestre.txt</code></pre>
+  <pre class="salida"><code>enero.txt
+febrero.txt
+marzo.txt
+        1 archivo(s) copiado(s).
+Enero: 420 euros
+Febrero: 385 euros
+Marzo: 510 euros</code></pre>
+  <div class="aviso error"><strong>Copié una carpeta entera en un solo fichero</strong><p>Con <code>copy DRIVERS\RED COPIA</code>, si <code>COPIA</code> no existe, <code>copy</code> cree que es un fichero y los une todos ahí. La pista está en el final: enseña ocho nombres y dice «1 archivo(s) copiado(s)». Crea antes la carpeta con <code>md</code>.</p></div>
+  <p>Para escribir un fichero corto sin abrir el Bloc de notas se copia desde el teclado, que para el CMD se llama <code>con</code>. Se termina con <kbd>Ctrl</kbd> + <kbd>Z</kbd> e Intro:</p>
+  <pre class="salida"><code>C:\TALLER\FACTURAS&gt;copy con nota.txt
+Llamar a Ana
+Recoger el PC03
+^Z
+        1 archivo(s) copiado(s).</code></pre>
+
+  <h2 id="xcopy">xcopy</h2>
+  <p><code>copy</code> no copia las subcarpetas. <code>xcopy</code> sí, con estas opciones:</p>
+  <div class="tabla"><table>
+    <tr><th>Opción</th><th>Qué hace</th></tr>
+    <tr><td><code>/s</code></td><td>Copia las subcarpetas, menos las vacías</td></tr>
+    <tr><td><code>/e</code></td><td>Copia las subcarpetas, también las vacías</td></tr>
+    <tr><td><code>/i</code></td><td>Si el destino no existe, crea una carpeta sin preguntar</td></tr>
+    <tr><td><code>/h</code></td><td>Copia también los ocultos y los del sistema</td></tr>
+    <tr><td><code>/d</code></td><td>Solo lo que es más nuevo que lo que hay en el destino</td></tr>
+    <tr><td><code>/m</code></td><td>Solo lo que ha cambiado desde la última copia. Lo sabe por el atributo de archivo, y se lo quita</td></tr>
+    <tr><td><code>/y</code></td><td>Sobrescribe sin preguntar</td></tr>
+  </table></div>
+  <pre class="salida"><code>C:\TALLER&gt;xcopy DRIVERS COPIA /e /i
+DRIVERS\RED\e1000.inf
+DRIVERS\RED\e1000.sys
+DRIVERS\RED\leeme.html
+DRIVERS\RED\leeme.txt
+DRIVERS\RED\rtl8139.inf
+DRIVERS\RED\rtl8139.sys
+DRIVERS\RED\rtl8168.inf
+DRIVERS\RED\rtl8168.sys
+8 archivo(s) copiado(s)</code></pre>
+  <p>Sin <code>/i</code> hace esta pregunta. Hay que contestar <code>D</code>, de directorio:</p>
+  <pre class="salida"><code>C:\TALLER&gt;xcopy FACTURAS COPIA2
+¿COPIA2 especifica un archivo
+o un directorio como destino
+(F = archivo, D = directorio)? d
+FACTURAS\copia.txt
+FACTURAS\enero.bak
+FACTURAS\enero.txt
+FACTURAS\febrero.txt
+FACTURAS\marzo.txt
+FACTURAS\nota.txt
+FACTURAS\total.dat
+FACTURAS\trimestre.txt
+8 archivo(s) copiado(s)</code></pre>
+  <h3>copy o xcopy</h3>
+  <div class="tabla"><table>
+    <tr><th></th><th>copy</th><th>xcopy</th></tr>
+    <tr><td>Subcarpetas</td><td>No</td><td>Sí, con <code>/s</code> o <code>/e</code></td></tr>
+    <tr><td>Unir ficheros</td><td>Sí, con <code>+</code></td><td>No</td></tr>
+    <tr><td>Solo lo que ha cambiado</td><td>No</td><td>Sí, con <code>/d</code> o <code>/m</code></td></tr>
+    <tr><td>Si la carpeta de destino no existe</td><td>Lo junta todo en un fichero</td><td>Pregunta, o la crea con <code>/i</code></td></tr>
+  </table></div>
+
+  <h2 id="move">move</h2>
+  <pre class="salida"><code>C:\TALLER&gt;move COPIA2\enero.bak CLIENTES\2025
+Se han movido         1 archivos.
+
+C:\TALLER&gt;move COPIA2 COBROS
+Se ha(n) movido         1 directorio(s).</code></pre>
+  <p>La primera mueve un fichero. La segunda le cambia el nombre a la carpeta, porque <code>COBROS</code> no existía. Si hubiera existido, <code>COPIA2</code> estaría ahora dentro.</p>
+
+  <h2 id="ren">ren</h2>
+  <p>Cambia el nombre y no mueve nada. Por eso el nombre nuevo va sin ruta:</p>
+  <pre data-lenguaje="cmd"><code>ren C:\TALLER\COBROS\marzo.txt abril.txt
+cd COBROS
+ren *.txt *.old
+dir /b</code></pre>
+  <p>La tercera les cambia la extensión a todos de golpe.</p>
+  <div class="aviso error"><strong>ren no añade letras delante, las cambia</strong><p>Quería que todos empezaran por <code>F</code> y escribí <code>ren *.old F*.old</code>. En vez de <code>Fabril.old</code> salió <code>Fbril.old</code>. La <code>F</code> ocupa el sitio de la primera letra. Con <code>ISO*</code> se comería las tres primeras.</p></div>
+  <pre class="salida"><code>C:\TALLER\COBROS&gt;ren *.old F*.old
+
+C:\TALLER\COBROS&gt;dir /b
+Fbril.old
+Febrero.old
+Fnero.old
+Fopia.old
+Fota.old
+Frimestre.old
+total.dat</code></pre>
+
+  <h2 id="del">del</h2>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Qué borra</th></tr>
+    <tr><td><code>del nota.txt</code></td><td>Ese fichero, sin preguntar</td></tr>
+    <tr><td><code>del *.bak</code></td><td>Todos los <code>.bak</code> de la carpeta</td></tr>
+    <tr><td><code>del *.txt /p</code></td><td>Los <code>.txt</code>, preguntando uno por uno</td></tr>
+    <tr><td><code>del *.tmp /s</code></td><td>Los <code>.tmp</code> de la carpeta y de todas las que tiene dentro</td></tr>
+    <tr><td><code>del CLIENTES</code></td><td>Todos los ficheros de esa carpeta, y antes pregunta. La carpeta se queda</td></tr>
+  </table></div>
+  <p>Antes de borrar con comodines, prueba el mismo patrón con <code>dir</code>. Lo que salga ahí es lo que se va a borrar, y no va a la Papelera.</p>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-copias">
+    <h3>Ejercicio 4.1 · Copias y nombres</h3>
+    <p>Estás en <code>C:\TALLER</code>. Haz esto sin cambiar de carpeta:</p>
+    <ol>
+      <li>Crea <code>BACKUP</code> y copia dentro todos los <code>.sys</code> de <code>RED</code>.</li>
+      <li>Une los tres meses en <code>BACKUP\trimestre.txt</code>.</li>
+      <li>Haz una copia de <code>equipos.txt</code> que se llame <code>equipos.bak</code>.</li>
+      <li>Cámbiales la extensión a los <code>.sys</code> de <code>BACKUP</code> para que sea <code>.old</code>.</li>
+      <li>Mueve <code>total.dat</code> a <code>BACKUP</code>.</li>
+      <li>Borra <code>BACKUP</code> con todo lo que tiene.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="cmd"><code>md BACKUP
+copy DRIVERS\RED\*.sys BACKUP
+copy FACTURAS\enero.txt+FACTURAS\febrero.txt+FACTURAS\marzo.txt BACKUP\trimestre.txt
+copy equipos.txt equipos.bak
+ren BACKUP\*.sys *.old
+move FACTURAS\total.dat BACKUP
+dir BACKUP /b
+rd /s BACKUP</code></pre>
+        <p>Si quitas el primer <code>md</code>, el segundo comando junta los tres <code>.sys</code> en un fichero que se llama <code>BACKUP</code>, y todo lo que viene después falla.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-sin-copy">
+    <h3>Ejercicio 4.2 · Copiar sin copy</h3>
+    <p>Haz una copia de <code>equipos.txt</code> que se llame <code>copia.txt</code> sin usar <code>copy</code>. Busca dos formas.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="cmd"><code>type equipos.txt &gt; copia.txt
+xcopy equipos.txt copia2.txt
+fc equipos.txt copia.txt</code></pre>
+        <p><code>type</code> enseña el contenido, y con <code>&gt;</code> se guarda en un fichero en vez de salir por la pantalla. Con <code>xcopy</code> hay que contestar <code>F</code>, de fichero. El <a href="/guia-cmd/path-y-sistema/#comparar-dos-ficheros-con-fc"><code>fc</code></a> del final sirve para comprobar que son iguales.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-cmd/comodines/"><small>← Anterior</small>Comodines * y ?</a>
+    <a class="siguiente" href="/guia-cmd/attrib/"><small>Siguiente →</small>attrib</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Comandos de CMD con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

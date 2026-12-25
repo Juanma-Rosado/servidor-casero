@@ -1,0 +1,1541 @@
+<!-- Capítulos de la guía de comandos de Linux, uno por página. Los monta scripts/guias/montar.py -->
+<!-- Lo que contesta cada comando está copiado de la terminal de un Ubuntu Server 26.04.
+     Los errores en español del capítulo 8 son los de un Debian 13 -->
+
+<!-- Página principal: la terminal, la carpeta de prácticas y la lista de comandos -->
+<article data-ruta="" data-nombre="Qué es y lista"
+  data-titulo="Comandos de Linux: lista con ejemplos y ejercicios"
+  data-descripcion="Los comandos de Linux que dimos en clase: ls, cp, grep, find, chmod… Con lo que contesta cada uno, 17 ejercicios resueltos y una calculadora de permisos.">
+  <p class="antetitulo">Sistemas Operativos Monopuesto · 1.º SMR</p>
+  <h1>Comandos de Linux con ejercicios resueltos</h1>
+  <p class="entradilla">En un servidor con Linux no hay ventanas: todo se hace escribiendo órdenes en la terminal. Aquí están las que dimos en clase, con lo que contesta cada una en Ubuntu Server 26.04.</p>
+  <ul class="ficha">
+    <li><b>Comandos:</b> 52</li>
+    <li><b>Ejercicios:</b> 17 resueltos</li>
+    <li><b>Probado en:</b> Ubuntu Server 26.04 y Debian 13</li>
+    <li><b>Última revisión:</b> {{REVISION}}</li>
+  </ul>
+
+  <h2>La terminal</h2>
+  <p>En Ubuntu Server sale sola al encender. En un Linux con escritorio se abre con <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd> o buscando «Terminal» en el menú.</p>
+  <figure class="captura"><img src="/guia-linux/img/terminal.webp" width="984" height="440" alt="Terminal de Ubuntu Server. En la carpeta tienda se han escrito ls, ls -l y grep Roja bicis.txt, y debajo de cada orden sale lo que contesta" loading="lazy"><figcaption>La terminal de Ubuntu Server. Las carpetas salen en azul.</figcaption></figure>
+  <p>Lo que hay al principio de la línea es el prompt. En <code>juanma@servidor:~/tienda$</code>, <code>juanma</code> es el usuario, <code>servidor</code> es el equipo y <code>~/tienda</code>, la carpeta en la que estás. El signo <code>~</code> es tu carpeta personal, que aquí es <code>/home/juanma</code>. Si la línea termina en <code>$</code> eres un usuario normal. Si termina en <code>#</code> eres <code>root</code>, el administrador.</p>
+  <ul>
+    <li>Las mayúsculas cuentan. <code>ls</code> funciona y <code>LS</code> no, y <code>Notas.txt</code> y <code>notas.txt</code> son dos ficheros distintos.</li>
+    <li>Con el tabulador se completan los nombres. Con la flecha hacia arriba vuelve la orden anterior.</li>
+    <li><kbd>Ctrl</kbd> + <kbd>C</kbd> corta una orden que no termina y <code>clear</code> borra la pantalla.</li>
+    <li>La ayuda sale con <code>man ls</code> o con <code>ls --help</code>. De <code>man</code> se sale con la <kbd>Q</kbd>.</li>
+    <li>Con <code>sudo</code> delante, la orden se hace como administrador. Pide tu contraseña y no se ve nada mientras la escribes.</li>
+    <li>La sesión se cierra con <code>exit</code> o con <kbd>Ctrl</kbd> + <kbd>D</kbd>.</li>
+  </ul>
+  <div class="aviso"><strong>Si tu Linux contesta otra cosa</strong><p>Ubuntu 26.04 trae muchos de estos comandos reescritos desde cero. Se usan igual, pero los meses salen en inglés y los errores van mezclados, unos en español y otros en inglés. En Debian salen casi todos en español. En <a href="/guia-linux/errores/">Errores</a> están de las dos formas.</p></div>
+
+  <h2>La carpeta de prácticas</h2>
+  <p>Todos los ejemplos son con esta carpeta, la de una tienda de bicis:</p>
+  <pre class="salida"><code>/home/juanma/tienda
+├── .notas
+├── abrir.sh
+├── bicis.txt
+├── facturas
+│   ├── enero.txt
+│   ├── febrero.txt
+│   └── marzo.txt
+├── fotos
+│   ├── b01.jpg
+│   ├── b02.jpg
+│   ├── b03.jpg
+│   ├── b10.jpg
+│   ├── b10.png
+│   ├── escaparate.jpg
+│   └── Logo.png
+└── proveedores
+    ├── 2025
+    └── 2026</code></pre>
+  <p>Para hacerla en tu Linux, copia esto y pégalo en la terminal:</p>
+  <pre data-lenguaje="bash"><code>mkdir ~/tienda
+cd ~/tienda
+mkdir facturas fotos proveedores proveedores/2025 proveedores/2026
+cd fotos
+touch b01.jpg b02.jpg b03.jpg b10.jpg b10.png escaparate.jpg Logo.png
+cd ..
+echo "Enero: 1240 euros" &gt; facturas/enero.txt
+echo "Febrero: 980 euros" &gt; facturas/febrero.txt
+echo "Marzo: 2310 euros" &gt; facturas/marzo.txt
+echo "Pedir cubiertas de 29" &gt; .notas
+echo "echo Tienda abierta" &gt; abrir.sh
+nano bicis.txt</code></pre>
+  <p>La última línea abre un editor, <code>nano</code>. Pega esta lista, guarda con <kbd>Ctrl</kbd> + <kbd>O</kbd> e Intro y sal con <kbd>Ctrl</kbd> + <kbd>X</kbd>. Son el código, el tipo, el color y el precio de cada bici, separados por dos puntos:</p>
+  <pre data-lenguaje="bicis.txt"><code>B01:Montaña:Azul:620
+B02:Paseo:Roja:310
+B03:Montaña:Negra:1150
+B04:Carretera:Blanca:1890
+B05:Infantil:Roja:95
+B06:paseo:Azul:450
+B07:Carretera:Negra:2300</code></pre>
+  <div class="aviso cuidado"><strong>Practica sin sudo</strong><p>Lo que se borra con <code>rm</code> no va a ninguna papelera. Como usuario normal solo puedes estropear lo tuyo. Con <code>sudo</code> puedes dejar el equipo sin arrancar.</p></div>
+
+  <h2>Lista de comandos</h2>
+  <div class="tabla"><table>
+    <tr><th>Comando</th><th>Para qué</th><th>Capítulo</th></tr>
+    <tr><td><code>cd</code> y <code>pwd</code></td><td>Cambiar de carpeta y ver en cuál estás</td><td rowspan="2"><a href="/guia-linux/rutas-y-ls/">Rutas, ls y comodines</a></td></tr>
+    <tr><td><code>ls</code></td><td>Ver lo que hay en una carpeta</td></tr>
+    <tr><td><code>mkdir</code> y <code>rmdir</code></td><td>Crear y borrar carpetas</td><td rowspan="6"><a href="/guia-linux/copiar-mover-y-borrar/">Copiar, mover y borrar</a></td></tr>
+    <tr><td><code>touch</code></td><td>Crear un fichero vacío</td></tr>
+    <tr><td><code>cp</code></td><td>Copiar</td></tr>
+    <tr><td><code>mv</code> y <code>rename</code></td><td>Mover y cambiar el nombre</td></tr>
+    <tr><td><code>rm</code></td><td>Borrar</td></tr>
+    <tr><td><code>ln</code></td><td>Crear enlaces</td></tr>
+    <tr><td><code>cat</code>, <code>more</code> y <code>less</code></td><td>Ver un fichero entero o por pantallas</td><td rowspan="4"><a href="/guia-linux/ver-ficheros/">Ver ficheros</a></td></tr>
+    <tr><td><code>head</code> y <code>tail</code></td><td>Ver el principio o el final</td></tr>
+    <tr><td><code>wc</code></td><td>Contar líneas y palabras</td></tr>
+    <tr><td><code>nano</code> y <code>vi</code></td><td>Escribir en un fichero</td></tr>
+    <tr><td><code>grep</code></td><td>Buscar las líneas que tienen un texto</td><td rowspan="4"><a href="/guia-linux/grep-sort-y-cut/">grep, sort y cut</a></td></tr>
+    <tr><td><code>sort</code></td><td>Ordenar líneas</td></tr>
+    <tr><td><code>cut</code> y <code>paste</code></td><td>Sacar columnas y juntarlas</td></tr>
+    <tr><td><code>sed</code></td><td>Cambiar un texto por otro</td></tr>
+    <tr><td><code>find</code></td><td>Buscar ficheros</td><td><a href="/guia-linux/find/">find</a></td></tr>
+    <tr><td><code>whoami</code>, <code>id</code>, <code>groups</code> y <code>who</code></td><td>Quién eres, en qué grupos estás y quién está conectado</td><td rowspan="4"><a href="/guia-linux/usuarios-y-grupos/">Usuarios y grupos</a></td></tr>
+    <tr><td><code>useradd</code>, <code>userdel</code> y <code>passwd</code></td><td>Crear usuarios, borrarlos y ponerles contraseña</td></tr>
+    <tr><td><code>groupadd</code> y <code>groupdel</code></td><td>Crear y borrar grupos</td></tr>
+    <tr><td><code>su</code> y <code>sudo</code></td><td>Cambiar de usuario o hacer algo como administrador</td></tr>
+    <tr><td><code>chmod</code></td><td>Cambiar los permisos</td><td rowspan="3"><a href="/guia-linux/permisos/">Permisos y chmod</a></td></tr>
+    <tr><td><code>chown</code> y <code>chgrp</code></td><td>Cambiar el dueño y el grupo</td></tr>
+    <tr><td><code>umask</code></td><td>Los permisos con los que nace lo nuevo</td></tr>
+    <tr><td><code>date</code>, <code>cal</code> y <code>uname</code></td><td>La hora, el calendario y la versión</td><td rowspan="5">Esta página</td></tr>
+    <tr><td><code>du</code> y <code>df</code></td><td>Lo que ocupa una carpeta y lo que queda libre</td></tr>
+    <tr><td><code>tar</code> y <code>gzip</code></td><td>Juntar y comprimir</td></tr>
+    <tr><td><code>shutdown</code> y <code>reboot</code></td><td>Apagar y reiniciar</td></tr>
+    <tr><td><code>man</code>, <code>clear</code> y <code>exit</code></td><td>La ayuda, borrar la pantalla y salir</td></tr>
+  </table></div>
+  <p>En los apuntes salen además <code>write</code>, <code>wall</code> y <code>mesg</code>, que mandan mensajes a otros usuarios del mismo equipo, <code>dd</code>, que copia discos, <code>mount</code>, que los monta en una carpeta, y <code>runlevel</code>, que en Ubuntu 26.04 ya no está. Aquí no los he puesto.</p>
+  <p>Los procesos (<code>ps</code>, <code>top</code>, <code>jobs</code> y <code>kill</code>) están en otra guía, en <a href="/guia-planificacion-de-procesos/procesos-en-linux/">procesos en Linux</a>.</p>
+
+  <h2>Fecha, espacio y copias</h2>
+  <p>Estos se usan poco y no tienen capítulo:</p>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Qué hace</th></tr>
+    <tr><td><code>date +%H:%M</code></td><td>Dice la hora. Sin nada detrás, también la fecha</td></tr>
+    <tr><td><code>cal 3 2027</code></td><td>El calendario de marzo de 2027. En Ubuntu Server hay que instalarlo: <code>sudo apt install ncal</code></td></tr>
+    <tr><td><code>uname -a</code></td><td>La versión del núcleo de Linux</td></tr>
+    <tr><td><code>du facturas</code></td><td>Lo que ocupa una carpeta, en KB</td></tr>
+    <tr><td><code>df</code></td><td>Lo que queda libre en cada disco</td></tr>
+    <tr><td><code class="largo">sudo shutdown -r +2 "Aviso"</code></td><td>Reinicia dentro de dos minutos y avisa a los que estén conectados. Con <code>-h</code> apaga y con <code>-c</code> se cancela</td></tr>
+    <tr><td><code>sudo reboot</code></td><td>Reinicia en el momento</td></tr>
+  </table></div>
+  <p><code>tar</code> mete una carpeta en un solo fichero y <code>gzip</code> lo comprime:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ tar -cvf facturas.tar facturas
+facturas/
+facturas/febrero.txt
+facturas/enero.txt
+facturas/marzo.txt
+juanma@servidor:~/tienda$ gzip facturas.tar
+juanma@servidor:~/tienda$ ls -l facturas.tar.gz
+-rw-rw-r-- 1 juanma juanma 238 Dec 25 14:32 facturas.tar.gz</code></pre>
+  <p>Con <code>-c</code> se crea. Para sacar lo que hay dentro se descomprime con <code>gunzip</code> y se usa <code>-x</code>:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ gunzip facturas.tar.gz
+juanma@servidor:~/tienda$ tar -xvf facturas.tar
+facturas/
+facturas/febrero.txt
+facturas/enero.txt
+facturas/marzo.txt</code></pre>
+  <p>La <code>v</code> es para ver los nombres, y la <code>f</code> tiene que ir justo delante del nombre del fichero. Con <code>-tvf</code> enseña lo que hay dentro sin sacarlo.</p>
+
+  <h2>Si vienes del CMD</h2>
+  <p>En la misma asignatura dimos los <a href="/guia-cmd/">comandos de CMD</a>. Casi todos tienen pareja:</p>
+  <div class="tabla"><table>
+    <tr><th>CMD</th><th>Linux</th></tr>
+    <tr><td><code>dir</code> y <code>dir /a</code></td><td><code>ls -l</code> y <code>ls -la</code></td></tr>
+    <tr><td><code>cd</code>, sin nada detrás</td><td><code>pwd</code>. En Linux, <code>cd</code> solo te lleva a tu carpeta personal</td></tr>
+    <tr><td><code>md</code> y <code>rd</code></td><td><code>mkdir</code> y <code>rmdir</code></td></tr>
+    <tr><td><code>rd /s</code></td><td><code>rm -r</code>, que no pregunta</td></tr>
+    <tr><td><code>copy</code> y <code>xcopy /e</code></td><td><code>cp</code> y <code>cp -r</code></td></tr>
+    <tr><td><code>move</code> y <code>ren</code></td><td><code>mv</code></td></tr>
+    <tr><td><code>del</code></td><td><code>rm</code></td></tr>
+    <tr><td><code>type</code></td><td><code>cat</code></td></tr>
+    <tr><td><code class="largo">find "Linux" lista.txt</code></td><td><code class="largo">grep Linux lista.txt</code></td></tr>
+    <tr><td><code>dir *.txt /s</code></td><td><code class="largo">find . -name "*.txt"</code></td></tr>
+    <tr><td><code>sort /+11</code></td><td><code>sort -k2</code>, con el número de columna</td></tr>
+    <tr><td><code class="largo">attrib +h notas.txt</code></td><td><code class="largo">mv notas.txt .notas.txt</code>. Con un punto delante ya está oculto</td></tr>
+    <tr><td><code class="largo">attrib +r notas.txt</code></td><td><code class="largo">chmod ugo-w notas.txt</code></td></tr>
+    <tr><td><code>cls</code> y <code>help dir</code></td><td><code>clear</code> y <code>man ls</code></td></tr>
+  </table></div>
+  <p>En Linux la barra de las rutas es <code>/</code> y no <code>\</code>, y las opciones empiezan por un guion.</p>
+
+  <h2>Capítulos</h2>
+  <div class="tabla"><table>
+    <tr><th>Capítulo</th><th>Qué explica</th></tr>
+    <tr><td><a href="/guia-linux/rutas-y-ls/">1. Rutas, ls y comodines</a></td><td>Absolutas y relativas, las opciones de <code>ls</code> y cómo elegir varios ficheros con <code>*</code>, <code>?</code> y <code>[ ]</code></td></tr>
+    <tr><td><a href="/guia-linux/copiar-mover-y-borrar/">2. Copiar, mover y borrar</a></td><td><code>mkdir</code>, <code>touch</code>, <code>cp</code>, <code>mv</code>, <code>rm</code> y los enlaces con <code>ln</code></td></tr>
+    <tr><td><a href="/guia-linux/ver-ficheros/">3. Ver ficheros</a></td><td><code>cat</code>, <code>less</code>, <code>head</code>, <code>tail</code>, <code>nano</code>, y qué hacen &gt; y &gt;&gt;</td></tr>
+    <tr><td><a href="/guia-linux/grep-sort-y-cut/">4. grep, sort y cut</a></td><td>Buscar, ordenar por una columna y juntar órdenes con la tubería |</td></tr>
+    <tr><td><a href="/guia-linux/find/">5. find</a></td><td>Buscar ficheros por nombre, tipo, tamaño, fecha o permisos</td></tr>
+    <tr><td><a href="/guia-linux/usuarios-y-grupos/">6. Usuarios y grupos</a></td><td>Crearlos, borrarlos y cambiar de uno a otro</td></tr>
+    <tr><td><a href="/guia-linux/permisos/">7. Permisos y chmod</a></td><td>Con una calculadora para pasar de <code>rwxr-xr-x</code> a 755</td></tr>
+    <tr><td><a href="/guia-linux/errores/">8. Errores</a></td><td>Qué significa cada mensaje, en español y en inglés</td></tr>
+    <tr><td><a href="/guia-linux/ejercicios-resueltos/">9. Ejercicios resueltos</a></td><td>Seis más largos, y uno es como los de examen</td></tr>
+  </table></div>
+
+  <h2>Fuentes</h2>
+  <ul>
+    <li>Lo que di en Sistemas Operativos Monopuesto, 1.º de SMR, IES Belén (Málaga). La tienda y los enunciados son míos.</li>
+    <li><a href="https://manpages.debian.org/trixie/manpages-es/index.html" target="_blank" rel="noopener">Las páginas de man de Debian en español</a>, para leerlas en el navegador. Por ejemplo, la de <a href="https://manpages.debian.org/trixie/manpages-es/ls.1.es.html" target="_blank" rel="noopener">ls</a> y la de <a href="https://manpages.debian.org/trixie/manpages-es/chmod.1.es.html" target="_blank" rel="noopener">chmod</a>.</li>
+    <li><a href="https://manpages.debian.org/trixie/findutils/find.1.en.html" target="_blank" rel="noopener">La de find</a>, que está en inglés.</li>
+  </ul>
+</article>
+
+<!-- Capítulo 1: rutas, ls y comodines -->
+<article data-ruta="rutas-y-ls" data-nombre="Rutas, ls y comodines"
+  data-titulo="Rutas absolutas y relativas en Linux, ls y comodines"
+  data-descripcion="Qué es una ruta absoluta y una relativa en Linux, qué hace cada opción de ls (-l, -a, -t, -R…) y cómo se usan los comodines *, ? y []. Con ejercicios.">
+  <p class="antetitulo">Capítulo 1</p>
+  <h1>Rutas, ls y comodines</h1>
+  <p class="entradilla">En Linux no hay letras de unidad como en las <a href="/guia-cmd/rutas/">rutas de Windows</a>. Todo cuelga de una sola carpeta, la raíz, que se escribe <code>/</code>. Una ruta dice cómo se llega desde ahí, o desde donde estás, hasta un fichero.</p>
+
+  <h2>Moverse con cd</h2>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Qué hace</th></tr>
+    <tr><td><code>cd facturas</code></td><td>Entra en esa carpeta, que está dentro de la tuya</td></tr>
+    <tr><td><code>cd ..</code></td><td>Sube un nivel. Entre <code>cd</code> y los puntos va un espacio</td></tr>
+    <tr><td><code>cd ../..</code></td><td>Sube dos</td></tr>
+    <tr><td><code>cd /</code></td><td>Va a la raíz</td></tr>
+    <tr><td><code>cd /etc</code></td><td>Va a esa carpeta estés donde estés</td></tr>
+    <tr><td><code>cd</code></td><td>Sin nada detrás, va a tu carpeta personal</td></tr>
+    <tr><td><code>cd ~/tienda</code></td><td>Va a <code>tienda</code>, que está en tu carpeta personal</td></tr>
+    <tr><td><code>pwd</code></td><td>Dice en qué carpeta estás</td></tr>
+  </table></div>
+
+  <h2>Ruta absoluta y ruta relativa</h2>
+  <p>Estás en <code>fotos</code> y quieres ir a <code>proveedores/2026</code>:</p>
+  <figure class="diagrama"><img src="/guia-linux/img/rutas.svg" width="505" height="262" alt="Árbol de carpetas. Desde fotos se sube a tienda con punto punto, y después se baja a proveedores y a 2026"></figure>
+  <ul>
+    <li><b>Absoluta:</b> <code class="largo">cd /home/juanma/tienda/proveedores/2026</code>. Empieza por <code>/</code> y vale desde cualquier sitio.</li>
+    <li><b>Relativa:</b> <code>cd ../proveedores/2026</code>. Empieza en la carpeta en la que estás.</li>
+  </ul>
+  <p>Para la relativa hay que buscar la carpeta que tienen en común las dos, que aquí es <code>tienda</code>. Se pone un <code>..</code> por cada nivel que hay que subir hasta ella, y desde ahí se baja por el nombre.</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ cd fotos
+juanma@servidor:~/tienda/fotos$ cd ../proveedores/2026
+juanma@servidor:~/tienda/proveedores/2026$ pwd
+/home/juanma/tienda/proveedores/2026
+juanma@servidor:~/tienda/proveedores/2026$ cd /home/juanma/tienda</code></pre>
+  <div class="aviso error"><strong>cd /facturas no entra en facturas</strong><p>Con la barra delante, Linux la busca en la raíz, y ahí no está. Desde <code>tienda</code> es <code>cd facturas</code>, sin barra.</p></div>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ cd /facturas
+bash: cd: /facturas: No such file or directory</code></pre>
+
+  <h2>ls y sus opciones</h2>
+  <div class="tabla"><table>
+    <tr><th>Opción</th><th>Qué hace</th></tr>
+    <tr><td><code>-l</code></td><td>Todos los datos, con un fichero en cada línea</td></tr>
+    <tr><td><code>-a</code></td><td>También los ocultos, que son los que empiezan por un punto</td></tr>
+    <tr><td><code>-t</code></td><td>Lo último que ha cambiado, primero</td></tr>
+    <tr><td><code>-r</code></td><td>Al revés</td></tr>
+    <tr><td><code>-R</code></td><td>También lo que hay dentro de cada carpeta</td></tr>
+    <tr><td><code>-d</code></td><td>La carpeta, y no lo que tiene dentro</td></tr>
+    <tr><td><code>-i</code></td><td>El número de inodo, que sale en los <a href="/guia-linux/copiar-mover-y-borrar/#enlaces-con-ln">enlaces</a></td></tr>
+    <tr><td><code>-n</code></td><td>Como <code>-l</code>, con el número del usuario y del grupo en vez de su nombre</td></tr>
+    <tr><td><code>-m</code></td><td>Los nombres seguidos, separados por comas</td></tr>
+    <tr><td><code>-x</code></td><td>En columnas, ordenado por filas</td></tr>
+  </table></div>
+  <p>Se pueden juntar: <code>ls -la</code> es lo mismo que <code>ls -l -a</code>, y <code>ls -ltr</code> deja lo más nuevo al final. En los apuntes tenía que <code>-t</code> ordena por la fecha de creación, pero es la de la última modificación.</p>
+
+  <h2>Qué significa cada columna de ls -l</h2>
+  <pre data-lenguaje="bash"><code>ls -la</code></pre>
+  <pre class="salida"><code>total 32
+drwxrwxr-x 5 juanma juanma 4096 Dec 14 10:15 .
+drwxr-x--- 6 juanma juanma 4096 Dec 25 03:11 ..
+-rw-rw-r-- 1 juanma juanma   22 Dec 14 10:15 .notas
+-rw-rw-r-- 1 juanma juanma   20 Dec 14 10:15 abrir.sh
+-rw-rw-r-- 1 juanma juanma  156 Dec 14 10:15 bicis.txt
+drwxrwxr-x 2 juanma juanma 4096 Dec 14 10:15 facturas
+drwxrwxr-x 2 juanma juanma 4096 Dec 14 10:15 fotos
+drwxrwxr-x 4 juanma juanma 4096 Dec 14 10:15 proveedores</code></pre>
+  <p>En la línea de <code>bicis.txt</code>, de izquierda a derecha:</p>
+  <div class="tabla"><table>
+    <tr><th>Trozo</th><th>Qué es</th></tr>
+    <tr><td><code>-</code></td><td>El tipo: <code>-</code> es un fichero, <code>d</code> una carpeta y <code>l</code> un enlace</td></tr>
+    <tr><td><code>rw-rw-r--</code></td><td>Los <a href="/guia-linux/permisos/">permisos</a></td></tr>
+    <tr><td><code>1</code></td><td>Cuántos nombres tiene ese fichero. Sube si le haces un enlace duro</td></tr>
+    <tr><td><code>juanma juanma</code></td><td>El dueño y el grupo</td></tr>
+    <tr><td><code>156</code></td><td>El tamaño, en bytes</td></tr>
+    <tr><td><code>Dec 14 10:15</code></td><td>Cuándo se cambió por última vez</td></tr>
+    <tr><td><code>bicis.txt</code></td><td>El nombre</td></tr>
+  </table></div>
+  <p>El punto solo es la carpeta en la que estás y los dos puntos, la de arriba. <code>.notas</code> está oculto porque empieza por un punto: sin <code>-a</code> no sale.</p>
+  <p>Una carpeta suele marcar 4096 bytes aunque tenga mucho dentro. Lo que ocupa de verdad se ve con <code>du</code>.</p>
+  <div class="aviso error"><strong>ls -l facturas no enseña los permisos de facturas</strong><p>Enseña lo que hay dentro. Para ver la línea de la propia carpeta hace falta la <code>-d</code>.</p></div>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ ls -ld facturas
+drwxrwxr-x 2 juanma juanma 4096 Dec 14 10:15 facturas</code></pre>
+
+  <h2>Comodines</h2>
+  <p>Sirven para elegir varios ficheros con una sola orden. Valen para <code>ls</code>, <code>cp</code>, <code>mv</code>, <code>rm</code> y casi todo lo demás.</p>
+  <div class="tabla"><table>
+    <tr><th>Signo</th><th>Vale por</th></tr>
+    <tr><td><code>*</code></td><td>Cualquier cosa, y también nada</td></tr>
+    <tr><td><code>?</code></td><td>Un carácter, y solo uno</td></tr>
+    <tr><td><code>[abc]</code></td><td>Uno de los que hay entre los corchetes</td></tr>
+    <tr><td><code>[0-9]</code></td><td>Un número. También valen trozos, como <code>[3-5]</code></td></tr>
+    <tr><td><code>[!abc]</code></td><td>Uno que no sea ninguno de esos</td></tr>
+  </table></div>
+  <p>Dentro de <code>fotos</code>:</p>
+  <div class="tabla"><table>
+    <tr><th>Patrón</th><th>Qué pide</th><th>Salen</th></tr>
+    <tr><td><code>*.jpg</code></td><td>Que termine en .jpg</td><td><code>b01.jpg</code>, <code>b02.jpg</code>, <code>b03.jpg</code>, <code>b10.jpg</code>, <code>escaparate.jpg</code></td></tr>
+    <tr><td><code>b0?.jpg</code></td><td>Que solo cambie un carácter</td><td><code>b01.jpg</code>, <code>b02.jpg</code>, <code>b03.jpg</code></td></tr>
+    <tr><td><code>b[1-9]*</code></td><td>Que después de la b haya un número que no sea el 0</td><td><code>b10.jpg</code>, <code>b10.png</code></td></tr>
+    <tr><td><code>*[0-9].jpg</code></td><td>Que haya un número justo antes de .jpg</td><td><code>b01.jpg</code>, <code>b02.jpg</code>, <code>b03.jpg</code>, <code>b10.jpg</code></td></tr>
+    <tr><td><code>[!b]*</code></td><td>Que no empiece por b</td><td><code>escaparate.jpg</code>, <code>Logo.png</code></td></tr>
+  </table></div>
+  <p>Hay tres cosas que cambian respecto a los <a href="/guia-cmd/comodines/">comodines de CMD</a>:</p>
+  <ul>
+    <li><code>*.JPG</code> no saca nada, porque aquí las mayúsculas cuentan.</li>
+    <li><code>*.*</code> no son todos. Pide que haya un punto, y en <code>tienda</code> solo salen <code>abrir.sh</code> y <code>bicis.txt</code>.</li>
+    <li>Los ocultos no salen con <code>*</code>. Hay que escribir el punto: <code>ls -d .n*</code>.</li>
+  </ul>
+  <p>El patrón no lo lee <code>ls</code>. La terminal lo cambia antes por los nombres que encuentra, y se puede ver con <code>echo</code>:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ echo fotos/*.png
+fotos/b10.png fotos/Logo.png</code></pre>
+  <div class="aviso error"><strong>ls pro* enseña lo de dentro</strong><p>Si el comodín encuentra una carpeta, <code>ls</code> enseña su contenido y no su nombre. Con <code>-d</code> sale el nombre.</p></div>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ ls pro*
+2025  2026
+juanma@servidor:~/tienda$ ls -d pro*
+proveedores</code></pre>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-dos-rutas">
+    <h3>Ejercicio 1.1 · Las dos rutas</h3>
+    <p>Escribe cada orden con la ruta absoluta y con la relativa.</p>
+    <ol>
+      <li>Estás en <code>2025</code>. Ve a <code>proveedores</code>.</li>
+      <li>Estás en <code>2025</code>. Ve a <code>fotos</code>.</li>
+      <li>Estás en <code>fotos</code>. Mira lo que hay en <code>facturas</code>, sin moverte.</li>
+      <li>Estás en <code>2026</code>. Mira los datos de <code>bicis.txt</code>.</li>
+      <li>Estás en tu carpeta personal. Ve a <code>2026</code>.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <div class="tabla"><table class="dos-rutas">
+          <tr><th></th><th>Absoluta</th><th>Relativa</th></tr>
+          <tr><td>1</td><td><code>cd /home/<wbr>juanma/<wbr>tienda/<wbr>proveedores</code></td><td><code>cd ..</code></td></tr>
+          <tr><td>2</td><td><code>cd /home/<wbr>juanma/<wbr>tienda/<wbr>fotos</code></td><td><code>cd ../../fotos</code></td></tr>
+          <tr><td>3</td><td><code>ls /home/<wbr>juanma/<wbr>tienda/<wbr>facturas</code></td><td><code>ls ../facturas</code></td></tr>
+          <tr><td>4</td><td><code>ls -l /home/<wbr>juanma/<wbr>tienda/<wbr>bicis.txt</code></td><td><code>ls -l ../../bicis.txt</code></td></tr>
+          <tr><td>5</td><td><code>cd /home/<wbr>juanma/<wbr>tienda/<wbr>proveedores/<wbr>2026</code></td><td><code>cd tienda/<wbr>proveedores/<wbr>2026</code></td></tr>
+        </table></div>
+        <p>En todas las absolutas se puede escribir <code>~</code> en vez de <code>/home/juanma</code>, que es más corto.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-comodines">
+    <h3>Ejercicio 1.2 · Escribe el patrón</h3>
+    <p>Crea esta carpeta y entra en ella:</p>
+    <pre data-lenguaje="bash"><code>mkdir ~/tienda/piezas
+cd ~/tienda/piezas
+touch freno1.txt freno2.txt freno10.txt faro.txt Faro.txt rueda26.txt rueda29.old</code></pre>
+    <p>Escribe un patrón para sacar:</p>
+    <ol>
+      <li><code>freno1.txt</code> y <code>freno2.txt</code>, pero no <code>freno10.txt</code>.</li>
+      <li>Los dos faros, el de la mayúscula y el de la minúscula.</li>
+      <li>Los que tienen un 2 en cualquier sitio.</li>
+      <li>Los que no empiezan por una f minúscula.</li>
+      <li>Los que tienen un número justo antes de <code>.txt</code>.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <div class="tabla"><table>
+          <tr><th></th><th>Patrón</th><th>Salen</th></tr>
+          <tr><td>1</td><td><code>freno?.txt</code></td><td><code>freno1.txt</code>, <code>freno2.txt</code></td></tr>
+          <tr><td>2</td><td><code>[fF]aro.txt</code></td><td><code>faro.txt</code>, <code>Faro.txt</code></td></tr>
+          <tr><td>3</td><td><code>*2*</code></td><td><code>freno2.txt</code>, <code>rueda26.txt</code>, <code>rueda29.old</code></td></tr>
+          <tr><td>4</td><td><code>[!f]*</code></td><td><code>Faro.txt</code>, <code>rueda26.txt</code>, <code>rueda29.old</code></td></tr>
+          <tr><td>5</td><td><code>*[0-9].txt</code></td><td><code>freno1.txt</code>, <code>freno2.txt</code>, <code>freno10.txt</code>, <code>rueda26.txt</code></td></tr>
+        </table></div>
+        <p>En el 2 también vale <code>?aro.txt</code>, pero sacaría un <code>Paro.txt</code> si lo hubiera. Hay más de una solución: lo que importa es que no salga ninguno de más.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 2: mkdir, touch, cp, mv, rm y ln -->
+<article data-ruta="copiar-mover-y-borrar" data-nombre="Copiar, mover y borrar"
+  data-titulo="cp, mv, rm, mkdir y ln en Linux con ejemplos"
+  data-descripcion="Crear, copiar, mover y borrar en Linux con mkdir, touch, cp, mv y rm, y la diferencia entre un enlace duro y uno simbólico con ln. Con ejercicios resueltos.">
+  <p class="antetitulo">Capítulo 2</p>
+  <h1>Crear, copiar, mover y borrar</h1>
+  <p class="entradilla">Si una de estas órdenes sale bien, Linux no contesta nada. Cuando sale un mensaje es que algo ha fallado.</p>
+
+  <h2>Crear: mkdir y touch</h2>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ mkdir averias
+juanma@servidor:~/tienda$ mkdir averias/ruedas averias/frenos
+juanma@servidor:~/tienda$ touch averias/ruedas/b02.txt
+juanma@servidor:~/tienda$ ls -R averias
+averias:
+frenos  ruedas
+
+averias/frenos:
+
+averias/ruedas:
+b02.txt</code></pre>
+  <p><code>mkdir</code> crea carpetas, y se pueden pedir varias de una vez. <code>touch</code> crea un fichero vacío. Si el fichero ya existe no lo vacía: solo le cambia la fecha por la de ahora.</p>
+  <p>Para crear <code>averias/2026/enero</code> tiene que existir antes <code>averias/2026</code>. Con <code class="largo">mkdir -p averias/2026/enero</code> las crea todas de una vez.</p>
+  <div class="aviso error"><strong>mkdir mis notas crea dos carpetas</strong><p>El espacio separa un nombre de otro, así que salen <code>mis</code> y <code>notas</code>. Si el nombre lleva espacios, va entre comillas: <code>mkdir "mis notas"</code>.</p></div>
+
+  <h2>Copiar con cp</h2>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ cp bicis.txt copia.txt
+juanma@servidor:~/tienda$ cp bicis.txt facturas
+juanma@servidor:~/tienda$ cp facturas/*.txt proveedores/2026
+juanma@servidor:~/tienda$ ls proveedores/2026
+bicis.txt  enero.txt  febrero.txt  marzo.txt</code></pre>
+  <p>Si el destino es una carpeta que ya existe, los mete dentro. Si no, la copia se llama así. Si ya había un fichero con ese nombre, lo machaca sin avisar. Con <code>cp -i</code> pregunta antes.</p>
+  <p>Una carpeta no se copia si no pones <code>-r</code>:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ cp fotos album
+cp: -r not specified; omitting directory 'fotos'
+juanma@servidor:~/tienda$ cp -r fotos album
+juanma@servidor:~/tienda$ ls album
+Logo.png  b01.jpg  b02.jpg  b03.jpg  b10.jpg  b10.png  escaparate.jpg</code></pre>
+  <div class="aviso error"><strong>Al repetir cp -r, la copia se mete dentro</strong><p>La primera vez, <code>album</code> no existía y fue el nombre de la copia. La segunda ya existía, así que <code>cp</code> metió dentro otra carpeta <code>fotos</code>.</p></div>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ cp -r fotos album
+juanma@servidor:~/tienda$ ls album
+Logo.png  b01.jpg  b02.jpg  b03.jpg  b10.jpg  b10.png  escaparate.jpg  fotos</code></pre>
+
+  <h2>Mover y cambiar el nombre con mv</h2>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ mv copia.txt vieja.txt
+juanma@servidor:~/tienda$ mv vieja.txt facturas
+juanma@servidor:~/tienda$ mv facturas/vieja.txt .
+juanma@servidor:~/tienda$ mv album proveedores
+juanma@servidor:~/tienda$ ls proveedores
+2025  2026  album</code></pre>
+  <p>La primera le cambia el nombre, porque <code>vieja.txt</code> no existía. La segunda lo mueve a <code>facturas</code>, que es una carpeta. La tercera lo trae de vuelta: el punto es la carpeta en la que estás. Para mover una carpeta entera no hace falta <code>-r</code>.</p>
+  <p>Para cambiar muchos nombres de golpe dimos <code>rename</code>. En Ubuntu se instala con <code>sudo apt install rename</code>:</p>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Qué hace</th></tr>
+    <tr><td><code class="largo">rename 's/\.txt/\.csv/' *.txt</code></td><td>Cambia la extensión de todos los <code>.txt</code> por <code>.csv</code></td></tr>
+    <tr><td><code>rename 'y/A-Z/a-z/' *</code></td><td>Pone todos los nombres en minúsculas</td></tr>
+  </table></div>
+
+  <h2>Borrar con rm y rmdir</h2>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Qué borra</th></tr>
+    <tr><td><code>rmdir vacia</code></td><td>Una carpeta, solo si está vacía</td></tr>
+    <tr><td><code>rm vieja.txt</code></td><td>Ese fichero, sin preguntar</td></tr>
+    <tr><td><code>rm -i vieja.txt</code></td><td>Lo mismo, pero pregunta. Se contesta con una s</td></tr>
+    <tr><td><code>rm *.txt</code></td><td>Todos los <code>.txt</code> de la carpeta</td></tr>
+    <tr><td><code>rm -r album</code></td><td>Una carpeta con todo lo que tiene dentro</td></tr>
+    <tr><td><code>rm -f vieja.txt</code></td><td>No pregunta nunca, y si no existe no da error</td></tr>
+  </table></div>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ rmdir proveedores
+rmdir: falló al eliminar 'proveedores': Directory not empty
+juanma@servidor:~/tienda$ rm proveedores/album
+rm: cannot remove 'proveedores/album': Is a directory
+juanma@servidor:~/tienda$ rm -r proveedores/album
+juanma@servidor:~/tienda$ rm -i vieja.txt
+rm: remove regular file 'vieja.txt'? s</code></pre>
+  <div class="aviso cuidado"><strong>Un espacio de más borra la carpeta entera</strong><p><code>rm -r copia*</code> borra lo que empieza por <code>copia</code>. <code>rm -r copia *</code> borra <code>copia</code> y después todo lo demás. Antes de borrar con un comodín, prueba el mismo patrón con <code>ls</code>.</p></div>
+
+  <h2>Enlaces con ln</h2>
+  <p>Hay dos clases. El enlace duro es otro nombre para el mismo fichero. El simbólico es un acceso directo: guarda dónde está el otro.</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ ln bicis.txt duro.txt
+juanma@servidor:~/tienda$ ln -s bicis.txt simbolico.txt
+juanma@servidor:~/tienda$ ls -li *.txt
+12162 -rw-rw-r-- 2 juanma juanma 156 Dec 14 10:15 bicis.txt
+12162 -rw-rw-r-- 2 juanma juanma 156 Dec 14 10:15 duro.txt
+12261 lrwxrwxrwx 1 juanma juanma   9 Dec 25 14:32 simbolico.txt -&gt; bicis.txt</code></pre>
+  <p>El primer número es el inodo, que identifica al fichero dentro del disco. <code>bicis.txt</code> y <code>duro.txt</code> tienen el mismo, porque son el mismo fichero. El 2 que hay después de los permisos dice cuántos nombres tiene. <code>simbolico.txt</code> tiene otro inodo, empieza por <code>l</code> y señala al original con una flecha.</p>
+  <p>La diferencia se ve al borrar el original:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ rm bicis.txt
+juanma@servidor:~/tienda$ head -n 1 duro.txt
+B01:Montaña:Azul:620
+juanma@servidor:~/tienda$ cat simbolico.txt
+cat: simbolico.txt: No such file or directory</code></pre>
+  <p>El duro sigue teniendo el contenido, porque un fichero no se borra del disco hasta que se borra su último nombre. El simbólico se queda señalando a un nombre que ya no existe.</p>
+  <div class="tabla"><table>
+    <tr><th></th><th>Duro, <code>ln</code></th><th>Simbólico, <code>ln -s</code></th></tr>
+    <tr><td>Inodo</td><td>El mismo</td><td>Otro</td></tr>
+    <tr><td>Si se borra el original</td><td>Sigue funcionando</td><td>Se rompe</td></tr>
+    <tr><td>A una carpeta</td><td>No se puede</td><td>Sí</td></tr>
+    <tr><td>A otro disco</td><td>No se puede</td><td>Sí</td></tr>
+  </table></div>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-copia">
+    <h3>Ejercicio 2.1 · Una copia de la tienda</h3>
+    <p>Estás en <code>~/tienda</code>. Haz esto sin cambiar de carpeta:</p>
+    <ol>
+      <li>Crea <code>copia</code>, con las carpetas <code>facturas</code> y <code>fotos</code> dentro.</li>
+      <li>Copia en <code>copia/fotos</code> solo los <code>.png</code>.</li>
+      <li>Copia la factura de marzo en <code>copia/facturas</code> con el nombre <code>ultima.txt</code>.</li>
+      <li>Cámbiale el nombre a <code>copia</code> por <code>copia-marzo</code>.</li>
+      <li>Mueve la carpeta <code>copia-marzo/fotos</code> a <code>proveedores/2026</code>.</li>
+      <li>Borra <code>copia-marzo</code> con todo lo que tiene.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="bash"><code>mkdir copia copia/facturas copia/fotos
+cp fotos/*.png copia/fotos
+cp facturas/marzo.txt copia/facturas/ultima.txt
+mv copia copia-marzo
+mv copia-marzo/fotos proveedores/2026
+rm -r copia-marzo
+ls -R proveedores</code></pre>
+        <p>En el 1 las carpetas van en ese orden: <code>copia</code> tiene que existir cuando se crean las otras dos. La última línea es para comprobar que los <code>.png</code> han llegado a <code>2026/fotos</code>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-enlaces">
+    <h3>Ejercicio 2.2 · ¿Qué enseña cada uno?</h3>
+    <p>Di qué sale con las dos últimas órdenes antes de probarlo.</p>
+    <pre data-lenguaje="bash"><code>echo uno &gt; a.txt
+ln a.txt b.txt
+ln -s a.txt c.txt
+rm a.txt
+echo dos &gt; a.txt
+cat b.txt
+cat c.txt</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p><code>b.txt</code> enseña <code>uno</code> y <code>c.txt</code> enseña <code>dos</code>.</p>
+        <p>El enlace duro sigue unido al fichero viejo, que ahora solo tiene ese nombre. El simbólico busca lo que se llame <code>a.txt</code>, y encuentra el nuevo.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 3: cat, more, less, head, tail, wc, las redirecciones y nano -->
+<article data-ruta="ver-ficheros" data-nombre="Ver ficheros"
+  data-titulo="cat, less, head y tail: ver ficheros en Linux"
+  data-descripcion="Cómo se ve un fichero en Linux con cat, less, head y tail, cómo se cuentan sus líneas con wc y en qué se diferencian &gt; y &gt;&gt; al guardar. Con un ejercicio.">
+  <p class="antetitulo">Capítulo 3</p>
+  <h1>Ver ficheros y escribir en ellos</h1>
+  <p class="entradilla">En Linux casi toda la configuración está en ficheros de texto. Por eso estos comandos se usan a todas horas.</p>
+
+  <h2>Verlo entero o por partes</h2>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Qué enseña</th></tr>
+    <tr><td><code>cat bicis.txt</code></td><td>El fichero entero</td></tr>
+    <tr><td><code>cat uno.txt dos.txt</code></td><td>Los dos, uno detrás de otro</td></tr>
+    <tr><td><code>more /etc/passwd</code></td><td>Pantalla a pantalla. Se pasa con el espacio y se sale con la <kbd>Q</kbd></td></tr>
+    <tr><td><code>less /etc/passwd</code></td><td>Lo mismo, pero con las flechas también se vuelve atrás</td></tr>
+    <tr><td><code>head -n 3 bicis.txt</code></td><td>Las tres primeras líneas</td></tr>
+    <tr><td><code>tail -n 3 bicis.txt</code></td><td>Las tres últimas</td></tr>
+  </table></div>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ head -n 2 bicis.txt
+B01:Montaña:Azul:620
+B02:Paseo:Roja:310
+juanma@servidor:~/tienda$ tail -n 2 bicis.txt
+B06:paseo:Azul:450
+B07:Carretera:Negra:2300</code></pre>
+  <p>Sin el <code>-n</code> salen diez. <code>tail</code> es el que más se usa en un servidor, porque en los registros lo último que ha pasado está al final.</p>
+
+  <h2>Contar con wc</h2>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ wc bicis.txt
+  7   7 156 bicis.txt
+juanma@servidor:~/tienda$ wc -l bicis.txt
+7 bicis.txt
+juanma@servidor:~/tienda$ wc -l facturas/*.txt
+ 1 facturas/enero.txt
+ 1 facturas/febrero.txt
+ 1 facturas/marzo.txt
+ 3 total</code></pre>
+  <p>Los tres números son las líneas, las palabras y los bytes. Por separado se piden con <code>-l</code>, <code>-w</code> y <code>-c</code>. Aquí hay las mismas palabras que líneas porque <code>bicis.txt</code> no tiene ningún espacio.</p>
+  <div class="aviso error"><strong>wc -c no cuenta letras</strong><p>En los apuntes ponía que cuenta caracteres, pero cuenta bytes. Una ñ o una letra con tilde ocupan dos, y el salto de línea ocupa uno. Por eso aquí salen 3 y solo hay una letra.</p></div>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ echo ñ &gt; letra.txt
+juanma@servidor:~/tienda$ wc -c letra.txt
+3 letra.txt</code></pre>
+
+  <h2>Guardar con &gt; y &gt;&gt;</h2>
+  <p>Lo que saca una orden se puede guardar en un fichero en vez de verlo en la pantalla.</p>
+  <div class="tabla"><table>
+    <tr><th>Signo</th><th>Qué hace</th></tr>
+    <tr><td><code>&gt;</code></td><td>Lo guarda. Si el fichero ya existía, borra lo que tenía</td></tr>
+    <tr><td><code>&gt;&gt;</code></td><td>Lo añade al final, sin borrar nada</td></tr>
+    <tr><td><code>&lt;</code></td><td>Al revés: le da a la orden un fichero en vez del teclado</td></tr>
+  </table></div>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ cat facturas/*.txt &gt; trimestre.txt
+juanma@servidor:~/tienda$ echo "Revisado" &gt;&gt; trimestre.txt
+juanma@servidor:~/tienda$ cat trimestre.txt
+Enero: 1240 euros
+Febrero: 980 euros
+Marzo: 2310 euros
+Revisado</code></pre>
+  <p>Con <code>cat &gt;</code> y nada más se escribe un fichero desde el teclado. Se termina con <kbd>Ctrl</kbd> + <kbd>D</kbd> en una línea nueva:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ cat &gt; nota.txt
+Llamar al proveedor
+Cambiar la cadena de la B02
+juanma@servidor:~/tienda$ wc -l nota.txt
+2 nota.txt</code></pre>
+  <div class="aviso error"><strong>Los errores no se guardan</strong><p>Con <code>ls noexiste &gt; lista.txt</code>, el error sale por la pantalla y <code>lista.txt</code> se queda vacío. El signo <code>&gt;</code> solo guarda lo que sale bien. Los errores van aparte y se guardan con <code>2&gt;</code>.</p></div>
+
+  <h2>Escribir con nano</h2>
+  <p><code>nano bicis.txt</code> abre el fichero, y si no existe lo crea al guardar. Abajo salen las teclas. El signo <code>^</code> es <kbd>Ctrl</kbd>:</p>
+  <figure class="captura"><img src="/guia-linux/img/nano.webp" width="984" height="472" alt="El editor nano con bicis.txt abierto. Abajo salen las teclas: Ctrl y O para guardar, Ctrl y X para salir" loading="lazy"><figcaption><code>nano</code> con la lista de bicis.</figcaption></figure>
+  <div class="tabla"><table>
+    <tr><th>Teclas</th><th>Qué hacen</th></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>O</kbd> e Intro</td><td>Guardar</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>X</kbd></td><td>Salir. Si has cambiado algo, pregunta si lo guarda</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>K</kbd></td><td>Cortar la línea entera</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>U</kbd></td><td>Pegarla</td></tr>
+  </table></div>
+  <p>En los apuntes sale también <code>vi</code>. Si lo abres sin querer, pulsa <kbd>Esc</kbd>, escribe <code>:q!</code> y pulsa Intro para salir sin guardar.</p>
+
+  <h2>Ejercicio</h2>
+  <section class="ejercicio" id="ej-trimestre">
+    <h3>Ejercicio 3.1 · El trimestre</h3>
+    <p>Estás en <code>~/tienda</code>. Escribe una orden para cada cosa:</p>
+    <ol>
+      <li>Une las tres facturas en <code>total.txt</code>.</li>
+      <li>Añade al final la línea <code>Total: 4530 euros</code>.</li>
+      <li>Di cuántas líneas tiene ahora.</li>
+      <li>Enseña solo la última.</li>
+      <li>Guarda en <code>dos.txt</code> las dos primeras bicis.</li>
+      <li>Añade a <code>dos.txt</code> la última bici.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="bash"><code>cat facturas/*.txt &gt; total.txt
+echo "Total: 4530 euros" &gt;&gt; total.txt
+wc -l total.txt
+tail -n 1 total.txt
+head -n 2 bicis.txt &gt; dos.txt
+tail -n 1 bicis.txt &gt;&gt; dos.txt
+cat dos.txt</code></pre>
+        <p>En el 2 y en el 6 van dos signos. Con uno solo se perdería lo de antes. En el 1 los meses salen en orden de casualidad: <code>*</code> los pone por orden alfabético, y enero, febrero y marzo ya lo están.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 4: grep, sort, cut, paste, sed y la tubería -->
+<article data-ruta="grep-sort-y-cut" data-nombre="grep, sort y cut"
+  data-titulo="grep, sort, cut y tuberías en Linux con ejercicios"
+  data-descripcion="Sacar datos de un fichero en Linux: buscar líneas con grep, ordenar por una columna con sort -t y -k, separar campos con cut y unirlo todo con tuberías.">
+  <p class="antetitulo">Capítulo 4</p>
+  <h1>grep, sort, cut y tuberías</h1>
+  <p class="entradilla">Con estos comandos se saca de un fichero justo lo que hace falta, sin abrirlo. El ejemplo es <code>bicis.txt</code>, con el código, el tipo, el color y el precio separados por dos puntos.</p>
+  <pre data-lenguaje="bash"><code>cat bicis.txt</code></pre>
+  <pre class="salida"><code>B01:Montaña:Azul:620
+B02:Paseo:Roja:310
+B03:Montaña:Negra:1150
+B04:Carretera:Blanca:1890
+B05:Infantil:Roja:95
+B06:paseo:Azul:450
+B07:Carretera:Negra:2300</code></pre>
+
+  <h2>grep: las líneas que tienen un texto</h2>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ grep Roja bicis.txt
+B02:Paseo:Roja:310
+B05:Infantil:Roja:95
+juanma@servidor:~/tienda$ grep paseo bicis.txt
+B06:paseo:Azul:450
+juanma@servidor:~/tienda$ grep -i paseo bicis.txt
+B02:Paseo:Roja:310
+B06:paseo:Azul:450</code></pre>
+  <p>Hay dos bicis de paseo, pero la segunda orden solo saca una. La otra está escrita con mayúscula, y sin <code>-i</code> no la encuentra.</p>
+  <div class="tabla"><table>
+    <tr><th>Opción</th><th>Qué hace</th></tr>
+    <tr><td><code>-i</code></td><td>Le dan igual las mayúsculas</td></tr>
+    <tr><td><code>-v</code></td><td>Al revés: las líneas que no lo tienen</td></tr>
+    <tr><td><code>-n</code></td><td>Pone delante el número de cada línea</td></tr>
+    <tr><td><code>-c</code></td><td>Solo dice cuántas son</td></tr>
+  </table></div>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ grep -c Montaña bicis.txt
+2
+juanma@servidor:~/tienda$ grep -v -n Montaña bicis.txt
+2:B02:Paseo:Roja:310
+4:B04:Carretera:Blanca:1890
+5:B05:Infantil:Roja:95
+6:B06:paseo:Azul:450
+7:B07:Carretera:Negra:2300</code></pre>
+  <p>Si el texto lleva espacios va entre comillas: <code>grep "cubiertas de" .notas</code>. Si no encuentra nada, no contesta nada.</p>
+  <div class="aviso error"><strong>grep Roja se queda parado</strong><p>Falta el fichero, así que espera a que escribas tú las líneas. Se sale con <kbd>Ctrl</kbd> + <kbd>C</kbd>. Lo mismo pasa con <code>cat</code>, <code>sort</code> o <code>wc</code> sin nada detrás.</p></div>
+
+  <h2>sort: ordenar por una columna</h2>
+  <div class="tabla"><table>
+    <tr><th>Opción</th><th>Qué hace</th></tr>
+    <tr><td><code>-t:</code></td><td>Las columnas están separadas por dos puntos. Si no se pone, por espacios</td></tr>
+    <tr><td><code>-k4</code></td><td>Ordena por la cuarta columna</td></tr>
+    <tr><td><code>-n</code></td><td>Compara números y no letras</td></tr>
+    <tr><td><code>-r</code></td><td>Al revés</td></tr>
+    <tr><td><code>-o lista.txt</code></td><td>Lo guarda en ese fichero, que puede ser el mismo</td></tr>
+  </table></div>
+  <p>Por el precio, sin <code>-n</code> y con <code>-n</code>:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ sort -t: -k4 bicis.txt
+B03:Montaña:Negra:1150
+B04:Carretera:Blanca:1890
+B07:Carretera:Negra:2300
+B02:Paseo:Roja:310
+B06:paseo:Azul:450
+B01:Montaña:Azul:620
+B05:Infantil:Roja:95
+juanma@servidor:~/tienda$ sort -t: -k4 -n bicis.txt
+B05:Infantil:Roja:95
+B02:Paseo:Roja:310
+B06:paseo:Azul:450
+B01:Montaña:Azul:620
+B03:Montaña:Negra:1150
+B04:Carretera:Blanca:1890
+B07:Carretera:Negra:2300</code></pre>
+  <p>La primera está mal: pone la de 95 euros la última. Compara letra a letra, y el 9 va después del 1. Con <code>-n</code> sale bien.</p>
+  <div class="aviso error"><strong>sort bicis.txt &gt; bicis.txt lo deja vacío</strong><p>La terminal prepara primero el fichero del final, y para eso lo vacía. Cuando <code>sort</code> va a leerlo ya no hay nada. Guárdalo con otro nombre, o usa <code class="largo">sort -o bicis.txt bicis.txt</code>.</p></div>
+
+  <h2>cut y paste: sacar columnas y juntarlas</h2>
+  <p>En <code>cut</code> el separador va con <code>-d</code> y la columna con <code>-f</code>:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ cut -d: -f1,4 bicis.txt
+B01:620
+B02:310
+B03:1150
+B04:1890
+B05:95
+B06:450
+B07:2300
+juanma@servidor:~/tienda$ cut -d: -f1 bicis.txt &gt; codigos.txt
+juanma@servidor:~/tienda$ cut -d: -f3 bicis.txt &gt; colores.txt
+juanma@servidor:~/tienda$ paste -d: codigos.txt colores.txt
+B01:Azul
+B02:Roja
+B03:Negra
+B04:Blanca
+B05:Roja
+B06:Azul
+B07:Negra</code></pre>
+  <p>Si no pones <code>-d</code> busca tabuladores. Como en <code>bicis.txt</code> no hay ninguno, saca las líneas enteras. <code>paste</code> une dos ficheros línea a línea, y también usa un tabulador si no le dices otra cosa.</p>
+  <div class="aviso error"><strong>cut no se lleva bien con varios espacios</strong><p>Para sacar el tamaño de <code>ls -l</code> no vale <code>cut -d' ' -f5</code>: en algunas líneas no sale nada. Entre el grupo y el tamaño puede haber varios espacios, y para <code>cut</code> cada uno separa una columna. <code>sort</code> no tiene ese problema: <code>ls -l | sort -k5 -n</code> ordena bien por el tamaño.</p></div>
+
+  <h2>sed: cambiar un texto por otro</h2>
+  <pre data-lenguaje="bash"><code>sed 's/paseo/Paseo/' bicis.txt &gt; limpio.txt
+grep Paseo limpio.txt</code></pre>
+  <pre class="salida"><code>B02:Paseo:Roja:310
+B06:Paseo:Azul:450</code></pre>
+  <p>Entre la primera y la segunda barra va lo viejo, y entre la segunda y la tercera, lo nuevo. Cambia solo la primera vez que sale en cada línea. Para que cambie todas hay que poner una <code>g</code> al final: <code>sed 's/:/ /g' bicis.txt</code>.</p>
+  <p><code>sed</code> no toca el fichero, solo enseña cómo quedaría. Por eso hay que guardarlo con <code>&gt;</code> en otro.</p>
+
+  <h2>La tubería |</h2>
+  <p>Lo que saca la primera orden entra en la segunda, sin guardarlo en ningún sitio. Se escribe con <kbd>Alt Gr</kbd> + <kbd>1</kbd>. Las bicis negras, de la más barata a la más cara:</p>
+  <pre data-lenguaje="bash"><code>grep Negra bicis.txt | sort -t: -k4 -n</code></pre>
+  <pre class="salida"><code>B03:Montaña:Negra:1150
+B07:Carretera:Negra:2300</code></pre>
+  <p>Se pueden poner las que hagan falta. El código y el precio de la más cara de todas:</p>
+  <pre data-lenguaje="bash"><code>sort -t: -k4 -n bicis.txt | tail -n 1 | cut -d: -f1,4</code></pre>
+  <pre class="salida"><code>B07:2300</code></pre>
+  <p>Si una tubería larga no sale, prueba solo la primera orden, mira lo que da y ve añadiendo las demás de una en una.</p>
+  <p>También sirve para parar en cada pantalla, con <code>ls -l /etc | more</code>, y para contar, con <code>ls /usr/bin | wc -l</code>.</p>
+
+  <h2>Ejercicio</h2>
+  <section class="ejercicio" id="ej-bicis">
+    <h3>Ejercicio 4.1 · La lista de bicis</h3>
+    <p>Con <code>bicis.txt</code>, escribe una sola línea para cada cosa:</p>
+    <ol>
+      <li>Ver las bicis de carretera.</li>
+      <li>Saber cuántas son negras.</li>
+      <li>Ver las que no son azules, con su número de línea.</li>
+      <li>Verlas todas, de la más cara a la más barata.</li>
+      <li>Ver solo el código y el color.</li>
+      <li>Ver las dos más baratas.</li>
+      <li>Ver solo la tercera línea del fichero.</li>
+      <li>Guardar en <code>paseo.txt</code> las de paseo, estén escritas como estén, ordenadas por el precio.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="bash"><code>grep Carretera bicis.txt
+grep -c Negra bicis.txt
+grep -v -n Azul bicis.txt
+sort -t: -k4 -n -r bicis.txt
+cut -d: -f1,3 bicis.txt
+sort -t: -k4 -n bicis.txt | head -n 2
+head -n 3 bicis.txt | tail -n 1
+grep -i paseo bicis.txt | sort -t: -k4 -n &gt; paseo.txt</code></pre>
+        <p>En el 6 el orden importa. Si primero coges dos líneas con <code>head</code> y después las ordenas, salen las dos primeras del fichero y no las más baratas. El 7 coge las tres primeras y se queda con la última de esas tres.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 5: find -->
+<article data-ruta="find" data-nombre="find"
+  data-titulo="Comando find en Linux: por nombre, tamaño o fecha"
+  data-descripcion="Buscar ficheros en Linux con find por nombre, tipo, tamaño, fecha o permisos. Qué cambia entre -mtime 3, -3 y +3 y por qué el patrón va entre comillas.">
+  <p class="antetitulo">Capítulo 5</p>
+  <h1>find: buscar ficheros</h1>
+  <p class="entradilla"><code>grep</code> busca un texto dentro de un fichero. <code>find</code> busca los propios ficheros, en la carpeta que le digas y en todas las que tenga dentro.</p>
+
+  <h2>Cómo se escribe</h2>
+  <p>Primero va dónde buscar y después las condiciones. El punto es la carpeta en la que estás:</p>
+  <pre data-lenguaje="bash"><code>find . -name "*.txt"</code></pre>
+  <pre class="salida"><code>./facturas/febrero.txt
+./facturas/enero.txt
+./facturas/marzo.txt
+./bicis.txt</code></pre>
+  <p>Salen en el orden en el que están en el disco. Si los quieres por orden alfabético, añade <code>| sort</code>.</p>
+
+  <h2>Las condiciones</h2>
+  <div class="tabla"><table>
+    <tr><th>Condición</th><th>Qué busca</th></tr>
+    <tr><td><code>-name "b10*"</code></td><td>Por el nombre. Las mayúsculas cuentan</td></tr>
+    <tr><td><code>-type d</code></td><td>Solo carpetas. Con <code>f</code>, ficheros, y con <code>l</code>, enlaces simbólicos</td></tr>
+    <tr><td><code>-size +100k</code></td><td>Los de más de 100 KB. Con <code>-100k</code>, los de menos</td></tr>
+    <tr><td><code>-mtime -3</code></td><td>Los que han cambiado en los tres últimos días</td></tr>
+    <tr><td><code>-perm 664</code></td><td>Los que tienen justo esos <a href="/guia-linux/permisos/">permisos</a></td></tr>
+  </table></div>
+  <p>Si pones varias, tienen que cumplirse todas:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ find . -type f -name "b10*"
+./fotos/b10.png
+./fotos/b10.jpg
+juanma@servidor:~/tienda$ find . -type d
+.
+./facturas
+./fotos
+./proveedores
+./proveedores/2026
+./proveedores/2025
+juanma@servidor:~/tienda$ find /usr/bin -size +20000k
+/usr/bin/perf
+/usr/bin/snap</code></pre>
+
+  <h2>El patrón va entre comillas</h2>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ find . -name *.txt
+./bicis.txt
+juanma@servidor:~/tienda$ touch nota.txt
+juanma@servidor:~/tienda$ find . -name *.txt
+find: paths must precede expression: `nota.txt'
+find: possible unquoted pattern after predicate `-name'?</code></pre>
+  <p>Sin comillas, la terminal cambia el <code>*.txt</code> por los nombres que hay en la carpeta antes de que <code>find</code> lo vea. La primera vez había uno, así que buscó solo <code>bicis.txt</code> y las facturas no salieron. La segunda había dos, y <code>find</code> no entiende el que sobra.</p>
+  <p>Lo peor es el primer caso, porque no da ningún error y parece que está bien.</p>
+
+  <h2>-mtime 3, -3 y +3</h2>
+  <p>El número son días, contados de 24 en 24 horas desde ahora:</p>
+  <div class="tabla"><table>
+    <tr><th>Condición</th><th>Los que han cambiado</th></tr>
+    <tr><td><code>-mtime -3</code></td><td>Hace menos de tres días</td></tr>
+    <tr><td><code>-mtime 3</code></td><td>Hace más de tres días y menos de cuatro</td></tr>
+    <tr><td><code>-mtime +3</code></td><td>Hace cuatro días o más</td></tr>
+  </table></div>
+  <p>Si en un ejercicio pone «los modificados en los tres últimos días», es con el guion: <code>-mtime -3</code>. Con <code>-mtime 3</code> solo salen los de aquel día.</p>
+
+  <h2>Permiso denegado al buscar</h2>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ find /etc/ssl -type d
+/etc/ssl
+/etc/ssl/private
+find: ‘/etc/ssl/private’: Permission denied
+/etc/ssl/certs</code></pre>
+  <p>Hay carpetas del sistema en las que un usuario normal no puede entrar. <code>find</code> avisa y sigue con las demás. Para que mire en todas se pone <code>sudo</code> delante. Si solo quieres que no salgan los avisos, añade <code>2&gt; /dev/null</code>, que los tira.</p>
+
+  <h2>Ejercicio</h2>
+  <section class="ejercicio" id="ej-encuentra">
+    <h3>Ejercicio 5.1 · Encuéntralos</h3>
+    <p>Estás en <code>~/tienda</code>. Escribe la orden para buscar:</p>
+    <ol>
+      <li>Las carpetas, por orden alfabético.</li>
+      <li>Los <code>.png</code>, estén en la carpeta que estén.</li>
+      <li>Cuántos ficheros hay en total, sin contar las carpetas.</li>
+      <li>Los ficheros que tienen los permisos 664.</li>
+      <li>Los enlaces simbólicos de <code>/etc</code> que empiezan por <code>os</code>.</li>
+      <li>Lo que ha cambiado hoy en tu carpeta personal.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="bash"><code>find . -type d | sort
+find . -name "*.png"
+find . -type f | wc -l
+find . -type f -perm 664
+find /etc -type l -name "os*" 2&gt; /dev/null
+find ~ -mtime -1</code></pre>
+        <p>En el 3 salen 13, contando <code>.notas</code>: <code>find</code> sí ve los ocultos. En el 6, <code>-1</code> son las últimas 24 horas, así que por la mañana salen también cosas de ayer.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 6: usuarios y grupos -->
+<article data-ruta="usuarios-y-grupos" data-nombre="Usuarios y grupos"
+  data-titulo="Crear usuarios y grupos en Linux con useradd"
+  data-descripcion="Crear y borrar usuarios y grupos en Linux con useradd, passwd, groupadd y userdel, qué hacen -m, -g y -G, y qué hay en /etc/passwd. Con un ejercicio resuelto.">
+  <p class="antetitulo">Capítulo 6</p>
+  <h1>Usuarios y grupos</h1>
+  <p class="entradilla">Un equipo con Linux lo pueden usar varias personas a la vez, cada una con su usuario. Los usuarios se juntan en grupos para darles permisos a todos de golpe.</p>
+
+  <h2>Quién eres</h2>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Qué dice</th></tr>
+    <tr><td><code>whoami</code></td><td>Tu usuario</td></tr>
+    <tr><td><code>id</code></td><td>Tu número, el de tu grupo y todos tus grupos</td></tr>
+    <tr><td><code>id ana</code></td><td>Lo mismo, de otro usuario</td></tr>
+    <tr><td><code>groups ana</code></td><td>Solo los nombres de sus grupos</td></tr>
+    <tr><td><code>who</code></td><td>Quién está conectado y desde cuándo</td></tr>
+  </table></div>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ whoami
+juanma
+juanma@servidor:~/tienda$ id root
+uid=0(root) gid=0(root) groups=0(root)</code></pre>
+  <p>Linux trabaja con los números, no con los nombres. <code>root</code> es siempre el 0 y los usuarios normales empiezan en el 1000.</p>
+
+  <h2>Crear grupos y usuarios</h2>
+  <p>Solo puede hacerlo el administrador, por eso todas llevan <code>sudo</code>:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ sudo groupadd taller
+juanma@servidor:~/tienda$ sudo groupadd ventas
+juanma@servidor:~/tienda$ sudo useradd -m -g taller ana
+juanma@servidor:~/tienda$ sudo useradd -m -g taller -G ventas luis
+juanma@servidor:~/tienda$ sudo passwd ana
+New password:
+Retype new password:
+passwd: contraseña actualizada correctamente
+juanma@servidor:~/tienda$ id ana
+uid=1005(ana) gid=1006(taller) groups=1006(taller)
+juanma@servidor:~/tienda$ id luis
+uid=1006(luis) gid=1006(taller) groups=1006(taller),1007(ventas)</code></pre>
+  <div class="tabla"><table>
+    <tr><th>Opción</th><th>Qué hace</th></tr>
+    <tr><td><code>-m</code></td><td>Crea su carpeta personal en <code>/home</code></td></tr>
+    <tr><td><code>-g taller</code></td><td>Su grupo principal. Solo puede ser uno, y tiene que existir antes</td></tr>
+    <tr><td><code>-G ventas</code></td><td>Los demás grupos. Si son varios, van separados por comas y sin espacios</td></tr>
+    <tr><td><code>-d /datos/ana</code></td><td>Otra carpeta personal, en vez de la de <code>/home</code></td></tr>
+  </table></div>
+  <p>Si no pones <code>-g</code>, se crea un grupo que se llama igual que el usuario. Mientras no tenga contraseña, ese usuario no puede iniciar sesión.</p>
+  <div class="aviso error"><strong>useradd sin -m no crea la carpeta</strong><p>El usuario existe, y en <code>/etc/passwd</code> pone que su carpeta es <code>/home/marta</code>, pero la carpeta no está.</p></div>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ sudo useradd marta
+juanma@servidor:~/tienda$ ls -ld /home/marta
+ls: no se puede acceder a '/home/marta': No existe el archivo o directorio</code></pre>
+
+  <h2>Dónde se guardan</h2>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ tail -n 3 /etc/passwd
+ana:x:1005:1006::/home/ana:/bin/sh
+luis:x:1006:1006::/home/luis:/bin/sh
+marta:x:1007:1008::/home/marta:/bin/sh
+juanma@servidor:~/tienda$ tail -n 3 /etc/group
+taller:x:1006:
+ventas:x:1007:luis
+marta:x:1008:</code></pre>
+  <p>En <code>/etc/passwd</code> hay una línea por usuario, con siete campos separados por dos puntos. Los que interesan son el nombre, su número, el número de su grupo, la carpeta y la <i>shell</i>, que es el programa que se abre cuando entra. La <code>x</code> es donde antes iba la contraseña. Ahora están cifradas en <code>/etc/shadow</code>, que un usuario normal no puede leer.</p>
+  <p>En <code>/etc/group</code>, al final de cada línea salen los que tienen ese grupo como secundario. Por eso <code>luis</code> sale en <code>ventas</code>, pero en <code>taller</code> no sale nadie.</p>
+  <p>Para ver los nombres de todos se saca la primera columna: <code>cut -d: -f1 /etc/passwd</code>. Salen muchos que no has creado tú, porque los servicios también tienen su usuario.</p>
+
+  <h2>Cambiar de usuario: su y sudo</h2>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ su ana
+Password:
+$ whoami
+ana
+$ pwd
+/home/juanma/tienda
+$ cd
+$ pwd
+/home/ana
+$ exit</code></pre>
+  <p><code>su ana</code> cambia de usuario, pero te deja en la carpeta en la que estabas. Con <code>su - ana</code> entras directamente en la suya. Se vuelve con <code>exit</code>. El prompt es solo un <code>$</code> porque a los que se crean con <code>useradd</code> les pone una <i>shell</i> más simple, <code>/bin/sh</code>.</p>
+  <div class="aviso error"><strong>Entré con su y no podía hacer ni un ls</strong><p>Me pasó en una práctica. Seguía en mi carpeta personal, y otro usuario no puede leerla. Hay que ir a una carpeta que sí sea suya con <code>cd</code>.</p></div>
+  <pre class="salida"><code>juanma@servidor:~$ su ana
+Password:
+$ ls
+ls: no se puede abrir el archivo '.': Permiso denegado
+$ exit</code></pre>
+  <p><code>sudo</code> es otra cosa: hace una sola orden como <code>root</code> y pide tu contraseña, no la suya. En Ubuntu <code>root</code> viene sin contraseña, así que no se puede entrar con <code>su</code> y se usa <code>sudo</code> para todo.</p>
+
+  <h2>Borrarlos</h2>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ sudo userdel marta
+juanma@servidor:~/tienda$ sudo userdel luis
+juanma@servidor:~/tienda$ ls -ld /home/luis
+drwxr-x--- 2 1006 taller 4096 Dec 25 14:32 /home/luis
+juanma@servidor:~/tienda$ sudo rm -r /home/luis
+juanma@servidor:~/tienda$ sudo userdel -r ana
+userdel: ana mail spool (/var/mail/ana) not found</code></pre>
+  <p><code>userdel</code> borra al usuario y deja su carpeta. Como ya no hay nadie con ese número, en vez del nombre sale el número suelto. Con <code>-r</code> se borra también la carpeta. El aviso del <i>mail spool</i> no es un fallo: solo dice que <code>ana</code> no tenía correo que borrar.</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ sudo groupdel ventas
+juanma@servidor:~/tienda$ sudo groupdel taller</code></pre>
+  <p>Un grupo no se puede borrar si es el principal de alguien. Hay que borrar antes a ese usuario.</p>
+
+  <h2>Ejercicio</h2>
+  <section class="ejercicio" id="ej-equipo">
+    <h3>Ejercicio 6.1 · El equipo de la tienda</h3>
+    <ol>
+      <li>Crea los grupos <code>taller</code> y <code>mostrador</code>.</li>
+      <li>Crea a <code>marcos</code>, con su carpeta y con <code>taller</code> como grupo principal.</li>
+      <li>Crea a <code>lucia</code>, con su carpeta, con <code>mostrador</code> como grupo principal y que esté también en <code>taller</code>.</li>
+      <li>Comprueba en qué grupos está <code>lucia</code>.</li>
+      <li>Enseña solo el nombre y la carpeta de los dos, sacándolos de <code>/etc/passwd</code>.</li>
+      <li>Borra a <code>marcos</code> con su carpeta.</li>
+      <li>Intenta borrar el grupo <code>mostrador</code>. ¿Se puede?</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre class="salida"><code>juanma@servidor:~/tienda$ sudo groupadd taller
+juanma@servidor:~/tienda$ sudo groupadd mostrador
+juanma@servidor:~/tienda$ sudo useradd -m -g taller marcos
+juanma@servidor:~/tienda$ sudo useradd -m -g mostrador -G taller lucia
+juanma@servidor:~/tienda$ groups lucia
+lucia : mostrador taller
+juanma@servidor:~/tienda$ tail -n 2 /etc/passwd | cut -d: -f1,6
+marcos:/home/marcos
+lucia:/home/lucia
+juanma@servidor:~/tienda$ sudo userdel -r marcos
+userdel: marcos mail spool (/var/mail/marcos) not found
+juanma@servidor:~/tienda$ sudo groupdel mostrador
+groupdel: no se pudo eliminar el grupo primario del usuario «lucia»</code></pre>
+        <p>No se puede, porque es el grupo principal de <code>lucia</code>. El grupo <code>taller</code> sí se podría borrar ahora, porque para ella es secundario.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 7: permisos. La calculadora la lleva js/permisos.js, comprobada con las 512 combinaciones de stat -->
+<article data-ruta="permisos" data-nombre="Permisos y chmod"
+  data-titulo="Permisos en Linux: chmod 755, 644 y calculadora"
+  data-descripcion="Qué significa rwxr-xr-x, cómo se pasa a chmod 755 y qué puede hacer cada uno con un fichero o una carpeta. Con calculadora de permisos, umask y ejercicios.">
+  <p class="antetitulo">Capítulo 7</p>
+  <h1>Permisos: chmod, chown y umask</h1>
+  <p class="entradilla">Cada fichero lleva apuntado qué pueden hacer con él su dueño, su grupo y los demás. Son las nueve letras que salen con <code>ls -l</code>.</p>
+
+  <h2>Leer los permisos</h2>
+  <figure class="diagrama diagrama--entero"><img src="/guia-linux/img/permisos.svg" width="410" height="172" alt="Los permisos -rwxr-xr-- por partes. El guion es el tipo, rwx es del dueño y vale 7, r-x es del grupo y vale 5, y r-- es de los otros y vale 4"></figure>
+  <p>La primera letra es el tipo: <code>-</code> para un fichero y <code>d</code> para una carpeta. Después van tres letras para el dueño, tres para el grupo y tres para los otros. Siempre van en el orden <code>rwx</code>, y un guion quiere decir que ese permiso no lo tiene.</p>
+  <p>Linux mira un solo trío. Si el fichero es tuyo cuenta el primero. Si no es tuyo pero estás en su grupo, el segundo. Si no, el tercero.</p>
+
+  <h2>Qué hacen r, w y x</h2>
+  <p>En una carpeta no quieren decir lo mismo que en un fichero:</p>
+  <div class="tabla"><table>
+    <tr><th></th><th>En un fichero</th><th>En una carpeta</th></tr>
+    <tr><td><code>r</code></td><td>Leerlo</td><td>Ver los nombres de lo que hay dentro</td></tr>
+    <tr><td><code>w</code></td><td>Cambiarlo</td><td>Crear y borrar cosas dentro. Sin la <code>x</code> no sirve</td></tr>
+    <tr><td><code>x</code></td><td>Ejecutarlo, si es un programa o un script</td><td>Entrar con <code>cd</code> y abrir lo que hay dentro</td></tr>
+  </table></div>
+  <p>De ahí sale una cosa que no parece lógica: para borrar un fichero no cuentan sus permisos, sino los de la carpeta en la que está.</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ touch secreto.txt
+juanma@servidor:~/tienda$ chmod 000 secreto.txt
+juanma@servidor:~/tienda$ rm secreto.txt
+rm: remove write-protected regular empty file 'secreto.txt'? s
+juanma@servidor:~/tienda$ ls secreto.txt
+ls: no se puede acceder a 'secreto.txt': No existe el archivo o directorio</code></pre>
+  <p>Avisa de que está protegido, pero lo borra, porque la carpeta es mía y tengo la <code>w</code>. Al revés, en una carpeta sin <code>w</code> no se puede borrar nada aunque el fichero sea tuyo:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ chmod 555 facturas
+juanma@servidor:~/tienda$ rm facturas/enero.txt
+rm: cannot remove 'facturas/enero.txt': Permission denied
+juanma@servidor:~/tienda$ chmod 775 facturas</code></pre>
+  <p>A <code>root</code> esto no le afecta: puede leer y cambiar cualquier fichero.</p>
+
+  <h2>Los permisos en números</h2>
+  <p>La <code>r</code> vale 4, la <code>w</code> vale 2 y la <code>x</code> vale 1. Se suman los de cada trío y sale una cifra:</p>
+  <div class="tabla"><table>
+    <tr><th>Cifra</th><th>Letras</th><th>Suma</th></tr>
+    <tr><td>7</td><td><code>rwx</code></td><td>4 + 2 + 1</td></tr>
+    <tr><td>6</td><td><code>rw-</code></td><td>4 + 2</td></tr>
+    <tr><td>5</td><td><code>r-x</code></td><td>4 + 1</td></tr>
+    <tr><td>4</td><td><code>r--</code></td><td>4</td></tr>
+    <tr><td>3</td><td><code>-wx</code></td><td>2 + 1</td></tr>
+    <tr><td>2</td><td><code>-w-</code></td><td>2</td></tr>
+    <tr><td>1</td><td><code>--x</code></td><td>1</td></tr>
+    <tr><td>0</td><td><code>---</code></td><td>0</td></tr>
+  </table></div>
+  <p>Con las tres cifras juntas, <code>rwxr-xr-x</code> es 755. Estos son los que más salen:</p>
+  <div class="tabla"><table>
+    <tr><th>Número</th><th>Letras</th><th>Para qué se usa</th></tr>
+    <tr><td><code>755</code></td><td><code>rwxr-xr-x</code></td><td>Programas y carpetas que usan todos y solo cambia el dueño</td></tr>
+    <tr><td><code>644</code></td><td><code>rw-r--r--</code></td><td>Ficheros que todos leen y solo cambia el dueño</td></tr>
+    <tr><td><code>700</code></td><td><code>rwx------</code></td><td>Carpetas en las que solo entra el dueño</td></tr>
+    <tr><td><code>600</code></td><td><code>rw-------</code></td><td>Ficheros privados, como una clave de SSH</td></tr>
+    <tr><td><code>777</code></td><td><code>rwxrwxrwx</code></td><td>Todos pueden hacer de todo. Sirve para probar, pero no lo dejes así</td></tr>
+  </table></div>
+
+  <h2>Cambiarlos con chmod</h2>
+  <p>Se puede hacer con números o con letras. Los números cambian los nueve de una vez:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ ls -l abrir.sh
+-rw-rw-r-- 1 juanma juanma 20 Dec 14 10:15 abrir.sh
+juanma@servidor:~/tienda$ ./abrir.sh
+bash: ./abrir.sh: Permission denied
+juanma@servidor:~/tienda$ chmod 755 abrir.sh
+juanma@servidor:~/tienda$ ls -l abrir.sh
+-rwxr-xr-x 1 juanma juanma 20 Dec 14 10:15 abrir.sh
+juanma@servidor:~/tienda$ ./abrir.sh
+Tienda abierta</code></pre>
+  <p>Un script no se ejecuta hasta que tiene la <code>x</code>. El <code>./</code> del principio dice que está en esta carpeta. Sin él, Linux lo busca entre los programas del sistema y no lo encuentra.</p>
+  <p>Con letras se cambia solo lo que digas y lo demás se queda igual. Primero va a quién: <code>u</code> es el dueño, <code>g</code> el grupo y <code>o</code> los otros. Después <code>+</code> para poner o <code>-</code> para quitar, y al final el permiso:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ ls -l bicis.txt
+-rw-rw-r-- 1 juanma juanma 156 Dec 14 10:15 bicis.txt
+juanma@servidor:~/tienda$ chmod g-w,o-r bicis.txt
+juanma@servidor:~/tienda$ ls -l bicis.txt
+-rw-r----- 1 juanma juanma 156 Dec 14 10:15 bicis.txt
+juanma@servidor:~/tienda$ chmod ugo+r bicis.txt
+juanma@servidor:~/tienda$ ls -l bicis.txt
+-rw-r--r-- 1 juanma juanma 156 Dec 14 10:15 bicis.txt</code></pre>
+  <div class="aviso error"><strong>chmod u+x, g-w no funciona</strong><p>Después de la coma no puede haber un espacio. Si lo hay, <code>chmod</code> cree que <code>g-w</code> es el nombre de un fichero. Es <code>chmod u+x,g-w abrir.sh</code>.</p></div>
+  <div class="aviso error"><strong>Con chmod 75 ni el dueño puede leerlo</strong><p>Faltaba una cifra. Cuando hay menos de tres, Linux pone ceros delante, así que 75 es 075 y el que se queda sin nada es el dueño.</p></div>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ chmod 75 bicis.txt
+juanma@servidor:~/tienda$ ls -l bicis.txt
+----rwxr-x 1 juanma juanma 156 Dec 14 10:15 bicis.txt
+juanma@servidor:~/tienda$ cat bicis.txt
+cat: bicis.txt: Permission denied
+juanma@servidor:~/tienda$ chmod 664 bicis.txt</code></pre>
+
+  <h2>Calculadora de permisos</h2>
+  <p>Marca las casillas, o escribe el número o las letras. Lo demás se cambia solo.</p>
+  <noscript><div class="aviso cuidado"><strong>Hace falta JavaScript</strong><p>Sin él solo se ve el resultado del ejemplo.</p></div></noscript>
+  <form class="calculadora permisos" id="permisos">
+    <p><label for="per-numero">Número</label><input id="per-numero" name="numero" value="755" maxlength="4" inputmode="numeric" autocomplete="off" spellcheck="false"></p>
+    <p><label for="per-letras">Letras</label><input id="per-letras" name="letras" value="rwxr-xr-x" maxlength="10" autocomplete="off" autocapitalize="none" spellcheck="false"></p>
+    <p class="permisos__tipo"><label for="per-tipo">Es de</label><select id="per-tipo" name="tipo"><option value="fichero" selected>un fichero</option><option value="carpeta">una carpeta</option></select></p>
+    <table class="permisos__casillas">
+      <tr><td></td><th scope="col">Leer <small>r = 4</small></th><th scope="col">Escribir <small>w = 2</small></th><th scope="col">Ejecutar <small>x = 1</small></th></tr>
+      <tr><th scope="row">Dueño</th><td><input type="checkbox" aria-label="Dueño, leer" checked></td><td><input type="checkbox" aria-label="Dueño, escribir" checked></td><td><input type="checkbox" aria-label="Dueño, ejecutar" checked></td></tr>
+      <tr><th scope="row">Grupo</th><td><input type="checkbox" aria-label="Grupo, leer" checked></td><td><input type="checkbox" aria-label="Grupo, escribir"></td><td><input type="checkbox" aria-label="Grupo, ejecutar" checked></td></tr>
+      <tr><th scope="row">Otros</th><td><input type="checkbox" aria-label="Otros, leer" checked></td><td><input type="checkbox" aria-label="Otros, escribir"></td><td><input type="checkbox" aria-label="Otros, ejecutar" checked></td></tr>
+    </table>
+    <p class="calculadora__error" role="alert" hidden></p>
+  </form>
+  <div id="permisos-resultado">
+    <p id="per-resumen" role="status"><code>chmod 755</code> lo deja en <code>-rwxr-xr-x</code>.</p>
+    <div class="tabla"><table id="per-tabla"><tr><th>Quién</th><th>Letras</th><th>Suma</th><th>Qué puede hacer</th></tr><tr><td>Dueño</td><td><code>rwx</code></td><td>4 + 2 + 1 = 7</td><td>Leerlo, cambiarlo y ejecutarlo</td></tr><tr><td>Grupo</td><td><code>r-x</code></td><td>4 + 1 = 5</td><td>Leerlo y ejecutarlo</td></tr><tr><td>Otros</td><td><code>r-x</code></td><td>4 + 1 = 5</td><td>Leerlo y ejecutarlo</td></tr></table></div>
+    <p id="per-mascara">Con <code>umask 022</code> las carpetas nuevas salen con 755 y los ficheros, con 644.</p>
+  </div>
+  <p class="nota">Lo que puede hacer cada uno está probado con otro usuario en Ubuntu Server, y las 512 combinaciones dan lo mismo que <code>ls -l</code>. Se puede compartir una con la dirección, por ejemplo <a href="#640">con el 640</a>.</p>
+  <script src="/guia-linux/js/permisos.js?v=20261225" defer></script>
+
+  <h2>Cambiar el dueño: chown y chgrp</h2>
+  <p>Con el usuario <code>ana</code> y el grupo <code>taller</code> del <a href="/guia-linux/usuarios-y-grupos/">capítulo anterior</a>:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ sudo chown ana bicis.txt
+juanma@servidor:~/tienda$ sudo chgrp taller bicis.txt
+juanma@servidor:~/tienda$ ls -l bicis.txt
+-rw-rw-r-- 1 ana taller 156 Dec 14 10:15 bicis.txt
+juanma@servidor:~/tienda$ sudo chown juanma:juanma bicis.txt</code></pre>
+  <p>Con <code>chown ana:taller</code> se cambian los dos a la vez, y con <code>chown :taller</code> solo el grupo, igual que con <code>chgrp</code>. Hace falta <code>sudo</code> aunque el fichero sea tuyo: un usuario normal no puede dárselo a otro.</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ chown ana bicis.txt
+chown: changing ownership of 'bicis.txt': Operation not permitted (os error 1)</code></pre>
+
+  <h2>Con qué permisos nacen: umask</h2>
+  <p>La máscara dice qué permisos se quitan al crear algo. Se quitan de 777 si es una carpeta y de 666 si es un fichero:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ umask
+0002
+juanma@servidor:~/tienda$ umask 027
+juanma@servidor:~/tienda$ mkdir nueva
+juanma@servidor:~/tienda$ touch nuevo.txt
+juanma@servidor:~/tienda$ ls -ld nueva nuevo.txt
+drwxr-x--- 2 juanma juanma 4096 Dec 25 14:33 nueva
+-rw-r----- 1 juanma juanma    0 Dec 25 14:33 nuevo.txt</code></pre>
+  <div class="tabla"><table>
+    <tr><th>Máscara</th><th>Carpetas</th><th>Ficheros</th></tr>
+    <tr><td><code>002</code></td><td>775, <code>rwxrwxr-x</code></td><td>664, <code>rw-rw-r--</code></td></tr>
+    <tr><td><code>022</code></td><td>755, <code>rwxr-xr-x</code></td><td>644, <code>rw-r--r--</code></td></tr>
+    <tr><td><code>027</code></td><td>750, <code>rwxr-x---</code></td><td>640, <code>rw-r-----</code></td></tr>
+    <tr><td><code>077</code></td><td>700, <code>rwx------</code></td><td>600, <code>rw-------</code></td></tr>
+  </table></div>
+  <p>En la Debian de clase <code>umask</code> daba 0022 y en este Ubuntu da 0002. Por eso en esta guía los ficheros nuevos salen con la <code>w</code> del grupo.</p>
+  <ul>
+    <li><b>Ningún fichero nace con la x.</b> Ni siquiera con <code>umask 000</code>. Hay que ponérsela después con <code>chmod</code>.</li>
+    <li><b>No es una resta.</b> Con <code>umask 177</code>, 666 menos 177 daría 489, que no es ni un permiso. Lo que sale es 600: se quita lo que diga la máscara y, si ya no estaba, se queda igual.</li>
+    <li><b>Solo dura en esa terminal.</b> Al abrir otra vuelve a ser la de antes.</li>
+  </ul>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-letras-y-numeros">
+    <h3>Ejercicio 7.1 · De letras a números</h3>
+    <p>Pasa a números <code>rw-r--r--</code>, <code>rwxr-x---</code>, <code>r--------</code> y <code>rw-rw-rw-</code>. Pasa a letras 711, 570, 664 y 401.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <div class="tabla"><table>
+          <tr><th>Te dan</th><th>Sale</th><th>Por qué</th></tr>
+          <tr><td><code>rw-r--r--</code></td><td>644</td><td>4 + 2, 4 y 4</td></tr>
+          <tr><td><code>rwxr-x---</code></td><td>750</td><td>4 + 2 + 1, 4 + 1 y nada</td></tr>
+          <tr><td><code>r--------</code></td><td>400</td><td>4, nada y nada</td></tr>
+          <tr><td><code>rw-rw-rw-</code></td><td>666</td><td>4 + 2 las tres veces</td></tr>
+          <tr><td>711</td><td><code>rwx--x--x</code></td><td>7 es <code>rwx</code> y 1 es <code>--x</code></td></tr>
+          <tr><td>570</td><td><code>r-xrwx---</code></td><td>5 es <code>r-x</code>, 7 es <code>rwx</code> y 0 es <code>---</code></td></tr>
+          <tr><td>664</td><td><code>rw-rw-r--</code></td><td>6 es <code>rw-</code> y 4 es <code>r--</code></td></tr>
+          <tr><td>401</td><td><code>r-------x</code></td><td>4 es <code>r--</code>, 0 es <code>---</code> y 1 es <code>--x</code></td></tr>
+        </table></div>
+        <p>El 1 suelto es <code>--x</code>, con la equis al final. Es fácil escribirla la primera, y entonces ya no es un permiso.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-quien-puede">
+    <h3>Ejercicio 7.2 · ¿Quién puede?</h3>
+    <p><code>ana</code> está en el grupo <code>taller</code>, <code>marta</code> en <code>ventas</code> y <code>luis</code> en los dos. Esta es la carpeta <code>/home/bicis</code> y lo que hay dentro:</p>
+    <pre class="salida"><code>juanma@servidor:~/tienda$ sudo ls -ld /home/bicis
+drwxrwx--- 2 ana taller 4096 Dec 25 14:33 /home/bicis
+juanma@servidor:~/tienda$ sudo ls -l /home/bicis
+total 8
+-rw-r----- 1 ana  taller 156 Dec 25 14:33 precios.txt
+-rwxr-x--- 1 luis ventas  20 Dec 25 14:33 turno.sh</code></pre>
+    <ol>
+      <li>¿Quién puede leer <code>precios.txt</code>?</li>
+      <li>¿Puede <code>luis</code> cambiarlo?</li>
+      <li>¿Y borrarlo?</li>
+      <li>¿Puede <code>marta</code> ejecutar <code>turno.sh</code>?</li>
+      <li>¿Y <code>ana</code>?</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ol>
+          <li><code>ana</code>, que es la dueña, y <code>luis</code>, que está en el grupo. <code>marta</code> no.</li>
+          <li>No. El grupo solo tiene la <code>r</code>.</li>
+          <li>Sí. Para borrar cuentan los permisos de la carpeta, y ahí el grupo <code>taller</code> tiene la <code>w</code> y la <code>x</code>.</li>
+          <li>No. El grupo <code>ventas</code> tiene la <code>x</code> en el fichero, pero ella no puede ni entrar en la carpeta.</li>
+          <li>Tampoco. Entra en la carpeta, pero no es la dueña de <code>turno.sh</code> ni está en <code>ventas</code>. Le toca el último trío, que está vacío.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-dos-formas">
+    <h3>Ejercicio 7.3 · De dos formas</h3>
+    <ol>
+      <li>Un fichero tiene <code>rwxrw-r-x</code> y quieres que tenga <code>rw-r-----</code>. Hazlo con números y con letras.</li>
+      <li>¿Qué máscara hay que poner para que las carpetas nuevas salgan con <code>rwxr-x--x</code>?</li>
+      <li>Con esa máscara, ¿cómo salen los ficheros?</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="bash"><code>chmod 640 abrir.sh
+chmod u-x,g-w,o-rx abrir.sh</code></pre>
+        <p>La máscara es <code>026</code>. Al dueño no se le quita nada. Al grupo se le quita la <code>w</code>, que es 2. A los otros se les quitan la <code>r</code> y la <code>w</code>, que son 6.</p>
+        <p>Los ficheros salen con <code>rw-r-----</code>, que es 640. La <code>x</code> de los otros no aparece, porque ningún fichero nace con ella.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 8: los mensajes de error. Los de Debian están copiados tal cual -->
+<article data-ruta="errores" data-nombre="Errores"
+  data-titulo="Errores de la terminal de Linux y cómo se arreglan"
+  data-descripcion="«Permiso denegado», «orden no encontrada», «No existe el fichero o el directorio»… Qué significa cada error de la terminal de Linux, en español y en inglés.">
+  <p class="antetitulo">Capítulo 8</p>
+  <h1>Errores de la terminal y cómo se arreglan</h1>
+  <p class="entradilla">Todos han salido probando los comandos de la guía. Pongo el mensaje como sale en Debian en español y, debajo, cómo es en inglés.</p>
+  <p>Los mensajes tienen dos partes. Al principio va el programa que se queja y al final, el motivo. Lo que hay que leer es el final.</p>
+
+  <h2>«Orden no encontrada»</h2>
+  <pre class="salida"><code>$ hola
+bash: hola: orden no encontrada
+$ abrir.sh
+bash: abrir.sh: orden no encontrada
+$ useradd pepe
+bash: useradd: orden no encontrada</code></pre>
+  <p>En inglés es <i>command not found</i>. Mira esto, por orden:</p>
+  <ul>
+    <li>Está mal escrito, o con alguna mayúscula.</li>
+    <li>Es un script tuyo y falta el <code>./</code> delante: <code>./abrir.sh</code>.</li>
+    <li>Es un comando de administrador. En Debian, <code>useradd</code> no lo encuentra un usuario normal, y con <code>sudo useradd</code> sí.</li>
+    <li>No está instalado. Ubuntu Server dice cómo se instala:</li>
+  </ul>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ tree
+Command 'tree' not found, but can be installed with:
+sudo snap install tree  # version 2.3.2+pkg-a341, or
+sudo apt  install tree  # version 2.3.1-1
+See 'snap info tree' for additional versions.</code></pre>
+
+  <h2>«No existe el fichero o el directorio»</h2>
+  <pre class="salida"><code>$ cd noexiste
+bash: cd: noexiste: No existe el fichero o el directorio
+$ rm noexiste
+rm: no se puede borrar 'noexiste': No existe el fichero o el directorio
+$ cp facturas/*.txt juntas
+cp: target 'juntas': No existe el fichero o el directorio</code></pre>
+  <p>En inglés, <i>No such file or directory</i>. Casi siempre es por la ruta. Mira con <code>pwd</code> dónde estás y con <code>ls</code> cómo se llama de verdad. Las mayúsculas cuentan, y una barra de más al principio lo busca en la raíz.</p>
+  <p>El tercero es distinto. Para copiar varios ficheros, el destino tiene que ser una carpeta, y hay que crearla antes con <code>mkdir</code>.</p>
+
+  <h2>«Permiso denegado»</h2>
+  <pre class="salida"><code>$ ls /root
+ls: no se puede abrir el directorio '/root': Permiso denegado
+$ cat /etc/shadow
+cat: /etc/shadow: Permiso denegado
+$ ./abrir.sh
+bash: ./abrir.sh: Permiso denegado</code></pre>
+  <p>En inglés, <i>Permission denied</i>. Los dos primeros son del sistema y se ven con <code>sudo</code>. En el tercero el script es mío, pero le falta la <code>x</code>: se arregla con <code>chmod u+x abrir.sh</code>.</p>
+  <p>Si el fichero parece tener buenos permisos, mira los de las carpetas de la ruta. Si en una de ellas no tienes la <code>x</code>, no llegas a lo que hay dentro.</p>
+  <div class="aviso error"><strong>También con sudo delante</strong><p>En <code class="largo">sudo echo hola &gt; /etc/nuevo.txt</code>, el <code>sudo</code> solo vale para <code>echo</code>. El fichero lo abre tu terminal, que no es <code>root</code>. Lo más sencillo es escribirlo con <code>sudo nano /etc/nuevo.txt</code>.</p></div>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ sudo echo hola &gt; /etc/nuevo.txt
+bash: /etc/nuevo.txt: Permission denied</code></pre>
+
+  <h2>«Operación no permitida»</h2>
+  <pre class="salida"><code>$ chmod 600 /etc/passwd
+chmod: cambiando los permisos de '/etc/passwd': Operación no permitida
+$ chown root bicis.txt
+chown: cambiando el propietario de 'bicis.txt': Operación no permitida</code></pre>
+  <p>En inglés, <i>Operation not permitted</i>. Los permisos de un fichero solo los cambian su dueño y <code>root</code>, y el dueño solo lo cambia <code>root</code>. Hace falta <code>sudo</code>.</p>
+
+  <h2>«Es un directorio»</h2>
+  <pre class="salida"><code>$ rm facturas
+rm: no se puede borrar 'facturas': Es un directorio
+$ cat facturas
+cat: facturas: Es un directorio
+$ cp facturas copia
+cp: -r not specified; omitting directory 'facturas'</code></pre>
+  <p>En inglés, <i>Is a directory</i>. Esa orden es para ficheros y le has dado una carpeta. Para borrarla es <code>rm -r</code>, para copiarla <code>cp -r</code>, y para ver lo que tiene, <code>ls</code>. El de <code>cp</code> sale en inglés hasta en Debian, y quiere decir que no ha copiado nada.</p>
+
+  <h2>«No es un directorio»</h2>
+  <pre class="salida"><code>$ cd bicis.txt
+bash: cd: bicis.txt: No es un directorio</code></pre>
+  <p>En inglés, <i>Not a directory</i>. Es el caso contrario: has intentado entrar en un fichero.</p>
+
+  <h2>«El directorio no está vacío»</h2>
+  <pre class="salida"><code>$ rmdir facturas
+rmdir: fallo al borrar 'facturas': El directorio no está vacío</code></pre>
+  <p>En inglés, <i>Directory not empty</i>. <code>rmdir</code> solo borra carpetas vacías. Si parece vacía, mira los ocultos con <code>ls -a</code>. Para borrarla con todo es <code>rm -r</code>.</p>
+
+  <h2>«El fichero ya existe»</h2>
+  <pre class="salida"><code>$ mkdir facturas
+mkdir: cannot create directory ‘facturas’: El fichero ya existe</code></pre>
+  <p>En inglés, <i>File exists</i>. Ya hay algo con ese nombre, que puede ser una carpeta o un fichero. Si sale el nombre a medias, faltan las comillas de un nombre con espacios.</p>
+
+  <h2>«Modo inválido»</h2>
+  <pre class="salida"><code>$ chmod 888 bicis.txt
+chmod: modo inválido: ‘888’
+Pruebe 'chmod --help' para más información.
+$ chmod u+rw, g+r bicis.txt
+chmod: modo inválido: ‘u+rw,’
+Pruebe 'chmod --help' para más información.</code></pre>
+  <p>En inglés, <i>invalid mode</i>. Las cifras solo llegan hasta el 7. En la segunda sobra el espacio de después de la coma. Ubuntu 26.04 dice otra cosa que se entiende peor:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ chmod 888 bicis.txt
+chmod: invalid digit found in string</code></pre>
+
+  <h2>«Falta un operando»</h2>
+  <pre class="salida"><code>$ mkdir
+mkdir: falta un operando
+Pruebe 'mkdir --help' para más información.
+$ chmod 755
+chmod: falta un operando después de ‘755’
+Pruebe 'chmod --help' para más información.
+$ cp bicis.txt
+cp: falta el fichero de destino después de 'bicis.txt'
+Pruebe 'cp --help' para más información.</code></pre>
+  <p>En inglés, <i>missing operand</i>. La orden está a medias. En <code>cp</code> y en <code>mv</code> suele faltar el destino: si es la carpeta en la que estás, se pone un punto.</p>
+
+  <h2>«Las rutas-de-acceso deben preceder la expresión»</h2>
+  <pre class="salida"><code>$ find . -name *.txt
+find: Las rutas-de-acceso deben preceder la expresión: `bicis.txt'
+find: posible patrón sin entrecomillar después del predicado `-name'?</code></pre>
+  <p>En inglés, <i>paths must precede expression</i>. Es lo de las <a href="/guia-linux/find/#el-patron-va-entre-comillas">comillas de <code>find</code></a>. La segunda línea ya lo dice: <code>find . -name "*.txt"</code>.</p>
+
+  <h2>Los que no avisan</h2>
+  <p>Estos son peores, porque no sale ningún error:</p>
+  <div class="tabla"><table>
+    <tr><th>Lo que ves después</th><th>Por qué</th><th>Dónde está</th></tr>
+    <tr><td>Un fichero vacío</td><td>Guardar con <code>&gt;</code> en el mismo fichero que se está leyendo</td><td><a href="/guia-linux/grep-sort-y-cut/#sort-ordenar-por-una-columna">sort</a></td></tr>
+    <tr><td>Ha desaparecido lo que tenía</td><td><code>&gt;</code> en vez de <code>&gt;&gt;</code>, o un <code>cp</code> encima de otro fichero</td><td><a href="/guia-linux/ver-ficheros/#guardar-con-y">&gt; y &gt;&gt;</a></td></tr>
+    <tr><td>Una carpeta dentro de su propia copia</td><td>Repetir <code>cp -r</code></td><td><a href="/guia-linux/copiar-mover-y-borrar/#copiar-con-cp">cp</a></td></tr>
+    <tr><td>Los números mal ordenados</td><td><code>sort</code> sin <code>-n</code></td><td><a href="/guia-linux/grep-sort-y-cut/#sort-ordenar-por-una-columna">sort</a></td></tr>
+    <tr><td><code>find</code> encuentra menos de lo que hay</td><td>El patrón sin comillas</td><td><a href="/guia-linux/find/#el-patron-va-entre-comillas">find</a></td></tr>
+    <tr><td>Un usuario sin carpeta personal</td><td><code>useradd</code> sin <code>-m</code></td><td><a href="/guia-linux/usuarios-y-grupos/#crear-grupos-y-usuarios">useradd</a></td></tr>
+    <tr><td>El dueño no puede abrir su fichero</td><td><code>chmod</code> con dos cifras</td><td><a href="/guia-linux/permisos/#cambiarlos-con-chmod">chmod</a></td></tr>
+    <tr><td>La terminal no contesta</td><td>Falta el fichero, y espera a que escribas. Se sale con <kbd>Ctrl</kbd> + <kbd>C</kbd></td><td><a href="/guia-linux/grep-sort-y-cut/#grep-las-lineas-que-tienen-un-texto">grep</a></td></tr>
+  </table></div>
+</article>
+
+<!-- Capítulo 9: ejercicios -->
+<article data-ruta="ejercicios-resueltos" data-nombre="Ejercicios resueltos"
+  data-titulo="Ejercicios de comandos de Linux resueltos"
+  data-descripcion="Seis ejercicios de comandos de Linux resueltos y probados: rutas, comodines, grep y sort, una carpeta compartida con permisos y uno como los de examen.">
+  <p class="antetitulo">Capítulo 9</p>
+  <h1>Ejercicios de Linux resueltos</h1>
+  <p class="entradilla">Son con la <a href="/guia-linux/#la-carpeta-de-practicas">carpeta de la tienda</a>. Hazlos en la terminal y no solo en papel, que así ves si te has equivocado. Todas las soluciones están probadas en Ubuntu Server 26.04.</p>
+
+  <h2>Por temas</h2>
+  <section class="ejercicio" id="ej-estructura">
+    <h3>Ejercicio 9.1 · Cambiar la estructura</h3>
+    <p>Estás en <code>~/tienda/fotos</code>. Sin moverte de ahí y con rutas relativas:</p>
+    <ol>
+      <li>Crea dentro de <code>fotos</code> las carpetas <code>bicis</code> y <code>local</code>.</li>
+      <li>Mueve a <code>bicis</code> las fotos que empiezan por una b y un número.</li>
+      <li>Mueve a <code>local</code> las otras dos.</li>
+      <li>Cámbiale el nombre a <code>proveedores/2025</code> por <code>antiguos</code>.</li>
+      <li>Copia la carpeta <code>facturas</code> entera dentro de <code>proveedores/2026</code>.</li>
+      <li>Enseña todo lo que hay en <code>tienda</code> y en sus carpetas.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="bash"><code>mkdir bicis local
+mv b[0-9]* bicis
+mv escaparate.jpg Logo.png local
+mv ../proveedores/2025 ../proveedores/antiguos
+cp -r ../facturas ../proveedores/2026
+ls -R ..</code></pre>
+        <p>En el 2 no vale <code>mv b* bicis</code>. La carpeta <code>bicis</code> también empieza por b, y <code>mv</code> protesta porque no puede meterla dentro de sí misma.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-usr-bin">
+    <h3>Ejercicio 9.2 · Comodines en el sistema</h3>
+    <p>Los programas están en <code>/usr/bin</code> y la configuración, en <code>/etc</code>. Escribe la orden para ver:</p>
+    <ol>
+      <li>Los programas que empiezan por y o por z.</li>
+      <li>Los que tienen solo dos letras y la primera es una l.</li>
+      <li>Los que tienen dos números seguidos y terminan en m.</li>
+      <li>Los que no empiezan por una letra minúscula.</li>
+      <li>Las carpetas de <code>/etc</code> que terminan en <code>.d</code> y empiezan por una vocal, sin ver lo de dentro.</li>
+      <li>Cuántos programas empiezan por g.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="bash"><code>ls /usr/bin/[yz]*
+ls /usr/bin/l?
+ls /usr/bin/*[0-9][0-9]*m
+ls -d /usr/bin/[!a-z]*
+ls -d /etc/[aeiou]*.d
+ls -d /usr/bin/g* | wc -l</code></pre>
+        <p>En las que pueden salir carpetas va la <code>-d</code>. Sin ella, <code>ls</code> enseña lo que hay dentro de cada una. En el 6, al pasar por la tubería sale un nombre por línea, y <code>wc -l</code> cuenta las líneas.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-averias">
+    <h3>Ejercicio 9.3 · Las averías</h3>
+    <p>Crea <code>averias.txt</code> con <code>nano</code>. Son la fecha, la bici, la avería, quién la arregla y las horas:</p>
+    <pre data-lenguaje="averias.txt"><code>03/12:B02:Cadena:Ana:2
+05/12:B07:Frenos:Luis:1
+09/12:B01:Pinchazo:Ana:1
+10/12:B04:Cadena:Marta:3
+15/12:B02:Frenos:Luis:12
+18/12:B06:Pinchazo:Marta:1</code></pre>
+    <p>Escribe una orden para cada cosa:</p>
+    <ol>
+      <li>La fecha y la bici de las averías que ha arreglado Ana.</li>
+      <li>Cuántas son de frenos.</li>
+      <li>La que más horas ha llevado.</li>
+      <li>Guardar en <code>por-tecnico.txt</code> la lista ordenada por quien la arregla.</li>
+      <li>Añadir a <code>resumen.txt</code>, sin borrar lo que tenga, las que no son de Luis, de más horas a menos.</li>
+      <li>Guardar en <code>nuevas.txt</code> la lista con «Rueda pinchada» en vez de «Pinchazo».</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="bash"><code>grep Ana averias.txt | cut -d: -f1,2
+grep -c Frenos averias.txt
+sort -t: -k5 -n averias.txt | tail -n 1
+sort -t: -k4 averias.txt &gt; por-tecnico.txt
+grep -v Luis averias.txt | sort -t: -k5 -n -r &gt;&gt; resumen.txt
+sed 's/Pinchazo/Rueda pinchada/' averias.txt &gt; nuevas.txt</code></pre>
+        <p>En el 3 hace falta la <code>-n</code>. Sin ella el 12 va antes que el 2, y saldría como la más larga una de 3 horas. Así queda <code>resumen.txt</code>:</p>
+        <pre class="salida"><code>juanma@servidor:~/tienda$ cat resumen.txt
+10/12:B04:Cadena:Marta:3
+03/12:B02:Cadena:Ana:2
+18/12:B06:Pinchazo:Marta:1
+09/12:B01:Pinchazo:Ana:1</code></pre>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-compartida">
+    <h3>Ejercicio 9.4 · Una carpeta para el taller</h3>
+    <ol>
+      <li>Crea el grupo <code>taller</code>, y a <code>ana</code> y <code>luis</code> con ese grupo como principal. Crea también a <code>marta</code>, sin meterla en él.</li>
+      <li>Crea <code>/home/taller</code>. Los del grupo pueden entrar, ver y crear. Los demás, nada.</li>
+      <li>Como <code>ana</code>, pon <code>umask 022</code> y crea dentro <code>lista.txt</code> con una línea.</li>
+      <li>Como <code>luis</code>, intenta añadirle otra. ¿Se puede?</li>
+      <li>Arréglalo.</li>
+      <li>¿Qué pasa si entra <code>marta</code>?</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre class="salida"><code>juanma@servidor:~/tienda$ sudo groupadd taller
+juanma@servidor:~/tienda$ sudo useradd -m -g taller ana
+juanma@servidor:~/tienda$ sudo useradd -m -g taller luis
+juanma@servidor:~/tienda$ sudo useradd -m marta
+juanma@servidor:~/tienda$ sudo mkdir /home/taller
+juanma@servidor:~/tienda$ sudo chown :taller /home/taller
+juanma@servidor:~/tienda$ sudo chmod 770 /home/taller
+juanma@servidor:~/tienda$ ls -ld /home/taller
+drwxrwx--- 2 root taller 4096 Dec 25 14:33 /home/taller</code></pre>
+        <p>Después de ponerles contraseña con <code>passwd</code>, entro como <code>ana</code> y como <code>luis</code>:</p>
+        <pre class="salida"><code>juanma@servidor:~/tienda$ su - ana
+Password:
+$ umask 022
+$ echo "Revisar la B02" &gt; /home/taller/lista.txt
+$ ls -l /home/taller
+total 4
+-rw-r--r-- 1 ana taller 15 Dec 25 14:33 lista.txt
+$ exit
+juanma@servidor:~/tienda$ su - luis
+Password:
+$ echo "Pedir cadenas" &gt;&gt; /home/taller/lista.txt
+-sh: 1: cannot create /home/taller/lista.txt: Permission denied
+$ exit</code></pre>
+        <p>No se puede. El fichero ha nacido con <code>rw-r--r--</code>, y al grupo le falta la <code>w</code>. Lo arregla <code>ana</code>, que es la dueña:</p>
+        <pre class="salida"><code>juanma@servidor:~/tienda$ su - ana
+Password:
+$ chmod g+w /home/taller/lista.txt
+$ exit
+juanma@servidor:~/tienda$ su - luis
+Password:
+$ echo "Pedir cadenas" &gt;&gt; /home/taller/lista.txt
+$ cat /home/taller/lista.txt
+Revisar la B02
+Pedir cadenas
+$ exit
+juanma@servidor:~/tienda$ su - marta
+Password:
+$ ls /home/taller
+ls: no se puede abrir el directorio '/home/taller': Permiso denegado
+$ exit</code></pre>
+        <p>A <code>marta</code> le toca el último trío de la carpeta, que está vacío, así que no puede ni ver lo que hay. Para que no pase lo del 4 con cada fichero nuevo, <code>ana</code> y <code>luis</code> tendrían que usar <code>umask 002</code>.</p>
+        <p>Pongo la máscara a mano porque al entrar con <code>su</code> se queda la que tenías tú. La mía es 002, y con ella el fichero habría salido con la <code>w</code> del grupo.</p>
+      </div>
+    </details>
+  </section>
+
+  <h2>Encontrar el fallo</h2>
+  <section class="ejercicio" id="ej-fallos">
+    <h3>Ejercicio 9.5 · Siete órdenes que están mal</h3>
+    <p>Estás en <code>~/tienda</code>. Di qué falla en cada una y cómo tendría que ser.</p>
+    <pre class="salida"><code>1.  cd home/juanma/tienda/fotos
+2.  mkdir Fotos viejas
+3.  cp fotos proveedores/2026
+4.  sort -t: -k4 bicis.txt &gt; bicis.txt
+5.  chmod u+x, o-r abrir.sh
+6.  find . -name *.txt
+7.  grep -c bicis.txt Negra</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ol>
+          <li>Le falta la barra del principio, así que la busca dentro de <code>tienda</code>. Es <code class="largo">cd /home/juanma/tienda/fotos</code>, o <code>cd fotos</code> a secas.</li>
+          <li>Crea dos carpetas, porque faltan las comillas: <code>mkdir "Fotos viejas"</code>.</li>
+          <li>No copia nada. Una carpeta se copia con <code class="largo">cp -r fotos proveedores/2026</code>.</li>
+          <li>Tiene dos fallos. Deja <code>bicis.txt</code> vacío, porque lo guarda encima de sí mismo. Y para ordenar precios falta la <code>-n</code>. Es <code class="largo">sort -t: -k4 -n -o bicis.txt bicis.txt</code>.</li>
+          <li>Sobra el espacio de después de la coma: <code>chmod u+x,o-r abrir.sh</code>.</li>
+          <li>Faltan las comillas, y solo encuentra <code>bicis.txt</code>. Es <code>find . -name "*.txt"</code>.</li>
+          <li>Están al revés. Primero va lo que se busca y después dónde: <code>grep -c Negra bicis.txt</code>.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <h2>Como los de examen</h2>
+  <section class="ejercicio" id="ej-examen">
+    <h3>Ejercicio 9.6 · Todo junto</h3>
+    <p>Estás en <code>~/tienda</code>. Escribe una sola línea para cada apartado:</p>
+    <ol>
+      <li>Guarda en <code>informe.txt</code> el listado completo de <code>tienda</code>, con lo que hay en cada carpeta.</li>
+      <li>Añade al final del mismo fichero las bicis, de la más cara a la más barata.</li>
+      <li>Crea <code>negras.txt</code> con el código y el precio de las bicis negras.</li>
+      <li>Haz que a <code>negras.txt</code> solo lo puedan leer y cambiar el dueño y el grupo.</li>
+      <li>Crea en <code>proveedores/2026</code> un enlace simbólico a <code>bicis.txt</code>.</li>
+      <li>Cuenta cuántos ficheros <code>.txt</code> hay en <code>tienda</code> y en sus carpetas.</li>
+      <li>Haz que las carpetas que se creen desde ahora salgan con <code>rwxr-x---</code>.</li>
+      <li>Borra <code>fotos</code> con todo lo que tiene, usando la ruta absoluta.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="bash"><code>ls -lR &gt; informe.txt
+sort -t: -k4 -n -r bicis.txt &gt;&gt; informe.txt
+grep Negra bicis.txt | cut -d: -f1,4 &gt; negras.txt
+chmod 660 negras.txt
+ln -s ~/tienda/bicis.txt proveedores/2026
+find . -type f -name "*.txt" | wc -l
+umask 027
+rm -r /home/juanma/tienda/fotos</code></pre>
+        <p>En el 5 el original va con la ruta absoluta. Un enlace guarda lo que escribas y lo busca desde donde está él. Con <code class="largo">ln -s bicis.txt proveedores/2026</code> buscaría <code>bicis.txt</code> dentro de <code>2026</code>, que es el propio enlace, y no se podría abrir.</p>
+        <p>En el 6 salen 6: las tres facturas, <code>bicis.txt</code> y los dos que se han creado en el 1 y en el 3. El enlace no se cuenta, porque no es un fichero normal y con <code>-type f</code> se queda fuera.</p>
+      </div>
+    </details>
+  </section>
+</article>

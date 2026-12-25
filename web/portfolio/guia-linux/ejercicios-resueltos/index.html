@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejercicios de comandos de Linux resueltos</title>
+<meta name="description" content="Seis ejercicios de comandos de Linux resueltos y probados: rutas, comodines, grep y sort, una carpeta compartida con permisos y uno como los de examen.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-linux/ejercicios-resueltos/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Ejercicios de comandos de Linux resueltos">
+<meta property="og:description" content="Seis ejercicios de comandos de Linux resueltos y probados: rutas, comodines, grep y sort, una carpeta compartida con permisos y uno como los de examen.">
+<meta property="og:url" content="https://juanmarosado.com/guia-linux/ejercicios-resueltos/">
+<meta property="og:image" content="https://juanmarosado.com/guia-linux/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: comandos de Linux con ejercicios resueltos y calculadora de permisos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Ejercicios de comandos de Linux resueltos",
+      "description": "Seis ejercicios de comandos de Linux resueltos y probados: rutas, comodines, grep y sort, una carpeta compartida con permisos y uno como los de examen.",
+      "image": "https://juanmarosado.com/guia-linux/img/og.png",
+      "url": "https://juanmarosado.com/guia-linux/ejercicios-resueltos/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-linux/ejercicios-resueltos/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Comandos de Linux",
+          "item": "https://juanmarosado.com/guia-linux/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Ejercicios resueltos",
+          "item": "https://juanmarosado.com/guia-linux/ejercicios-resueltos/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-linux/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Ejercicios resueltos</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Comandos de Linux</p>
+    <p class="lateral__subtitulo">Con ejercicios y calculadora de permisos</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-linux/"><span class="numero">00</span><span>Qué es y lista</span></a></li>
+      <li><a href="/guia-linux/rutas-y-ls/"><span class="numero">01</span><span>Rutas, ls y comodines</span></a></li>
+      <li><a href="/guia-linux/copiar-mover-y-borrar/"><span class="numero">02</span><span>Copiar, mover y borrar</span></a></li>
+      <li><a href="/guia-linux/ver-ficheros/"><span class="numero">03</span><span>Ver ficheros</span></a></li>
+      <li><a href="/guia-linux/grep-sort-y-cut/"><span class="numero">04</span><span>grep, sort y cut</span></a></li>
+      <li><a href="/guia-linux/find/"><span class="numero">05</span><span>find</span></a></li>
+      <li><a href="/guia-linux/usuarios-y-grupos/"><span class="numero">06</span><span>Usuarios y grupos</span></a></li>
+      <li><a href="/guia-linux/permisos/"><span class="numero">07</span><span>Permisos y chmod</span></a></li>
+      <li><a href="/guia-linux/errores/"><span class="numero">08</span><span>Errores</span></a></li>
+      <li><a href="/guia-linux/ejercicios-resueltos/" aria-current="page"><span class="numero">09</span><span>Ejercicios resueltos</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#por-temas">Por temas</a></li>
+          <li><a href="#ej-estructura">9.1 · Cambiar la estructura</a></li>
+          <li><a href="#ej-usr-bin">9.2 · Comodines en el sistema</a></li>
+          <li><a href="#ej-averias">9.3 · Las averías</a></li>
+          <li><a href="#ej-compartida">9.4 · Una carpeta para el taller</a></li>
+          <li><a href="#encontrar-el-fallo">Encontrar el fallo</a></li>
+          <li><a href="#ej-fallos">9.5 · Siete órdenes que están mal</a></li>
+          <li><a href="#como-los-de-examen">Como los de examen</a></li>
+          <li><a href="#ej-examen">9.6 · Todo junto</a></li>
+        </ol></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-linux/">Comandos de Linux</a> › Ejercicios resueltos</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 9</p>
+  <h1>Ejercicios de Linux resueltos</h1>
+  <p class="entradilla">Son con la <a href="/guia-linux/#la-carpeta-de-practicas">carpeta de la tienda</a>. Hazlos en la terminal y no solo en papel, que así ves si te has equivocado. Todas las soluciones están probadas en Ubuntu Server 26.04.</p>
+
+  <h2 id="por-temas">Por temas</h2>
+  <section class="ejercicio" id="ej-estructura">
+    <h3>Ejercicio 9.1 · Cambiar la estructura</h3>
+    <p>Estás en <code>~/tienda/fotos</code>. Sin moverte de ahí y con rutas relativas:</p>
+    <ol>
+      <li>Crea dentro de <code>fotos</code> las carpetas <code>bicis</code> y <code>local</code>.</li>
+      <li>Mueve a <code>bicis</code> las fotos que empiezan por una b y un número.</li>
+      <li>Mueve a <code>local</code> las otras dos.</li>
+      <li>Cámbiale el nombre a <code>proveedores/2025</code> por <code>antiguos</code>.</li>
+      <li>Copia la carpeta <code>facturas</code> entera dentro de <code>proveedores/2026</code>.</li>
+      <li>Enseña todo lo que hay en <code>tienda</code> y en sus carpetas.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="bash"><code>mkdir bicis local
+mv b[0-9]* bicis
+mv escaparate.jpg Logo.png local
+mv ../proveedores/2025 ../proveedores/antiguos
+cp -r ../facturas ../proveedores/2026
+ls -R ..</code></pre>
+        <p>En el 2 no vale <code>mv b* bicis</code>. La carpeta <code>bicis</code> también empieza por b, y <code>mv</code> protesta porque no puede meterla dentro de sí misma.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-usr-bin">
+    <h3>Ejercicio 9.2 · Comodines en el sistema</h3>
+    <p>Los programas están en <code>/usr/bin</code> y la configuración, en <code>/etc</code>. Escribe la orden para ver:</p>
+    <ol>
+      <li>Los programas que empiezan por y o por z.</li>
+      <li>Los que tienen solo dos letras y la primera es una l.</li>
+      <li>Los que tienen dos números seguidos y terminan en m.</li>
+      <li>Los que no empiezan por una letra minúscula.</li>
+      <li>Las carpetas de <code>/etc</code> que terminan en <code>.d</code> y empiezan por una vocal, sin ver lo de dentro.</li>
+      <li>Cuántos programas empiezan por g.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="bash"><code>ls /usr/bin/[yz]*
+ls /usr/bin/l?
+ls /usr/bin/*[0-9][0-9]*m
+ls -d /usr/bin/[!a-z]*
+ls -d /etc/[aeiou]*.d
+ls -d /usr/bin/g* | wc -l</code></pre>
+        <p>En las que pueden salir carpetas va la <code>-d</code>. Sin ella, <code>ls</code> enseña lo que hay dentro de cada una. En el 6, al pasar por la tubería sale un nombre por línea, y <code>wc -l</code> cuenta las líneas.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-averias">
+    <h3>Ejercicio 9.3 · Las averías</h3>
+    <p>Crea <code>averias.txt</code> con <code>nano</code>. Son la fecha, la bici, la avería, quién la arregla y las horas:</p>
+    <pre data-lenguaje="averias.txt"><code>03/12:B02:Cadena:Ana:2
+05/12:B07:Frenos:Luis:1
+09/12:B01:Pinchazo:Ana:1
+10/12:B04:Cadena:Marta:3
+15/12:B02:Frenos:Luis:12
+18/12:B06:Pinchazo:Marta:1</code></pre>
+    <p>Escribe una orden para cada cosa:</p>
+    <ol>
+      <li>La fecha y la bici de las averías que ha arreglado Ana.</li>
+      <li>Cuántas son de frenos.</li>
+      <li>La que más horas ha llevado.</li>
+      <li>Guardar en <code>por-tecnico.txt</code> la lista ordenada por quien la arregla.</li>
+      <li>Añadir a <code>resumen.txt</code>, sin borrar lo que tenga, las que no son de Luis, de más horas a menos.</li>
+      <li>Guardar en <code>nuevas.txt</code> la lista con «Rueda pinchada» en vez de «Pinchazo».</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="bash"><code>grep Ana averias.txt | cut -d: -f1,2
+grep -c Frenos averias.txt
+sort -t: -k5 -n averias.txt | tail -n 1
+sort -t: -k4 averias.txt &gt; por-tecnico.txt
+grep -v Luis averias.txt | sort -t: -k5 -n -r &gt;&gt; resumen.txt
+sed 's/Pinchazo/Rueda pinchada/' averias.txt &gt; nuevas.txt</code></pre>
+        <p>En el 3 hace falta la <code>-n</code>. Sin ella el 12 va antes que el 2, y saldría como la más larga una de 3 horas. Así queda <code>resumen.txt</code>:</p>
+        <pre class="salida"><code>juanma@servidor:~/tienda$ cat resumen.txt
+10/12:B04:Cadena:Marta:3
+03/12:B02:Cadena:Ana:2
+18/12:B06:Pinchazo:Marta:1
+09/12:B01:Pinchazo:Ana:1</code></pre>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-compartida">
+    <h3>Ejercicio 9.4 · Una carpeta para el taller</h3>
+    <ol>
+      <li>Crea el grupo <code>taller</code>, y a <code>ana</code> y <code>luis</code> con ese grupo como principal. Crea también a <code>marta</code>, sin meterla en él.</li>
+      <li>Crea <code>/home/taller</code>. Los del grupo pueden entrar, ver y crear. Los demás, nada.</li>
+      <li>Como <code>ana</code>, pon <code>umask 022</code> y crea dentro <code>lista.txt</code> con una línea.</li>
+      <li>Como <code>luis</code>, intenta añadirle otra. ¿Se puede?</li>
+      <li>Arréglalo.</li>
+      <li>¿Qué pasa si entra <code>marta</code>?</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre class="salida"><code>juanma@servidor:~/tienda$ sudo groupadd taller
+juanma@servidor:~/tienda$ sudo useradd -m -g taller ana
+juanma@servidor:~/tienda$ sudo useradd -m -g taller luis
+juanma@servidor:~/tienda$ sudo useradd -m marta
+juanma@servidor:~/tienda$ sudo mkdir /home/taller
+juanma@servidor:~/tienda$ sudo chown :taller /home/taller
+juanma@servidor:~/tienda$ sudo chmod 770 /home/taller
+juanma@servidor:~/tienda$ ls -ld /home/taller
+drwxrwx--- 2 root taller 4096 Dec 25 14:33 /home/taller</code></pre>
+        <p>Después de ponerles contraseña con <code>passwd</code>, entro como <code>ana</code> y como <code>luis</code>:</p>
+        <pre class="salida"><code>juanma@servidor:~/tienda$ su - ana
+Password:
+$ umask 022
+$ echo "Revisar la B02" &gt; /home/taller/lista.txt
+$ ls -l /home/taller
+total 4
+-rw-r--r-- 1 ana taller 15 Dec 25 14:33 lista.txt
+$ exit
+juanma@servidor:~/tienda$ su - luis
+Password:
+$ echo "Pedir cadenas" &gt;&gt; /home/taller/lista.txt
+-sh: 1: cannot create /home/taller/lista.txt: Permission denied
+$ exit</code></pre>
+        <p>No se puede. El fichero ha nacido con <code>rw-r--r--</code>, y al grupo le falta la <code>w</code>. Lo arregla <code>ana</code>, que es la dueña:</p>
+        <pre class="salida"><code>juanma@servidor:~/tienda$ su - ana
+Password:
+$ chmod g+w /home/taller/lista.txt
+$ exit
+juanma@servidor:~/tienda$ su - luis
+Password:
+$ echo "Pedir cadenas" &gt;&gt; /home/taller/lista.txt
+$ cat /home/taller/lista.txt
+Revisar la B02
+Pedir cadenas
+$ exit
+juanma@servidor:~/tienda$ su - marta
+Password:
+$ ls /home/taller
+ls: no se puede abrir el directorio '/home/taller': Permiso denegado
+$ exit</code></pre>
+        <p>A <code>marta</code> le toca el último trío de la carpeta, que está vacío, así que no puede ni ver lo que hay. Para que no pase lo del 4 con cada fichero nuevo, <code>ana</code> y <code>luis</code> tendrían que usar <code>umask 002</code>.</p>
+        <p>Pongo la máscara a mano porque al entrar con <code>su</code> se queda la que tenías tú. La mía es 002, y con ella el fichero habría salido con la <code>w</code> del grupo.</p>
+      </div>
+    </details>
+  </section>
+
+  <h2 id="encontrar-el-fallo">Encontrar el fallo</h2>
+  <section class="ejercicio" id="ej-fallos">
+    <h3>Ejercicio 9.5 · Siete órdenes que están mal</h3>
+    <p>Estás en <code>~/tienda</code>. Di qué falla en cada una y cómo tendría que ser.</p>
+    <pre class="salida"><code>1.  cd home/juanma/tienda/fotos
+2.  mkdir Fotos viejas
+3.  cp fotos proveedores/2026
+4.  sort -t: -k4 bicis.txt &gt; bicis.txt
+5.  chmod u+x, o-r abrir.sh
+6.  find . -name *.txt
+7.  grep -c bicis.txt Negra</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ol>
+          <li>Le falta la barra del principio, así que la busca dentro de <code>tienda</code>. Es <code class="largo">cd /home/juanma/tienda/fotos</code>, o <code>cd fotos</code> a secas.</li>
+          <li>Crea dos carpetas, porque faltan las comillas: <code>mkdir "Fotos viejas"</code>.</li>
+          <li>No copia nada. Una carpeta se copia con <code class="largo">cp -r fotos proveedores/2026</code>.</li>
+          <li>Tiene dos fallos. Deja <code>bicis.txt</code> vacío, porque lo guarda encima de sí mismo. Y para ordenar precios falta la <code>-n</code>. Es <code class="largo">sort -t: -k4 -n -o bicis.txt bicis.txt</code>.</li>
+          <li>Sobra el espacio de después de la coma: <code>chmod u+x,o-r abrir.sh</code>.</li>
+          <li>Faltan las comillas, y solo encuentra <code>bicis.txt</code>. Es <code>find . -name "*.txt"</code>.</li>
+          <li>Están al revés. Primero va lo que se busca y después dónde: <code>grep -c Negra bicis.txt</code>.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <h2 id="como-los-de-examen">Como los de examen</h2>
+  <section class="ejercicio" id="ej-examen">
+    <h3>Ejercicio 9.6 · Todo junto</h3>
+    <p>Estás en <code>~/tienda</code>. Escribe una sola línea para cada apartado:</p>
+    <ol>
+      <li>Guarda en <code>informe.txt</code> el listado completo de <code>tienda</code>, con lo que hay en cada carpeta.</li>
+      <li>Añade al final del mismo fichero las bicis, de la más cara a la más barata.</li>
+      <li>Crea <code>negras.txt</code> con el código y el precio de las bicis negras.</li>
+      <li>Haz que a <code>negras.txt</code> solo lo puedan leer y cambiar el dueño y el grupo.</li>
+      <li>Crea en <code>proveedores/2026</code> un enlace simbólico a <code>bicis.txt</code>.</li>
+      <li>Cuenta cuántos ficheros <code>.txt</code> hay en <code>tienda</code> y en sus carpetas.</li>
+      <li>Haz que las carpetas que se creen desde ahora salgan con <code>rwxr-x---</code>.</li>
+      <li>Borra <code>fotos</code> con todo lo que tiene, usando la ruta absoluta.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="bash"><code>ls -lR &gt; informe.txt
+sort -t: -k4 -n -r bicis.txt &gt;&gt; informe.txt
+grep Negra bicis.txt | cut -d: -f1,4 &gt; negras.txt
+chmod 660 negras.txt
+ln -s ~/tienda/bicis.txt proveedores/2026
+find . -type f -name "*.txt" | wc -l
+umask 027
+rm -r /home/juanma/tienda/fotos</code></pre>
+        <p>En el 5 el original va con la ruta absoluta. Un enlace guarda lo que escribas y lo busca desde donde está él. Con <code class="largo">ln -s bicis.txt proveedores/2026</code> buscaría <code>bicis.txt</code> dentro de <code>2026</code>, que es el propio enlace, y no se podría abrir.</p>
+        <p>En el 6 salen 6: las tres facturas, <code>bicis.txt</code> y los dos que se han creado en el 1 y en el 3. El enlace no se cuenta, porque no es un fichero normal y con <code>-type f</code> se queda fuera.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-linux/errores/"><small>← Anterior</small>Errores</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Comandos de Linux con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

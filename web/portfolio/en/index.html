@@ -11,6 +11,8 @@
   <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
   <link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <!-- Deja que Google enseñe la imagen grande en los resultados -->
+  <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://juanmarosado.com/en/">
   <link rel="alternate" hreflang="es" href="https://juanmarosado.com/">
   <link rel="alternate" hreflang="en" href="https://juanmarosado.com/en/">
@@ -84,7 +86,7 @@
   <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
   <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/comun/css/fonts.css">
-  <link rel="stylesheet" href="/css/styles.css?v=20261223">
+  <link rel="stylesheet" href="/css/styles.css?v=20261225b">
   <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body>
@@ -106,14 +108,15 @@
 
   <main class="columna" id="contenido">
     <h1>Juanma Rosado</h1>
-    <p class="dato">Málaga, Spain · 1st year of web development · Looking for an internship</p>
+    <p class="dato">Málaga, Spain · 1st year of web development (DAW) at IES Belén</p>
 
-    <p class="entradilla">I'm learning to code in a two-year web development course (DAW) at IES Belén. Before that I studied IT systems and networks, so I come from building computers, installing operating systems and setting up networks.</p>
-    <p>This site isn't on a hosting service: it runs on a server I built at home with Proxmox. I write guides about what I do, including the mistakes I made along the way. The guides are in Spanish.</p>
+    <p class="entradilla"><strong>I'm looking for a company for my first-year internship.</strong> Before this I studied IT systems and networks, finished with an average grade of 10 out of 10 and did an internship in each year, so I come from building computers, installing operating systems and setting up networks.</p>
+    <p>This site runs on a server I built at home with Proxmox. I write guides about what I do, including the mistakes I made along the way. The guides are in Spanish.</p>
     <p class="acciones">
       <a class="boton" href="/cv/CV_Juan_Manuel_Rosado_Trujillo.pdf?v=20261217b" download hreflang="es">Download my CV (PDF, in Spanish)</a>
       <a class="boton boton-secundario" href="/en/contact.html">Contact me</a>
     </p>
+    <p class="tecnologias">HTML · CSS · JavaScript · Java · Python · Git · Linux · Docker · Windows Server</p>
 
     <h2>Projects</h2>
     <!-- Primero los dos que siguen en marcha y después el resto, del más nuevo al más antiguo -->
@@ -130,6 +133,13 @@
         <div>
           <a href="/en/projects.html#this-website">This website, my personal portfolio</a>
           <p>HTML, CSS and JavaScript with no libraries, in Spanish and English, with dark mode.</p>
+        </div>
+      </li>
+      <li>
+        <time datetime="2026-05">May 2026</time>
+        <div>
+          <a href="/en/projects.html#reserfy">Reserfy, table bookings for restaurants</a>
+          <p>Final team project of my IT systems course, built with WordPress and Flask. I restored it and put it back online.</p>
         </div>
       </li>
       <li>
@@ -154,13 +164,6 @@
         </div>
       </li>
       <li>
-        <time datetime="2026-05">May 2026</time>
-        <div>
-          <a href="/en/projects.html#reserfy">Reserfy, table bookings for restaurants</a>
-          <p>Final team project of my IT systems course, built with WordPress and Flask. I restored it and put it back online.</p>
-        </div>
-      </li>
-      <li>
         <time datetime="2026-02">Feb 2026</time>
         <div>
           <a href="/guia-active-directory/" hreflang="es">A Windows Server domain from scratch</a>
@@ -174,6 +177,14 @@
     <p class="suave">The latest improvements to the website and the server:</p>
     <!-- La lista la escribo a mano: solo cambios que importan, sin detalles técnicos -->
     <ul class="lista-fechas">
+      <li>
+        <time datetime="2026-12-25">25 Dec 2026</time>
+        <span>Four more guides, with solved exercises: <a href="/guia-linux/" hreflang="es">Linux commands</a>, <a href="/guia-cmd/" hreflang="es">CMD commands</a>, <a href="/guia-python/" hreflang="es">Python</a> and <a href="/guia-planificacion-de-procesos/" hreflang="es">CPU scheduling</a>, with a simulator (in Spanish)</span>
+      </li>
+      <li>
+        <time datetime="2026-12-25">25 Dec 2026</time>
+        <span>Four more Ubuntu Server chapters: <a href="/guia-ubuntu-server/cron-y-anacron/" hreflang="es">scheduled tasks with cron</a>, with a tester, <a href="/guia-ubuntu-server/anadir-un-disco/" hreflang="es">adding a disk</a>, <a href="/guia-ubuntu-server/cuotas-de-disco/" hreflang="es">quotas</a> and <a href="/guia-ubuntu-server/copias-con-tar-y-cron/" hreflang="es">backups</a> (in Spanish)</span>
+      </li>
       <li>
         <time datetime="2026-12-25">25 Dec 2026</time>
         <span>Two more guides: <a href="/guia-subredes/" hreflang="es">subnetting and VLSM</a>, with a calculator, and <a href="/guia-diagrama-de-clases/" hreflang="es">UML class diagrams</a> (in Spanish)</span>
@@ -203,6 +214,6 @@
     <p>© <span id="anio">2026</span> Juanma Rosado · HTML, CSS and JavaScript, no libraries</p>
     <p><a href="https://github.com/Juanma-Rosado">GitHub</a> · <a href="https://www.linkedin.com/in/juanma-rosado-trujillo">LinkedIn</a></p>
   </footer>
-  <script src="/js/main.js?v=20261126d" defer></script>
+  <script src="/js/main.js?v=20261225" defer></script>
 </body>
 </html>

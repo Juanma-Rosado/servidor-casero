@@ -2,6 +2,16 @@
 
 Un resumen de lo que voy cambiando en el servidor y en la web. Cómo está montado cada paso lo explico en la guía: https://juanmarosado.com/servidor/
 
+## 2026-12-25 · Cuatro guías más y repaso de las que había
+- Guía nueva de comandos de Linux, con ejercicios resueltos y una calculadora de permisos.
+- Guía nueva de comandos de CMD, con ejercicios resueltos y un probador de comodines.
+- Guía nueva de planificación de procesos, con ejercicios resueltos y un simulador.
+- Guía nueva con 52 ejercicios de Python resueltos.
+- Cuatro capítulos más en la guía de Ubuntu Server: tareas programadas, con un probador de crontab, añadir un disco, cuotas y copias de seguridad.
+- He repasado las guías publicadas: ejemplos corregidos, títulos más claros y enlaces entre ellas.
+- En la guía del servidor he puesto varios pasos que faltaban.
+- En el móvil, el índice de las guías ya se puede cerrar. Proyectos tiene un índice y todas las guías juntas.
+
 ## 2026-12-25 · Guías de subredes y de diagramas de clases
 - Guía nueva de subredes y VLSM, con ejercicios resueltos y una calculadora para comprobar las cuentas.
 - Guía nueva de diagramas de clases UML: qué significa cada flecha, ejercicios resueltos y cómo sacar el código Java con Modelio.

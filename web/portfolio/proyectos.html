@@ -11,6 +11,8 @@
   <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
   <link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <!-- Deja que Google enseñe la imagen grande en los resultados -->
+  <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://juanmarosado.com/proyectos.html">
   <link rel="alternate" hreflang="es" href="https://juanmarosado.com/proyectos.html">
   <link rel="alternate" hreflang="en" href="https://juanmarosado.com/en/projects.html">
@@ -87,7 +89,7 @@
   <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
   <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/comun/css/fonts.css">
-  <link rel="stylesheet" href="/css/styles.css?v=20261223">
+  <link rel="stylesheet" href="/css/styles.css?v=20261225b">
   <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body>
@@ -110,6 +112,18 @@
     <h1>Proyectos</h1>
     <p class="dato">7 proyectos · Agrupados por dónde los hice</p>
     <p>Todos funcionan de verdad y están explicados. En cada uno cuento qué hice, cómo y qué falló.</p>
+
+    <nav aria-label="Proyectos de esta página">
+      <ul class="lista-guiones">
+        <li><a href="#servidor">Mi servidor casero con Proxmox</a></li>
+        <li><a href="#esta-web">Esta web</a></li>
+        <li><a href="#reserfy">Reserfy, reservas para restaurantes</a></li>
+        <li><a href="#guia-html">Aprender HTML</a> y <a href="#guia-java">aprender Java</a></li>
+        <li><a href="#arranque-dual">Windows 11 y Linux Mint en la misma máquina</a></li>
+        <li><a href="#windows-server">Un dominio de Windows Server</a></li>
+        <li><a href="#guias">Todas las guías</a></li>
+      </ul>
+    </nav>
 
     <section class="grupo-proyectos" id="personales" aria-labelledby="titulo-personales">
       <h2 id="titulo-personales">Proyectos personales</h2>
@@ -138,8 +152,8 @@
         </ul>
         <h4>Lo que aprendí</h4>
         <ul class="lista-guiones">
-          <li>Que algo funcione al probarlo a mano no quiere decir que funcione solo. Un script de copias falló cada noche durante semanas desde cron, y no me enteré porque tiraba los errores.</li>
-          <li>Un aviso hay que probarlo hasta que llega. Tenía Telegram configurado, pero los avisos de Proxmox seguían yendo a un correo que nadie leía.</li>
+          <li>Que algo funcione al probarlo a mano no quiere decir que funcione solo. Un script de copias falló cada noche durante semanas desde cron, y no me enteré porque los errores iban a <code>/dev/null</code>.</li>
+          <li>Un aviso hay que probarlo hasta que llegue. Tenía Telegram configurado, pero los avisos de Proxmox seguían yendo a un correo que nadie leía.</li>
           <li>En el cortafuegos importa el orden de las reglas: una regla en mal sitio dejó una máquina sin DNS y sin actualizaciones.</li>
           <li>Cambiar un fichero no cambia lo que ya está en marcha. Ahora compruebo lo que corre de verdad, no lo que dice la configuración.</li>
         </ul>
@@ -155,7 +169,7 @@
         </picture>
         <p class="dato"><time datetime="2026-11">Nov 2026</time> · Proyecto personal, sigue en marcha</p>
         <h3>Esta web, mi portfolio personal</h3>
-        <p>La web que estás viendo. Está hecha con HTML, CSS y JavaScript, sin librerías ni frameworks, y la sirve mi propio servidor. Tiene versión en inglés, modo claro y oscuro, y cuatro guías con el mismo estilo.</p>
+        <p>La web que estás viendo. Está hecha con HTML, CSS y JavaScript, sin librerías ni frameworks, y la sirve mi propio servidor. Tiene versión en inglés, modo claro y oscuro, y todas mis guías con el mismo estilo.</p>
         <figure>
           <img src="/img/proyecto-esta-web.webp" width="1200" height="675" alt="La portada de esta web dos veces: a la izquierda en modo claro y a la derecha en modo oscuro" loading="lazy">
           <figcaption>La portada, en modo claro y en modo oscuro.</figcaption>
@@ -174,7 +188,7 @@
           <li>Que una página se vea bien no quiere decir que esté bien escrita. El validador del W3C encontró fallos en mis ejemplos de formularios que el navegador arregla sin avisar.</li>
         </ul>
         <p class="tecnologias">HTML · CSS · JavaScript · Python · Nginx · Git · GitHub Actions</p>
-        <p><a href="https://github.com/Juanma-Rosado/servidor-casero/tree/main/web/portfolio">Ver el código en GitHub</a></p>
+        <p><a href="https://github.com/Juanma-Rosado/servidor-casero/tree/main/web/portfolio">Ver el código en GitHub</a> · <a href="https://github.com/Juanma-Rosado/servidor-casero/actions">Ver las comprobaciones</a></p>
       </article>
     </section>
 
@@ -293,7 +307,7 @@
           <li>Detrás de un proxy, la aplicación tiene que saber si la visita llegó por HTTPS. WordPress se quedaba en un bucle de redirecciones hasta que hice que el nginx de entrada le pasara lo que dice la cabecera de Cloudflare.</li>
         </ul>
         <p class="tecnologias">WordPress · PHP · Python · Flask · MariaDB · Docker · Nginx</p>
-        <p><a href="https://reserfy.juanmarosado.com/">Ver Reserfy</a> · <a href="https://echalequeso.juanmarosado.com/">Ver Échale Queso</a> · <a href="/servidor/#servicios">Cómo lo restauré</a></p>
+        <p><a href="https://reserfy.juanmarosado.com/">Ver Reserfy</a> · <a href="https://echalequeso.juanmarosado.com/">Ver Échale Queso</a> · <a href="https://github.com/Juanma-Rosado/servidor-casero/tree/main/vm103-profesional/stacks/reserfy">Ver el código en GitHub</a> · <a href="/servidor/#servicios">Cómo lo restauré</a></p>
       </article>
 
       <!-- Proyecto: Windows Server -->
@@ -329,14 +343,30 @@
     </section>
 
     <section class="grupo-proyectos" id="guias" aria-labelledby="titulo-guias">
-      <h2 id="titulo-guias">Más guías</h2>
-      <p class="suave">Apuntes que he pasado a limpio, con todo probado antes de publicarlo.</p>
+      <h2 id="titulo-guias">Todas las guías</h2>
+      <p class="suave">Apuntes que he pasado a limpio, con todo probado antes de publicarlo. Al lado pone de qué curso es cada una.</p>
+
+      <h3 class="titulo-lista">Sistemas y redes</h3>
       <ul class="lista-fechas">
         <li>
           <span class="fecha">SMR</span>
           <div>
-            <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a>
-            <p>Mis prácticas de Servicios en Red, repetidas con la versión 26.04: IP fija, Webmin, Apache, FTP, DHCP y WordPress.</p>
+            <a href="/guia-linux/">Comandos de Linux</a>
+            <p>Ficheros, <code>grep</code>, <code>find</code>, usuarios y permisos, con ejercicios resueltos y una calculadora de <code>chmod</code>.</p>
+          </div>
+        </li>
+        <li>
+          <span class="fecha">SMR</span>
+          <div>
+            <a href="/guia-cmd/">Comandos de CMD</a>
+            <p>La consola de Windows: rutas, comodines, <code>attrib</code> y comandos de red, con ejercicios resueltos.</p>
+          </div>
+        </li>
+        <li>
+          <span class="fecha">SMR</span>
+          <div>
+            <a href="/guia-planificacion-de-procesos/">Planificación de procesos</a>
+            <p>FIFO, Round Robin, prioridades y SRT paso a paso, con un simulador para comprobar tus ejercicios.</p>
           </div>
         </li>
         <li>
@@ -344,6 +374,59 @@
           <div>
             <a href="/guia-subredes/">Subredes y VLSM</a>
             <p>Cómo repartir una red paso a paso, con 29 ejercicios resueltos y una calculadora para comprobar las cuentas.</p>
+          </div>
+        </li>
+        <li>
+          <span class="fecha">SMR</span>
+          <div>
+            <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a>
+            <p>Mis prácticas de 2.º de SMR, repetidas con la versión 26.04: IP fija, Webmin, Apache, FTP, DHCP, WordPress, cron, discos, cuotas y copias.</p>
+          </div>
+        </li>
+        <li>
+          <span class="fecha">SMR</span>
+          <div>
+            <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a>
+            <p>Montar el dominio, unir un equipo, crear usuarios con PowerShell, perfiles móviles y carpetas redirigidas.</p>
+          </div>
+        </li>
+        <li>
+          <span class="fecha">DAW</span>
+          <div>
+            <a href="/guia-dual-w11-mint/">Dual boot de Windows 11 y Linux Mint</a>
+            <p>En un PC sin perder Windows y en VirtualBox, como la práctica de clase.</p>
+          </div>
+        </li>
+        <li>
+          <span class="fecha">Casa</span>
+          <div>
+            <a href="/servidor/">Servidor casero con Proxmox VE</a>
+            <p>Cómo monté el servidor que aloja esta web, desde la instalación hasta las copias.</p>
+          </div>
+        </li>
+      </ul>
+
+      <h3 class="titulo-lista">Programación y bases de datos</h3>
+      <ul class="lista-fechas">
+        <li>
+          <span class="fecha">DAW</span>
+          <div>
+            <a href="/guia-java/">Java desde cero</a>
+            <p>Lo que llevo de Programación, con 33 ejercicios y mis soluciones para copiar.</p>
+          </div>
+        </li>
+        <li>
+          <span class="fecha">SMR</span>
+          <div>
+            <a href="/guia-python/">Ejercicios de Python</a>
+            <p>52 ejercicios resueltos, de más fácil a más difícil, con lo que sale al ejecutarlos.</p>
+          </div>
+        </li>
+        <li>
+          <span class="fecha">DAW</span>
+          <div>
+            <a href="/guia-html/">HTML desde cero</a>
+            <p>35 ejercicios que se ven funcionando y mis soluciones para copiar.</p>
           </div>
         </li>
         <li>
@@ -368,6 +451,14 @@
           </div>
         </li>
       </ul>
+
+      <h3 class="titulo-lista">Errores que me han salido y cómo los arreglé</h3>
+      <ul class="lista-guiones">
+        <li><a href="/servidor/avisos-telegram/">Notificaciones de Proxmox por Telegram, y el error 400 de las copias</a></li>
+        <li><a href="/servidor/wordpress-demasiadas-redirecciones/">WordPress con demasiadas redirecciones detrás de Cloudflare</a></li>
+        <li><a href="/guia-dual-w11-mint/guest-additions-secure-boot/">Guest Additions en Linux con Secure Boot</a></li>
+        <li><a href="/guia-git/failed-to-push-some-refs/">«failed to push some refs» al subir con Git</a></li>
+      </ul>
     </section>
 
     <p class="proyecto suave">Estoy en primero de DAW, así que irán saliendo más. El código lo subo a <a href="https://github.com/Juanma-Rosado">GitHub</a>, donde están también mis ejercicios de <a href="https://github.com/Juanma-Rosado/programacion-1DAW">Java</a> de este curso y los de <a href="https://github.com/Juanma-Rosado/python-2SMR">Python</a> que hice en SMR.</p>
@@ -377,6 +468,6 @@
     <p>© <span id="anio">2026</span> Juanma Rosado · HTML, CSS y JavaScript sin librerías</p>
     <p><a href="https://github.com/Juanma-Rosado">GitHub</a> · <a href="https://www.linkedin.com/in/juanma-rosado-trujillo">LinkedIn</a></p>
   </footer>
-  <script src="/js/main.js?v=20261126d" defer></script>
+  <script src="/js/main.js?v=20261225" defer></script>
 </body>
 </html>

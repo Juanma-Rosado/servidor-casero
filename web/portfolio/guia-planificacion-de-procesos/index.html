@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planificación de procesos: algoritmos con ejemplos</title>
+<meta name="description" content="Cómo reparte el sistema operativo la CPU: FIFO, Round Robin, prioridades y SRT con los mismos procesos. Con ejercicios resueltos y un simulador.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-planificacion-de-procesos/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Planificación de procesos: algoritmos con ejemplos">
+<meta property="og:description" content="Cómo reparte el sistema operativo la CPU: FIFO, Round Robin, prioridades y SRT con los mismos procesos. Con ejercicios resueltos y un simulador.">
+<meta property="og:url" content="https://juanmarosado.com/guia-planificacion-de-procesos/">
+<meta property="og:image" content="https://juanmarosado.com/guia-planificacion-de-procesos/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: planificación de procesos paso a paso, con simulador y ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Planificación de procesos: algoritmos con ejemplos",
+      "description": "Cómo reparte el sistema operativo la CPU: FIFO, Round Robin, prioridades y SRT con los mismos procesos. Con ejercicios resueltos y un simulador.",
+      "image": "https://juanmarosado.com/guia-planificacion-de-procesos/img/og.png",
+      "url": "https://juanmarosado.com/guia-planificacion-de-procesos/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-planificacion-de-procesos/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Planificación de procesos",
+          "item": "https://juanmarosado.com/guia-planificacion-de-procesos/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-planificacion-de-procesos/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Qué es y cómo se hace</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Planificación de procesos</p>
+    <p class="lateral__subtitulo">Con simulador y ejercicios</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-planificacion-de-procesos/" aria-current="page"><span class="numero">00</span><span>Qué es y cómo se hace</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#que-es-un-proceso-y-en-que-estado-puede-estar">Qué es un proceso y en qué estado puede estar</a></li>
+          <li><a href="#los-algoritmos">Los algoritmos</a></li>
+          <li><a href="#como-se-hace-un-ejercicio">Cómo se hace un ejercicio</a></li>
+          <li><a href="#las-cuentas-retorno-y-espera">Las cuentas: retorno y espera</a></li>
+          <li><a href="#capitulos">Capítulos</a></li>
+          <li><a href="#fuentes">Fuentes</a></li>
+        </ol></li>
+      <li><a href="/guia-planificacion-de-procesos/fifo/"><span class="numero">01</span><span>FIFO</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/round-robin/"><span class="numero">02</span><span>Round Robin</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/prioridades/"><span class="numero">03</span><span>Prioridades</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/srt/"><span class="numero">04</span><span>SRT</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/comparacion/"><span class="numero">05</span><span>Comparación</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/interbloqueo/"><span class="numero">06</span><span>Interbloqueo</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/procesos-en-linux/"><span class="numero">07</span><span>Procesos en Linux</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/ejercicios-resueltos/"><span class="numero">08</span><span>Ejercicios resueltos</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/simulador/"><span class="numero">09</span><span>Simulador</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › Planificación de procesos</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Sistemas Operativos Monopuesto · 1.º SMR</p>
+  <h1>Planificación de procesos: algoritmos y ejemplos</h1>
+  <p class="entradilla">Un núcleo del procesador solo puede ejecutar un proceso cada vez. Los demás esperan, y el planificador decide quién entra después. Con los mismos procesos, cada algoritmo da un resultado distinto.</p>
+  <ul class="ficha">
+    <li><b>Algoritmos:</b> FIFO, Round Robin, prioridades y SRT</li>
+    <li><b>Ejercicios:</b> 13 resueltos</li>
+    <li><b>Para comprobar:</b> <a href="/guia-planificacion-de-procesos/simulador/">simulador</a></li>
+    <li><b>Última revisión:</b> 25 de diciembre de 2026</li>
+  </ul>
+
+  <h2 id="que-es-un-proceso-y-en-que-estado-puede-estar">Qué es un proceso y en qué estado puede estar</h2>
+  <p>Un proceso es un programa que se está ejecutando. Con dos consolas abiertas en Linux hay un solo programa, <code>bash</code>, y dos procesos.</p>
+  <p>El sistema guarda los datos de cada uno en su PCB, el bloque de control de proceso: el PID, que es su número, la prioridad, la memoria que tiene asignada y por qué instrucción iba. Con eso puede pararlo y seguir después en el mismo punto.</p>
+  <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/estados.svg" width="488" height="221" alt="Los tres estados de un proceso: preparado, en ejecución y bloqueado. De preparado a ejecución se pasa por despacho, de ejecución a preparado por tiempo excedido, de ejecución a bloqueado por bloqueo y de bloqueado a preparado por despertar"></figure>
+  <ul>
+    <li><b>Despacho.</b> El planificador lo mete en la CPU.</li>
+    <li><b>Tiempo excedido.</b> Se le acaba el turno y vuelve a la cola.</li>
+    <li><b>Bloqueo.</b> Necesita algo que tarda, como leer del disco, y suelta la CPU.</li>
+    <li><b>Despertar.</b> Ya tiene lo que esperaba y vuelve a la cola.</li>
+  </ul>
+  <p>De bloqueado no se pasa directamente a ejecución. Primero hay que ponerse otra vez a la cola.</p>
+
+  <h2 id="los-algoritmos">Los algoritmos</h2>
+  <p>Hay de dos tipos. En los <b>no apropiativos</b>, el proceso que está en la CPU no la suelta hasta que termina o se bloquea. En los <b>apropiativos</b>, el planificador se la puede quitar.</p>
+  <div class="tabla"><table>
+    <tr><th>Algoritmo</th><th>Quién entra</th><th>¿Le pueden quitar la CPU?</th></tr>
+    <tr><td><a href="/guia-planificacion-de-procesos/fifo/">FIFO</a></td><td>El que llegó antes</td><td>No</td></tr>
+    <tr><td><a href="/guia-planificacion-de-procesos/round-robin/">Round Robin</a></td><td>El primero de la cola, durante un tiempo fijo que se llama quantum</td><td>Sí, cuando se le acaba el quantum</td></tr>
+    <tr><td><a href="/guia-planificacion-de-procesos/prioridades/">Por prioridades</a></td><td>El que tiene más prioridad</td><td>Sí, si llega otro con más prioridad</td></tr>
+    <tr><td><a href="/guia-planificacion-de-procesos/srt/">SRT</a></td><td>Al que le quedan menos ciclos</td><td>Sí, si llega otro más corto</td></tr>
+  </table></div>
+  <p>Hay tres más que solo dimos en teoría:</p>
+  <ul>
+    <li><b>Intervalos de espera.</b> El turno de cada proceso se va haciendo más largo o más corto según su prioridad.</li>
+    <li><b>Colas múltiples.</b> En vez de una cola para todos hay una por cada prioridad.</li>
+    <li><b>Colas múltiples con traspaso.</b> Lo mismo, pero los procesos pueden cambiar de cola. Así los de poca prioridad no se quedan esperando para siempre.</li>
+  </ul>
+
+  <h2 id="como-se-hace-un-ejercicio">Cómo se hace un ejercicio</h2>
+  <p>El enunciado da los procesos con su llegada y los ciclos de CPU que necesitan. Estos cuatro son los de toda la guía. La prioridad 1 es la más alta:</p>
+  <div class="tabla"><table>
+    <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Prioridad</th></tr>
+    <tr><td>A</td><td>0</td><td>5</td><td>3 (baja)</td></tr>
+    <tr><td>B</td><td>1</td><td>3</td><td>1 (alta)</td></tr>
+    <tr><td>C</td><td>4</td><td>6</td><td>2 (media)</td></tr>
+    <tr><td>D</td><td>5</td><td>2</td><td>1 (alta)</td></tr>
+  </table></div>
+  <ol>
+    <li><b>Dibuja la cuadrícula.</b> Una fila por proceso y una columna por ciclo. Aquí son 5 + 3 + 6 + 2 = 16 columnas.</li>
+    <li><b>Pon los números en las líneas, no en las casillas.</b> La primera casilla es el ciclo que va del 0 al 1. Así el final se lee directamente y no hay que sumar 1.</li>
+    <li><b>Avanza de instante en instante.</b> En cada uno mira tres cosas y en este orden: si llega alguien, si el que está en la CPU tiene que salir y quién entra.</li>
+    <li><b>Haz las cuentas al final</b>, cuando esté la cuadrícula entera.</li>
+  </ol>
+  <p>Con FIFO queda así:</p>
+  <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/fifo.svg" width="489" height="224" alt="Secuencia con FIFO: A del 0 al 5, B del 5 al 8, C del 8 al 14 y D del 14 al 16"></figure>
+  <p>En los ejercicios se supone que cambiar de un proceso a otro no gasta ningún ciclo. En un ordenador sí gasta un poco, porque hay que guardar el estado de uno y cargar el del otro. Se llama cambio de contexto.</p>
+
+  <h2 id="las-cuentas-retorno-y-espera">Las cuentas: retorno y espera</h2>
+  <div class="tabla"><table>
+    <tr><th>Qué se calcula</th><th>Fórmula</th><th>El proceso C del dibujo</th></tr>
+    <tr><td>Tiempo de retorno</td><td>fin − llegada</td><td>14 − 4 = 10</td></tr>
+    <tr><td>Tiempo de espera</td><td>retorno − ciclos</td><td>10 − 6 = 4</td></tr>
+    <tr><td>Penalización</td><td>retorno ÷ ciclos</td><td>10 ÷ 6 = 1,67</td></tr>
+  </table></div>
+  <p>El retorno es todo lo que pasa desde que el proceso llega hasta que termina. La espera es la parte de ese tiempo que ha estado fuera de la CPU. La penalización dice cuántas veces ha tardado más de lo que necesitaba, y lo mejor que puede salir es 1.</p>
+  <p>Para comparar dos algoritmos se hace la media de todos los procesos. Los nombres cambian de unos apuntes a otros, así que mira cómo los llaman en los tuyos.</p>
+
+  <h2 id="capitulos">Capítulos</h2>
+  <div class="tabla"><table>
+    <tr><th>Capítulo</th><th>Qué explica</th></tr>
+    <tr><td><a href="/guia-planificacion-de-procesos/fifo/">1. FIFO</a></td><td>El más sencillo, y por qué un proceso largo hace esperar a todos</td></tr>
+    <tr><td><a href="/guia-planificacion-de-procesos/round-robin/">2. Round Robin</a></td><td>La cola en cada instante y cómo afecta el quantum</td></tr>
+    <tr><td><a href="/guia-planificacion-de-procesos/prioridades/">3. Prioridades</a></td><td>Quitando la CPU y sin quitarla, y qué es la inanición</td></tr>
+    <tr><td><a href="/guia-planificacion-de-procesos/srt/">4. SRT</a></td><td>El que da la espera media más baja</td></tr>
+    <tr><td><a href="/guia-planificacion-de-procesos/comparacion/">5. Comparación</a></td><td>Los cuatro a la vez y cuándo viene bien cada uno</td></tr>
+    <tr><td><a href="/guia-planificacion-de-procesos/interbloqueo/">6. Interbloqueo</a></td><td>Las cuatro condiciones y la sección crítica</td></tr>
+    <tr><td><a href="/guia-planificacion-de-procesos/procesos-en-linux/">7. Procesos en Linux</a></td><td>Verlo en un servidor con ps, top, jobs y kill</td></tr>
+    <tr><td><a href="/guia-planificacion-de-procesos/ejercicios-resueltos/">8. Ejercicios resueltos</a></td><td>Ocho, y uno es como los de examen</td></tr>
+    <tr><td><a href="/guia-planificacion-de-procesos/simulador/">9. Simulador</a></td><td>Para comprobar los tuyos, con la cola paso a paso</td></tr>
+  </table></div>
+
+  <h2 id="fuentes">Fuentes</h2>
+  <ul>
+    <li>Lo que di en Sistemas Operativos Monopuesto, 1.º de SMR, IES Belén (Málaga). Los ejemplos y los enunciados son míos.</li>
+    <li>Cómo lo hacen los sistemas de verdad, en inglés: <a href="https://learn.microsoft.com/en-us/windows/win32/procthread/scheduling-priorities" target="_blank" rel="noopener">las prioridades de Windows</a> y <a href="https://man7.org/linux/man-pages/man7/sched.7.html" target="_blank" rel="noopener">el planificador de Linux (sched)</a>.</li>
+    <li>Los comandos del capítulo de Linux: <a href="https://man7.org/linux/man-pages/man1/ps.1.html" target="_blank" rel="noopener">ps</a> y <a href="https://man7.org/linux/man-pages/man1/kill.1.html" target="_blank" rel="noopener">kill</a>.</li>
+  </ul>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <span></span>
+    <a class="siguiente" href="/guia-planificacion-de-procesos/fifo/"><small>Siguiente →</small>FIFO</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Planificación de procesos paso a paso</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de planificación de procesos online</title>
+<meta name="description" content="Simulador de FIFO, Round Robin, prioridades y SRT. Pones los procesos y saca la secuencia de la CPU, la cola paso a paso y los tiempos de retorno y espera.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-planificacion-de-procesos/simulador/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Simulador de planificación de procesos online">
+<meta property="og:description" content="Simulador de FIFO, Round Robin, prioridades y SRT. Pones los procesos y saca la secuencia de la CPU, la cola paso a paso y los tiempos de retorno y espera.">
+<meta property="og:url" content="https://juanmarosado.com/guia-planificacion-de-procesos/simulador/">
+<meta property="og:image" content="https://juanmarosado.com/guia-planificacion-de-procesos/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: planificación de procesos paso a paso, con simulador y ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Simulador de planificación de procesos online",
+      "description": "Simulador de FIFO, Round Robin, prioridades y SRT. Pones los procesos y saca la secuencia de la CPU, la cola paso a paso y los tiempos de retorno y espera.",
+      "image": "https://juanmarosado.com/guia-planificacion-de-procesos/img/og.png",
+      "url": "https://juanmarosado.com/guia-planificacion-de-procesos/simulador/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-planificacion-de-procesos/simulador/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Planificación de procesos",
+          "item": "https://juanmarosado.com/guia-planificacion-de-procesos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Simulador",
+          "item": "https://juanmarosado.com/guia-planificacion-de-procesos/simulador/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-planificacion-de-procesos/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Simulador</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Planificación de procesos</p>
+    <p class="lateral__subtitulo">Con simulador y ejercicios</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-planificacion-de-procesos/"><span class="numero">00</span><span>Qué es y cómo se hace</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/fifo/"><span class="numero">01</span><span>FIFO</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/round-robin/"><span class="numero">02</span><span>Round Robin</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/prioridades/"><span class="numero">03</span><span>Prioridades</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/srt/"><span class="numero">04</span><span>SRT</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/comparacion/"><span class="numero">05</span><span>Comparación</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/interbloqueo/"><span class="numero">06</span><span>Interbloqueo</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/procesos-en-linux/"><span class="numero">07</span><span>Procesos en Linux</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/ejercicios-resueltos/"><span class="numero">08</span><span>Ejercicios resueltos</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/simulador/" aria-current="page"><span class="numero">09</span><span>Simulador</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#los-datos">Los datos</a></li>
+          <li><a href="#la-secuencia">La secuencia</a></li>
+          <li><a href="#paso-a-paso">Paso a paso</a></li>
+          <li><a href="#las-cuentas">Las cuentas</a></li>
+          <li><a href="#los-mismos-procesos-con-los-cuatro-algoritmos">Los mismos procesos con los cuatro algoritmos</a></li>
+        </ol></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-planificacion-de-procesos/">Planificación de procesos</a> › Simulador</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 9</p>
+  <h1>Simulador de planificación de procesos</h1>
+  <p class="entradilla">Escribe tus procesos y elige el algoritmo. Saca la secuencia, lo que pasa en cada instante y las cuentas. Haz antes el ejercicio a mano y úsalo para encontrar en qué paso te has equivocado.</p>
+  <noscript><div class="aviso cuidado"><strong>Hace falta JavaScript</strong><p>Sin él solo se ve el resultado del ejemplo.</p></div></noscript>
+
+  <h2 id="los-datos">Los datos</h2>
+  <form class="calculadora" id="simulador">
+    <p><label for="sim-algoritmo">Algoritmo</label><select id="sim-algoritmo" name="algoritmo">
+      <option value="fifo">FIFO</option>
+      <option value="rr" selected>Round Robin</option>
+      <option value="prioridades">Por prioridades</option>
+      <option value="srt">SRT</option>
+    </select></p>
+    <p data-solo="rr"><label for="sim-quantum">Quantum</label><input id="sim-quantum" name="quantum" type="number" min="1" max="30" value="2"></p>
+    <p data-solo="rr"><label for="sim-empate">Si llega otro al acabar el quantum</label><select id="sim-empate" name="empate">
+      <option value="llega">Va antes el que llega</option>
+      <option value="sale">Va antes el que sale</option>
+    </select></p>
+    <p data-solo="prioridades srt" hidden><label for="sim-quitar">Si llega uno que va antes</label><select id="sim-quitar" name="quitar">
+      <option value="si">Le quita la CPU al otro</option>
+      <option value="no">Espera a que termine el otro</option>
+    </select></p>
+    <div class="simulador__procesos tabla"><table id="sim-procesos">
+      <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Prioridad</th><td></td></tr>
+      <tr><td>A</td><td><input name="llegada" type="number" min="0" max="50" value="0" aria-label="Llegada de A"></td><td><input name="ciclos" type="number" min="1" max="30" value="5" aria-label="Ciclos de A"></td><td><input name="prioridad" type="number" min="1" max="9" value="3" aria-label="Prioridad de A"></td><td><button type="button" class="simulador__quitar" aria-label="Quitar el proceso A">Quitar</button></td></tr>
+      <tr><td>B</td><td><input name="llegada" type="number" min="0" max="50" value="1" aria-label="Llegada de B"></td><td><input name="ciclos" type="number" min="1" max="30" value="3" aria-label="Ciclos de B"></td><td><input name="prioridad" type="number" min="1" max="9" value="1" aria-label="Prioridad de B"></td><td><button type="button" class="simulador__quitar" aria-label="Quitar el proceso B">Quitar</button></td></tr>
+      <tr><td>C</td><td><input name="llegada" type="number" min="0" max="50" value="4" aria-label="Llegada de C"></td><td><input name="ciclos" type="number" min="1" max="30" value="6" aria-label="Ciclos de C"></td><td><input name="prioridad" type="number" min="1" max="9" value="2" aria-label="Prioridad de C"></td><td><button type="button" class="simulador__quitar" aria-label="Quitar el proceso C">Quitar</button></td></tr>
+      <tr><td>D</td><td><input name="llegada" type="number" min="0" max="50" value="5" aria-label="Llegada de D"></td><td><input name="ciclos" type="number" min="1" max="30" value="2" aria-label="Ciclos de D"></td><td><input name="prioridad" type="number" min="1" max="9" value="1" aria-label="Prioridad de D"></td><td><button type="button" class="simulador__quitar" aria-label="Quitar el proceso D">Quitar</button></td></tr>
+    </table></div>
+    <p class="calculadora__botones"><button type="button" id="sim-anadir">Añadir proceso</button><button type="button" id="sim-copiar">Copiar enlace</button></p>
+    <p class="calculadora__error" role="alert" hidden></p>
+  </form>
+  <p class="nota">La prioridad 1 es la más alta y solo cuenta en el algoritmo por prioridades. El enlace lleva tus datos: sirve para guardar el ejercicio o mandárselo a alguien.</p>
+
+  <div id="simulador-resultado">
+    <h2 id="la-secuencia">La secuencia</h2>
+    <div class="tabla"><table class="cuadricula" id="sim-cuadricula">
+      <tr><td></td><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th></tr>
+      <tr><th>A</th><td class="en-cpu">A</td><td class="en-cpu">A</td><td class="espera">·</td><td class="espera">·</td><td class="en-cpu">A</td><td class="en-cpu">A</td><td class="espera">·</td><td class="espera">·</td><td class="espera">·</td><td class="espera">·</td><td class="espera">·</td><td class="en-cpu">A</td><td></td><td></td><td></td><td></td></tr>
+      <tr><th>B</th><td></td><td class="espera">·</td><td class="en-cpu">B</td><td class="en-cpu">B</td><td class="espera">·</td><td class="espera">·</td><td class="espera">·</td><td class="espera">·</td><td class="en-cpu">B</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th>C</th><td></td><td></td><td></td><td></td><td class="espera">·</td><td class="espera">·</td><td class="en-cpu">C</td><td class="en-cpu">C</td><td class="espera">·</td><td class="espera">·</td><td class="espera">·</td><td class="espera">·</td><td class="en-cpu">C</td><td class="en-cpu">C</td><td class="en-cpu">C</td><td class="en-cpu">C</td></tr>
+      <tr><th>D</th><td></td><td></td><td></td><td></td><td></td><td class="espera">·</td><td class="espera">·</td><td class="espera">·</td><td class="espera">·</td><td class="en-cpu">D</td><td class="en-cpu">D</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr class="fila-cpu"><th>CPU</th><td>A</td><td>A</td><td>B</td><td>B</td><td>A</td><td>A</td><td>C</td><td>C</td><td>B</td><td>D</td><td>D</td><td>A</td><td>C</td><td>C</td><td>C</td><td>C</td></tr>
+    </table></div>
+    <p id="sim-resumen" role="status">Espera media: 5,5 ciclos. Retorno medio: 9,5 ciclos.</p>
+
+    <h2 id="paso-a-paso">Paso a paso</h2>
+    <div class="tabla"><table id="sim-pasos">
+      <tr><th>Instante</th><th>Qué pasa</th><th>En la CPU</th><th>Cola</th></tr>
+      <tr><td>0</td><td>Llega A.</td><td>A</td><td>Nadie</td></tr>
+      <tr><td>1</td><td>Llega B.</td><td>A</td><td>B</td></tr>
+      <tr><td>2</td><td>A gasta su quantum. Le quedan 3 ciclos.</td><td>B</td><td>A</td></tr>
+      <tr><td>4</td><td>Llega C. B gasta su quantum. Le queda 1 ciclo.</td><td>A</td><td>C, B</td></tr>
+      <tr><td>5</td><td>Llega D.</td><td>A</td><td>C, B, D</td></tr>
+      <tr><td>6</td><td>A gasta su quantum. Le queda 1 ciclo.</td><td>C</td><td>B, D, A</td></tr>
+      <tr><td>8</td><td>C gasta su quantum. Le quedan 4 ciclos.</td><td>B</td><td>D, A, C</td></tr>
+      <tr><td>9</td><td>Termina B.</td><td>D</td><td>A, C</td></tr>
+      <tr><td>11</td><td>Termina D.</td><td>A</td><td>C</td></tr>
+      <tr><td>12</td><td>Termina A.</td><td>C</td><td>Nadie</td></tr>
+      <tr><td>14</td><td>C gasta su quantum y sigue, porque no espera nadie.</td><td>C</td><td>Nadie</td></tr>
+      <tr><td>16</td><td>Termina C.</td><td>Nadie</td><td>Nadie</td></tr>
+    </table></div>
+
+    <h2 id="las-cuentas">Las cuentas</h2>
+    <div class="tabla"><table class="cuentas" id="sim-cuentas">
+      <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Fin</th><th>Retorno</th><th>Espera</th></tr>
+      <tr><td>A</td><td>0</td><td>5</td><td>12</td><td>12</td><td>7</td></tr>
+      <tr><td>B</td><td>1</td><td>3</td><td>9</td><td>8</td><td>5</td></tr>
+      <tr><td>C</td><td>4</td><td>6</td><td>16</td><td>12</td><td>6</td></tr>
+      <tr><td>D</td><td>5</td><td>2</td><td>11</td><td>6</td><td>4</td></tr>
+      <tr><td>Media</td><td></td><td></td><td></td><td>9,5</td><td>5,5</td></tr>
+    </table></div>
+    <p>El retorno es fin − llegada. La espera es retorno − ciclos.</p>
+
+    <h2 id="los-mismos-procesos-con-los-cuatro-algoritmos">Los mismos procesos con los cuatro algoritmos</h2>
+    <div class="tabla"><table id="sim-comparacion">
+      <tr><th>Algoritmo</th><th>Retorno medio</th><th>Espera media</th><th>Cambios de proceso</th></tr>
+      <tr><td>FIFO</td><td>8,25</td><td>4,25</td><td>3</td></tr>
+      <tr><td>Round Robin (quantum 2)</td><td>9,5</td><td>5,5</td><td>7</td></tr>
+      <tr><td>Por prioridades</td><td>7,25</td><td>3,25</td><td>5</td></tr>
+      <tr><td>SRT</td><td>6,75</td><td>2,75</td><td>5</td></tr>
+    </table></div>
+  </div>
+
+  <p class="nota">Las cuentas las hace tu navegador. Lo que escribes no se manda a ningún sitio.</p>
+  <script src="/guia-planificacion-de-procesos/js/simulador.js?v=20261225" defer></script>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-planificacion-de-procesos/ejercicios-resueltos/"><small>← Anterior</small>Ejercicios resueltos</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Planificación de procesos paso a paso</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

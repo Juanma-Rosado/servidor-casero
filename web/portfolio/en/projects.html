@@ -11,6 +11,8 @@
   <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
   <link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <!-- Deja que Google enseñe la imagen grande en los resultados -->
+  <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://juanmarosado.com/en/projects.html">
   <link rel="alternate" hreflang="es" href="https://juanmarosado.com/proyectos.html">
   <link rel="alternate" hreflang="en" href="https://juanmarosado.com/en/projects.html">
@@ -87,7 +89,7 @@
   <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
   <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/comun/css/fonts.css">
-  <link rel="stylesheet" href="/css/styles.css?v=20261223">
+  <link rel="stylesheet" href="/css/styles.css?v=20261225b">
   <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body>
@@ -110,6 +112,18 @@
     <h1>Projects</h1>
     <p class="dato">7 projects · Grouped by where I made them · The guides are in Spanish</p>
     <p>They all really work and are documented. For each one I explain what I did, how, and what went wrong.</p>
+
+    <nav aria-label="Projects on this page">
+      <ul class="lista-guiones">
+        <li><a href="#server">My home server with Proxmox</a></li>
+        <li><a href="#this-website">This website</a></li>
+        <li><a href="#reserfy">Reserfy, table bookings for restaurants</a></li>
+        <li><a href="#html-guide">Learn HTML</a> and <a href="#java-guide">learn Java</a></li>
+        <li><a href="#dual-boot">Windows 11 and Linux Mint on the same machine</a></li>
+        <li><a href="#windows-server">A Windows Server domain</a></li>
+        <li><a href="#guides">All my guides</a></li>
+      </ul>
+    </nav>
 
     <section class="grupo-proyectos" id="personal" aria-labelledby="titulo-personal">
       <h2 id="titulo-personal">Personal projects</h2>
@@ -155,7 +169,7 @@
         </picture>
         <p class="dato"><time datetime="2026-11">Nov 2026</time> · Personal project, still going</p>
         <h3>This website, my personal portfolio</h3>
-        <p>The site you're looking at. It's made with HTML, CSS and JavaScript, no libraries or frameworks, and it runs on my own server. It comes in Spanish and English, with light and dark mode, and has four guides in the same style.</p>
+        <p>The site you're looking at. It's made with HTML, CSS and JavaScript, no libraries or frameworks, and it runs on my own server. It comes in Spanish and English, with light and dark mode, and all my guides share the same style.</p>
         <figure>
           <img src="/img/proyecto-esta-web.webp" width="1200" height="675" alt="The home page of this site twice: in light mode on the left and in dark mode on the right" loading="lazy">
           <figcaption>The home page in light and dark mode (in Spanish).</figcaption>
@@ -174,7 +188,7 @@
           <li>A page that looks right isn't always written right. The W3C validator found mistakes in my form examples that browsers fix without telling you.</li>
         </ul>
         <p class="tecnologias">HTML · CSS · JavaScript · Python · Nginx · Git · GitHub Actions</p>
-        <p><a href="https://github.com/Juanma-Rosado/servidor-casero/tree/main/web/portfolio">See the code on GitHub</a></p>
+        <p><a href="https://github.com/Juanma-Rosado/servidor-casero/tree/main/web/portfolio">See the code on GitHub</a> · <a href="https://github.com/Juanma-Rosado/servidor-casero/actions">See the automatic checks</a></p>
       </article>
     </section>
 
@@ -293,7 +307,7 @@
           <li>Behind a proxy, the app has to know whether the visit came over HTTPS. WordPress got stuck in a redirect loop until I made the front nginx pass on what Cloudflare's header says.</li>
         </ul>
         <p class="tecnologias">WordPress · PHP · Python · Flask · MariaDB · Docker · Nginx</p>
-        <p><a href="https://reserfy.juanmarosado.com/" hreflang="es">See Reserfy</a> · <a href="https://echalequeso.juanmarosado.com/" hreflang="es">See Échale Queso</a> · <a href="/servidor/#servicios" hreflang="es">How I restored it (Spanish)</a></p>
+        <p><a href="https://reserfy.juanmarosado.com/" hreflang="es">See Reserfy</a> · <a href="https://echalequeso.juanmarosado.com/" hreflang="es">See Échale Queso</a> · <a href="https://github.com/Juanma-Rosado/servidor-casero/tree/main/vm103-profesional/stacks/reserfy">See the code on GitHub</a> · <a href="/servidor/#servicios" hreflang="es">How I restored it (Spanish)</a></p>
       </article>
 
       <!-- Project: Windows Server -->
@@ -329,14 +343,30 @@
     </section>
 
     <section class="grupo-proyectos" id="guides" aria-labelledby="titulo-guias">
-      <h2 id="titulo-guias">More guides</h2>
-      <p class="suave">Course notes I've written up, with everything tested before publishing. All in Spanish.</p>
+      <h2 id="titulo-guias">All my guides</h2>
+      <p class="suave">Course notes I've written up, with everything tested before publishing. SMR and DAW are the courses they come from. All in Spanish.</p>
+
+      <h3 class="titulo-lista">Systems and networks</h3>
       <ul class="lista-fechas">
         <li>
           <span class="fecha">SMR</span>
           <div>
-            <a href="/guia-ubuntu-server/" hreflang="es">Ubuntu Server on VirtualBox</a>
-            <p>My networking course labs, redone with version 26.04: static IP, Webmin, Apache, FTP, DHCP and WordPress.</p>
+            <a href="/guia-linux/" hreflang="es">Linux commands</a>
+            <p>Files, <code>grep</code>, <code>find</code>, users and permissions, with solved exercises and a <code>chmod</code> calculator.</p>
+          </div>
+        </li>
+        <li>
+          <span class="fecha">SMR</span>
+          <div>
+            <a href="/guia-cmd/" hreflang="es">CMD commands</a>
+            <p>The Windows console: paths, wildcards, <code>attrib</code> and network commands, with solved exercises.</p>
+          </div>
+        </li>
+        <li>
+          <span class="fecha">SMR</span>
+          <div>
+            <a href="/guia-planificacion-de-procesos/" hreflang="es">CPU scheduling</a>
+            <p>FIFO, Round Robin, priorities and SRT step by step, with a simulator to check your exercises.</p>
           </div>
         </li>
         <li>
@@ -344,6 +374,59 @@
           <div>
             <a href="/guia-subredes/" hreflang="es">Subnetting and VLSM</a>
             <p>How to split a network step by step, with 29 solved exercises and a calculator to check your results.</p>
+          </div>
+        </li>
+        <li>
+          <span class="fecha">SMR</span>
+          <div>
+            <a href="/guia-ubuntu-server/" hreflang="es">Ubuntu Server on VirtualBox</a>
+            <p>My networking course labs, redone with version 26.04: static IP, Webmin, Apache, FTP, DHCP, WordPress, cron, disks, quotas and backups.</p>
+          </div>
+        </li>
+        <li>
+          <span class="fecha">SMR</span>
+          <div>
+            <a href="/guia-active-directory/" hreflang="es">Active Directory on Windows Server 2025</a>
+            <p>Setting up the domain, joining a computer, creating users with PowerShell, roaming profiles and redirected folders.</p>
+          </div>
+        </li>
+        <li>
+          <span class="fecha">DAW</span>
+          <div>
+            <a href="/guia-dual-w11-mint/" hreflang="es">Windows 11 and Linux Mint dual boot</a>
+            <p>On a PC without losing Windows, and on VirtualBox like the class assignment.</p>
+          </div>
+        </li>
+        <li>
+          <span class="fecha">Home</span>
+          <div>
+            <a href="/servidor/" hreflang="es">Home server with Proxmox VE</a>
+            <p>How I built the server that hosts this site, from the installation to the backups.</p>
+          </div>
+        </li>
+      </ul>
+
+      <h3 class="titulo-lista">Programming and databases</h3>
+      <ul class="lista-fechas">
+        <li>
+          <span class="fecha">DAW</span>
+          <div>
+            <a href="/guia-java/" hreflang="es">Java from scratch</a>
+            <p>What I've done so far in my programming class, with 33 exercises and my solutions to copy.</p>
+          </div>
+        </li>
+        <li>
+          <span class="fecha">SMR</span>
+          <div>
+            <a href="/guia-python/" hreflang="es">Python exercises</a>
+            <p>52 solved exercises, from easier to harder, with the output of each one.</p>
+          </div>
+        </li>
+        <li>
+          <span class="fecha">DAW</span>
+          <div>
+            <a href="/guia-html/" hreflang="es">HTML from scratch</a>
+            <p>35 exercises you can see working, and my solutions to copy.</p>
           </div>
         </li>
         <li>
@@ -368,6 +451,14 @@
           </div>
         </li>
       </ul>
+
+      <h3 class="titulo-lista">Errors I ran into and how I fixed them</h3>
+      <ul class="lista-guiones">
+        <li><a href="/servidor/avisos-telegram/" hreflang="es">Proxmox notifications on Telegram, and the 400 error with backups</a></li>
+        <li><a href="/servidor/wordpress-demasiadas-redirecciones/" hreflang="es">WordPress with too many redirects behind Cloudflare</a></li>
+        <li><a href="/guia-dual-w11-mint/guest-additions-secure-boot/" hreflang="es">Guest Additions on Linux with Secure Boot</a></li>
+        <li><a href="/guia-git/failed-to-push-some-refs/" hreflang="es">“failed to push some refs” when pushing with Git</a></li>
+      </ul>
     </section>
 
     <p class="proyecto suave">I'm in my first year, so more projects are coming. I upload my code to <a href="https://github.com/Juanma-Rosado">GitHub</a>, along with this year's <a href="https://github.com/Juanma-Rosado/programacion-1DAW" hreflang="es">Java</a> exercises and the <a href="https://github.com/Juanma-Rosado/python-2SMR" hreflang="es">Python</a> ones from my IT systems course.</p>
@@ -377,6 +468,6 @@
     <p>© <span id="anio">2026</span> Juanma Rosado · HTML, CSS and JavaScript, no libraries</p>
     <p><a href="https://github.com/Juanma-Rosado">GitHub</a> · <a href="https://www.linkedin.com/in/juanma-rosado-trujillo">LinkedIn</a></p>
   </footer>
-  <script src="/js/main.js?v=20261126d" defer></script>
+  <script src="/js/main.js?v=20261225" defer></script>
 </body>
 </html>

@@ -39,7 +39,7 @@
       "mainEntityOfPage": "https://juanmarosado.com/guia-dual-w11-mint/",
       "inLanguage": "es",
       "datePublished": "2026-11-23",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "author": {
         "@type": "Person",
         "@id": "https://juanmarosado.com/#persona",
@@ -73,7 +73,7 @@
 <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
 <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/comun/css/fonts.css">
-<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
 <script src="/js/tema.js?v=20261126"></script>
 <link rel="stylesheet" href="/guia-dual-w11-mint/css/propio.css?v=20261224">
 </head>
@@ -118,7 +118,7 @@
   <p class="entradilla">Hacer dual boot es tener dos sistemas en el mismo PC y elegir uno al encenderlo. Esta guía parte de un PC que ya tiene Windows 11 y le añade Linux Mint sin borrar nada.</p>
   <ul class="ficha">
     <li><b>Probado con:</b> Windows 11 Pro 26H2 y Linux Mint 27 XFCE</li>
-    <li><b>Última revisión:</b> 24 de diciembre de 2026</li>
+    <li><b>Última revisión:</b> 25 de diciembre de 2026</li>
   </ul>
   <p>Lo he hecho en VirtualBox, para una práctica de clase, y también en un PC. Las capturas son de una máquina virtual, porque así salen también las del instalador. Si quieres practicar antes de tocar tu PC, tienes <a href="/guia-dual-w11-mint/virtualbox/">cómo hacerlo en VirtualBox</a>.</p>
   <div class="aviso error"><strong>Linux Mint 27 ya no tiene «Instalar junto a Windows»</strong>
@@ -152,7 +152,7 @@
   <p>Muchos PC con Windows 11 vienen con el disco cifrado aunque nadie lo haya pedido. Compruébalo en un Terminal como administrador:</p>
   <pre data-lenguaje="powershell"><code>manage-bde -status C:</code></pre>
   <figure class="captura"><img src="/guia-dual-w11-mint/img/pc-bitlocker.webp" width="1000" height="505" alt="Terminal con manage-bde -status C: y el resultado Cifrado en progreso, 93,8 %, con la protección desactivada" loading="lazy"><figcaption>Un Windows 11 recién instalado, con cuenta local. Nadie le ha pedido que cifre el disco.</figcaption></figure>
-  <p>Si en <b>Estado de conversión</b> pone <b>Totalmente descifrado</b>, pasa al siguiente punto. Si está cifrado, tienes dos opciones:</p>
+  <p>Si en <b>Estado de conversión</b> pone <b>Descifrado completo</b>, pasa al siguiente punto. Si está cifrado, tienes dos opciones:</p>
   <ul>
     <li>Quitarlo. Es lo más cómodo si vas a cambiar mucho de sistema. En <b>Configuración → Privacidad y seguridad → Cifrado de dispositivo</b>, o con <code>manage-bde -off C:</code>. Tarda un rato.</li>
     <li>Dejarlo y apuntar la clave de recuperación, porque Windows te la va a pedir. La enseña <code>manage-bde -protectors -get C:</code>, y si entras con una cuenta de Microsoft está también en <a href="https://account.microsoft.com/devices/recoverykey" target="_blank" rel="noopener">tu cuenta</a>.</li>
@@ -185,7 +185,7 @@ manage-bde -protectors -enable C:</code></pre>
     </li>
   </ol>
   <div class="aviso cuidado"><strong>Si te deja reducir mucho menos de lo que tienes libre</strong>
-    <p>Hay ficheros de Windows que no se pueden mover y están al final del disco: la hibernación, la paginación y los puntos de restauración. Desactiva los tres, reinicia, reduce y vuelve a activarlos.</p>
+    <p>Hay ficheros de Windows que no se pueden mover y están al final del disco: la hibernación, la paginación y los puntos de restauración. La hibernación ya la quitaste en el paso 3. Desactiva los otros dos, reinicia, reduce y vuelve a activarlos. La hibernación déjala quitada, porque con ella vuelve el inicio rápido.</p>
   </div>
 
   <h2 id="5-prepara-el-usb">5. Prepara el USB</h2>
@@ -194,7 +194,7 @@ manage-bde -protectors -enable C:</code></pre>
       <p>De <a href="https://www.linuxmint.com/download.php" target="_blank" rel="noopener">linuxmint.com</a>. Hay tres ediciones que solo cambian el escritorio. Cinnamon es la más completa y XFCE la más ligera, que es la que usé.</p>
     </li>
     <li><strong>Comprueba la descarga</strong>
-      <p>Una ISO a medias da errores raros a mitad de la instalación. Saca su suma y compárala con la de <code>sha256sum.txt</code>, que está en la misma página:</p>
+      <p>Una ISO a medias da errores raros a mitad de la instalación. Saca su suma y compárala con la de <code>sha256sum.txt</code>, que está en la misma página. PowerShell la escribe en mayúsculas y en el fichero está en minúsculas, pero es la misma:</p>
       <pre data-lenguaje="powershell"><code>Get-FileHash .\linuxmint-27-xfce-64bit.iso</code></pre>
     </li>
     <li><strong>Grábala con Rufus</strong>
@@ -326,12 +326,12 @@ sudo update-grub</code></pre>
       </a>
       <span><i>Dual boot de Windows 11 y Linux Mint</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
     </p>
-    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
-    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
   </div>
   </div></main>
 </div>
-<script src="/js/main.js?v=20261126d"></script>
-<script src="/comun/js/guia.js?v=20261224"></script>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
 </body>
 </html>

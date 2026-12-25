@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copia de seguridad en Linux con tar y cron: script diario</title>
+<meta name="description" content="Script de copia de seguridad con tar para Ubuntu Server: se ejecuta cada noche con cron, borra las copias viejas y apunta si falla. Y cómo recuperar archivos.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-ubuntu-server/copias-con-tar-y-cron/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Copia de seguridad en Linux con tar y cron: script diario">
+<meta property="og:description" content="Script de copia de seguridad con tar para Ubuntu Server: se ejecuta cada noche con cron, borra las copias viejas y apunta si falla. Y cómo recuperar archivos.">
+<meta property="og:url" content="https://juanmarosado.com/guia-ubuntu-server/copias-con-tar-y-cron/">
+<meta property="og:image" content="https://juanmarosado.com/guia-ubuntu-server/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: montar un servidor con Ubuntu Server en VirtualBox">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Copia de seguridad en Linux con tar y cron: script diario",
+      "description": "Script de copia de seguridad con tar para Ubuntu Server: se ejecuta cada noche con cron, borra las copias viejas y apunta si falla. Y cómo recuperar archivos.",
+      "image": "https://juanmarosado.com/guia-ubuntu-server/img/og.png",
+      "url": "https://juanmarosado.com/guia-ubuntu-server/copias-con-tar-y-cron/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-ubuntu-server/copias-con-tar-y-cron/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ubuntu Server",
+          "item": "https://juanmarosado.com/guia-ubuntu-server/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Copias con tar y cron",
+          "item": "https://juanmarosado.com/guia-ubuntu-server/copias-con-tar-y-cron/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Copias con tar y cron</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Ubuntu Server</p>
+    <p class="lateral__subtitulo">Ubuntu Server 26.04 LTS</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-ubuntu-server/"><span class="numero">00</span><span>Instalar Ubuntu Server</span></a></li>
+      <li><a href="/guia-ubuntu-server/ip-fija-netplan/"><span class="numero">01</span><span>IP fija con Netplan</span></a></li>
+      <li><a href="/guia-ubuntu-server/webmin/"><span class="numero">02</span><span>Instalar Webmin</span></a></li>
+      <li><a href="/guia-ubuntu-server/apache/"><span class="numero">03</span><span>Servidor web Apache</span></a></li>
+      <li><a href="/guia-ubuntu-server/hosts-virtuales/"><span class="numero">04</span><span>Hosts virtuales en Apache</span></a></li>
+      <li><a href="/guia-ubuntu-server/ftp-proftpd/"><span class="numero">05</span><span>Servidor FTP con ProFTPD</span></a></li>
+      <li><a href="/guia-ubuntu-server/dhcp/"><span class="numero">06</span><span>Servidor DHCP</span></a></li>
+      <li><a href="/guia-ubuntu-server/wordpress/"><span class="numero">07</span><span>Pasar WordPress de XAMPP al servidor</span></a></li>
+      <li><a href="/guia-ubuntu-server/cron-y-anacron/"><span class="numero">08</span><span>Cron y anacron</span></a></li>
+      <li><a href="/guia-ubuntu-server/anadir-un-disco/"><span class="numero">09</span><span>Añadir un disco</span></a></li>
+      <li><a href="/guia-ubuntu-server/cuotas-de-disco/"><span class="numero">10</span><span>Cuotas de disco</span></a></li>
+      <li><a href="/guia-ubuntu-server/copias-con-tar-y-cron/" aria-current="page"><span class="numero">11</span><span>Copias con tar y cron</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#1-tar-a-mano">1. tar a mano</a></li>
+          <li><a href="#2-el-script">2. El script</a></li>
+          <li><a href="#3-que-se-haga-sola-cada-noche">3. Que se haga sola cada noche</a></li>
+          <li><a href="#4-recuperar-archivos">4. Recuperar archivos</a></li>
+          <li><a href="#5-que-pasa-cuando-falla">5. Qué pasa cuando falla</a></li>
+          <li><a href="#un-fallo-que-no-se-ve-la-tuberia">Un fallo que no se ve: la tubería</a></li>
+          <li><a href="#ejercicio">Ejercicio</a></li>
+          <li><a href="#ej-copia-de-etc">11.1 · Una copia de la configuración</a></li>
+        </ol></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-ubuntu-server/">Ubuntu Server</a> › Copias con tar y cron</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 11</p>
+  <h1>Copias de seguridad con tar y cron</h1>
+  <p class="entradilla">En <a href="/servidor/#copias">mi servidor</a>, un script con <code>tar</code> guarda cada noche la configuración y la base de datos. Este es parecido y más corto: guarda <code>/home</code>. Lo he probado también cuando algo va mal, que es cuando hace falta que avise.</p>
+
+  <h2 id="1-tar-a-mano">1. tar a mano</h2>
+  <p><code>tar</code> junta una carpeta entera en un solo archivo y, si se lo pides, lo comprime:</p>
+  <pre class="salida"><code>juanma@servidor:~$ sudo tar -czf prueba.tar.gz /home/ana
+tar: Removing leading `/' from member names
+juanma@servidor:~$ sudo tar -tzf prueba.tar.gz
+home/ana/
+home/ana/.profile
+home/ana/notas.txt
+home/ana/.bashrc
+…</code></pre>
+  <p>El mensaje no es un error. Guarda las rutas sin la primera barra para que luego puedas sacarlas donde quieras.</p>
+  <div class="tabla"><table>
+    <tr><th>Letra</th><th>Qué hace</th></tr>
+    <tr><td><code>c</code></td><td>Crea el archivo</td></tr>
+    <tr><td><code>t</code></td><td>Enseña lo que hay dentro</td></tr>
+    <tr><td><code>x</code></td><td>Lo saca</td></tr>
+    <tr><td><code>z</code></td><td>Comprime o descomprime con <code>gzip</code></td></tr>
+    <tr><td><code>f</code></td><td>Detrás va el nombre del archivo, así que es siempre la última</td></tr>
+    <tr><td><code>v</code></td><td>Va escribiendo cada archivo por el que pasa</td></tr>
+    <tr><td><code>-C</code></td><td>Desde qué carpeta trabaja. Va aparte y en mayúscula</td></tr>
+  </table></div>
+  <p>Para dejar algo fuera, por ejemplo las fotos, añade <code>--exclude='*.jpg'</code> antes de la carpeta.</p>
+
+  <h2 id="2-el-script">2. El script</h2>
+  <p>Las copias van a <code>/copias</code>, que tiene que ser otro disco. Cómo se monta está en el <a href="/guia-ubuntu-server/anadir-un-disco/">capítulo 9</a>. Crea el archivo <code>/usr/local/bin/copia.sh</code>:</p>
+  <pre data-lenguaje="bash"><code>#!/bin/bash
+# Guarda la carpeta /home en un archivo con la fecha y borra las copias viejas
+
+DESTINO=/copias
+DIAS_GUARDADOS=7
+hoy=$(date +%F)
+archivo="$DESTINO/home-$hoy.tar.gz"
+
+# Sin el disco montado, la copia iría al disco del sistema
+if ! mountpoint -q "$DESTINO"; then
+  echo "$hoy ERROR: $DESTINO no está montado"
+  exit 1
+fi
+
+# Se llama .parcial hasta que está entera y se ha podido leer
+if tar -czf "$archivo.parcial" -C / home &amp;&amp; tar -tzf "$archivo.parcial" &gt; /dev/null; then
+  mv "$archivo.parcial" "$archivo"
+  find "$DESTINO" -name 'home-*.tar.gz' -mtime +$DIAS_GUARDADOS -delete
+  echo "$hoy OK: $(du -h "$archivo" | cut -f1)"
+else
+  rm -f "$archivo.parcial"
+  echo "$hoy ERROR: la copia ha fallado"
+  exit 1
+fi</code></pre>
+  <pre data-lenguaje="bash"><code>sudo chmod +x /usr/local/bin/copia.sh
+sudo copia.sh</code></pre>
+  <pre class="salida"><code>2026-12-25 OK: 28M</code></pre>
+  <ul>
+    <li><b>Las viejas se borran al final</b>, y solo si la nueva ha salido bien. Si se borraran antes, unos días de fallos te dejarían sin ninguna.</li>
+    <li><b>El segundo <code>tar</code></b> lee la copia entera. Si está cortada, da error y no cuenta como buena.</li>
+    <li><b>Con <code>-mtime +7</code></b> se borran las de 8 días o más. Lo probé diez días seguidos y se quedaron ocho copias, no siete.</li>
+  </ul>
+
+  <h2 id="3-que-se-haga-sola-cada-noche">3. Que se haga sola cada noche</h2>
+  <p>En la lista de tareas del administrador, con <code>sudo crontab -e</code>, y a una hora en la que no haya nadie trabajando:</p>
+  <pre data-lenguaje="crontab"><code>30 2 * * * /usr/local/bin/copia.sh &gt;&gt; /var/log/copia.log 2&gt;&amp;1</code></pre>
+  <p>El registro lleva una línea por noche. Míralo de vez en cuando:</p>
+  <pre class="salida"><code>juanma@servidor:~$ tail -3 /var/log/copia.log
+2027-01-08 OK: 28M
+2027-01-09 OK: 28M
+2027-01-10 OK: 28M</code></pre>
+  <p>Los campos de esa línea y qué hacer si la tarea no se ejecuta están en el <a href="/guia-ubuntu-server/cron-y-anacron/">capítulo de cron</a>.</p>
+
+  <h2 id="4-recuperar-archivos">4. Recuperar archivos</h2>
+  <p>Una copia que no has probado a recuperar no sabes si sirve. Para sacar un solo archivo y dejarlo en su sitio:</p>
+  <pre data-lenguaje="bash"><code>sudo tar -xzf /copias/home-2027-01-10.tar.gz -C / home/ana/notas.txt</code></pre>
+  <p>La ruta va sin la primera barra, como sale con <code>tar -tzf</code>. Si la pones, contesta <code>/home/ana/notas.txt: Not found in archive</code>. Con <code>sudo</code>, el archivo vuelve con su dueño, que aquí es <code>ana</code>.</p>
+  <p>Si el archivo sigue existiendo, lo machaca. Para mirar antes lo que había, sácalo todo en otra carpeta:</p>
+  <pre data-lenguaje="bash"><code>mkdir recuperado
+sudo tar -xzf /copias/home-2027-01-10.tar.gz -C recuperado</code></pre>
+
+  <h2 id="5-que-pasa-cuando-falla">5. Qué pasa cuando falla</h2>
+  <div class="tabla"><table>
+    <tr><th>Qué he provocado</th><th>Qué hace el script</th></tr>
+    <tr><td>El disco de las copias sin montar</td><td>Apunta <code>ERROR: /copias no está montado</code> y no copia nada</td></tr>
+    <tr><td>El disco lleno</td><td><code>tar</code> dice <code>No space left on device</code>. El script borra la copia a medias y no toca las anteriores</td></tr>
+    <tr><td>Un archivo que cambia mientras lo lee</td><td><code>tar</code> dice <code>file changed as we read it</code>, y la copia cuenta como fallida</td></tr>
+  </table></div>
+  <p>Por lo último no se copia así una base de datos en marcha, que cambia todo el rato. De esas se saca antes un volcado con <code>mysqldump</code> y se guarda el volcado.</p>
+
+  <h2 id="un-fallo-que-no-se-ve-la-tuberia">Un fallo que no se ve: la tubería</h2>
+  <p>El volcado se suele comprimir en la misma línea, con <code>mysqldump … | gzip &gt; copia.sql.gz</code>. Bash solo mira si ha ido bien la última orden, y <code>gzip</code> siempre va bien, aunque no le llegue nada. Con <code>false</code>, que es una orden que falla siempre, se ve claro:</p>
+  <pre class="salida"><code>juanma@servidor:~$ false | gzip &gt; vacia.gz
+juanma@servidor:~$ echo $?
+0
+juanma@servidor:~$ stat -c %s vacia.gz
+20</code></pre>
+  <p>El 0 significa que todo ha ido bien, y la copia son 20 bytes vacíos. Lo encontré revisando el script de mi servidor. Se arregla con esta línea al principio, que hace que la tubería falle si falla cualquiera de las dos:</p>
+  <pre data-lenguaje="bash"><code>set -o pipefail</code></pre>
+
+  <h2 id="ejercicio">Ejercicio</h2>
+  <section class="ejercicio" id="ej-copia-de-etc">
+    <h3>Ejercicio 11.1 · Una copia de la configuración</h3>
+    <p>Cambia el script para que guarde <code>/etc</code> todos los domingos a las 4:00 y conserve las copias de un mes. ¿Qué líneas tocas?</p>
+    <details class="solucion"><summary>Ver mi solución</summary><div class="respuesta">
+      <p>Cuatro del script. La de <code>find</code> es la que más se olvida: si se queda en <code>home-*</code>, las de <code>/etc</code> no se borran nunca.</p>
+      <pre data-lenguaje="bash"><code>DIAS_GUARDADOS=30
+archivo="$DESTINO/etc-$hoy.tar.gz"
+if tar -czf "$archivo.parcial" -C / etc &amp;&amp; tar -tzf "$archivo.parcial" &gt; /dev/null; then
+  find "$DESTINO" -name 'etc-*.tar.gz' -mtime +$DIAS_GUARDADOS -delete</code></pre>
+      <p>Si lo guardas como <code>copia-etc.sh</code>, la tarea es:</p>
+      <pre data-lenguaje="crontab"><code>0 4 * * 7 /usr/local/bin/copia-etc.sh &gt;&gt; /var/log/copia-etc.log 2&gt;&amp;1</code></pre>
+    </div></details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-ubuntu-server/cuotas-de-disco/"><small>← Anterior</small>Cuotas de disco</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Ubuntu Server en VirtualBox</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

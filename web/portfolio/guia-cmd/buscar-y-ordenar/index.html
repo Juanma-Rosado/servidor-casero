@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>find y sort en CMD, con &gt;, &gt;&gt; y | explicados</title>
+<meta name="description" content="Buscar y ordenar líneas en CMD con find y sort, guardar el resultado con &gt; y &gt;&gt; y unir comandos con la tubería |. Con una tabla de ejemplo y ejercicios.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-cmd/buscar-y-ordenar/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="find y sort en CMD, con &gt;, &gt;&gt; y | explicados">
+<meta property="og:description" content="Buscar y ordenar líneas en CMD con find y sort, guardar el resultado con &gt; y &gt;&gt; y unir comandos con la tubería |. Con una tabla de ejemplo y ejercicios.">
+<meta property="og:url" content="https://juanmarosado.com/guia-cmd/buscar-y-ordenar/">
+<meta property="og:image" content="https://juanmarosado.com/guia-cmd/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: comandos de CMD con ejercicios resueltos y un probador de comodines">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "find y sort en CMD, con >, >> y | explicados",
+      "description": "Buscar y ordenar líneas en CMD con find y sort, guardar el resultado con > y >> y unir comandos con la tubería |. Con una tabla de ejemplo y ejercicios.",
+      "image": "https://juanmarosado.com/guia-cmd/img/og.png",
+      "url": "https://juanmarosado.com/guia-cmd/buscar-y-ordenar/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-cmd/buscar-y-ordenar/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Comandos de CMD",
+          "item": "https://juanmarosado.com/guia-cmd/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Buscar y ordenar",
+          "item": "https://juanmarosado.com/guia-cmd/buscar-y-ordenar/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-cmd/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Buscar y ordenar</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Comandos de CMD</p>
+    <p class="lateral__subtitulo">Con ejercicios y probador de comodines</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-cmd/"><span class="numero">00</span><span>Qué es y lista</span></a></li>
+      <li><a href="/guia-cmd/rutas/"><span class="numero">01</span><span>Rutas y carpetas</span></a></li>
+      <li><a href="/guia-cmd/dir/"><span class="numero">02</span><span>dir</span></a></li>
+      <li><a href="/guia-cmd/comodines/"><span class="numero">03</span><span>Comodines * y ?</span></a></li>
+      <li><a href="/guia-cmd/copiar-mover-y-borrar/"><span class="numero">04</span><span>Copiar, mover y borrar</span></a></li>
+      <li><a href="/guia-cmd/attrib/"><span class="numero">05</span><span>attrib</span></a></li>
+      <li><a href="/guia-cmd/buscar-y-ordenar/" aria-current="page"><span class="numero">06</span><span>Buscar y ordenar</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#find-las-lineas-que-tienen-un-texto">find: las líneas que tienen un texto</a></li>
+          <li><a href="#sort-ordenar">sort: ordenar</a></li>
+          <li><a href="#guardar-el-resultado-y">Guardar el resultado: &gt; y &gt;&gt;</a></li>
+          <li><a href="#la-tuberia">La tubería |</a></li>
+          <li><a href="#con-nul-y-prn">CON, NUL y PRN</a></li>
+          <li><a href="#las-tildes-salen-mal">Las tildes salen mal</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-equipos">6.1 · La lista de equipos</a></li>
+        </ol></li>
+      <li><a href="/guia-cmd/path-y-sistema/"><span class="numero">07</span><span>PATH y sistema</span></a></li>
+      <li><a href="/guia-cmd/comandos-de-red/"><span class="numero">08</span><span>Comandos de red</span></a></li>
+      <li><a href="/guia-cmd/errores/"><span class="numero">09</span><span>Errores</span></a></li>
+      <li><a href="/guia-cmd/ejercicios-resueltos/"><span class="numero">10</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-cmd/">Comandos de CMD</a> › Buscar y ordenar</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 6</p>
+  <h1>Buscar con find y ordenar con sort</h1>
+  <p class="entradilla">Con dos comandos y un par de signos se puede sacar casi cualquier cosa de una lista. Lo que cuesta al principio es juntar varias órdenes en una.</p>
+  <p>El ejemplo es <code>equipos.txt</code>, con el nombre del equipo, dónde está, su sistema y los GB de RAM:</p>
+  <pre data-lenguaje="cmd"><code>type equipos.txt</code></pre>
+  <pre class="salida"><code>PC01      Aula1     Windows   16
+PC02      Aula1     Linux     8
+PC03      Aula2     Windows   8
+PC04      Aula2     Windows   32
+PC05      Taller    Linux     16
+PC06      Taller    windows   4
+PC07      Aula1     Windows   8</code></pre>
+
+  <h2 id="find-las-lineas-que-tienen-un-texto">find: las líneas que tienen un texto</h2>
+  <pre data-lenguaje="cmd"><code>find "Linux" &lt; equipos.txt</code></pre>
+  <pre class="salida"><code>PC02      Aula1     Linux     8
+PC05      Taller    Linux     16</code></pre>
+  <p>El texto va siempre entre comillas. Sin ellas contesta «FIND: formato de parámetros incorrecto».</p>
+  <div class="tabla"><table>
+    <tr><th>Opción</th><th>Qué hace</th></tr>
+    <tr><td><code>/i</code></td><td>Le dan igual las mayúsculas</td></tr>
+    <tr><td><code>/v</code></td><td>Al revés: las líneas que no lo tienen</td></tr>
+    <tr><td><code>/n</code></td><td>Pone delante el número de cada línea</td></tr>
+    <tr><td><code>/c</code></td><td>Solo dice cuántas son</td></tr>
+  </table></div>
+  <pre class="salida"><code>C:\TALLER&gt;find /v /n "Aula1" &lt; equipos.txt
+[3]PC03      Aula2     Windows   8
+[4]PC04      Aula2     Windows   32
+[5]PC05      Taller    Linux     16
+[6]PC06      Taller    windows   4
+
+C:\TALLER&gt;find /c "Windows" &lt; equipos.txt
+4
+
+C:\TALLER&gt;find /c /i "windows" &lt; equipos.txt
+5</code></pre>
+  <p>Hay cinco equipos con Windows, pero la segunda orden dice cuatro. El PC06 lo tiene escrito con minúscula, y sin <code>/i</code> no cuenta.</p>
+  <p>También se puede escribir <code>find "Linux" equipos.txt</code>, sin el signo <code>&lt;</code>. Hace lo mismo, pero pone encima una línea con el nombre del fichero.</p>
+
+  <h2 id="sort-ordenar">sort: ordenar</h2>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Ordena por</th></tr>
+    <tr><td><code>sort equipos.txt</code></td><td>El principio de la línea</td></tr>
+    <tr><td><code>sort /r equipos.txt</code></td><td>Lo mismo, al revés</td></tr>
+    <tr><td><code>sort /+11 equipos.txt</code></td><td>Lo que hay a partir de la posición 11, la segunda columna</td></tr>
+  </table></div>
+  <pre data-lenguaje="cmd"><code>sort /+11 equipos.txt</code></pre>
+  <pre class="salida"><code>PC02      Aula1     Linux     8
+PC01      Aula1     Windows   16
+PC07      Aula1     Windows   8
+PC04      Aula2     Windows   32
+PC03      Aula2     Windows   8
+PC05      Taller    Linux     16
+PC06      Taller    windows   4</code></pre>
+  <p>El número es la letra en la que empieza la columna, no el número de columna. Hay que contar los espacios también.</p>
+  <div class="aviso error"><strong>sort no entiende de números</strong><p>Al ordenar por la RAM con <code>sort /+31</code>, el 16 y el 32 salen antes que el 4 y el 8. Compara letra a letra, y el 1 va antes que el 4. Para que salga bien, todos los números tienen que tener las mismas cifras: 04, 08, 16, 32.</p></div>
+  <pre data-lenguaje="cmd"><code>sort /+31 equipos.txt</code></pre>
+  <pre class="salida"><code>PC01      Aula1     Windows   16
+PC05      Taller    Linux     16
+PC04      Aula2     Windows   32
+PC06      Taller    windows   4
+PC02      Aula1     Linux     8
+PC03      Aula2     Windows   8
+PC07      Aula1     Windows   8</code></pre>
+
+  <h2 id="guardar-el-resultado-y">Guardar el resultado: &gt; y &gt;&gt;</h2>
+  <div class="tabla"><table>
+    <tr><th>Signo</th><th>Qué hace</th></tr>
+    <tr><td><code>&gt;</code></td><td>Guarda la salida en un fichero. Si ya existía, borra lo que tenía</td></tr>
+    <tr><td><code>&gt;&gt;</code></td><td>La añade al final, sin borrar lo que hay</td></tr>
+    <tr><td><code>&lt;</code></td><td>Le da al comando un fichero en vez del teclado</td></tr>
+  </table></div>
+  <pre data-lenguaje="cmd"><code>find "Aula1" &lt; equipos.txt &gt; lista.txt
+find "Taller" &lt; equipos.txt &gt;&gt; lista.txt
+type lista.txt</code></pre>
+  <div class="aviso error"><strong>Ordené un fichero sobre sí mismo y se quedó vacío</strong><p>Con <code>sort equipos.txt &gt; equipos.txt</code>, lo primero que hace el CMD es vaciar el fichero del final. Cuando <code>sort</code> va a leerlo, da un error y ya no queda nada dentro. Guárdalo con otro nombre, o usa <code>sort equipos.txt /o equipos.txt</code>, que está hecho para eso.</p></div>
+
+  <h2 id="la-tuberia">La tubería |</h2>
+  <p>Lo que saca el primer comando pasa al segundo, sin guardarlo en ningún sitio. Los equipos con Windows que están en Aula1:</p>
+  <pre data-lenguaje="cmd"><code>find /i "windows" &lt; equipos.txt | find "Aula1"</code></pre>
+  <pre class="salida"><code>PC01      Aula1     Windows   16
+PC07      Aula1     Windows   8</code></pre>
+  <p>Y los que tienen Windows, ordenados por el sitio donde están:</p>
+  <pre data-lenguaje="cmd"><code>find /i "windows" &lt; equipos.txt | sort /+11</code></pre>
+  <pre class="salida"><code>PC01      Aula1     Windows   16
+PC07      Aula1     Windows   8
+PC04      Aula2     Windows   32
+PC03      Aula2     Windows   8
+PC06      Taller    windows   4</code></pre>
+  <p>Con <code>more</code> al final se para en cada pantalla, por ejemplo <code>dir C:\Windows | more</code>.</p>
+  <p>Es mejor filtrar primero y ordenar después. El resultado es el mismo y <code>sort</code> tiene menos que hacer.</p>
+
+  <h2 id="con-nul-y-prn">CON, NUL y PRN</h2>
+  <p>El CMD trata el teclado, la pantalla y la impresora como si fueran ficheros, con estos nombres:</p>
+  <ul>
+    <li><b><code>con</code></b> es la consola: el teclado si lees de él y la pantalla si escribes.</li>
+    <li><b><code>nul</code></b> es nada. Lo que mandas ahí desaparece, y si lo lees está vacío. Por eso <code>type nul &gt; fichero.txt</code> crea un fichero vacío.</li>
+    <li><b><code>prn</code></b> es la impresora.</li>
+  </ul>
+  <p>Con esos nombres no se puede crear una carpeta ni un fichero.</p>
+
+  <h2 id="las-tildes-salen-mal">Las tildes salen mal</h2>
+  <pre class="salida"><code>C:\TALLER&gt;type notas.txt
+Reparaci├│n: a├▒o 2026
+Precio: 20 Ôé¼
+
+C:\TALLER&gt;chcp 65001
+Página de códigos activa: 65001
+
+C:\TALLER&gt;type notas.txt
+Reparación: año 2026
+Precio: 20 €</code></pre>
+  <p>El Bloc de notas guarda en UTF-8 y el CMD lee con la tabla de letras de MS-DOS, la 850. Con <code>chcp 65001</code> usa UTF-8 en esa ventana. Esto no lo dimos, pero es lo primero que te encuentras al abrir un fichero con tildes.</p>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-equipos">
+    <h3>Ejercicio 6.1 · La lista de equipos</h3>
+    <p>Con <code>equipos.txt</code>, escribe una sola orden para cada cosa:</p>
+    <ol>
+      <li>Ver los equipos de Aula2.</li>
+      <li>Saber cuántos hay en Taller.</li>
+      <li>Ver los que no tienen Linux, con su número de línea.</li>
+      <li>Ordenarlos por el sistema.</li>
+      <li>Ver los de Aula1 que tienen Windows, de la Z a la A por el nombre.</li>
+      <li>Guardar en <code>fuera.txt</code> los que no están ni en Aula1 ni en Aula2.</li>
+      <li>Añadir a <code>fuera.txt</code> los de Linux, sin borrar lo que hay.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="cmd"><code>find "Aula2" &lt; equipos.txt
+find /c "Taller" &lt; equipos.txt
+find /v /n "Linux" &lt; equipos.txt
+sort /+21 equipos.txt
+find "Aula1" &lt; equipos.txt | find "Windows" | sort /r
+find /v "Aula1" &lt; equipos.txt | find /v "Aula2" &gt; fuera.txt
+find "Linux" &lt; equipos.txt &gt;&gt; fuera.txt
+type fuera.txt</code></pre>
+        <p>En el 6 hacen falta dos <code>find /v</code>, uno detrás de otro. También vale <code>find /v "Aula"</code>, que quita los dos a la vez.</p>
+        <p>Al final PC05 sale dos veces en <code>fuera.txt</code>, porque está en Taller y tiene Linux.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-cmd/attrib/"><small>← Anterior</small>attrib</a>
+    <a class="siguiente" href="/guia-cmd/path-y-sistema/"><small>Siguiente →</small>PATH y sistema</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Comandos de CMD con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

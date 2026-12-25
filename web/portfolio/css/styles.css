@@ -309,6 +309,11 @@ main {
   font-size: 1.4rem;
 }
 
+/* Los grupos de la lista de guías */
+.titulo-lista {
+  margin: 1.75rem 0 .6rem;
+}
+
 .proyecto figure {
   margin: 1.25rem 0;
 }
@@ -348,6 +353,10 @@ main {
   color: var(--suave);
 }
 
+.acciones + .tecnologias {
+  margin: 1rem 0 0;
+}
+
 /* 6. CONTACTO */
 .formulario {
   display: grid;
@@ -368,7 +377,7 @@ main {
   font: inherit;
   color: var(--texto);
   background: var(--caja);
-  border: 1px solid var(--linea);
+  border: 1px solid var(--suave);
   border-radius: 4px;
 }
 
@@ -481,6 +490,15 @@ a.boton {
 
   .cabecera {
     padding-top: 1.25rem;
+  }
+
+  /* Para que el CV y Contactar quepan en la misma línea */
+  .acciones {
+    gap: .5rem;
+  }
+
+  .acciones .boton {
+    padding-inline: .8rem;
   }
 
   /* La fecha pasa a ir encima del texto */

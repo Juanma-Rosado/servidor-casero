@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIFO, Round Robin, prioridades y SRT comparados</title>
+<meta name="description" content="Los cuatro algoritmos de planificación con los mismos procesos: qué secuencia da cada uno, cuál tiene menos espera media y cuándo viene bien cada uno.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-planificacion-de-procesos/comparacion/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="FIFO, Round Robin, prioridades y SRT comparados">
+<meta property="og:description" content="Los cuatro algoritmos de planificación con los mismos procesos: qué secuencia da cada uno, cuál tiene menos espera media y cuándo viene bien cada uno.">
+<meta property="og:url" content="https://juanmarosado.com/guia-planificacion-de-procesos/comparacion/">
+<meta property="og:image" content="https://juanmarosado.com/guia-planificacion-de-procesos/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: planificación de procesos paso a paso, con simulador y ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "FIFO, Round Robin, prioridades y SRT comparados",
+      "description": "Los cuatro algoritmos de planificación con los mismos procesos: qué secuencia da cada uno, cuál tiene menos espera media y cuándo viene bien cada uno.",
+      "image": "https://juanmarosado.com/guia-planificacion-de-procesos/img/og.png",
+      "url": "https://juanmarosado.com/guia-planificacion-de-procesos/comparacion/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-planificacion-de-procesos/comparacion/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Planificación de procesos",
+          "item": "https://juanmarosado.com/guia-planificacion-de-procesos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Comparación",
+          "item": "https://juanmarosado.com/guia-planificacion-de-procesos/comparacion/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-planificacion-de-procesos/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Comparación</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Planificación de procesos</p>
+    <p class="lateral__subtitulo">Con simulador y ejercicios</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-planificacion-de-procesos/"><span class="numero">00</span><span>Qué es y cómo se hace</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/fifo/"><span class="numero">01</span><span>FIFO</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/round-robin/"><span class="numero">02</span><span>Round Robin</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/prioridades/"><span class="numero">03</span><span>Prioridades</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/srt/"><span class="numero">04</span><span>SRT</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/comparacion/" aria-current="page"><span class="numero">05</span><span>Comparación</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#las-cuatro-secuencias">Las cuatro secuencias</a></li>
+          <li><a href="#cuando-acaba-cada-proceso">Cuándo acaba cada proceso</a></li>
+          <li><a href="#cuando-viene-bien-cada-uno">Cuándo viene bien cada uno</a></li>
+          <li><a href="#que-hace-un-sistema-de-verdad">Qué hace un sistema de verdad</a></li>
+        </ol></li>
+      <li><a href="/guia-planificacion-de-procesos/interbloqueo/"><span class="numero">06</span><span>Interbloqueo</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/procesos-en-linux/"><span class="numero">07</span><span>Procesos en Linux</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/ejercicios-resueltos/"><span class="numero">08</span><span>Ejercicios resueltos</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/simulador/"><span class="numero">09</span><span>Simulador</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-planificacion-de-procesos/">Planificación de procesos</a> › Comparación</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 5</p>
+  <h1>Los cuatro algoritmos con los mismos procesos</h1>
+  <p class="entradilla">El trabajo es el mismo en los cuatro casos: 16 ciclos de CPU. Lo único que cambia es el orden, y con eso basta para que la espera media pase de 5,5 a 2,75.</p>
+
+  <h2 id="las-cuatro-secuencias">Las cuatro secuencias</h2>
+  <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/comparacion.svg" width="545" height="183" alt="Las secuencias de FIFO, Round Robin con quantum 2, prioridades y SRT, una debajo de otra. Cada proceso va de un color"></figure>
+  <div class="tabla"><table>
+    <tr><th>Algoritmo</th><th>Retorno medio</th><th>Espera media</th><th>Cambios de proceso</th></tr>
+    <tr><td>FIFO</td><td>8,25</td><td>4,25</td><td>3</td></tr>
+    <tr><td>Round Robin (quantum 2)</td><td>9,5</td><td>5,5</td><td>7</td></tr>
+    <tr><td>Por prioridades</td><td>7,25</td><td>3,25</td><td>5</td></tr>
+    <tr><td>SRT</td><td>6,75</td><td>2,75</td><td>5</td></tr>
+  </table></div>
+  <p>Estos números son de este ejercicio. Con otros procesos cambian, menos una cosa: SRT siempre da la espera media más baja.</p>
+
+  <h2 id="cuando-acaba-cada-proceso">Cuándo acaba cada proceso</h2>
+  <div class="tabla"><table>
+    <tr><th>Proceso</th><th>FIFO</th><th>Round Robin</th><th>Prioridades</th><th>SRT</th></tr>
+    <tr><td>A</td><td>5</td><td>12</td><td>16</td><td>10</td></tr>
+    <tr><td>B</td><td>8</td><td>9</td><td>4</td><td>4</td></tr>
+    <tr><td>C</td><td>14</td><td>16</td><td>12</td><td>16</td></tr>
+    <tr><td>D</td><td>16</td><td>11</td><td>7</td><td>7</td></tr>
+  </table></div>
+  <p>Con Round Robin nadie termina pronto, pero todos van avanzando. D es corto y con FIFO es el último. A tiene prioridad baja y por prioridades acaba en el 16, cuando con FIFO había acabado en el 5.</p>
+
+  <h2 id="cuando-viene-bien-cada-uno">Cuándo viene bien cada uno</h2>
+  <div class="tabla"><table>
+    <tr><th>Algoritmo</th><th>A favor</th><th>En contra</th></tr>
+    <tr><td>FIFO</td><td>Es el más fácil y casi no hay cambios de proceso</td><td>Uno largo hace esperar a todos</td></tr>
+    <tr><td>Round Robin</td><td>Reparte la CPU por igual. Si hay alguien delante de la pantalla, no se le queda nada parado</td><td>Se tarda más en acabar y hay muchos cambios</td></tr>
+    <tr><td>Prioridades</td><td>Lo importante va primero</td><td>Lo que tiene poca prioridad puede no entrar nunca</td></tr>
+    <tr><td>SRT</td><td>La espera media más baja</td><td>Hay que saber cuánto le queda a cada proceso, y eso no se sabe</td></tr>
+  </table></div>
+
+  <h2 id="que-hace-un-sistema-de-verdad">Qué hace un sistema de verdad</h2>
+  <p>Los mezcla. Windows tiene 32 prioridades, de la 0 a la 31. Entra siempre lo que tiene la más alta, y entre los que empatan hace Round Robin. Es la idea de las colas múltiples: una cola por prioridad.</p>
+  <p>En el <a href="/guia-planificacion-de-procesos/procesos-en-linux/">capítulo 7</a> se ve en Linux cómo se reparten la CPU tres procesos iguales.</p>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-planificacion-de-procesos/srt/"><small>← Anterior</small>SRT</a>
+    <a class="siguiente" href="/guia-planificacion-de-procesos/interbloqueo/"><small>Siguiente →</small>Interbloqueo</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Planificación de procesos paso a paso</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

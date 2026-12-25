@@ -39,7 +39,7 @@
       "mainEntityOfPage": "https://juanmarosado.com/guia-entidad-relacion/ejercicios-resueltos/",
       "inLanguage": "es",
       "datePublished": "2026-12-24",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "author": {
         "@type": "Person",
         "@id": "https://juanmarosado.com/#persona",
@@ -79,7 +79,7 @@
 <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
 <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/comun/css/fonts.css">
-<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
 <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body>
@@ -159,7 +159,7 @@ USA (<b><u>num_parte</u></b>, <b><u>cod_pieza</u></b>, cantidad)</code></pre>
           <li><b>El aula se une al supertipo.</b> Da igual el tipo de equipo, así que la relación se pone una vez y no dos.</li>
           <li><b>El monitor es opcional</b>, con línea discontinua.</li>
         </ul>
-        <p>Dejo las tres tablas, para no tener columnas vacías ni repetir la relación con el aula:</p>
+        <p>Dejo las tres tablas. Así no repito la relación con el aula, y la única columna que puede quedar vacía es <code>monitor</code>:</p>
         <pre data-lenguaje="modelo relacional"><code>AULA (<u>número</u>, planta)
 EQUIPO (<u>num_serie</u>, marca, fecha_compra, tipo, <b>num_aula</b>)
 PORTÁTIL (<b><u>num_serie</u></b>, pulgadas, batería)
@@ -194,7 +194,7 @@ PRÉSTAMO (<b><u>isbn</u></b>, <b><u>num_ejemplar</u></b>, <u>fecha_préstamo</u
 
   <section class="ejercicio" id="ej-festival">
     <h3>Ejercicio 7.4 · Festival de música</h3>
-    <p>Un festival dura varios días y tiene varios escenarios, cada uno con un código y un aforo. De los grupos se guarda el nombre, que no se repite, y el estilo. Cada día, un grupo toca como mucho en un escenario, aunque puede volver a tocar otro día. En un escenario tocan varios grupos el mismo día. Se quiere saber a qué hora toca cada uno.</p>
+    <p>Un festival dura varios días y tiene varios escenarios, cada uno con un código y un aforo. De los grupos se guarda el nombre, que no se repite, y el estilo. Un grupo toca como mucho una vez al día, aunque puede volver a tocar otro día. En un escenario tocan varios grupos el mismo día. Se quiere saber a qué hora toca cada uno.</p>
     <details class="solucion">
       <summary>Ver mi solución <span>relación ternaria</span></summary>
       <div class="respuesta">
@@ -202,7 +202,7 @@ PRÉSTAMO (<b><u>isbn</u></b>, <b><u>num_ejemplar</u></b>, <u>fecha_préstamo</u
         <ul>
           <li><b>Es ternaria</b> porque el hecho es «este grupo toca este día en este escenario». Con relaciones de dos en dos no se sabría dónde tocó cada día. Lo explico en el <a href="/guia-entidad-relacion/relacion-ternaria/">capítulo de ternarias</a>.</li>
           <li><b>Junto a <code>ESCENARIO</code> va <code>(0,1)</code></b>: un grupo y un día dan un escenario como mucho.</li>
-          <li><b>La hora es de la relación.</b> Depende del grupo, del día y del escenario.</li>
+          <li><b>La hora es de la relación.</b> No es del grupo, ni del día, ni del escenario: es de esa actuación.</li>
         </ul>
         <pre data-lenguaje="modelo relacional"><code>GRUPO (<u>nombre</u>, estilo)
 ESCENARIO (<u>cod_escenario</u>, aforo)
@@ -283,12 +283,12 @@ PROYECTA (<b><u>cod_cine</u></b>, <b><u>num_sala</u></b>, <u>fecha_hora</u>, <b>
       </a>
       <span><i>Modelo entidad-relación con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
     </p>
-    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
-    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
   </div>
   </div></main>
 </div>
-<script src="/js/main.js?v=20261126d"></script>
-<script src="/comun/js/guia.js?v=20261224"></script>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
 </body>
 </html>

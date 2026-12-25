@@ -1,12 +1,12 @@
 void main() {
   // Pido la cantidad invertida de la persona1
-  double inversionPersona1 = Double.parseDouble(IO.readln("¿Cuanto ha invertido la persona1?: "));
+  double inversionPersona1 = Double.parseDouble(IO.readln("¿Cuánto ha invertido la persona1?: "));
 
   // Pido la cantidad invertida de la persona2
-  double inversionPersona2 = Double.parseDouble(IO.readln("¿Cuanto ha invertido la persona2?: "));
+  double inversionPersona2 = Double.parseDouble(IO.readln("¿Cuánto ha invertido la persona2?: "));
 
   // Pido la cantidad invertida de la persona3
-  double inversionPersona3 = Double.parseDouble(IO.readln("¿Cuanto ha invertido la persona3?: "));
+  double inversionPersona3 = Double.parseDouble(IO.readln("¿Cuánto ha invertido la persona3?: "));
 
   // Calculo la inversión total
   double inversionTotal = inversionPersona1 + inversionPersona2 + inversionPersona3;

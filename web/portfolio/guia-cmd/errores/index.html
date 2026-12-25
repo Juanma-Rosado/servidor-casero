@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Errores de CMD: qué significa cada mensaje</title>
+<meta name="description" content="«No se reconoce como un comando interno o externo», «El directorio no está vacío», «Acceso denegado»… Por qué sale cada error de CMD y cómo se arregla.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-cmd/errores/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Errores de CMD: qué significa cada mensaje">
+<meta property="og:description" content="«No se reconoce como un comando interno o externo», «El directorio no está vacío», «Acceso denegado»… Por qué sale cada error de CMD y cómo se arregla.">
+<meta property="og:url" content="https://juanmarosado.com/guia-cmd/errores/">
+<meta property="og:image" content="https://juanmarosado.com/guia-cmd/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: comandos de CMD con ejercicios resueltos y un probador de comodines">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Errores de CMD: qué significa cada mensaje",
+      "description": "«No se reconoce como un comando interno o externo», «El directorio no está vacío», «Acceso denegado»… Por qué sale cada error de CMD y cómo se arregla.",
+      "image": "https://juanmarosado.com/guia-cmd/img/og.png",
+      "url": "https://juanmarosado.com/guia-cmd/errores/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-cmd/errores/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Comandos de CMD",
+          "item": "https://juanmarosado.com/guia-cmd/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Errores",
+          "item": "https://juanmarosado.com/guia-cmd/errores/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-cmd/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Errores</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Comandos de CMD</p>
+    <p class="lateral__subtitulo">Con ejercicios y probador de comodines</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-cmd/"><span class="numero">00</span><span>Qué es y lista</span></a></li>
+      <li><a href="/guia-cmd/rutas/"><span class="numero">01</span><span>Rutas y carpetas</span></a></li>
+      <li><a href="/guia-cmd/dir/"><span class="numero">02</span><span>dir</span></a></li>
+      <li><a href="/guia-cmd/comodines/"><span class="numero">03</span><span>Comodines * y ?</span></a></li>
+      <li><a href="/guia-cmd/copiar-mover-y-borrar/"><span class="numero">04</span><span>Copiar, mover y borrar</span></a></li>
+      <li><a href="/guia-cmd/attrib/"><span class="numero">05</span><span>attrib</span></a></li>
+      <li><a href="/guia-cmd/buscar-y-ordenar/"><span class="numero">06</span><span>Buscar y ordenar</span></a></li>
+      <li><a href="/guia-cmd/path-y-sistema/"><span class="numero">07</span><span>PATH y sistema</span></a></li>
+      <li><a href="/guia-cmd/comandos-de-red/"><span class="numero">08</span><span>Comandos de red</span></a></li>
+      <li><a href="/guia-cmd/errores/" aria-current="page"><span class="numero">09</span><span>Errores</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#no-se-reconoce-como-un-comando-interno-o-externo">«No se reconoce como un comando interno o externo»</a></li>
+          <li><a href="#el-sistema-no-puede-encontrar-la-ruta-especificada">«El sistema no puede encontrar la ruta especificada»</a></li>
+          <li><a href="#el-sistema-no-puede-encontrar-el-archivo-especificado">«El sistema no puede encontrar el archivo especificado»</a></li>
+          <li><a href="#la-sintaxis-del-comando-no-es-correcta">«La sintaxis del comando no es correcta»</a></li>
+          <li><a href="#el-directorio-no-esta-vacio">«El directorio no está vacío»</a></li>
+          <li><a href="#el-proceso-no-tiene-acceso-al-archivo-porque-esta-siendo-utilizado-por-otro-proceso">«El proceso no tiene acceso al archivo porque está siendo utilizado por otro proceso»</a></li>
+          <li><a href="#acceso-denegado">«Acceso denegado»</a></li>
+          <li><a href="#no-se-pudo-encontrar-pero-el-fichero-esta">«No se pudo encontrar», pero el fichero está</a></li>
+          <li><a href="#ya-existe-el-subdirectorio-o-el-archivo">«Ya existe el subdirectorio o el archivo»</a></li>
+          <li><a href="#find-formato-de-parametros-incorrecto">«FIND: formato de parámetros incorrecto»</a></li>
+          <li><a href="#los-que-no-avisan">Los que no avisan</a></li>
+        </ol></li>
+      <li><a href="/guia-cmd/ejercicios-resueltos/"><span class="numero">10</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-cmd/">Comandos de CMD</a> › Errores</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 9</p>
+  <h1>Errores de CMD y cómo se arreglan</h1>
+  <p class="entradilla">Los mensajes del CMD dicen poco, pero siempre son los mismos. Estos me han salido probando los comandos de la guía.</p>
+
+  <h2 id="no-se-reconoce-como-un-comando-interno-o-externo">«No se reconoce como un comando interno o externo»</h2>
+  <pre class="salida"><code>C:\TALLER&gt;direc
+"direc" no se reconoce como un comando interno o externo,
+programa o archivo por lotes ejecutable.</code></pre>
+  <p>Está mal escrito, o es un programa que no está en el <a href="/guia-cmd/path-y-sistema/">PATH</a>. Si es un programa que acabas de instalar, cierra el CMD y ábrelo otra vez: el PATH solo se lee al abrirlo.</p>
+
+  <h2 id="el-sistema-no-puede-encontrar-la-ruta-especificada">«El sistema no puede encontrar la ruta especificada»</h2>
+  <pre class="salida"><code>C:\TALLER&gt;cd FACTURAS\ENERO
+El sistema no puede encontrar la ruta especificada.</code></pre>
+  <p>Alguna carpeta de la ruta no existe. Lo normal es que falte un <code>..</code> o que no estés donde crees. Mira el prompt.</p>
+
+  <h2 id="el-sistema-no-puede-encontrar-el-archivo-especificado">«El sistema no puede encontrar el archivo especificado»</h2>
+  <pre class="salida"><code>C:\TALLER&gt;type enero.txt
+El sistema no puede encontrar el archivo especificado.</code></pre>
+  <p>La carpeta está bien y el fichero no está ahí. Compruébalo con <code>dir</code>. Si Windows esconde las extensiones, puede que se llame <code>enero.txt.txt</code>. Con <code>dir</code> se ve el nombre entero.</p>
+
+  <h2 id="la-sintaxis-del-comando-no-es-correcta">«La sintaxis del comando no es correcta»</h2>
+  <pre class="salida"><code>C:\TALLER&gt;ren FACTURAS\enero.txt FACTURAS\enero2.txt
+La sintaxis del comando no es correcta.</code></pre>
+  <p>Falta algo o sobra algo. En <code>ren</code> casi siempre es por poner la ruta también en el nombre nuevo. Es <code>ren FACTURAS\enero.txt enero2.txt</code>.</p>
+
+  <h2 id="el-directorio-no-esta-vacio">«El directorio no está vacío»</h2>
+  <pre class="salida"><code>C:\TALLER&gt;rd FACTURAS
+El directorio no está vacío.</code></pre>
+  <p>Dentro hay ficheros o carpetas. Para borrarlo todo es <code>rd /s FACTURAS</code>. Si parece vacía, mira los ocultos con <code>dir /a</code>.</p>
+
+  <h2 id="el-proceso-no-tiene-acceso-al-archivo-porque-esta-siendo-utilizado-por-otro-proceso">«El proceso no tiene acceso al archivo porque está siendo utilizado por otro proceso»</h2>
+  <pre class="salida"><code>C:\TALLER\VACIA&gt;rd C:\TALLER\VACIA
+El proceso no tiene acceso al archivo porque está siendo utilizado por otro proceso.</code></pre>
+  <p>Aquí el «otro proceso» es el propio CMD: estás dentro de la carpeta que quieres borrar. Sal con <code>cd ..</code>. Si no es eso, la tiene abierta otro programa, como el Bloc de notas u otra ventana.</p>
+
+  <h2 id="acceso-denegado">«Acceso denegado»</h2>
+  <pre class="salida"><code>C:\TALLER&gt;del FACTURAS\enero.txt
+C:\TALLER\FACTURAS\enero.txt
+Acceso denegado.</code></pre>
+  <p>Es de solo lectura. Se quita con <code>attrib -r</code> o se borra con <code>del /f</code>. Si te pasa en <code>C:\Windows</code> o con <code>chkdsk</code>, lo que falta es abrir el CMD como administrador.</p>
+
+  <h2 id="no-se-pudo-encontrar-pero-el-fichero-esta">«No se pudo encontrar», pero el fichero está</h2>
+  <pre class="salida"><code>C:\TALLER&gt;del FACTURAS\febrero.txt
+No se pudo encontrar C:\TALLER\FACTURAS\febrero.txt</code></pre>
+  <p>Está oculto, y <code>del</code> no ve los ocultos. Quítaselo con <a href="/guia-cmd/attrib/"><code>attrib -h</code></a>.</p>
+
+  <h2 id="ya-existe-el-subdirectorio-o-el-archivo">«Ya existe el subdirectorio o el archivo»</h2>
+  <pre class="salida"><code>C:\TALLER&gt;md FACTURAS
+Ya existe el subdirectorio o el archivo FACTURAS.</code></pre>
+  <p>Ya hay una carpeta con ese nombre, o un fichero. No pueden llamarse igual aunque uno sea una carpeta y el otro no.</p>
+
+  <h2 id="find-formato-de-parametros-incorrecto">«FIND: formato de parámetros incorrecto»</h2>
+  <pre class="salida"><code>C:\TALLER&gt;find Linux equipos.txt
+FIND: formato de parámetros incorrecto</code></pre>
+  <p>Al texto le faltan las comillas: <code>find "Linux" equipos.txt</code>.</p>
+
+  <h2 id="los-que-no-avisan">Los que no avisan</h2>
+  <p>Estos son peores, porque no sale ningún error:</p>
+  <div class="tabla"><table>
+    <tr><th>Lo que ves después</th><th>Por qué</th><th>Dónde está</th></tr>
+    <tr><td>Un fichero donde querías una carpeta</td><td><code>copy</code> a una carpeta que no existe</td><td><a href="/guia-cmd/copiar-mover-y-borrar/#copy">copy</a></td></tr>
+    <tr><td>Dos carpetas en vez de una</td><td><code>md</code> con un nombre con espacios y sin comillas</td><td><a href="/guia-cmd/rutas/#crear-carpetas-con-md">md</a></td></tr>
+    <tr><td>Nombres sin las primeras letras</td><td><code>ren</code> con letras delante del asterisco</td><td><a href="/guia-cmd/copiar-mover-y-borrar/#ren">ren</a></td></tr>
+    <tr><td>Un fichero vacío</td><td>Guardar con <code>&gt;</code> en el mismo fichero que se está leyendo</td><td><a href="/guia-cmd/buscar-y-ordenar/#guardar-el-resultado-y">&gt; y &gt;&gt;</a></td></tr>
+    <tr><td>Ficheros de más</td><td>Un comodín con tres letras de extensión</td><td><a href="/guia-cmd/comodines/#las-tres-trampas">comodines</a></td></tr>
+    <tr><td>Letras raras en vez de tildes</td><td>El fichero está en UTF-8</td><td><a href="/guia-cmd/buscar-y-ordenar/#las-tildes-salen-mal">chcp</a></td></tr>
+  </table></div>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-cmd/comandos-de-red/"><small>← Anterior</small>Comandos de red</a>
+    <a class="siguiente" href="/guia-cmd/ejercicios-resueltos/"><small>Siguiente →</small>Ejercicios resueltos</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Comandos de CMD con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

@@ -2,15 +2,7 @@
 # Genera las imágenes de la web a partir de las plantillas HTML de scripts/imagenes:
 #
 #  - web/portfolio/img/og.png              imagen al compartir la web (1200 × 630)
-#  - web/portfolio/guia-dual-w11-mint/img/og.png  la de la guía de dual boot (1200 × 630)
-#  - web/portfolio/guia-active-directory/img/og.png  la de la guía de Active Directory (1200 × 630)
-#  - web/portfolio/guia-entidad-relacion/img/og.png  la del modelo entidad-relación (1200 × 630)
-#  - web/portfolio/guia-diagrama-de-clases/img/og.png  la de los diagramas de clases (1200 × 630)
-#  - web/portfolio/guia-subredes/img/og.png  la de subredes y VLSM (1200 × 630)
-#  - web/portfolio/guia-git/img/og.png     la de la guía de Git (1200 × 630)
-#  - web/portfolio/guia-ubuntu-server/img/og.png  la de Ubuntu Server (1200 × 630)
-#  - web/portfolio/guia-java/img/og.png    la de la guía de Java (1200 × 630)
-#  - web/portfolio/guia-html/img/og.png    la de la guía de HTML (1200 × 630)
+#  - web/portfolio/guia-*/img/og.png     la de cada guía (1200 × 630). Su plantilla es og-guia-*.html
 #  - web/portfolio/guia-html/ejemplos/     fotos y PDF de los ejercicios de la guía de HTML
 #  - web/portfolio/img/favicon-48.png      icono de la pestaña (48 × 48)
 #  - web/portfolio/img/apple-touch-icon.png icono del iPhone (180 × 180, sin esquinas)
@@ -19,7 +11,9 @@
 # Usa Microsoft Edge sin ventana (--headless) para hacer una captura de cada plantilla.
 # Si cambias logo.svg u og.html, vuelve a ejecutarlo y publica la web.
 #
-# Uso (Git Bash, desde la raíz del repositorio):  scripts/generar-imagenes.sh
+# Uso (Git Bash, desde la raíz del repositorio):
+#   scripts/generar-imagenes.sh                 todas
+#   scripts/generar-imagenes.sh guia-subredes   solo la imagen para redes de esa guía
 
 set -euo pipefail
 raiz="$(cd "$(dirname "$0")/.." && pwd)"
@@ -69,6 +63,13 @@ capturar() {
   exit 1
 }
 
+# La imagen para redes de una guía: og-guia-git.html se guarda en web/portfolio/guia-git/img/og.png
+capturarGuia() {
+  local guia="$1"
+  mkdir -p "$raiz/web/portfolio/$guia/img"
+  capturar "og-$guia.html" 1200 630 "$raiz/web/portfolio/$guia/img/og.png"
+}
+
 # Convierte una plantilla en PDF: imprimirPdf PLANTILLA DESTINO
 imprimirPdf() {
   local plantilla="$1"
@@ -76,7 +77,13 @@ imprimirPdf() {
   local temporal="${destino%.pdf}-nuevo.pdf"
   local segundos
   rm -f "$temporal"
-  "$edge" --headless --disable-gpu     --user-data-dir="$(cygpath -w "$perfilEdge/perfil")"     --allow-file-access-from-files     --virtual-time-budget=3000     --no-pdf-header-footer     --print-to-pdf="$(cygpath -w "$temporal")"     "file:///$plantillas/$plantilla" > /dev/null 2>&1 || true
+  "$edge" --headless --disable-gpu \
+    --user-data-dir="$(cygpath -w "$perfilEdge/perfil")" \
+    --allow-file-access-from-files \
+    --virtual-time-budget=3000 \
+    --no-pdf-header-footer \
+    --print-to-pdf="$(cygpath -w "$temporal")" \
+    "file:///$plantillas/$plantilla" > /dev/null 2>&1 || true
   # Igual que en las capturas: espero a que Edge termine de escribir el archivo
   for segundos in $(seq 1 20); do
     if [ -s "$temporal" ]; then
@@ -106,25 +113,18 @@ EOF
   echo "  favicon.ico (48 × 48)"
 }
 
+# Con el nombre de una guía, solo la suya
+if [ $# -gt 0 ]; then
+  capturarGuia "$1"
+  exit
+fi
+
 echo "== Generando imágenes"
 capturar "og.html" 1200 630 "$carpetaImagenes/og.png"
-capturar "og-guia-dual.html" 1200 630 "$raiz/web/portfolio/guia-dual-w11-mint/img/og.png"
-mkdir -p "$raiz/web/portfolio/guia-active-directory/img"
-capturar "og-guia-active-directory.html" 1200 630 "$raiz/web/portfolio/guia-active-directory/img/og.png"
-mkdir -p "$raiz/web/portfolio/guia-entidad-relacion/img"
-capturar "og-guia-entidad-relacion.html" 1200 630 "$raiz/web/portfolio/guia-entidad-relacion/img/og.png"
-mkdir -p "$raiz/web/portfolio/guia-diagrama-de-clases/img"
-capturar "og-guia-diagrama-de-clases.html" 1200 630 "$raiz/web/portfolio/guia-diagrama-de-clases/img/og.png"
-mkdir -p "$raiz/web/portfolio/guia-subredes/img"
-capturar "og-guia-subredes.html" 1200 630 "$raiz/web/portfolio/guia-subredes/img/og.png"
-mkdir -p "$raiz/web/portfolio/guia-git/img"
-capturar "og-guia-git.html" 1200 630 "$raiz/web/portfolio/guia-git/img/og.png"
-mkdir -p "$raiz/web/portfolio/guia-ubuntu-server/img"
-capturar "og-guia-ubuntu-server.html" 1200 630 "$raiz/web/portfolio/guia-ubuntu-server/img/og.png"
-mkdir -p "$raiz/web/portfolio/guia-java/img"
-capturar "og-guia-java.html" 1200 630 "$raiz/web/portfolio/guia-java/img/og.png"
-mkdir -p "$raiz/web/portfolio/guia-html/img"
-capturar "og-guia-html.html" 1200 630 "$raiz/web/portfolio/guia-html/img/og.png"
+for plantilla in "$raiz"/scripts/imagenes/og-guia-*.html; do
+  guia="$(basename "$plantilla" .html)"
+  capturarGuia "${guia#og-}"
+done
 capturar "icono.html?tam=48" 48 48 "$carpetaImagenes/favicon-48.png"
 capturar "icono.html?tam=180&cuadrado" 180 180 "$carpetaImagenes/apple-touch-icon.png"
 crearIco

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comando find en Linux: por nombre, tamaño o fecha</title>
+<meta name="description" content="Buscar ficheros en Linux con find por nombre, tipo, tamaño, fecha o permisos. Qué cambia entre -mtime 3, -3 y +3 y por qué el patrón va entre comillas.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-linux/find/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Comando find en Linux: por nombre, tamaño o fecha">
+<meta property="og:description" content="Buscar ficheros en Linux con find por nombre, tipo, tamaño, fecha o permisos. Qué cambia entre -mtime 3, -3 y +3 y por qué el patrón va entre comillas.">
+<meta property="og:url" content="https://juanmarosado.com/guia-linux/find/">
+<meta property="og:image" content="https://juanmarosado.com/guia-linux/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: comandos de Linux con ejercicios resueltos y calculadora de permisos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Comando find en Linux: por nombre, tamaño o fecha",
+      "description": "Buscar ficheros en Linux con find por nombre, tipo, tamaño, fecha o permisos. Qué cambia entre -mtime 3, -3 y +3 y por qué el patrón va entre comillas.",
+      "image": "https://juanmarosado.com/guia-linux/img/og.png",
+      "url": "https://juanmarosado.com/guia-linux/find/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-linux/find/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Comandos de Linux",
+          "item": "https://juanmarosado.com/guia-linux/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "find",
+          "item": "https://juanmarosado.com/guia-linux/find/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-linux/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">find</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Comandos de Linux</p>
+    <p class="lateral__subtitulo">Con ejercicios y calculadora de permisos</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-linux/"><span class="numero">00</span><span>Qué es y lista</span></a></li>
+      <li><a href="/guia-linux/rutas-y-ls/"><span class="numero">01</span><span>Rutas, ls y comodines</span></a></li>
+      <li><a href="/guia-linux/copiar-mover-y-borrar/"><span class="numero">02</span><span>Copiar, mover y borrar</span></a></li>
+      <li><a href="/guia-linux/ver-ficheros/"><span class="numero">03</span><span>Ver ficheros</span></a></li>
+      <li><a href="/guia-linux/grep-sort-y-cut/"><span class="numero">04</span><span>grep, sort y cut</span></a></li>
+      <li><a href="/guia-linux/find/" aria-current="page"><span class="numero">05</span><span>find</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#como-se-escribe">Cómo se escribe</a></li>
+          <li><a href="#las-condiciones">Las condiciones</a></li>
+          <li><a href="#el-patron-va-entre-comillas">El patrón va entre comillas</a></li>
+          <li><a href="#mtime-3-3-y-3">-mtime 3, -3 y +3</a></li>
+          <li><a href="#permiso-denegado-al-buscar">Permiso denegado al buscar</a></li>
+          <li><a href="#ejercicio">Ejercicio</a></li>
+          <li><a href="#ej-encuentra">5.1 · Encuéntralos</a></li>
+        </ol></li>
+      <li><a href="/guia-linux/usuarios-y-grupos/"><span class="numero">06</span><span>Usuarios y grupos</span></a></li>
+      <li><a href="/guia-linux/permisos/"><span class="numero">07</span><span>Permisos y chmod</span></a></li>
+      <li><a href="/guia-linux/errores/"><span class="numero">08</span><span>Errores</span></a></li>
+      <li><a href="/guia-linux/ejercicios-resueltos/"><span class="numero">09</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-linux/">Comandos de Linux</a> › find</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 5</p>
+  <h1>find: buscar ficheros</h1>
+  <p class="entradilla"><code>grep</code> busca un texto dentro de un fichero. <code>find</code> busca los propios ficheros, en la carpeta que le digas y en todas las que tenga dentro.</p>
+
+  <h2 id="como-se-escribe">Cómo se escribe</h2>
+  <p>Primero va dónde buscar y después las condiciones. El punto es la carpeta en la que estás:</p>
+  <pre data-lenguaje="bash"><code>find . -name "*.txt"</code></pre>
+  <pre class="salida"><code>./facturas/febrero.txt
+./facturas/enero.txt
+./facturas/marzo.txt
+./bicis.txt</code></pre>
+  <p>Salen en el orden en el que están en el disco. Si los quieres por orden alfabético, añade <code>| sort</code>.</p>
+
+  <h2 id="las-condiciones">Las condiciones</h2>
+  <div class="tabla"><table>
+    <tr><th>Condición</th><th>Qué busca</th></tr>
+    <tr><td><code>-name "b10*"</code></td><td>Por el nombre. Las mayúsculas cuentan</td></tr>
+    <tr><td><code>-type d</code></td><td>Solo carpetas. Con <code>f</code>, ficheros, y con <code>l</code>, enlaces simbólicos</td></tr>
+    <tr><td><code>-size +100k</code></td><td>Los de más de 100 KB. Con <code>-100k</code>, los de menos</td></tr>
+    <tr><td><code>-mtime -3</code></td><td>Los que han cambiado en los tres últimos días</td></tr>
+    <tr><td><code>-perm 664</code></td><td>Los que tienen justo esos <a href="/guia-linux/permisos/">permisos</a></td></tr>
+  </table></div>
+  <p>Si pones varias, tienen que cumplirse todas:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ find . -type f -name "b10*"
+./fotos/b10.png
+./fotos/b10.jpg
+juanma@servidor:~/tienda$ find . -type d
+.
+./facturas
+./fotos
+./proveedores
+./proveedores/2026
+./proveedores/2025
+juanma@servidor:~/tienda$ find /usr/bin -size +20000k
+/usr/bin/perf
+/usr/bin/snap</code></pre>
+
+  <h2 id="el-patron-va-entre-comillas">El patrón va entre comillas</h2>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ find . -name *.txt
+./bicis.txt
+juanma@servidor:~/tienda$ touch nota.txt
+juanma@servidor:~/tienda$ find . -name *.txt
+find: paths must precede expression: `nota.txt'
+find: possible unquoted pattern after predicate `-name'?</code></pre>
+  <p>Sin comillas, la terminal cambia el <code>*.txt</code> por los nombres que hay en la carpeta antes de que <code>find</code> lo vea. La primera vez había uno, así que buscó solo <code>bicis.txt</code> y las facturas no salieron. La segunda había dos, y <code>find</code> no entiende el que sobra.</p>
+  <p>Lo peor es el primer caso, porque no da ningún error y parece que está bien.</p>
+
+  <h2 id="mtime-3-3-y-3">-mtime 3, -3 y +3</h2>
+  <p>El número son días, contados de 24 en 24 horas desde ahora:</p>
+  <div class="tabla"><table>
+    <tr><th>Condición</th><th>Los que han cambiado</th></tr>
+    <tr><td><code>-mtime -3</code></td><td>Hace menos de tres días</td></tr>
+    <tr><td><code>-mtime 3</code></td><td>Hace más de tres días y menos de cuatro</td></tr>
+    <tr><td><code>-mtime +3</code></td><td>Hace cuatro días o más</td></tr>
+  </table></div>
+  <p>Si en un ejercicio pone «los modificados en los tres últimos días», es con el guion: <code>-mtime -3</code>. Con <code>-mtime 3</code> solo salen los de aquel día.</p>
+
+  <h2 id="permiso-denegado-al-buscar">Permiso denegado al buscar</h2>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ find /etc/ssl -type d
+/etc/ssl
+/etc/ssl/private
+find: ‘/etc/ssl/private’: Permission denied
+/etc/ssl/certs</code></pre>
+  <p>Hay carpetas del sistema en las que un usuario normal no puede entrar. <code>find</code> avisa y sigue con las demás. Para que mire en todas se pone <code>sudo</code> delante. Si solo quieres que no salgan los avisos, añade <code>2&gt; /dev/null</code>, que los tira.</p>
+
+  <h2 id="ejercicio">Ejercicio</h2>
+  <section class="ejercicio" id="ej-encuentra">
+    <h3>Ejercicio 5.1 · Encuéntralos</h3>
+    <p>Estás en <code>~/tienda</code>. Escribe la orden para buscar:</p>
+    <ol>
+      <li>Las carpetas, por orden alfabético.</li>
+      <li>Los <code>.png</code>, estén en la carpeta que estén.</li>
+      <li>Cuántos ficheros hay en total, sin contar las carpetas.</li>
+      <li>Los ficheros que tienen los permisos 664.</li>
+      <li>Los enlaces simbólicos de <code>/etc</code> que empiezan por <code>os</code>.</li>
+      <li>Lo que ha cambiado hoy en tu carpeta personal.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="bash"><code>find . -type d | sort
+find . -name "*.png"
+find . -type f | wc -l
+find . -type f -perm 664
+find /etc -type l -name "os*" 2&gt; /dev/null
+find ~ -mtime -1</code></pre>
+        <p>En el 3 salen 13, contando <code>.notas</code>: <code>find</code> sí ve los ocultos. En el 6, <code>-1</code> son las últimas 24 horas, así que por la mañana salen también cosas de ayer.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-linux/grep-sort-y-cut/"><small>← Anterior</small>grep, sort y cut</a>
+    <a class="siguiente" href="/guia-linux/usuarios-y-grupos/"><small>Siguiente →</small>Usuarios y grupos</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Comandos de Linux con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

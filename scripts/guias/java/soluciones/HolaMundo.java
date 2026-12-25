@@ -6,6 +6,6 @@
 
 void main() {
   IO.println("Hola Mundo!");
-  IO.println("Adios Mundo!");
+  IO.println("Adiós Mundo!");
 }
 

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Errores de la terminal de Linux y cómo se arreglan</title>
+<meta name="description" content="«Permiso denegado», «orden no encontrada», «No existe el fichero o el directorio»… Qué significa cada error de la terminal de Linux, en español y en inglés.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-linux/errores/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Errores de la terminal de Linux y cómo se arreglan">
+<meta property="og:description" content="«Permiso denegado», «orden no encontrada», «No existe el fichero o el directorio»… Qué significa cada error de la terminal de Linux, en español y en inglés.">
+<meta property="og:url" content="https://juanmarosado.com/guia-linux/errores/">
+<meta property="og:image" content="https://juanmarosado.com/guia-linux/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: comandos de Linux con ejercicios resueltos y calculadora de permisos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Errores de la terminal de Linux y cómo se arreglan",
+      "description": "«Permiso denegado», «orden no encontrada», «No existe el fichero o el directorio»… Qué significa cada error de la terminal de Linux, en español y en inglés.",
+      "image": "https://juanmarosado.com/guia-linux/img/og.png",
+      "url": "https://juanmarosado.com/guia-linux/errores/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-linux/errores/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Comandos de Linux",
+          "item": "https://juanmarosado.com/guia-linux/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Errores",
+          "item": "https://juanmarosado.com/guia-linux/errores/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-linux/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Errores</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Comandos de Linux</p>
+    <p class="lateral__subtitulo">Con ejercicios y calculadora de permisos</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-linux/"><span class="numero">00</span><span>Qué es y lista</span></a></li>
+      <li><a href="/guia-linux/rutas-y-ls/"><span class="numero">01</span><span>Rutas, ls y comodines</span></a></li>
+      <li><a href="/guia-linux/copiar-mover-y-borrar/"><span class="numero">02</span><span>Copiar, mover y borrar</span></a></li>
+      <li><a href="/guia-linux/ver-ficheros/"><span class="numero">03</span><span>Ver ficheros</span></a></li>
+      <li><a href="/guia-linux/grep-sort-y-cut/"><span class="numero">04</span><span>grep, sort y cut</span></a></li>
+      <li><a href="/guia-linux/find/"><span class="numero">05</span><span>find</span></a></li>
+      <li><a href="/guia-linux/usuarios-y-grupos/"><span class="numero">06</span><span>Usuarios y grupos</span></a></li>
+      <li><a href="/guia-linux/permisos/"><span class="numero">07</span><span>Permisos y chmod</span></a></li>
+      <li><a href="/guia-linux/errores/" aria-current="page"><span class="numero">08</span><span>Errores</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#orden-no-encontrada">«Orden no encontrada»</a></li>
+          <li><a href="#no-existe-el-fichero-o-el-directorio">«No existe el fichero o el directorio»</a></li>
+          <li><a href="#permiso-denegado">«Permiso denegado»</a></li>
+          <li><a href="#operacion-no-permitida">«Operación no permitida»</a></li>
+          <li><a href="#es-un-directorio">«Es un directorio»</a></li>
+          <li><a href="#no-es-un-directorio">«No es un directorio»</a></li>
+          <li><a href="#el-directorio-no-esta-vacio">«El directorio no está vacío»</a></li>
+          <li><a href="#el-fichero-ya-existe">«El fichero ya existe»</a></li>
+          <li><a href="#modo-invalido">«Modo inválido»</a></li>
+          <li><a href="#falta-un-operando">«Falta un operando»</a></li>
+          <li><a href="#las-rutas-de-acceso-deben-preceder-la-expresion">«Las rutas-de-acceso deben preceder la expresión»</a></li>
+          <li><a href="#los-que-no-avisan">Los que no avisan</a></li>
+        </ol></li>
+      <li><a href="/guia-linux/ejercicios-resueltos/"><span class="numero">09</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-linux/">Comandos de Linux</a> › Errores</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 8</p>
+  <h1>Errores de la terminal y cómo se arreglan</h1>
+  <p class="entradilla">Todos han salido probando los comandos de la guía. Pongo el mensaje como sale en Debian en español y, debajo, cómo es en inglés.</p>
+  <p>Los mensajes tienen dos partes. Al principio va el programa que se queja y al final, el motivo. Lo que hay que leer es el final.</p>
+
+  <h2 id="orden-no-encontrada">«Orden no encontrada»</h2>
+  <pre class="salida"><code>$ hola
+bash: hola: orden no encontrada
+$ abrir.sh
+bash: abrir.sh: orden no encontrada
+$ useradd pepe
+bash: useradd: orden no encontrada</code></pre>
+  <p>En inglés es <i>command not found</i>. Mira esto, por orden:</p>
+  <ul>
+    <li>Está mal escrito, o con alguna mayúscula.</li>
+    <li>Es un script tuyo y falta el <code>./</code> delante: <code>./abrir.sh</code>.</li>
+    <li>Es un comando de administrador. En Debian, <code>useradd</code> no lo encuentra un usuario normal, y con <code>sudo useradd</code> sí.</li>
+    <li>No está instalado. Ubuntu Server dice cómo se instala:</li>
+  </ul>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ tree
+Command 'tree' not found, but can be installed with:
+sudo snap install tree  # version 2.3.2+pkg-a341, or
+sudo apt  install tree  # version 2.3.1-1
+See 'snap info tree' for additional versions.</code></pre>
+
+  <h2 id="no-existe-el-fichero-o-el-directorio">«No existe el fichero o el directorio»</h2>
+  <pre class="salida"><code>$ cd noexiste
+bash: cd: noexiste: No existe el fichero o el directorio
+$ rm noexiste
+rm: no se puede borrar 'noexiste': No existe el fichero o el directorio
+$ cp facturas/*.txt juntas
+cp: target 'juntas': No existe el fichero o el directorio</code></pre>
+  <p>En inglés, <i>No such file or directory</i>. Casi siempre es por la ruta. Mira con <code>pwd</code> dónde estás y con <code>ls</code> cómo se llama de verdad. Las mayúsculas cuentan, y una barra de más al principio lo busca en la raíz.</p>
+  <p>El tercero es distinto. Para copiar varios ficheros, el destino tiene que ser una carpeta, y hay que crearla antes con <code>mkdir</code>.</p>
+
+  <h2 id="permiso-denegado">«Permiso denegado»</h2>
+  <pre class="salida"><code>$ ls /root
+ls: no se puede abrir el directorio '/root': Permiso denegado
+$ cat /etc/shadow
+cat: /etc/shadow: Permiso denegado
+$ ./abrir.sh
+bash: ./abrir.sh: Permiso denegado</code></pre>
+  <p>En inglés, <i>Permission denied</i>. Los dos primeros son del sistema y se ven con <code>sudo</code>. En el tercero el script es mío, pero le falta la <code>x</code>: se arregla con <code>chmod u+x abrir.sh</code>.</p>
+  <p>Si el fichero parece tener buenos permisos, mira los de las carpetas de la ruta. Si en una de ellas no tienes la <code>x</code>, no llegas a lo que hay dentro.</p>
+  <div class="aviso error"><strong>También con sudo delante</strong><p>En <code class="largo">sudo echo hola &gt; /etc/nuevo.txt</code>, el <code>sudo</code> solo vale para <code>echo</code>. El fichero lo abre tu terminal, que no es <code>root</code>. Lo más sencillo es escribirlo con <code>sudo nano /etc/nuevo.txt</code>.</p></div>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ sudo echo hola &gt; /etc/nuevo.txt
+bash: /etc/nuevo.txt: Permission denied</code></pre>
+
+  <h2 id="operacion-no-permitida">«Operación no permitida»</h2>
+  <pre class="salida"><code>$ chmod 600 /etc/passwd
+chmod: cambiando los permisos de '/etc/passwd': Operación no permitida
+$ chown root bicis.txt
+chown: cambiando el propietario de 'bicis.txt': Operación no permitida</code></pre>
+  <p>En inglés, <i>Operation not permitted</i>. Los permisos de un fichero solo los cambian su dueño y <code>root</code>, y el dueño solo lo cambia <code>root</code>. Hace falta <code>sudo</code>.</p>
+
+  <h2 id="es-un-directorio">«Es un directorio»</h2>
+  <pre class="salida"><code>$ rm facturas
+rm: no se puede borrar 'facturas': Es un directorio
+$ cat facturas
+cat: facturas: Es un directorio
+$ cp facturas copia
+cp: -r not specified; omitting directory 'facturas'</code></pre>
+  <p>En inglés, <i>Is a directory</i>. Esa orden es para ficheros y le has dado una carpeta. Para borrarla es <code>rm -r</code>, para copiarla <code>cp -r</code>, y para ver lo que tiene, <code>ls</code>. El de <code>cp</code> sale en inglés hasta en Debian, y quiere decir que no ha copiado nada.</p>
+
+  <h2 id="no-es-un-directorio">«No es un directorio»</h2>
+  <pre class="salida"><code>$ cd bicis.txt
+bash: cd: bicis.txt: No es un directorio</code></pre>
+  <p>En inglés, <i>Not a directory</i>. Es el caso contrario: has intentado entrar en un fichero.</p>
+
+  <h2 id="el-directorio-no-esta-vacio">«El directorio no está vacío»</h2>
+  <pre class="salida"><code>$ rmdir facturas
+rmdir: fallo al borrar 'facturas': El directorio no está vacío</code></pre>
+  <p>En inglés, <i>Directory not empty</i>. <code>rmdir</code> solo borra carpetas vacías. Si parece vacía, mira los ocultos con <code>ls -a</code>. Para borrarla con todo es <code>rm -r</code>.</p>
+
+  <h2 id="el-fichero-ya-existe">«El fichero ya existe»</h2>
+  <pre class="salida"><code>$ mkdir facturas
+mkdir: cannot create directory ‘facturas’: El fichero ya existe</code></pre>
+  <p>En inglés, <i>File exists</i>. Ya hay algo con ese nombre, que puede ser una carpeta o un fichero. Si sale el nombre a medias, faltan las comillas de un nombre con espacios.</p>
+
+  <h2 id="modo-invalido">«Modo inválido»</h2>
+  <pre class="salida"><code>$ chmod 888 bicis.txt
+chmod: modo inválido: ‘888’
+Pruebe 'chmod --help' para más información.
+$ chmod u+rw, g+r bicis.txt
+chmod: modo inválido: ‘u+rw,’
+Pruebe 'chmod --help' para más información.</code></pre>
+  <p>En inglés, <i>invalid mode</i>. Las cifras solo llegan hasta el 7. En la segunda sobra el espacio de después de la coma. Ubuntu 26.04 dice otra cosa que se entiende peor:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ chmod 888 bicis.txt
+chmod: invalid digit found in string</code></pre>
+
+  <h2 id="falta-un-operando">«Falta un operando»</h2>
+  <pre class="salida"><code>$ mkdir
+mkdir: falta un operando
+Pruebe 'mkdir --help' para más información.
+$ chmod 755
+chmod: falta un operando después de ‘755’
+Pruebe 'chmod --help' para más información.
+$ cp bicis.txt
+cp: falta el fichero de destino después de 'bicis.txt'
+Pruebe 'cp --help' para más información.</code></pre>
+  <p>En inglés, <i>missing operand</i>. La orden está a medias. En <code>cp</code> y en <code>mv</code> suele faltar el destino: si es la carpeta en la que estás, se pone un punto.</p>
+
+  <h2 id="las-rutas-de-acceso-deben-preceder-la-expresion">«Las rutas-de-acceso deben preceder la expresión»</h2>
+  <pre class="salida"><code>$ find . -name *.txt
+find: Las rutas-de-acceso deben preceder la expresión: `bicis.txt'
+find: posible patrón sin entrecomillar después del predicado `-name'?</code></pre>
+  <p>En inglés, <i>paths must precede expression</i>. Es lo de las <a href="/guia-linux/find/#el-patron-va-entre-comillas">comillas de <code>find</code></a>. La segunda línea ya lo dice: <code>find . -name "*.txt"</code>.</p>
+
+  <h2 id="los-que-no-avisan">Los que no avisan</h2>
+  <p>Estos son peores, porque no sale ningún error:</p>
+  <div class="tabla"><table>
+    <tr><th>Lo que ves después</th><th>Por qué</th><th>Dónde está</th></tr>
+    <tr><td>Un fichero vacío</td><td>Guardar con <code>&gt;</code> en el mismo fichero que se está leyendo</td><td><a href="/guia-linux/grep-sort-y-cut/#sort-ordenar-por-una-columna">sort</a></td></tr>
+    <tr><td>Ha desaparecido lo que tenía</td><td><code>&gt;</code> en vez de <code>&gt;&gt;</code>, o un <code>cp</code> encima de otro fichero</td><td><a href="/guia-linux/ver-ficheros/#guardar-con-y">&gt; y &gt;&gt;</a></td></tr>
+    <tr><td>Una carpeta dentro de su propia copia</td><td>Repetir <code>cp -r</code></td><td><a href="/guia-linux/copiar-mover-y-borrar/#copiar-con-cp">cp</a></td></tr>
+    <tr><td>Los números mal ordenados</td><td><code>sort</code> sin <code>-n</code></td><td><a href="/guia-linux/grep-sort-y-cut/#sort-ordenar-por-una-columna">sort</a></td></tr>
+    <tr><td><code>find</code> encuentra menos de lo que hay</td><td>El patrón sin comillas</td><td><a href="/guia-linux/find/#el-patron-va-entre-comillas">find</a></td></tr>
+    <tr><td>Un usuario sin carpeta personal</td><td><code>useradd</code> sin <code>-m</code></td><td><a href="/guia-linux/usuarios-y-grupos/#crear-grupos-y-usuarios">useradd</a></td></tr>
+    <tr><td>El dueño no puede abrir su fichero</td><td><code>chmod</code> con dos cifras</td><td><a href="/guia-linux/permisos/#cambiarlos-con-chmod">chmod</a></td></tr>
+    <tr><td>La terminal no contesta</td><td>Falta el fichero, y espera a que escribas. Se sale con <kbd>Ctrl</kbd> + <kbd>C</kbd></td><td><a href="/guia-linux/grep-sort-y-cut/#grep-las-lineas-que-tienen-un-texto">grep</a></td></tr>
+  </table></div>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-linux/permisos/"><small>← Anterior</small>Permisos y chmod</a>
+    <a class="siguiente" href="/guia-linux/ejercicios-resueltos/"><small>Siguiente →</small>Ejercicios resueltos</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Comandos de Linux con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cat, less, head y tail: ver ficheros en Linux</title>
+<meta name="description" content="Cómo se ve un fichero en Linux con cat, less, head y tail, cómo se cuentan sus líneas con wc y en qué se diferencian &gt; y &gt;&gt; al guardar. Con un ejercicio.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-linux/ver-ficheros/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="cat, less, head y tail: ver ficheros en Linux">
+<meta property="og:description" content="Cómo se ve un fichero en Linux con cat, less, head y tail, cómo se cuentan sus líneas con wc y en qué se diferencian &gt; y &gt;&gt; al guardar. Con un ejercicio.">
+<meta property="og:url" content="https://juanmarosado.com/guia-linux/ver-ficheros/">
+<meta property="og:image" content="https://juanmarosado.com/guia-linux/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: comandos de Linux con ejercicios resueltos y calculadora de permisos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "cat, less, head y tail: ver ficheros en Linux",
+      "description": "Cómo se ve un fichero en Linux con cat, less, head y tail, cómo se cuentan sus líneas con wc y en qué se diferencian > y >> al guardar. Con un ejercicio.",
+      "image": "https://juanmarosado.com/guia-linux/img/og.png",
+      "url": "https://juanmarosado.com/guia-linux/ver-ficheros/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-linux/ver-ficheros/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Comandos de Linux",
+          "item": "https://juanmarosado.com/guia-linux/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Ver ficheros",
+          "item": "https://juanmarosado.com/guia-linux/ver-ficheros/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-linux/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Ver ficheros</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Comandos de Linux</p>
+    <p class="lateral__subtitulo">Con ejercicios y calculadora de permisos</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-linux/"><span class="numero">00</span><span>Qué es y lista</span></a></li>
+      <li><a href="/guia-linux/rutas-y-ls/"><span class="numero">01</span><span>Rutas, ls y comodines</span></a></li>
+      <li><a href="/guia-linux/copiar-mover-y-borrar/"><span class="numero">02</span><span>Copiar, mover y borrar</span></a></li>
+      <li><a href="/guia-linux/ver-ficheros/" aria-current="page"><span class="numero">03</span><span>Ver ficheros</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#verlo-entero-o-por-partes">Verlo entero o por partes</a></li>
+          <li><a href="#contar-con-wc">Contar con wc</a></li>
+          <li><a href="#guardar-con-y">Guardar con &gt; y &gt;&gt;</a></li>
+          <li><a href="#escribir-con-nano">Escribir con nano</a></li>
+          <li><a href="#ejercicio">Ejercicio</a></li>
+          <li><a href="#ej-trimestre">3.1 · El trimestre</a></li>
+        </ol></li>
+      <li><a href="/guia-linux/grep-sort-y-cut/"><span class="numero">04</span><span>grep, sort y cut</span></a></li>
+      <li><a href="/guia-linux/find/"><span class="numero">05</span><span>find</span></a></li>
+      <li><a href="/guia-linux/usuarios-y-grupos/"><span class="numero">06</span><span>Usuarios y grupos</span></a></li>
+      <li><a href="/guia-linux/permisos/"><span class="numero">07</span><span>Permisos y chmod</span></a></li>
+      <li><a href="/guia-linux/errores/"><span class="numero">08</span><span>Errores</span></a></li>
+      <li><a href="/guia-linux/ejercicios-resueltos/"><span class="numero">09</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-linux/">Comandos de Linux</a> › Ver ficheros</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 3</p>
+  <h1>Ver ficheros y escribir en ellos</h1>
+  <p class="entradilla">En Linux casi toda la configuración está en ficheros de texto. Por eso estos comandos se usan a todas horas.</p>
+
+  <h2 id="verlo-entero-o-por-partes">Verlo entero o por partes</h2>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Qué enseña</th></tr>
+    <tr><td><code>cat bicis.txt</code></td><td>El fichero entero</td></tr>
+    <tr><td><code>cat uno.txt dos.txt</code></td><td>Los dos, uno detrás de otro</td></tr>
+    <tr><td><code>more /etc/passwd</code></td><td>Pantalla a pantalla. Se pasa con el espacio y se sale con la <kbd>Q</kbd></td></tr>
+    <tr><td><code>less /etc/passwd</code></td><td>Lo mismo, pero con las flechas también se vuelve atrás</td></tr>
+    <tr><td><code>head -n 3 bicis.txt</code></td><td>Las tres primeras líneas</td></tr>
+    <tr><td><code>tail -n 3 bicis.txt</code></td><td>Las tres últimas</td></tr>
+  </table></div>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ head -n 2 bicis.txt
+B01:Montaña:Azul:620
+B02:Paseo:Roja:310
+juanma@servidor:~/tienda$ tail -n 2 bicis.txt
+B06:paseo:Azul:450
+B07:Carretera:Negra:2300</code></pre>
+  <p>Sin el <code>-n</code> salen diez. <code>tail</code> es el que más se usa en un servidor, porque en los registros lo último que ha pasado está al final.</p>
+
+  <h2 id="contar-con-wc">Contar con wc</h2>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ wc bicis.txt
+  7   7 156 bicis.txt
+juanma@servidor:~/tienda$ wc -l bicis.txt
+7 bicis.txt
+juanma@servidor:~/tienda$ wc -l facturas/*.txt
+ 1 facturas/enero.txt
+ 1 facturas/febrero.txt
+ 1 facturas/marzo.txt
+ 3 total</code></pre>
+  <p>Los tres números son las líneas, las palabras y los bytes. Por separado se piden con <code>-l</code>, <code>-w</code> y <code>-c</code>. Aquí hay las mismas palabras que líneas porque <code>bicis.txt</code> no tiene ningún espacio.</p>
+  <div class="aviso error"><strong>wc -c no cuenta letras</strong><p>En los apuntes ponía que cuenta caracteres, pero cuenta bytes. Una ñ o una letra con tilde ocupan dos, y el salto de línea ocupa uno. Por eso aquí salen 3 y solo hay una letra.</p></div>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ echo ñ &gt; letra.txt
+juanma@servidor:~/tienda$ wc -c letra.txt
+3 letra.txt</code></pre>
+
+  <h2 id="guardar-con-y">Guardar con &gt; y &gt;&gt;</h2>
+  <p>Lo que saca una orden se puede guardar en un fichero en vez de verlo en la pantalla.</p>
+  <div class="tabla"><table>
+    <tr><th>Signo</th><th>Qué hace</th></tr>
+    <tr><td><code>&gt;</code></td><td>Lo guarda. Si el fichero ya existía, borra lo que tenía</td></tr>
+    <tr><td><code>&gt;&gt;</code></td><td>Lo añade al final, sin borrar nada</td></tr>
+    <tr><td><code>&lt;</code></td><td>Al revés: le da a la orden un fichero en vez del teclado</td></tr>
+  </table></div>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ cat facturas/*.txt &gt; trimestre.txt
+juanma@servidor:~/tienda$ echo "Revisado" &gt;&gt; trimestre.txt
+juanma@servidor:~/tienda$ cat trimestre.txt
+Enero: 1240 euros
+Febrero: 980 euros
+Marzo: 2310 euros
+Revisado</code></pre>
+  <p>Con <code>cat &gt;</code> y nada más se escribe un fichero desde el teclado. Se termina con <kbd>Ctrl</kbd> + <kbd>D</kbd> en una línea nueva:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ cat &gt; nota.txt
+Llamar al proveedor
+Cambiar la cadena de la B02
+juanma@servidor:~/tienda$ wc -l nota.txt
+2 nota.txt</code></pre>
+  <div class="aviso error"><strong>Los errores no se guardan</strong><p>Con <code>ls noexiste &gt; lista.txt</code>, el error sale por la pantalla y <code>lista.txt</code> se queda vacío. El signo <code>&gt;</code> solo guarda lo que sale bien. Los errores van aparte y se guardan con <code>2&gt;</code>.</p></div>
+
+  <h2 id="escribir-con-nano">Escribir con nano</h2>
+  <p><code>nano bicis.txt</code> abre el fichero, y si no existe lo crea al guardar. Abajo salen las teclas. El signo <code>^</code> es <kbd>Ctrl</kbd>:</p>
+  <figure class="captura"><img src="/guia-linux/img/nano.webp" width="984" height="472" alt="El editor nano con bicis.txt abierto. Abajo salen las teclas: Ctrl y O para guardar, Ctrl y X para salir" loading="lazy"><figcaption><code>nano</code> con la lista de bicis.</figcaption></figure>
+  <div class="tabla"><table>
+    <tr><th>Teclas</th><th>Qué hacen</th></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>O</kbd> e Intro</td><td>Guardar</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>X</kbd></td><td>Salir. Si has cambiado algo, pregunta si lo guarda</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>K</kbd></td><td>Cortar la línea entera</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>U</kbd></td><td>Pegarla</td></tr>
+  </table></div>
+  <p>En los apuntes sale también <code>vi</code>. Si lo abres sin querer, pulsa <kbd>Esc</kbd>, escribe <code>:q!</code> y pulsa Intro para salir sin guardar.</p>
+
+  <h2 id="ejercicio">Ejercicio</h2>
+  <section class="ejercicio" id="ej-trimestre">
+    <h3>Ejercicio 3.1 · El trimestre</h3>
+    <p>Estás en <code>~/tienda</code>. Escribe una orden para cada cosa:</p>
+    <ol>
+      <li>Une las tres facturas en <code>total.txt</code>.</li>
+      <li>Añade al final la línea <code>Total: 4530 euros</code>.</li>
+      <li>Di cuántas líneas tiene ahora.</li>
+      <li>Enseña solo la última.</li>
+      <li>Guarda en <code>dos.txt</code> las dos primeras bicis.</li>
+      <li>Añade a <code>dos.txt</code> la última bici.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="bash"><code>cat facturas/*.txt &gt; total.txt
+echo "Total: 4530 euros" &gt;&gt; total.txt
+wc -l total.txt
+tail -n 1 total.txt
+head -n 2 bicis.txt &gt; dos.txt
+tail -n 1 bicis.txt &gt;&gt; dos.txt
+cat dos.txt</code></pre>
+        <p>En el 2 y en el 6 van dos signos. Con uno solo se perdería lo de antes. En el 1 los meses salen en orden de casualidad: <code>*</code> los pone por orden alfabético, y enero, febrero y marzo ya lo están.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-linux/copiar-mover-y-borrar/"><small>← Anterior</small>Copiar, mover y borrar</a>
+    <a class="siguiente" href="/guia-linux/grep-sort-y-cut/"><small>Siguiente →</small>grep, sort y cut</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Comandos de Linux con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

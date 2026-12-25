@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejercicios de clases y objetos en Python (POO)</title>
+<meta name="description" content="Ejercicios de programación orientada a objetos en Python con la solución: atributos, métodos, __init__, __str__, listas de objetos y herencia, paso a paso.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-python/clases-y-objetos/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Ejercicios de clases y objetos en Python (POO)">
+<meta property="og:description" content="Ejercicios de programación orientada a objetos en Python con la solución: atributos, métodos, __init__, __str__, listas de objetos y herencia, paso a paso.">
+<meta property="og:url" content="https://juanmarosado.com/guia-python/clases-y-objetos/">
+<meta property="og:image" content="https://juanmarosado.com/guia-python/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: ejercicios de Python resueltos, de fácil a difícil">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Ejercicios de clases y objetos en Python (POO)",
+      "description": "Ejercicios de programación orientada a objetos en Python con la solución: atributos, métodos, __init__, __str__, listas de objetos y herencia, paso a paso.",
+      "image": "https://juanmarosado.com/guia-python/img/og.png",
+      "url": "https://juanmarosado.com/guia-python/clases-y-objetos/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-python/clases-y-objetos/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ejercicios de Python",
+          "item": "https://juanmarosado.com/guia-python/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Clases y objetos",
+          "item": "https://juanmarosado.com/guia-python/clases-y-objetos/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-python/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Clases y objetos</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Ejercicios de Python</p>
+    <p class="lateral__subtitulo">Resueltos y explicados</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-python/"><span class="numero">00</span><span>Lista de ejercicios</span></a></li>
+      <li><a href="/guia-python/variables-e-input/"><span class="numero">01</span><span>Variables e input</span></a></li>
+      <li><a href="/guia-python/condicionales/"><span class="numero">02</span><span>Condicionales</span></a></li>
+      <li><a href="/guia-python/bucle-for/"><span class="numero">03</span><span>Bucle for</span></a></li>
+      <li><a href="/guia-python/bucle-while/"><span class="numero">04</span><span>Bucle while</span></a></li>
+      <li><a href="/guia-python/piramide-de-asteriscos/"><span class="numero">05</span><span>Figuras con asteriscos</span></a></li>
+      <li><a href="/guia-python/funciones/"><span class="numero">06</span><span>Funciones</span></a></li>
+      <li><a href="/guia-python/listas-y-cadenas/"><span class="numero">07</span><span>Listas y cadenas</span></a></li>
+      <li><a href="/guia-python/slicing/"><span class="numero">08</span><span>Slicing</span></a></li>
+      <li><a href="/guia-python/diccionarios/"><span class="numero">09</span><span>Diccionarios</span></a></li>
+      <li><a href="/guia-python/excepciones/"><span class="numero">10</span><span>Excepciones</span></a></li>
+      <li><a href="/guia-python/clases-y-objetos/" aria-current="page"><span class="numero">11</span><span>Clases y objetos</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#como-se-escribe">Cómo se escribe</a></li>
+          <li><a href="#olvidar-self">Olvidar self</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-rectangulo">11.1 · El rectángulo</a></li>
+          <li><a href="#ej-hucha">11.2 · La hucha</a></li>
+          <li><a href="#ej-canciones">11.3 · Una lista de canciones</a></li>
+          <li><a href="#ej-entradas">11.4 · La entrada joven</a></li>
+        </ol></li>
+      <li><a href="/guia-python/errores/"><span class="numero">12</span><span>Errores de Python</span></a></li>
+      <li><a href="/guia-python/como-los-de-examen/"><span class="numero">13</span><span>Como los de examen</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-python/">Ejercicios de Python</a> › Clases y objetos</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 11</p>
+  <h1>Clases y objetos</h1>
+  <p class="entradilla">Una clase es el molde y los objetos son lo que sale de él. Cada objeto guarda sus propios datos y todos saben hacer lo mismo.</p>
+
+  <h2 id="como-se-escribe">Cómo se escribe</h2>
+  <pre data-lenguaje="python"><code>class Movil:
+    def __init__(self, marca, bateria):
+        self.marca = marca
+        self.bateria = bateria
+
+    def usar(self, horas):
+        self.bateria -= horas * 10
+
+
+mio = Movil("Nokia", 100)
+tuyo = Movil("Samsung", 60)
+mio.usar(3)
+print(mio.marca, mio.bateria)
+print(tuyo.marca, tuyo.bateria)</code></pre>
+  <pre class="salida"><code>Nokia 70
+Samsung 60</code></pre>
+  <ul>
+    <li><code>__init__</code> se ejecuta solo al crear el objeto y le pone sus datos.</li>
+    <li><code>self</code> es el objeto. En <code>mio.usar(3)</code>, <code>self</code> es <code>mio</code> y <code>horas</code> es 3.</li>
+    <li>Lo que lleva <code>self.</code> delante se queda guardado en el objeto. Lo demás se borra al acabar el método.</li>
+  </ul>
+
+  <h2 id="olvidar-self">Olvidar self</h2>
+  <pre data-lenguaje="python"><code>class Movil:
+    def sonar():
+        print("Ring")
+
+
+Movil().sonar()</code></pre>
+  <pre class="salida"><code>Traceback (most recent call last):
+  File "programa.py", line 6, in &lt;module&gt;
+    Movil().sonar()
+    ~~~~~~~~~~~~~^^
+TypeError: Movil.sonar() takes 0 positional arguments but 1 was given</code></pre>
+  <p>Dice que <code>sonar</code> no necesita ningún dato y se le ha dado uno. Es el objeto, que se manda solo. Todos los métodos llevan <code>self</code> como primer parámetro, aunque no lo usen.</p>
+
+  <p class="nota">En Java hay que decir además si cada dato es público o privado: <a href="/guia-java/crear-clases/">crear clases en Java</a>.</p>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-rectangulo">
+    <h3>Ejercicio 11.1 · El rectángulo</h3>
+    <p>Haz una clase con el ancho y el alto de un rectángulo, un método que devuelva el área y otro que diga si es un cuadrado. Pruébala con uno de 48 por 27.</p>
+    <pre class="salida"><code>1296
+False</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>rectangulo.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>class Rectangulo:
+    def __init__(self, ancho, alto):
+        self.ancho = ancho
+        self.alto = alto
+
+    def area(self):
+        return self.ancho * self.alto
+
+    def es_cuadrado(self):
+        return self.ancho == self.alto
+
+
+pantalla = Rectangulo(48, 27)
+print(pantalla.area())
+print(pantalla.es_cuadrado())</code></pre>
+        <p>Una comparación ya es <code>True</code> o <code>False</code>, así que se puede devolver tal cual, sin <code>if</code>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-hucha">
+    <h3>Ejercicio 11.2 · La hucha</h3>
+    <p>Haz una clase para una hucha con un objetivo. Tiene que poder meter dinero, que no puede ser 0 ni negativo, y decir cuánto falta. Al hacer <code>print</code> de la hucha tiene que salir algo que se entienda. Prueba con un objetivo de 300 € y mete 120 y 50.</p>
+    <pre class="salida"><code>170 € de 300 €
+Faltan 130 €</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>hucha.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>class Hucha:
+    def __init__(self, objetivo):
+        self.objetivo = objetivo
+        self.dinero = 0
+
+    def meter(self, cantidad):
+        if cantidad &lt;= 0:
+            raise ValueError("Hay que meter algo")
+        self.dinero += cantidad
+
+    def falta(self):
+        return max(0, self.objetivo - self.dinero)
+
+    def __str__(self):
+        return f"{self.dinero} € de {self.objetivo} €"
+
+
+bici = Hucha(300)
+bici.meter(120)
+bici.meter(50)
+print(bici)
+print(f"Faltan {bici.falta()} €")</code></pre>
+        <p><code>dinero</code> empieza siempre en 0, así que no hace falta pedirlo al crear la hucha. <code>__str__</code> es lo que usa <code>print</code>. Sin él saldría algo como <code>&lt;__main__.Hucha object at 0x…&gt;</code>. El <code>max</code> es para que nunca falte dinero en negativo.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-canciones">
+    <h3>Ejercicio 11.3 · Una lista de canciones</h3>
+    <p>Haz una clase con el título y los segundos de una canción, y un método que dé la duración como 3:05. Mete en una lista tres, de 185, 242 y 63 segundos, enséñalas y di lo que duran en total.</p>
+    <pre class="salida"><code>Uno (3:05)
+Dos (4:02)
+Tres (1:03)
+En total, 8 min y 10 s</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>canciones.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>class Cancion:
+    def __init__(self, titulo, segundos):
+        self.titulo = titulo
+        self.segundos = segundos
+
+    def duracion(self):
+        return f"{self.segundos // 60}:{self.segundos % 60:02}"
+
+
+lista = [Cancion("Uno", 185), Cancion("Dos", 242), Cancion("Tres", 63)]
+
+total = 0
+for cancion in lista:
+    print(f"{cancion.titulo} ({cancion.duracion()})")
+    total += cancion.segundos
+
+print(f"En total, {total // 60} min y {total % 60} s")</code></pre>
+        <p>En una lista se pueden guardar objetos, igual que números. El <code>:02</code> pone un cero delante si los segundos solo tienen una cifra.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-entradas">
+    <h3>Ejercicio 11.4 · La entrada joven</h3>
+    <p>Haz una clase <code>Entrada</code> con un evento y un precio. Después haz <code>EntradaJoven</code>, que además guarda la edad y tiene un 20 % de descuento para los menores de 26. Prueba las dos con un concierto de 30 € y alguien de 19 años.</p>
+    <pre class="salida"><code>Concierto: 30.00 €
+Concierto: 24.00 €</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>entradas.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>class Entrada:
+    def __init__(self, evento, precio):
+        self.evento = evento
+        self.precio = precio
+
+    def precio_final(self):
+        return self.precio
+
+    def __str__(self):
+        return f"{self.evento}: {self.precio_final():.2f} €"
+
+
+class EntradaJoven(Entrada):
+    def __init__(self, evento, precio, edad):
+        super().__init__(evento, precio)
+        self.edad = edad
+
+    def precio_final(self):
+        if self.edad &lt; 26:
+            return self.precio * 0.8
+        return self.precio
+
+
+print(Entrada("Concierto", 30))
+print(EntradaJoven("Concierto", 30, 19))</code></pre>
+        <p><code>EntradaJoven</code> hereda todo lo de <code>Entrada</code> y solo cambia el precio final. <code>super().__init__</code> llama al de arriba para no repetir las líneas que guardan el evento y el precio. El <code>__str__</code> está escrito una vez y sirve para las dos.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-python/excepciones/"><small>← Anterior</small>Excepciones</a>
+    <a class="siguiente" href="/guia-python/errores/"><small>Siguiente →</small>Errores de Python</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Ejercicios de Python resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

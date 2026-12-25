@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuotas de disco en Ubuntu Server por usuario y grupo</title>
+<meta name="description" content="Cómo poner cuotas de disco en Ubuntu Server: activarlas en fstab, limitar por espacio o por número de archivos con edquota, ver el informe y sus avisos.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-ubuntu-server/cuotas-de-disco/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Cuotas de disco en Ubuntu Server por usuario y grupo">
+<meta property="og:description" content="Cómo poner cuotas de disco en Ubuntu Server: activarlas en fstab, limitar por espacio o por número de archivos con edquota, ver el informe y sus avisos.">
+<meta property="og:url" content="https://juanmarosado.com/guia-ubuntu-server/cuotas-de-disco/">
+<meta property="og:image" content="https://juanmarosado.com/guia-ubuntu-server/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: montar un servidor con Ubuntu Server en VirtualBox">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Cuotas de disco en Ubuntu Server por usuario y grupo",
+      "description": "Cómo poner cuotas de disco en Ubuntu Server: activarlas en fstab, limitar por espacio o por número de archivos con edquota, ver el informe y sus avisos.",
+      "image": "https://juanmarosado.com/guia-ubuntu-server/img/og.png",
+      "url": "https://juanmarosado.com/guia-ubuntu-server/cuotas-de-disco/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-ubuntu-server/cuotas-de-disco/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ubuntu Server",
+          "item": "https://juanmarosado.com/guia-ubuntu-server/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Cuotas de disco",
+          "item": "https://juanmarosado.com/guia-ubuntu-server/cuotas-de-disco/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Cuotas de disco</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Ubuntu Server</p>
+    <p class="lateral__subtitulo">Ubuntu Server 26.04 LTS</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-ubuntu-server/"><span class="numero">00</span><span>Instalar Ubuntu Server</span></a></li>
+      <li><a href="/guia-ubuntu-server/ip-fija-netplan/"><span class="numero">01</span><span>IP fija con Netplan</span></a></li>
+      <li><a href="/guia-ubuntu-server/webmin/"><span class="numero">02</span><span>Instalar Webmin</span></a></li>
+      <li><a href="/guia-ubuntu-server/apache/"><span class="numero">03</span><span>Servidor web Apache</span></a></li>
+      <li><a href="/guia-ubuntu-server/hosts-virtuales/"><span class="numero">04</span><span>Hosts virtuales en Apache</span></a></li>
+      <li><a href="/guia-ubuntu-server/ftp-proftpd/"><span class="numero">05</span><span>Servidor FTP con ProFTPD</span></a></li>
+      <li><a href="/guia-ubuntu-server/dhcp/"><span class="numero">06</span><span>Servidor DHCP</span></a></li>
+      <li><a href="/guia-ubuntu-server/wordpress/"><span class="numero">07</span><span>Pasar WordPress de XAMPP al servidor</span></a></li>
+      <li><a href="/guia-ubuntu-server/cron-y-anacron/"><span class="numero">08</span><span>Cron y anacron</span></a></li>
+      <li><a href="/guia-ubuntu-server/anadir-un-disco/"><span class="numero">09</span><span>Añadir un disco</span></a></li>
+      <li><a href="/guia-ubuntu-server/cuotas-de-disco/" aria-current="page"><span class="numero">10</span><span>Cuotas de disco</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#que-se-puede-limitar">Qué se puede limitar</a></li>
+          <li><a href="#1-comprobar-e-instalar">1. Comprobar e instalar</a></li>
+          <li><a href="#2-activarlas-en-la-particion">2. Activarlas en la partición</a></li>
+          <li><a href="#3-limitar-el-numero-de-archivos">3. Limitar el número de archivos</a></li>
+          <li><a href="#4-limitar-el-espacio">4. Limitar el espacio</a></li>
+          <li><a href="#5-cambiar-el-periodo-de-gracia">5. Cambiar el periodo de gracia</a></li>
+          <li><a href="#6-copiar-la-cuota-a-otro-usuario">6. Copiar la cuota a otro usuario</a></li>
+          <li><a href="#7-el-informe-del-administrador">7. El informe del administrador</a></li>
+          <li><a href="#los-avisos-que-salen">Los avisos que salen</a></li>
+          <li><a href="#ejercicio">Ejercicio</a></li>
+          <li><a href="#ej-cuotas-clase">10.1 · Las cuotas de una clase</a></li>
+        </ol></li>
+      <li><a href="/guia-ubuntu-server/copias-con-tar-y-cron/"><span class="numero">11</span><span>Copias con tar y cron</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-ubuntu-server/">Ubuntu Server</a> › Cuotas de disco</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 10</p>
+  <h1>Cuotas de disco por usuario y por grupo</h1>
+  <p class="entradilla">Una cuota es lo máximo que puede ocupar cada usuario en una partición, para que uno solo no llene el disco de todos. Uso la partición <code>/datos</code> del <a href="/guia-ubuntu-server/anadir-un-disco/">capítulo anterior</a> y dos usuarios, <code>ana</code> y <code>luis</code>.</p>
+
+  <h2 id="que-se-puede-limitar">Qué se puede limitar</h2>
+  <p>El espacio, contado en bloques de 1 KB, o el número de archivos y carpetas, que aquí se llaman <b>inodos</b>. Para cada cosa hay dos límites:</p>
+  <div class="tabla"><table>
+    <tr><th>Nombre</th><th>Qué es</th></tr>
+    <tr><td>Límite blando (<i>soft</i>)</td><td>Se puede pasar, pero solo durante unos días</td></tr>
+    <tr><td>Periodo de gracia (<i>grace</i>)</td><td>Esos días. Si no se cambia, son 7</td></tr>
+    <tr><td>Límite duro (<i>hard</i>)</td><td>No se puede pasar nunca</td></tr>
+  </table></div>
+  <p>Cuando se acaba el periodo de gracia, el límite blando pasa a ser como el duro: hasta que no borres, no puedes guardar nada más. Un 0 en cualquiera de los dos significa que no hay límite.</p>
+
+  <h2 id="1-comprobar-e-instalar">1. Comprobar e instalar</h2>
+  <p>El sistema tiene que admitir cuotas. En Ubuntu Server las admite:</p>
+  <pre class="salida"><code>juanma@servidor:~$ grep -E 'CONFIG_QUOTA(CTL|_TREE)?=' /boot/config-$(uname -r)
+CONFIG_QUOTA=y
+CONFIG_QUOTA_TREE=m
+CONFIG_QUOTACTL=y</code></pre>
+  <p>La <code>y</code> es que va incluido y la <code>m</code>, que se carga cuando hace falta. Falta el programa para manejarlas:</p>
+  <pre data-lenguaje="bash"><code>sudo apt install quota</code></pre>
+
+  <h2 id="2-activarlas-en-la-particion">2. Activarlas en la partición</h2>
+  <p>En <code>/etc/fstab</code>, añade <code>usrquota</code> para los usuarios y <code>grpquota</code> para los grupos:</p>
+  <pre data-lenguaje="fstab"><code>UUID=3f1c2b7e-5a64-4d0e-9b21-7c8d90ab12ef /datos ext4 defaults,usrquota,grpquota 0 2</code></pre>
+  <p>No hace falta reiniciar. Se vuelve a montar con las opciones nuevas:</p>
+  <pre data-lenguaje="bash"><code>sudo systemctl daemon-reload
+sudo mount -o remount /datos
+findmnt -o TARGET,OPTIONS /datos</code></pre>
+  <pre class="salida"><code>TARGET OPTIONS
+/datos rw,relatime,quota,usrquota,grpquota</code></pre>
+  <p>Ahora hay que contar lo que tiene ya cada uno y encenderlas:</p>
+  <pre data-lenguaje="bash"><code>sudo quotacheck -cug /datos
+sudo quotaon -v /datos</code></pre>
+  <pre class="salida"><code>/dev/sdb1 [/datos]: group quotas turned on
+/dev/sdb1 [/datos]: user quotas turned on</code></pre>
+  <p>La <code>c</code> crea los archivos donde se apunta todo, <code>u</code> es de usuarios y <code>g</code>, de grupos. Los archivos son <code>aquota.user</code> y <code>aquota.group</code>, y están en la propia partición. Al reiniciar se encienden solas.</p>
+  <p>Vas a ver dos avisos más. No impiden que funcione, y los explico <a href="/guia-ubuntu-server/cuotas-de-disco/#los-avisos-que-salen">más abajo</a>.</p>
+
+  <h2 id="3-limitar-el-numero-de-archivos">3. Limitar el número de archivos</h2>
+  <p>En mi práctica pedían que un usuario no pudiera tener más de 1000. Se abre su cuota con el editor:</p>
+  <pre data-lenguaje="bash"><code>sudo edquota -u ana</code></pre>
+  <pre class="salida"><code>Disk quotas for user ana (uid 1005):
+  Filesystem                   blocks       soft       hard     inodes     soft     hard
+  /dev/sdb1                         0          0          0          1        0        0</code></pre>
+  <p>Las tres primeras columnas son del espacio y las tres últimas, de los archivos. <code>blocks</code> e <code>inodes</code> es lo que tiene ahora, y no se tocan. Cambia los dos últimos ceros por 800 y 1000, y guarda.</p>
+  <p>Sin abrir el editor, los cuatro números van seguidos en una línea:</p>
+  <pre data-lenguaje="bash"><code>sudo setquota -u ana 0 0 800 1000 /datos</code></pre>
+  <p>Para comprobarlo, <code>ana</code> intenta crear 1100 archivos:</p>
+  <pre data-lenguaje="bash"><code>cd /datos
+for i in $(seq 1 1100); do touch f$i.txt || break; done</code></pre>
+  <pre class="salida"><code>touch: no se puede tocar 'f1000.txt': Disk quota exceeded</code></pre>
+  <p>Se queda en el 999 porque ya tenía uno. Con <code>quota</code> cada usuario ve lo suyo, y el asterisco avisa de que se ha pasado del blando:</p>
+  <pre class="salida"><code>Disk quotas for user ana (uid 1005):
+     Filesystem  blocks   quota   limit   grace   files   quota   limit   grace
+      /dev/sdb1       0       0       0            1000*    800    1000   7days</code></pre>
+
+  <h2 id="4-limitar-el-espacio">4. Limitar el espacio</h2>
+  <p>Para que <code>luis</code> no pase de 60 MB, con aviso a partir de 50:</p>
+  <pre data-lenguaje="bash"><code>sudo setquota -u luis 50M 60M 0 0 /datos</code></pre>
+  <p>Intenta guardar un archivo de 100 MB y se corta en 60:</p>
+  <pre class="salida"><code>luis@servidor:/datos$ dd if=/dev/zero of=grande bs=1M count=100
+dd: error de E/S: Disk quota exceeded
+luis@servidor:/datos$ ls -lh grande
+-rw-r--r-- 1 luis luis 60M Dec 25 14:55 grande</code></pre>
+  <p>El archivo se queda a medias. A quien copie algo grande le pasará lo mismo, así que conviene avisar a los usuarios del límite que tienen.</p>
+
+  <h2 id="5-cambiar-el-periodo-de-gracia">5. Cambiar el periodo de gracia</h2>
+  <p>Es el mismo para todos los usuarios de la partición. Pedían cuatro días:</p>
+  <pre data-lenguaje="bash"><code>sudo edquota -t</code></pre>
+  <pre class="salida"><code>Grace period before enforcing soft limits for users:
+Time units may be: days, hours, minutes, or seconds
+  Filesystem             Block grace period     Inode grace period
+  /dev/sdb1                     7days                  7days</code></pre>
+  <p>Cambia <code>7days</code> por <code>4days</code>. A quien ya se había pasado no le cambia: <code>ana</code> siguió con sus 7 días y <code>luis</code>, que se pasó después, tuvo 4.</p>
+
+  <h2 id="6-copiar-la-cuota-a-otro-usuario">6. Copiar la cuota a otro usuario</h2>
+  <p>Con muchos usuarios no hace falta repetirlo. Primero va el que ya la tiene y después el nuevo, o varios seguidos:</p>
+  <pre data-lenguaje="bash"><code>sudo edquota -p ana luis
+sudo quota -v -u luis</code></pre>
+  <pre class="salida"><code>Disk quotas for user luis (uid 1006):
+     Filesystem  blocks   quota   limit   grace   files   quota   limit   grace
+      /dev/sdb1       0       0       0               0     800    1000</code></pre>
+
+  <h2 id="7-el-informe-del-administrador">7. El informe del administrador</h2>
+  <pre data-lenguaje="bash"><code>sudo repquota -s /datos</code></pre>
+  <pre class="salida"><code>*** Report for user quotas on device /dev/sdb1
+Block grace time: 4days; Inode grace time: 4days
+                        Space limits                File limits
+User            used    soft    hard  grace    used  soft  hard  grace
+----------------------------------------------------------------------
+root      --   1576K      0K      0K              3     0     0
+juanma    --      0K      0K      0K              1     0     0
+ana       -+      0K      0K      0K           1000   800  1000  7days
+luis      +-  61440K  51200K  61440K  4days       1     0     0</code></pre>
+  <p>Los dos signos dicen quién se ha pasado del límite blando. El primero es el espacio y el segundo, los archivos: <code>ana</code> tiene demasiados archivos y <code>luis</code>, demasiado espacio. La <code>-s</code> es para que ponga las letras de los tamaños.</p>
+  <p>Con los grupos es igual, cambiando la <code>u</code> por una <code>g</code>. El límite es para todo el grupo junto:</p>
+  <pre data-lenguaje="bash"><code>sudo setquota -g ventas 0 0 0 1000 /datos
+sudo repquota -g /datos</code></pre>
+
+  <h2 id="los-avisos-que-salen">Los avisos que salen</h2>
+  <h3>Cannot stat() mounted device tmpfs</h3>
+  <pre class="salida"><code>quotacheck: Cannot stat() mounted device tmpfs: No such file or directory</code></pre>
+  <p>Sale dos veces con casi todas las órdenes. Ubuntu 26.04 monta <code>/tmp</code> y <code>/dev/shm</code> con cuotas, y estas herramientas no saben leerlas porque están en la memoria. No tiene que ver con tu partición. Para no verlo, añade <code>2&gt;/dev/null</code> al final, pero solo cuando ya te funcione: también esconde los errores de verdad.</p>
+
+  <h3>External quota files on ext4 are deprecated</h3>
+  <p><code>quotacheck</code> y <code>quotaon</code> avisan de que esta forma, con los archivos <code>aquota</code>, se va a quitar. La nueva guarda las cuotas dentro del propio sistema de archivos. Se activa con la partición desmontada:</p>
+  <pre data-lenguaje="bash"><code>sudo umount /datos
+sudo tune2fs -O quota /dev/sdb1
+sudo mount /datos
+sudo rm /datos/aquota.user /datos/aquota.group</code></pre>
+  <p>Los límites que habías puesto se conservan. Deja <code>usrquota,grpquota</code> en <code>fstab</code>. A partir de ahora las cuotas se encienden al montar, y ya no hacen falta <code>quotacheck</code> ni <code>quotaon</code>.</p>
+  <p>Al reiniciar sale en rojo <!--email_off--><code>Failed to start quotaon@datos.service</code><!--/email_off-->. Ese servicio intenta encenderlas y se encuentra con que ya lo están. Para quitarlo:</p>
+  <!--email_off--><pre data-lenguaje="bash"><code>sudo systemctl mask quotaon@datos.service</code></pre><!--/email_off-->
+  <p>Después de reiniciar, <code>ana</code> seguía sin poder crear más archivos.</p>
+
+  <h3>Mountpoint not found or has no quota enabled</h3>
+  <p>A la partición le faltan las opciones del paso 2, o no la has vuelto a montar. Míralo con <code>findmnt -o TARGET,OPTIONS /datos</code>.</p>
+
+  <h2 id="ejercicio">Ejercicio</h2>
+  <section class="ejercicio" id="ej-cuotas-clase">
+    <h3>Ejercicio 10.1 · Las cuotas de una clase</h3>
+    <p>En <code>/datos</code> guardan sus trabajos <code>alumno1</code>, <code>alumno2</code> y <code>alumno3</code>. Cada uno puede tener 500 MB, y hasta 600 durante diez días. No importa cuántos archivos sean. ¿Qué órdenes usas, sin abrir el editor más que una vez?</p>
+    <details class="solucion"><summary>Ver mi solución</summary><div class="respuesta">
+      <p>Pongo la cuota al primero, se la copio a los otros dos y cambio la gracia del espacio a <code>10days</code>:</p>
+      <pre data-lenguaje="bash"><code>sudo setquota -u alumno1 500M 600M 0 0 /datos
+sudo edquota -p alumno1 alumno2 alumno3
+sudo edquota -t</code></pre>
+      <p>Y lo compruebo con <code>sudo repquota -s /datos</code>. En esa lista solo salen los que ya tienen algo guardado.</p>
+    </div></details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-ubuntu-server/anadir-un-disco/"><small>← Anterior</small>Añadir un disco</a>
+    <a class="siguiente" href="/guia-ubuntu-server/copias-con-tar-y-cron/"><small>Siguiente →</small>Copias con tar y cron</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Ubuntu Server en VirtualBox</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

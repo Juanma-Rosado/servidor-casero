@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deshacer un commit en Git: qué comando usar en cada caso</title>
+<title>Deshacer el último commit en Git sin perder los cambios</title>
 <meta name="description" content="Cómo deshacer el último commit en Git sin perder los cambios, cambiar el mensaje, revertir uno ya subido con git revert y recuperar uno borrado con reflog.">
 <!-- Google puede enseñar las capturas en grande -->
 <meta name="robots" content="max-image-preview:large">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Juanma Rosado">
-<meta property="og:title" content="Deshacer un commit en Git: qué comando usar en cada caso">
+<meta property="og:title" content="Deshacer el último commit en Git sin perder los cambios">
 <meta property="og:description" content="Cómo deshacer el último commit en Git sin perder los cambios, cambiar el mensaje, revertir uno ya subido con git revert y recuperar uno borrado con reflog.">
 <meta property="og:url" content="https://juanmarosado.com/guia-git/deshacer-commit/">
 <meta property="og:image" content="https://juanmarosado.com/guia-git/img/og.png">
@@ -32,14 +32,14 @@
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "Deshacer un commit en Git: qué comando usar en cada caso",
+      "headline": "Deshacer el último commit en Git sin perder los cambios",
       "description": "Cómo deshacer el último commit en Git sin perder los cambios, cambiar el mensaje, revertir uno ya subido con git revert y recuperar uno borrado con reflog.",
       "image": "https://juanmarosado.com/guia-git/img/og.png",
       "url": "https://juanmarosado.com/guia-git/deshacer-commit/",
       "mainEntityOfPage": "https://juanmarosado.com/guia-git/deshacer-commit/",
       "inLanguage": "es",
       "datePublished": "2026-12-24",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "author": {
         "@type": "Person",
         "@id": "https://juanmarosado.com/#persona",
@@ -79,7 +79,7 @@
 <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
 <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/comun/css/fonts.css">
-<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
 <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body>
@@ -125,10 +125,10 @@
     <tr><td>Deshacer el último y quedarte los cambios</td><td><code>git reset --soft HEAD~1</code></td><td>No</td></tr>
     <tr><td>Deshacer uno ya subido</td><td><code>git revert HEAD</code> y <code>git push</code></td><td>No</td></tr>
     <tr><td>Borrar el último con sus cambios</td><td><code>git reset --hard HEAD~1</code></td><td><b>Sí</b></td></tr>
-    <tr><td>Descartar lo que has tocado sin guardar</td><td><code>git restore archivo</code></td><td><b>Sí</b></td></tr>
+    <tr><td>Descartar lo que has tocado desde el último <code>git add</code> o commit</td><td><code>git restore archivo</code></td><td><b>Sí</b></td></tr>
     <tr><td>Sacar un archivo de los preparados</td><td><code>git restore --staged archivo</code></td><td>No</td></tr>
   </table></div>
-  <p><code>HEAD</code> es el commit en el que estás y <code>HEAD~1</code>, el anterior. Para saber si lo has subido, <code>git status</code> dice <code>Your branch is ahead of 'origin/main' by 1 commit</code> cuando hay uno sin subir.</p>
+  <p><code>HEAD</code> es el commit en el que estás y <code>HEAD~1</code>, el anterior. Si solo tienes uno no hay anterior, y sale <code>ambiguous argument 'HEAD~1'</code>. Ese se cambia con <code>--amend</code>. Para saber si lo has subido, <code>git status</code> dice <code>Your branch is ahead of 'origin/main' by 1 commit</code> cuando hay uno sin subir.</p>
 
   <h2 id="deshacer-el-ultimo-commit-sin-perder-los-cambios">Deshacer el último commit sin perder los cambios</h2>
   <pre data-lenguaje="powershell"><code>git reset --soft HEAD~1
@@ -187,12 +187,12 @@ git push</code></pre>
       </a>
       <span><i>Git y GitHub para empezar</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
     </p>
-    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
-    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
   </div>
   </div></main>
 </div>
-<script src="/js/main.js?v=20261126d"></script>
-<script src="/comun/js/guia.js?v=20261224"></script>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
 </body>
 </html>

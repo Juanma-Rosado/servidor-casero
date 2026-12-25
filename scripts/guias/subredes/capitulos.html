@@ -347,7 +347,7 @@ Broadcast  <b>11000000.10101000.00001010.01</b>111111   192.168.10.127   todo un
     <tr><td>C</td><td>192.168.0.0</td><td>192.168.255.255</td><td>192.168.0.0/16</td></tr>
   </table></div>
   <p>Son las que se usan dentro de las casas y las empresas. Se pueden repetir en todas, porque no salen a Internet. Cuando un equipo quiere salir, el router cambia su IP privada por la pública. A eso se le llama NAT.</p>
-  <p>La privada de tu ordenador se ve con <code>ipconfig</code> en Windows y con <code>ip a</code> en Linux. La pública se ve en una página como <a href="https://www.whatismyip.com/" target="_blank" rel="noopener">whatismyip.com</a>.</p>
+  <p>La privada de tu ordenador se ve con <a href="/guia-cmd/comandos-de-red/"><code>ipconfig</code></a> en Windows y con <code>ip a</code> en Linux. La pública se ve en una página como <a href="https://www.whatismyip.com/" target="_blank" rel="noopener">whatismyip.com</a>.</p>
   <div class="aviso cuidado"><strong>Con las que empiezan por 172</strong><p>Solo son privadas de la 172.16 a la 172.31. La 172.15.0.1 y la 172.32.0.1 ya son públicas.</p></div>
 
   <h2>Otras direcciones especiales</h2>
@@ -423,8 +423,8 @@ Broadcast  <b>11000000.10101000.00001010.01</b>111111   192.168.10.127   todo un
 
 <!-- Capítulo 4: subredes del mismo tamaño -->
 <article data-ruta="dividir-una-red" data-nombre="Dividir una red"
-  data-titulo="Dividir una red en subredes iguales: paso a paso"
-  data-descripcion="Cómo dividir una red en subredes del mismo tamaño cuando te piden un número de subredes, un número de hosts o las dos cosas. Con ejemplos y tablas.">
+  data-titulo="Dividir una red en 4 subredes iguales, o las que te pidan"
+  data-descripcion="Cómo dividir una red en subredes iguales cuando te piden un número de subredes, un número de hosts o las dos cosas. Con ejemplos, tablas y ejercicios.">
   <p class="antetitulo">Capítulo 4</p>
   <h1>Dividir una red en subredes iguales</h1>
   <p class="entradilla">Hacer subredes es alargar la máscara. Los bits que se le quitan a la parte de host sirven para numerar las subredes.</p>
@@ -643,7 +643,7 @@ Subred 6   <b>10101100.00010100.101</b>00000.00000000   172.20.160.0</code></pre
       <summary>Ver mi solución</summary>
       <div class="respuesta">
         <p>Las máscaras están bien. Lo que falla es el almacén: una /25 solo puede empezar en 0 o en 128. Si haces el AND, la 192.168.5.96/25 está dentro de la red 192.168.5.0/25, y se pisa con las otras dos.</p>
-        <p>No ha empezado por la más grande. En orden sale bien:</p>
+        <p>No ha empezado por la más grande. También vale dejar las otras dos donde están y mover solo el almacén a la <code>192.168.5.128/25</code>: no se pisa con ninguna, aunque queda un hueco de la 96 a la 127. En orden sale todo seguido:</p>
         <div class="tabla"><table>
           <tr><th>Subred</th><th>Piden</th><th>Caben</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
           <tr><td>Almacén</td><td>100</td><td>126</td><td>192.168.5.0/25</td><td>192.168.5.1</td><td>192.168.5.126</td><td>192.168.5.127</td></tr>
@@ -913,8 +913,9 @@ fe80:0000:0000:0000:0000:0000:01c2:0009</code></pre>
   <h2>Subredes en IPv6</h2>
   <p>Aquí no hay que contar hosts, porque en una /64 caben todos los que quieras. A una empresa le dan un bloque, por ejemplo una /48, y de ahí saca subredes /64. Los 16 bits que hay en medio son el cuarto grupo entero, y sirven para numerarlas: 2<sup>16</sup> = 65.536 subredes.</p>
   <pre class="salida"><code>2001:db8:10::/48        lo que le dan
-2001:db8:10:1::/64      subred 1
-2001:db8:10:2::/64      subred 2
+2001:db8:10::/64        la primera, que es la 0
+2001:db8:10:1::/64      la segunda
+2001:db8:10:2::/64      la tercera
 2001:db8:10:ffff::/64   la última</code></pre>
 
   <h2>IPv4 e IPv6 comparadas</h2>

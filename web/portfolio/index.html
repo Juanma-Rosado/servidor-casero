@@ -11,6 +11,8 @@
   <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
   <link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <!-- Deja que Google enseñe la imagen grande en los resultados -->
+  <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://juanmarosado.com/">
   <!-- La misma página en inglés -->
   <link rel="alternate" hreflang="es" href="https://juanmarosado.com/">
@@ -85,7 +87,7 @@
   <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
   <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/comun/css/fonts.css">
-  <link rel="stylesheet" href="/css/styles.css?v=20261223">
+  <link rel="stylesheet" href="/css/styles.css?v=20261225b">
   <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body>
@@ -108,17 +110,18 @@
 
   <main class="columna" id="contenido">
     <h1>Juanma Rosado</h1>
-    <p class="dato">Málaga · 1.º de DAW en el IES Belén · Busco prácticas</p>
+    <p class="dato">Málaga · 1.º de Desarrollo de Aplicaciones Web (DAW) en el IES Belén</p>
 
-    <p class="entradilla">Estoy aprendiendo a programar en el ciclo de Desarrollo de Aplicaciones Web. Antes hice el grado medio de Sistemas y Redes, así que vengo de montar ordenadores, instalar sistemas y pelearme con redes.</p>
-    <p>Esta web no está en un hosting: la sirve un servidor que tengo montado en casa con Proxmox. Lo que voy haciendo lo documento en guías, con los errores que me encontré por el camino.</p>
+    <p class="entradilla"><strong>Busco empresa para las prácticas de primero de DAW.</strong> Antes hice el grado medio de Sistemas y Redes, con un 10 de media y prácticas en los dos cursos, así que vengo de montar ordenadores, instalar sistemas y pelearme con redes.</p>
+    <p>Esta web la sirve un servidor que tengo montado en casa con Proxmox. Lo que voy haciendo lo cuento en guías, con los errores que me encontré por el camino.</p>
     <p class="acciones">
       <a class="boton" href="/cv/CV_Juan_Manuel_Rosado_Trujillo.pdf?v=20261217b" download>Descargar mi CV (PDF)</a>
       <a class="boton boton-secundario" href="/contacto.html">Contactar</a>
     </p>
+    <p class="tecnologias">HTML · CSS · JavaScript · Java · Python · Git · Linux · Docker · Windows Server</p>
 
     <h2>Proyectos</h2>
-    <!-- Primero los dos que siguen en marcha y después el resto, del más nuevo al más antiguo -->
+    <!-- Primero los dos que siguen en marcha, luego Reserfy y después el resto, del más nuevo al más antiguo -->
     <ul class="lista-fechas">
       <li>
         <time datetime="2026-10">Desde Oct 2026</time>
@@ -132,6 +135,13 @@
         <div>
           <a href="/proyectos.html#esta-web">Esta web, mi portfolio personal</a>
           <p>HTML, CSS y JavaScript sin librerías, con versión en inglés y modo oscuro.</p>
+        </div>
+      </li>
+      <li>
+        <time datetime="2026-05">May 2026</time>
+        <div>
+          <a href="/proyectos.html#reserfy">Reserfy, reservas para restaurantes</a>
+          <p>Proyecto final de SMR en equipo, con WordPress y Flask. Lo recuperé y lo volví a publicar.</p>
         </div>
       </li>
       <li>
@@ -156,13 +166,6 @@
         </div>
       </li>
       <li>
-        <time datetime="2026-05">May 2026</time>
-        <div>
-          <a href="/proyectos.html#reserfy">Reserfy, reservas para restaurantes</a>
-          <p>Proyecto final de SMR en equipo, con WordPress y Flask. Lo recuperé y lo volví a publicar.</p>
-        </div>
-      </li>
-      <li>
         <time datetime="2026-02">Feb 2026</time>
         <div>
           <a href="/guia-active-directory/">Un dominio de Windows Server desde cero</a>
@@ -170,12 +173,20 @@
         </div>
       </li>
     </ul>
-    <p><a href="/proyectos.html">Más detalles de cada proyecto</a> · <a href="/proyectos.html#guias">Más guías</a></p>
+    <p><a href="/proyectos.html">Más detalles de cada proyecto</a> · <a href="/proyectos.html#guias">Todas las guías</a></p>
 
     <h2>Novedades</h2>
     <p class="suave">Lo último que he mejorado en la web y en el servidor:</p>
     <!-- La lista la escribo a mano: solo cambios que importan, sin detalles técnicos -->
     <ul class="lista-fechas">
+      <li>
+        <time datetime="2026-12-25">25 Dic 2026</time>
+        <span>Cuatro guías más, con ejercicios resueltos: <a href="/guia-linux/">comandos de Linux</a>, <a href="/guia-cmd/">comandos de CMD</a>, <a href="/guia-python/">Python</a> y <a href="/guia-planificacion-de-procesos/">planificación de procesos</a>, con un simulador</span>
+      </li>
+      <li>
+        <time datetime="2026-12-25">25 Dic 2026</time>
+        <span>Cuatro capítulos más de Ubuntu Server: <a href="/guia-ubuntu-server/cron-y-anacron/">tareas programadas con cron</a>, con un probador, <a href="/guia-ubuntu-server/anadir-un-disco/">añadir un disco</a>, <a href="/guia-ubuntu-server/cuotas-de-disco/">cuotas</a> y <a href="/guia-ubuntu-server/copias-con-tar-y-cron/">copias de seguridad</a></span>
+      </li>
       <li>
         <time datetime="2026-12-25">25 Dic 2026</time>
         <span>Dos guías más: <a href="/guia-subredes/">subredes y VLSM</a>, con una calculadora, y <a href="/guia-diagrama-de-clases/">diagramas de clases UML</a></span>
@@ -205,6 +216,6 @@
     <p>© <span id="anio">2026</span> Juanma Rosado · HTML, CSS y JavaScript sin librerías</p>
     <p><a href="https://github.com/Juanma-Rosado">GitHub</a> · <a href="https://www.linkedin.com/in/juanma-rosado-trujillo">LinkedIn</a></p>
   </footer>
-  <script src="/js/main.js?v=20261126d" defer></script>
+  <script src="/js/main.js?v=20261225" defer></script>
 </body>
 </html>

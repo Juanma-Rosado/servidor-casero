@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permisos en Linux: chmod 755, 644 y calculadora</title>
+<meta name="description" content="Qué significa rwxr-xr-x, cómo se pasa a chmod 755 y qué puede hacer cada uno con un fichero o una carpeta. Con calculadora de permisos, umask y ejercicios.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-linux/permisos/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Permisos en Linux: chmod 755, 644 y calculadora">
+<meta property="og:description" content="Qué significa rwxr-xr-x, cómo se pasa a chmod 755 y qué puede hacer cada uno con un fichero o una carpeta. Con calculadora de permisos, umask y ejercicios.">
+<meta property="og:url" content="https://juanmarosado.com/guia-linux/permisos/">
+<meta property="og:image" content="https://juanmarosado.com/guia-linux/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: comandos de Linux con ejercicios resueltos y calculadora de permisos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Permisos en Linux: chmod 755, 644 y calculadora",
+      "description": "Qué significa rwxr-xr-x, cómo se pasa a chmod 755 y qué puede hacer cada uno con un fichero o una carpeta. Con calculadora de permisos, umask y ejercicios.",
+      "image": "https://juanmarosado.com/guia-linux/img/og.png",
+      "url": "https://juanmarosado.com/guia-linux/permisos/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-linux/permisos/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Comandos de Linux",
+          "item": "https://juanmarosado.com/guia-linux/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Permisos y chmod",
+          "item": "https://juanmarosado.com/guia-linux/permisos/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-linux/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Permisos y chmod</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Comandos de Linux</p>
+    <p class="lateral__subtitulo">Con ejercicios y calculadora de permisos</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-linux/"><span class="numero">00</span><span>Qué es y lista</span></a></li>
+      <li><a href="/guia-linux/rutas-y-ls/"><span class="numero">01</span><span>Rutas, ls y comodines</span></a></li>
+      <li><a href="/guia-linux/copiar-mover-y-borrar/"><span class="numero">02</span><span>Copiar, mover y borrar</span></a></li>
+      <li><a href="/guia-linux/ver-ficheros/"><span class="numero">03</span><span>Ver ficheros</span></a></li>
+      <li><a href="/guia-linux/grep-sort-y-cut/"><span class="numero">04</span><span>grep, sort y cut</span></a></li>
+      <li><a href="/guia-linux/find/"><span class="numero">05</span><span>find</span></a></li>
+      <li><a href="/guia-linux/usuarios-y-grupos/"><span class="numero">06</span><span>Usuarios y grupos</span></a></li>
+      <li><a href="/guia-linux/permisos/" aria-current="page"><span class="numero">07</span><span>Permisos y chmod</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#leer-los-permisos">Leer los permisos</a></li>
+          <li><a href="#que-hacen-r-w-y-x">Qué hacen r, w y x</a></li>
+          <li><a href="#los-permisos-en-numeros">Los permisos en números</a></li>
+          <li><a href="#cambiarlos-con-chmod">Cambiarlos con chmod</a></li>
+          <li><a href="#calculadora-de-permisos">Calculadora de permisos</a></li>
+          <li><a href="#cambiar-el-dueno-chown-y-chgrp">Cambiar el dueño: chown y chgrp</a></li>
+          <li><a href="#con-que-permisos-nacen-umask">Con qué permisos nacen: umask</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-letras-y-numeros">7.1 · De letras a números</a></li>
+          <li><a href="#ej-quien-puede">7.2 · ¿Quién puede?</a></li>
+          <li><a href="#ej-dos-formas">7.3 · De dos formas</a></li>
+        </ol></li>
+      <li><a href="/guia-linux/errores/"><span class="numero">08</span><span>Errores</span></a></li>
+      <li><a href="/guia-linux/ejercicios-resueltos/"><span class="numero">09</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-linux/">Comandos de Linux</a> › Permisos y chmod</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 7</p>
+  <h1>Permisos: chmod, chown y umask</h1>
+  <p class="entradilla">Cada fichero lleva apuntado qué pueden hacer con él su dueño, su grupo y los demás. Son las nueve letras que salen con <code>ls -l</code>.</p>
+
+  <h2 id="leer-los-permisos">Leer los permisos</h2>
+  <figure class="diagrama diagrama--entero"><img src="/guia-linux/img/permisos.svg" width="410" height="172" alt="Los permisos -rwxr-xr-- por partes. El guion es el tipo, rwx es del dueño y vale 7, r-x es del grupo y vale 5, y r-- es de los otros y vale 4"></figure>
+  <p>La primera letra es el tipo: <code>-</code> para un fichero y <code>d</code> para una carpeta. Después van tres letras para el dueño, tres para el grupo y tres para los otros. Siempre van en el orden <code>rwx</code>, y un guion quiere decir que ese permiso no lo tiene.</p>
+  <p>Linux mira un solo trío. Si el fichero es tuyo cuenta el primero. Si no es tuyo pero estás en su grupo, el segundo. Si no, el tercero.</p>
+
+  <h2 id="que-hacen-r-w-y-x">Qué hacen r, w y x</h2>
+  <p>En una carpeta no quieren decir lo mismo que en un fichero:</p>
+  <div class="tabla"><table>
+    <tr><th></th><th>En un fichero</th><th>En una carpeta</th></tr>
+    <tr><td><code>r</code></td><td>Leerlo</td><td>Ver los nombres de lo que hay dentro</td></tr>
+    <tr><td><code>w</code></td><td>Cambiarlo</td><td>Crear y borrar cosas dentro. Sin la <code>x</code> no sirve</td></tr>
+    <tr><td><code>x</code></td><td>Ejecutarlo, si es un programa o un script</td><td>Entrar con <code>cd</code> y abrir lo que hay dentro</td></tr>
+  </table></div>
+  <p>De ahí sale una cosa que no parece lógica: para borrar un fichero no cuentan sus permisos, sino los de la carpeta en la que está.</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ touch secreto.txt
+juanma@servidor:~/tienda$ chmod 000 secreto.txt
+juanma@servidor:~/tienda$ rm secreto.txt
+rm: remove write-protected regular empty file 'secreto.txt'? s
+juanma@servidor:~/tienda$ ls secreto.txt
+ls: no se puede acceder a 'secreto.txt': No existe el archivo o directorio</code></pre>
+  <p>Avisa de que está protegido, pero lo borra, porque la carpeta es mía y tengo la <code>w</code>. Al revés, en una carpeta sin <code>w</code> no se puede borrar nada aunque el fichero sea tuyo:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ chmod 555 facturas
+juanma@servidor:~/tienda$ rm facturas/enero.txt
+rm: cannot remove 'facturas/enero.txt': Permission denied
+juanma@servidor:~/tienda$ chmod 775 facturas</code></pre>
+  <p>A <code>root</code> esto no le afecta: puede leer y cambiar cualquier fichero.</p>
+
+  <h2 id="los-permisos-en-numeros">Los permisos en números</h2>
+  <p>La <code>r</code> vale 4, la <code>w</code> vale 2 y la <code>x</code> vale 1. Se suman los de cada trío y sale una cifra:</p>
+  <div class="tabla"><table>
+    <tr><th>Cifra</th><th>Letras</th><th>Suma</th></tr>
+    <tr><td>7</td><td><code>rwx</code></td><td>4 + 2 + 1</td></tr>
+    <tr><td>6</td><td><code>rw-</code></td><td>4 + 2</td></tr>
+    <tr><td>5</td><td><code>r-x</code></td><td>4 + 1</td></tr>
+    <tr><td>4</td><td><code>r--</code></td><td>4</td></tr>
+    <tr><td>3</td><td><code>-wx</code></td><td>2 + 1</td></tr>
+    <tr><td>2</td><td><code>-w-</code></td><td>2</td></tr>
+    <tr><td>1</td><td><code>--x</code></td><td>1</td></tr>
+    <tr><td>0</td><td><code>---</code></td><td>0</td></tr>
+  </table></div>
+  <p>Con las tres cifras juntas, <code>rwxr-xr-x</code> es 755. Estos son los que más salen:</p>
+  <div class="tabla"><table>
+    <tr><th>Número</th><th>Letras</th><th>Para qué se usa</th></tr>
+    <tr><td><code>755</code></td><td><code>rwxr-xr-x</code></td><td>Programas y carpetas que usan todos y solo cambia el dueño</td></tr>
+    <tr><td><code>644</code></td><td><code>rw-r--r--</code></td><td>Ficheros que todos leen y solo cambia el dueño</td></tr>
+    <tr><td><code>700</code></td><td><code>rwx------</code></td><td>Carpetas en las que solo entra el dueño</td></tr>
+    <tr><td><code>600</code></td><td><code>rw-------</code></td><td>Ficheros privados, como una clave de SSH</td></tr>
+    <tr><td><code>777</code></td><td><code>rwxrwxrwx</code></td><td>Todos pueden hacer de todo. Sirve para probar, pero no lo dejes así</td></tr>
+  </table></div>
+
+  <h2 id="cambiarlos-con-chmod">Cambiarlos con chmod</h2>
+  <p>Se puede hacer con números o con letras. Los números cambian los nueve de una vez:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ ls -l abrir.sh
+-rw-rw-r-- 1 juanma juanma 20 Dec 14 10:15 abrir.sh
+juanma@servidor:~/tienda$ ./abrir.sh
+bash: ./abrir.sh: Permission denied
+juanma@servidor:~/tienda$ chmod 755 abrir.sh
+juanma@servidor:~/tienda$ ls -l abrir.sh
+-rwxr-xr-x 1 juanma juanma 20 Dec 14 10:15 abrir.sh
+juanma@servidor:~/tienda$ ./abrir.sh
+Tienda abierta</code></pre>
+  <p>Un script no se ejecuta hasta que tiene la <code>x</code>. El <code>./</code> del principio dice que está en esta carpeta. Sin él, Linux lo busca entre los programas del sistema y no lo encuentra.</p>
+  <p>Con letras se cambia solo lo que digas y lo demás se queda igual. Primero va a quién: <code>u</code> es el dueño, <code>g</code> el grupo y <code>o</code> los otros. Después <code>+</code> para poner o <code>-</code> para quitar, y al final el permiso:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ ls -l bicis.txt
+-rw-rw-r-- 1 juanma juanma 156 Dec 14 10:15 bicis.txt
+juanma@servidor:~/tienda$ chmod g-w,o-r bicis.txt
+juanma@servidor:~/tienda$ ls -l bicis.txt
+-rw-r----- 1 juanma juanma 156 Dec 14 10:15 bicis.txt
+juanma@servidor:~/tienda$ chmod ugo+r bicis.txt
+juanma@servidor:~/tienda$ ls -l bicis.txt
+-rw-r--r-- 1 juanma juanma 156 Dec 14 10:15 bicis.txt</code></pre>
+  <div class="aviso error"><strong>chmod u+x, g-w no funciona</strong><p>Después de la coma no puede haber un espacio. Si lo hay, <code>chmod</code> cree que <code>g-w</code> es el nombre de un fichero. Es <code>chmod u+x,g-w abrir.sh</code>.</p></div>
+  <div class="aviso error"><strong>Con chmod 75 ni el dueño puede leerlo</strong><p>Faltaba una cifra. Cuando hay menos de tres, Linux pone ceros delante, así que 75 es 075 y el que se queda sin nada es el dueño.</p></div>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ chmod 75 bicis.txt
+juanma@servidor:~/tienda$ ls -l bicis.txt
+----rwxr-x 1 juanma juanma 156 Dec 14 10:15 bicis.txt
+juanma@servidor:~/tienda$ cat bicis.txt
+cat: bicis.txt: Permission denied
+juanma@servidor:~/tienda$ chmod 664 bicis.txt</code></pre>
+
+  <h2 id="calculadora-de-permisos">Calculadora de permisos</h2>
+  <p>Marca las casillas, o escribe el número o las letras. Lo demás se cambia solo.</p>
+  <noscript><div class="aviso cuidado"><strong>Hace falta JavaScript</strong><p>Sin él solo se ve el resultado del ejemplo.</p></div></noscript>
+  <form class="calculadora permisos" id="permisos">
+    <p><label for="per-numero">Número</label><input id="per-numero" name="numero" value="755" maxlength="4" inputmode="numeric" autocomplete="off" spellcheck="false"></p>
+    <p><label for="per-letras">Letras</label><input id="per-letras" name="letras" value="rwxr-xr-x" maxlength="10" autocomplete="off" autocapitalize="none" spellcheck="false"></p>
+    <p class="permisos__tipo"><label for="per-tipo">Es de</label><select id="per-tipo" name="tipo"><option value="fichero" selected>un fichero</option><option value="carpeta">una carpeta</option></select></p>
+    <table class="permisos__casillas">
+      <tr><td></td><th scope="col">Leer <small>r = 4</small></th><th scope="col">Escribir <small>w = 2</small></th><th scope="col">Ejecutar <small>x = 1</small></th></tr>
+      <tr><th scope="row">Dueño</th><td><input type="checkbox" aria-label="Dueño, leer" checked></td><td><input type="checkbox" aria-label="Dueño, escribir" checked></td><td><input type="checkbox" aria-label="Dueño, ejecutar" checked></td></tr>
+      <tr><th scope="row">Grupo</th><td><input type="checkbox" aria-label="Grupo, leer" checked></td><td><input type="checkbox" aria-label="Grupo, escribir"></td><td><input type="checkbox" aria-label="Grupo, ejecutar" checked></td></tr>
+      <tr><th scope="row">Otros</th><td><input type="checkbox" aria-label="Otros, leer" checked></td><td><input type="checkbox" aria-label="Otros, escribir"></td><td><input type="checkbox" aria-label="Otros, ejecutar" checked></td></tr>
+    </table>
+    <p class="calculadora__error" role="alert" hidden></p>
+  </form>
+  <div id="permisos-resultado">
+    <p id="per-resumen" role="status"><code>chmod 755</code> lo deja en <code>-rwxr-xr-x</code>.</p>
+    <div class="tabla"><table id="per-tabla"><tr><th>Quién</th><th>Letras</th><th>Suma</th><th>Qué puede hacer</th></tr><tr><td>Dueño</td><td><code>rwx</code></td><td>4 + 2 + 1 = 7</td><td>Leerlo, cambiarlo y ejecutarlo</td></tr><tr><td>Grupo</td><td><code>r-x</code></td><td>4 + 1 = 5</td><td>Leerlo y ejecutarlo</td></tr><tr><td>Otros</td><td><code>r-x</code></td><td>4 + 1 = 5</td><td>Leerlo y ejecutarlo</td></tr></table></div>
+    <p id="per-mascara">Con <code>umask 022</code> las carpetas nuevas salen con 755 y los ficheros, con 644.</p>
+  </div>
+  <p class="nota">Lo que puede hacer cada uno está probado con otro usuario en Ubuntu Server, y las 512 combinaciones dan lo mismo que <code>ls -l</code>. Se puede compartir una con la dirección, por ejemplo <a href="#640">con el 640</a>.</p>
+  <script src="/guia-linux/js/permisos.js?v=20261225" defer></script>
+
+  <h2 id="cambiar-el-dueno-chown-y-chgrp">Cambiar el dueño: chown y chgrp</h2>
+  <p>Con el usuario <code>ana</code> y el grupo <code>taller</code> del <a href="/guia-linux/usuarios-y-grupos/">capítulo anterior</a>:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ sudo chown ana bicis.txt
+juanma@servidor:~/tienda$ sudo chgrp taller bicis.txt
+juanma@servidor:~/tienda$ ls -l bicis.txt
+-rw-rw-r-- 1 ana taller 156 Dec 14 10:15 bicis.txt
+juanma@servidor:~/tienda$ sudo chown juanma:juanma bicis.txt</code></pre>
+  <p>Con <code>chown ana:taller</code> se cambian los dos a la vez, y con <code>chown :taller</code> solo el grupo, igual que con <code>chgrp</code>. Hace falta <code>sudo</code> aunque el fichero sea tuyo: un usuario normal no puede dárselo a otro.</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ chown ana bicis.txt
+chown: changing ownership of 'bicis.txt': Operation not permitted (os error 1)</code></pre>
+
+  <h2 id="con-que-permisos-nacen-umask">Con qué permisos nacen: umask</h2>
+  <p>La máscara dice qué permisos se quitan al crear algo. Se quitan de 777 si es una carpeta y de 666 si es un fichero:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ umask
+0002
+juanma@servidor:~/tienda$ umask 027
+juanma@servidor:~/tienda$ mkdir nueva
+juanma@servidor:~/tienda$ touch nuevo.txt
+juanma@servidor:~/tienda$ ls -ld nueva nuevo.txt
+drwxr-x--- 2 juanma juanma 4096 Dec 25 14:33 nueva
+-rw-r----- 1 juanma juanma    0 Dec 25 14:33 nuevo.txt</code></pre>
+  <div class="tabla"><table>
+    <tr><th>Máscara</th><th>Carpetas</th><th>Ficheros</th></tr>
+    <tr><td><code>002</code></td><td>775, <code>rwxrwxr-x</code></td><td>664, <code>rw-rw-r--</code></td></tr>
+    <tr><td><code>022</code></td><td>755, <code>rwxr-xr-x</code></td><td>644, <code>rw-r--r--</code></td></tr>
+    <tr><td><code>027</code></td><td>750, <code>rwxr-x---</code></td><td>640, <code>rw-r-----</code></td></tr>
+    <tr><td><code>077</code></td><td>700, <code>rwx------</code></td><td>600, <code>rw-------</code></td></tr>
+  </table></div>
+  <p>En la Debian de clase <code>umask</code> daba 0022 y en este Ubuntu da 0002. Por eso en esta guía los ficheros nuevos salen con la <code>w</code> del grupo.</p>
+  <ul>
+    <li><b>Ningún fichero nace con la x.</b> Ni siquiera con <code>umask 000</code>. Hay que ponérsela después con <code>chmod</code>.</li>
+    <li><b>No es una resta.</b> Con <code>umask 177</code>, 666 menos 177 daría 489, que no es ni un permiso. Lo que sale es 600: se quita lo que diga la máscara y, si ya no estaba, se queda igual.</li>
+    <li><b>Solo dura en esa terminal.</b> Al abrir otra vuelve a ser la de antes.</li>
+  </ul>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-letras-y-numeros">
+    <h3>Ejercicio 7.1 · De letras a números</h3>
+    <p>Pasa a números <code>rw-r--r--</code>, <code>rwxr-x---</code>, <code>r--------</code> y <code>rw-rw-rw-</code>. Pasa a letras 711, 570, 664 y 401.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <div class="tabla"><table>
+          <tr><th>Te dan</th><th>Sale</th><th>Por qué</th></tr>
+          <tr><td><code>rw-r--r--</code></td><td>644</td><td>4 + 2, 4 y 4</td></tr>
+          <tr><td><code>rwxr-x---</code></td><td>750</td><td>4 + 2 + 1, 4 + 1 y nada</td></tr>
+          <tr><td><code>r--------</code></td><td>400</td><td>4, nada y nada</td></tr>
+          <tr><td><code>rw-rw-rw-</code></td><td>666</td><td>4 + 2 las tres veces</td></tr>
+          <tr><td>711</td><td><code>rwx--x--x</code></td><td>7 es <code>rwx</code> y 1 es <code>--x</code></td></tr>
+          <tr><td>570</td><td><code>r-xrwx---</code></td><td>5 es <code>r-x</code>, 7 es <code>rwx</code> y 0 es <code>---</code></td></tr>
+          <tr><td>664</td><td><code>rw-rw-r--</code></td><td>6 es <code>rw-</code> y 4 es <code>r--</code></td></tr>
+          <tr><td>401</td><td><code>r-------x</code></td><td>4 es <code>r--</code>, 0 es <code>---</code> y 1 es <code>--x</code></td></tr>
+        </table></div>
+        <p>El 1 suelto es <code>--x</code>, con la equis al final. Es fácil escribirla la primera, y entonces ya no es un permiso.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-quien-puede">
+    <h3>Ejercicio 7.2 · ¿Quién puede?</h3>
+    <p><code>ana</code> está en el grupo <code>taller</code>, <code>marta</code> en <code>ventas</code> y <code>luis</code> en los dos. Esta es la carpeta <code>/home/bicis</code> y lo que hay dentro:</p>
+    <pre class="salida"><code>juanma@servidor:~/tienda$ sudo ls -ld /home/bicis
+drwxrwx--- 2 ana taller 4096 Dec 25 14:33 /home/bicis
+juanma@servidor:~/tienda$ sudo ls -l /home/bicis
+total 8
+-rw-r----- 1 ana  taller 156 Dec 25 14:33 precios.txt
+-rwxr-x--- 1 luis ventas  20 Dec 25 14:33 turno.sh</code></pre>
+    <ol>
+      <li>¿Quién puede leer <code>precios.txt</code>?</li>
+      <li>¿Puede <code>luis</code> cambiarlo?</li>
+      <li>¿Y borrarlo?</li>
+      <li>¿Puede <code>marta</code> ejecutar <code>turno.sh</code>?</li>
+      <li>¿Y <code>ana</code>?</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ol>
+          <li><code>ana</code>, que es la dueña, y <code>luis</code>, que está en el grupo. <code>marta</code> no.</li>
+          <li>No. El grupo solo tiene la <code>r</code>.</li>
+          <li>Sí. Para borrar cuentan los permisos de la carpeta, y ahí el grupo <code>taller</code> tiene la <code>w</code> y la <code>x</code>.</li>
+          <li>No. El grupo <code>ventas</code> tiene la <code>x</code> en el fichero, pero ella no puede ni entrar en la carpeta.</li>
+          <li>Tampoco. Entra en la carpeta, pero no es la dueña de <code>turno.sh</code> ni está en <code>ventas</code>. Le toca el último trío, que está vacío.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-dos-formas">
+    <h3>Ejercicio 7.3 · De dos formas</h3>
+    <ol>
+      <li>Un fichero tiene <code>rwxrw-r-x</code> y quieres que tenga <code>rw-r-----</code>. Hazlo con números y con letras.</li>
+      <li>¿Qué máscara hay que poner para que las carpetas nuevas salgan con <code>rwxr-x--x</code>?</li>
+      <li>Con esa máscara, ¿cómo salen los ficheros?</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="bash"><code>chmod 640 abrir.sh
+chmod u-x,g-w,o-rx abrir.sh</code></pre>
+        <p>La máscara es <code>026</code>. Al dueño no se le quita nada. Al grupo se le quita la <code>w</code>, que es 2. A los otros se les quitan la <code>r</code> y la <code>w</code>, que son 6.</p>
+        <p>Los ficheros salen con <code>rw-r-----</code>, que es 640. La <code>x</code> de los otros no aparece, porque ningún fichero nace con ella.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-linux/usuarios-y-grupos/"><small>← Anterior</small>Usuarios y grupos</a>
+    <a class="siguiente" href="/guia-linux/errores/"><small>Siguiente →</small>Errores</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Comandos de Linux con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

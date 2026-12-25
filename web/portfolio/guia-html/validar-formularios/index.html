@@ -39,7 +39,7 @@
       "mainEntityOfPage": "https://juanmarosado.com/guia-html/validar-formularios/",
       "inLanguage": "es",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "author": {
         "@type": "Person",
         "@id": "https://juanmarosado.com/#persona",
@@ -79,7 +79,7 @@
 <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
 <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/comun/css/fonts.css">
-<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
 <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body>
@@ -151,7 +151,7 @@
   <h2 id="los-atributos-que-validan">Los atributos que validan</h2>
   <div class="tabla"><table>
     <tr><th>Atributo</th><th>Qué comprueba</th></tr>
-    <tr><td><code>required</code></td><td>Que el campo no esté vacío. En un grupo de <code>radio</code>, que se haya elegido uno</td></tr>
+    <tr><td><code>required</code></td><td>Que el campo no esté vacío. En un grupo de <code>radio</code>, que se haya elegido uno. En <code>range</code> y <code>color</code> no se pone, porque siempre tienen un valor</td></tr>
     <tr><td><code>type="email"</code>, <code>type="url"</code></td><td>Que tenga forma de correo o de dirección web</td></tr>
     <tr><td><code>min</code>, <code>max</code></td><td>El valor más pequeño y el más grande, en números, fechas y horas</td></tr>
     <tr><td><code>step</code></td><td>De cuánto en cuánto se puede elegir. En una hora va en segundos: <code>step="900"</code> son 15 minutos</td></tr>
@@ -201,7 +201,7 @@
     <tr><td>El campo vacío pasa aunque tenga <code>pattern</code></td><td>El patrón solo se mira si hay algo escrito. Añade <code>required</code>.</td></tr>
     <tr><td><code>maxlength</code> no hace nada en un <code>number</code></td><td>Es para textos. En los números se usa <code>max</code>.</td></tr>
     <tr><td>No valida nada</td><td>El <code>&lt;form&gt;</code> tiene <code>novalidate</code>, o el botón no es de tipo <code>submit</code>.</td></tr>
-    <tr><td>No deja escribir 1,5 en un <code>number</code></td><td>Por defecto solo admite enteros. Con <code>step="0.1"</code> o <code>step="any"</code> admite decimales.</td></tr>
+    <tr><td>No deja enviar 1,5 en un <code>number</code></td><td>Por defecto solo admite enteros. Con <code>step="0.1"</code> o <code>step="any"</code> admite decimales.</td></tr>
   </table></div>
   <div class="aviso cuidado"><strong>La validación del navegador no protege el servidor</strong>
     <p>Sirve para avisar al usuario sin esperar, pero cualquiera puede quitar un <code>required</code> con <kbd>F12</kbd> o mandar los datos sin pasar por el formulario. El servidor tiene que volver a comprobarlo todo. En <a href="/proyectos.html#reserfy">Reserfy</a> lo hace un plugin en PHP.</p>
@@ -353,7 +353,7 @@
   &lt;/head&gt;
   &lt;body&gt;
     &lt;form method="post"&gt;
-      &lt;p&gt;&lt;label for="dni"&gt;DNI/NIE&lt;/label&gt;
+      &lt;p&gt;&lt;label for="dni"&gt;DNI&lt;/label&gt;
         &lt;input type="text" id="dni" name="dni" required pattern="[0-9]{8}[A-Za-z]" title="8 números seguidos de una letra"&gt;&lt;/p&gt;
       &lt;p&gt;&lt;label for="cp"&gt;Código Postal&lt;/label&gt;
         &lt;input type="text" id="cp" name="cp" required pattern="[0-9]{5}" title="5 números"&gt;&lt;/p&gt;
@@ -471,7 +471,7 @@
       &lt;p&gt;&lt;label for="nombre"&gt;Nombre y Apellidos&lt;/label&gt;
         &lt;input type="text" id="nombre" name="nombre" required minlength="5"&gt;
       &lt;/p&gt;
-      &lt;p&gt;&lt;label for="dni"&gt;DNI/NIE&lt;/label&gt;
+      &lt;p&gt;&lt;label for="dni"&gt;DNI&lt;/label&gt;
         &lt;input type="text" id="dni" name="dni" required pattern="[0-9]{8}[A-Za-z]" title="8 números y una letra"&gt;
       &lt;/p&gt;
       &lt;p&gt;&lt;label for="correo"&gt;Correo electrónico&lt;/label&gt;
@@ -572,12 +572,12 @@
       </a>
       <span><i>Aprender HTML desde cero</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. El código de las soluciones lo puedes copiar y usar como quieras.</span>
     </p>
-    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
-    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
   </div>
   </div></main>
 </div>
-<script src="/js/main.js?v=20261126d"></script>
-<script src="/comun/js/guia.js?v=20261224"></script>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
 </body>
 </html>

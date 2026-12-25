@@ -34,6 +34,19 @@ indice.addEventListener("click", () => {
   abrirMenu(false);
 });
 
+// También se cierra al pulsar fuera o con la tecla Esc
+document.addEventListener("click", (evento) => {
+  if (!evento.target.closest(".lateral, #boton-menu")) {
+    abrirMenu(false);
+  }
+});
+document.addEventListener("keydown", (evento) => {
+  if (evento.key === "Escape" && document.body.classList.contains("menu-abierto")) {
+    abrirMenu(false);
+    botonMenu.focus();
+  }
+});
+
 if (esDeUnaPagina) {
   window.addEventListener("hashchange", mostrarCapitulo);
   document.addEventListener("beforematch", abrirDondeSeEncuentra);

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Migrar WordPress de XAMPP a Ubuntu Server a mano, paso a paso</title>
+<title>Migrar WordPress de XAMPP a un servidor Ubuntu a mano</title>
 <meta name="description" content="Cómo pasar una web de WordPress hecha en XAMPP a un servidor Ubuntu con Apache, MySQL y phpMyAdmin: archivos, base de datos, wp-config.php y siteurl.">
 <!-- Google puede enseñar las capturas en grande -->
 <meta name="robots" content="max-image-preview:large">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Juanma Rosado">
-<meta property="og:title" content="Migrar WordPress de XAMPP a Ubuntu Server a mano, paso a paso">
+<meta property="og:title" content="Migrar WordPress de XAMPP a un servidor Ubuntu a mano">
 <meta property="og:description" content="Cómo pasar una web de WordPress hecha en XAMPP a un servidor Ubuntu con Apache, MySQL y phpMyAdmin: archivos, base de datos, wp-config.php y siteurl.">
 <meta property="og:url" content="https://juanmarosado.com/guia-ubuntu-server/wordpress/">
 <meta property="og:image" content="https://juanmarosado.com/guia-ubuntu-server/img/og.png">
@@ -32,14 +32,14 @@
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "Migrar WordPress de XAMPP a Ubuntu Server a mano, paso a paso",
+      "headline": "Migrar WordPress de XAMPP a un servidor Ubuntu a mano",
       "description": "Cómo pasar una web de WordPress hecha en XAMPP a un servidor Ubuntu con Apache, MySQL y phpMyAdmin: archivos, base de datos, wp-config.php y siteurl.",
       "image": "https://juanmarosado.com/guia-ubuntu-server/img/og.png",
       "url": "https://juanmarosado.com/guia-ubuntu-server/wordpress/",
       "mainEntityOfPage": "https://juanmarosado.com/guia-ubuntu-server/wordpress/",
       "inLanguage": "es",
       "datePublished": "2026-12-24",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "author": {
         "@type": "Person",
         "@id": "https://juanmarosado.com/#persona",
@@ -79,7 +79,7 @@
 <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
 <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/comun/css/fonts.css">
-<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
 <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body>
@@ -112,6 +112,10 @@
           <li><a href="#6-cambiar-la-direccion-de-la-web">6. Cambiar la dirección de la web</a></li>
           <li><a href="#hacerlo-con-un-plugin">Hacerlo con un plugin</a></li>
         </ol></li>
+      <li><a href="/guia-ubuntu-server/cron-y-anacron/"><span class="numero">08</span><span>Cron y anacron</span></a></li>
+      <li><a href="/guia-ubuntu-server/anadir-un-disco/"><span class="numero">09</span><span>Añadir un disco</span></a></li>
+      <li><a href="/guia-ubuntu-server/cuotas-de-disco/"><span class="numero">10</span><span>Cuotas de disco</span></a></li>
+      <li><a href="/guia-ubuntu-server/copias-con-tar-y-cron/"><span class="numero">11</span><span>Copias con tar y cron</span></a></li>
     </ol>
   </aside>
 
@@ -179,6 +183,7 @@ sudo chown -R www-data:www-data /www/wordpress</code></pre>
     ErrorLog ${APACHE_LOG_DIR}/error.log
     CustomLog ${APACHE_LOG_DIR}/access.log combined
 &lt;/VirtualHost&gt;</code></pre>
+  <p>Si hiciste el <a href="/guia-ubuntu-server/hosts-virtuales/">capítulo 4</a>, desactiva también esas dos webs con <code>sudo a2dissite principal prueba</code>. Si no, al entrar con la IP sale la web principal en vez de WordPress.</p>
   <pre data-lenguaje="bash"><code>sudo a2dissite 000-default
 sudo a2ensite wordpress
 sudo a2enmod rewrite
@@ -208,8 +213,9 @@ define( 'DB_HOST', 'localhost' );</code></pre>
 
   <h2 id="6-cambiar-la-direccion-de-la-web">6. Cambiar la dirección de la web</h2>
   <p>La portada ya carga, pero los enlaces no funcionan y al entrar en <code>/wp-admin</code> te manda a <code>http://localhost/wordpress</code>. Esa dirección es la de XAMPP y está guardada en la base de datos.</p>
-  <p>En phpMyAdmin, abre la tabla <code>wp_options</code>. Las filas <code>siteurl</code> y <code>home</code> están al principio. Haz doble clic en el valor, escribe la dirección nueva sin barra al final y pulsa Enter. Hay que cambiar <b>las dos</b>.</p>
+  <p>En phpMyAdmin, abre la tabla <code>wp_options</code>. Las filas <code>siteurl</code> y <code>home</code> están al principio. Haz doble clic en el valor, escribe la dirección nueva sin barra al final y pulsa Enter. Hay que cambiar <b>las dos</b>. Si después la web se queda dando vueltas, mira <a href="/servidor/wordpress-demasiadas-redirecciones/">cómo arreglar el error de demasiadas redirecciones</a>.</p>
   <figure class="captura"><img src="/guia-ubuntu-server/img/phpmyadmin-siteurl.webp" width="858" height="165" alt="Tabla wp_options de phpMyAdmin con la opción siteurl cambiada a la IP del servidor" loading="lazy"><figcaption>Doble clic en el valor, escribes la dirección nueva y Enter.</figcaption></figure>
+  <p>Falta una cosa. Entra en <code>/wp-admin</code>, ve a <b>Ajustes → Enlaces permanentes</b> y pulsa <b>Guardar cambios</b> sin tocar nada. Así WordPress rehace el archivo <code>.htaccess</code>, que venía de XAMPP con la carpeta <code>/wordpress/</code>. Si te lo saltas, la portada se ve, pero las entradas dan error 500.</p>
   <p>Recarga la web y ya está en el servidor.</p>
   <figure class="captura"><img src="/guia-ubuntu-server/img/wordpress.webp" width="1000" height="362" alt="La web de WordPress abierta desde el servidor nuevo" loading="lazy"><figcaption>La web, ya servida desde Ubuntu.</figcaption></figure>
   <p>Si en alguna entrada no se ven las imágenes, es porque dentro del texto sigue la dirección antigua. Edita la entrada y vuelve a poner la imagen.</p>
@@ -225,6 +231,7 @@ define( 'DB_HOST', 'localhost' );</code></pre>
 </article>
   <nav class="paginador" aria-label="Capítulo anterior y siguiente">
     <a href="/guia-ubuntu-server/dhcp/"><small>← Anterior</small>Servidor DHCP</a>
+    <a class="siguiente" href="/guia-ubuntu-server/cron-y-anacron/"><small>Siguiente →</small>Cron y anacron</a>
   </nav>
   <div class="pie">
     <p class="licencia">
@@ -240,12 +247,12 @@ define( 'DB_HOST', 'localhost' );</code></pre>
       </a>
       <span><i>Ubuntu Server en VirtualBox</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
     </p>
-    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
-    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
   </div>
   </div></main>
 </div>
-<script src="/js/main.js?v=20261126d"></script>
-<script src="/comun/js/guia.js?v=20261224"></script>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
 </body>
 </html>

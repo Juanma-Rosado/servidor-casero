@@ -4,7 +4,7 @@
   "nombreCorto": "Ubuntu Server",
   "subtitulo": "Ubuntu Server 26.04 LTS",
   "publicada": "2026-12-24",
-  "revisada": "2026-12-24",
+  "revisada": "2026-12-25",
   "imagen": "/guia-ubuntu-server/img/og.png",
   "textoImagen": "Guía: montar un servidor con Ubuntu Server en VirtualBox"
 }

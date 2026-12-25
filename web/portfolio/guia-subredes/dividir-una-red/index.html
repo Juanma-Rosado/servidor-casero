@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dividir una red en subredes iguales: paso a paso</title>
-<meta name="description" content="Cómo dividir una red en subredes del mismo tamaño cuando te piden un número de subredes, un número de hosts o las dos cosas. Con ejemplos y tablas.">
+<title>Dividir una red en 4 subredes iguales, o las que te pidan</title>
+<meta name="description" content="Cómo dividir una red en subredes iguales cuando te piden un número de subredes, un número de hosts o las dos cosas. Con ejemplos, tablas y ejercicios.">
 <!-- Google puede enseñar las capturas en grande -->
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://juanmarosado.com/guia-subredes/dividir-una-red/">
@@ -17,8 +17,8 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Juanma Rosado">
-<meta property="og:title" content="Dividir una red en subredes iguales: paso a paso">
-<meta property="og:description" content="Cómo dividir una red en subredes del mismo tamaño cuando te piden un número de subredes, un número de hosts o las dos cosas. Con ejemplos y tablas.">
+<meta property="og:title" content="Dividir una red en 4 subredes iguales, o las que te pidan">
+<meta property="og:description" content="Cómo dividir una red en subredes iguales cuando te piden un número de subredes, un número de hosts o las dos cosas. Con ejemplos, tablas y ejercicios.">
 <meta property="og:url" content="https://juanmarosado.com/guia-subredes/dividir-una-red/">
 <meta property="og:image" content="https://juanmarosado.com/guia-subredes/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -32,8 +32,8 @@
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "Dividir una red en subredes iguales: paso a paso",
-      "description": "Cómo dividir una red en subredes del mismo tamaño cuando te piden un número de subredes, un número de hosts o las dos cosas. Con ejemplos y tablas.",
+      "headline": "Dividir una red en 4 subredes iguales, o las que te pidan",
+      "description": "Cómo dividir una red en subredes iguales cuando te piden un número de subredes, un número de hosts o las dos cosas. Con ejemplos, tablas y ejercicios.",
       "image": "https://juanmarosado.com/guia-subredes/img/og.png",
       "url": "https://juanmarosado.com/guia-subredes/dividir-una-red/",
       "mainEntityOfPage": "https://juanmarosado.com/guia-subredes/dividir-una-red/",
@@ -79,9 +79,9 @@
 <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
 <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/comun/css/fonts.css">
-<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
 <script src="/js/tema.js?v=20261126"></script>
-<link rel="stylesheet" href="/guia-subredes/css/propio.css?v=20261225">
+<link rel="stylesheet" href="/guia-subredes/css/propio.css?v=20261225b">
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -252,12 +252,12 @@ Subred 6   <b>10101100.00010100.101</b>00000.00000000   172.20.160.0</code></pre
       </a>
       <span><i>Subredes y VLSM paso a paso</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
     </p>
-    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 25 de diciembre de 2026.</p>
-    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
   </div>
   </div></main>
 </div>
-<script src="/js/main.js?v=20261126d"></script>
-<script src="/comun/js/guia.js?v=20261224"></script>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
 </body>
 </html>

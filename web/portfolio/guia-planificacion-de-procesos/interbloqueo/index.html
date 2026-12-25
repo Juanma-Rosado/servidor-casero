@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interbloqueo: las cuatro condiciones, con ejemplos</title>
+<meta name="description" content="Qué es un interbloqueo o deadlock, las cuatro condiciones que tienen que darse a la vez, cómo se evita y qué es la sección crítica. Con un ejercicio.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-planificacion-de-procesos/interbloqueo/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Interbloqueo: las cuatro condiciones, con ejemplos">
+<meta property="og:description" content="Qué es un interbloqueo o deadlock, las cuatro condiciones que tienen que darse a la vez, cómo se evita y qué es la sección crítica. Con un ejercicio.">
+<meta property="og:url" content="https://juanmarosado.com/guia-planificacion-de-procesos/interbloqueo/">
+<meta property="og:image" content="https://juanmarosado.com/guia-planificacion-de-procesos/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: planificación de procesos paso a paso, con simulador y ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Interbloqueo: las cuatro condiciones, con ejemplos",
+      "description": "Qué es un interbloqueo o deadlock, las cuatro condiciones que tienen que darse a la vez, cómo se evita y qué es la sección crítica. Con un ejercicio.",
+      "image": "https://juanmarosado.com/guia-planificacion-de-procesos/img/og.png",
+      "url": "https://juanmarosado.com/guia-planificacion-de-procesos/interbloqueo/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-planificacion-de-procesos/interbloqueo/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Planificación de procesos",
+          "item": "https://juanmarosado.com/guia-planificacion-de-procesos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Interbloqueo",
+          "item": "https://juanmarosado.com/guia-planificacion-de-procesos/interbloqueo/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-planificacion-de-procesos/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Interbloqueo</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Planificación de procesos</p>
+    <p class="lateral__subtitulo">Con simulador y ejercicios</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-planificacion-de-procesos/"><span class="numero">00</span><span>Qué es y cómo se hace</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/fifo/"><span class="numero">01</span><span>FIFO</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/round-robin/"><span class="numero">02</span><span>Round Robin</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/prioridades/"><span class="numero">03</span><span>Prioridades</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/srt/"><span class="numero">04</span><span>SRT</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/comparacion/"><span class="numero">05</span><span>Comparación</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/interbloqueo/" aria-current="page"><span class="numero">06</span><span>Interbloqueo</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#un-ejemplo-con-dos-procesos">Un ejemplo con dos procesos</a></li>
+          <li><a href="#las-cuatro-condiciones">Las cuatro condiciones</a></li>
+          <li><a href="#que-puede-hacer-el-sistema">Qué puede hacer el sistema</a></li>
+          <li><a href="#interbloqueo-o-inanicion">Interbloqueo o inanición</a></li>
+          <li><a href="#la-seccion-critica">La sección crítica</a></li>
+          <li><a href="#ejercicio">Ejercicio</a></li>
+          <li><a href="#ej-tres-recursos">6.1 · ¿Hay interbloqueo?</a></li>
+        </ol></li>
+      <li><a href="/guia-planificacion-de-procesos/procesos-en-linux/"><span class="numero">07</span><span>Procesos en Linux</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/ejercicios-resueltos/"><span class="numero">08</span><span>Ejercicios resueltos</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/simulador/"><span class="numero">09</span><span>Simulador</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-planificacion-de-procesos/">Planificación de procesos</a> › Interbloqueo</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 6</p>
+  <h1>Interbloqueo: cuándo pasa y cómo se evita</h1>
+  <p class="entradilla">Dos procesos se quedan esperándose el uno al otro y ninguno puede seguir. También se llama <i>deadlock</i> o abrazo mortal.</p>
+
+  <h2 id="un-ejemplo-con-dos-procesos">Un ejemplo con dos procesos</h2>
+  <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/interbloqueo.svg" width="512" height="256" alt="El proceso A tiene la impresora y espera el escáner. El proceso B tiene el escáner y espera la impresora"></figure>
+  <ol>
+    <li>A pide la impresora y se la dan.</li>
+    <li>B pide el escáner y se lo dan.</li>
+    <li>A pide el escáner. Lo tiene B, así que se bloquea.</li>
+    <li>B pide la impresora. La tiene A, así que también se bloquea.</li>
+  </ol>
+  <p>A no suelta la impresora hasta tener el escáner, y B no suelta el escáner hasta tener la impresora. Se quedan así para siempre.</p>
+
+  <h2 id="las-cuatro-condiciones">Las cuatro condiciones</h2>
+  <p>Tienen que darse las cuatro a la vez. Si falta una, no hay interbloqueo.</p>
+  <div class="tabla"><table>
+    <tr><th>Condición</th><th>Qué significa</th><th>En el ejemplo</th></tr>
+    <tr><td>Exclusión mutua</td><td>El recurso solo lo puede usar uno a la vez</td><td>La impresora no puede mezclar dos trabajos</td></tr>
+    <tr><td>Posesión y espera</td><td>Un proceso tiene un recurso y espera otro sin soltar el suyo</td><td>A espera el escáner con la impresora cogida</td></tr>
+    <tr><td>No apropiación</td><td>El recurso no se le puede quitar. Lo suelta él cuando termina</td><td>El sistema no le quita la impresora a A</td></tr>
+    <tr><td>Espera circular</td><td>Cada uno espera algo que tiene el siguiente, y el último espera al primero</td><td>A espera a B y B espera a A</td></tr>
+  </table></div>
+
+  <h2 id="que-puede-hacer-el-sistema">Qué puede hacer el sistema</h2>
+  <ul>
+    <li><b>Prevenir.</b> Se ponen reglas para que una de las cuatro no se pueda dar. Por ejemplo, pedir siempre los recursos en el mismo orden: primero la impresora y después el escáner. Así B no tendría el escáner sin tener antes la impresora, y no hay espera circular.</li>
+    <li><b>Evitar.</b> Antes de dar un recurso, el sistema mira si eso puede acabar en un bloqueo. Si puede, hace esperar al que lo pide.</li>
+    <li><b>Detectar y recuperar.</b> Deja que pase, lo busca cada cierto tiempo y lo rompe. Lo normal es terminar uno de los procesos.</li>
+    <li><b>Algoritmo del avestruz.</b> No hacer nada. Si pasa muy pocas veces, sale más barato reiniciar que estar comprobándolo siempre.</li>
+  </ul>
+
+  <h2 id="interbloqueo-o-inanicion">Interbloqueo o inanición</h2>
+  <p>Se confunden mucho. En el interbloqueo no avanza ninguno de los que se esperan. En la <a href="/guia-planificacion-de-procesos/prioridades/#la-inanicion">inanición</a> los demás sí avanzan, y hay uno al que no le toca nunca.</p>
+
+  <h2 id="la-seccion-critica">La sección crítica</h2>
+  <p>Es la parte de un programa donde usa algo que comparte con otros. Si dos procesos entran a la vez, el resultado puede salir mal. Aquí los dos quieren sumar 1 a un contador que vale 10:</p>
+  <div class="tabla"><table>
+    <tr><th>Instante</th><th>Proceso A</th><th>Proceso B</th><th>Contador</th></tr>
+    <tr><td>1</td><td>Lee 10</td><td></td><td>10</td></tr>
+    <tr><td>2</td><td></td><td>Lee 10</td><td>10</td></tr>
+    <tr><td>3</td><td>Suma y guarda 11</td><td></td><td>11</td></tr>
+    <tr><td>4</td><td></td><td>Suma y guarda 11</td><td>11</td></tr>
+  </table></div>
+  <p>Debería valer 12. La solución es la exclusión mutua: mientras uno está en su sección crítica, los demás esperan fuera. Se puede esperar de dos formas:</p>
+  <ul>
+    <li><b>Espera activa.</b> El proceso pregunta una y otra vez si ya puede entrar. Mientras pregunta está gastando CPU.</li>
+    <li><b>Espera no activa.</b> El proceso se bloquea y el sistema lo despierta cuando le toca.</li>
+  </ul>
+
+  <h2 id="ejercicio">Ejercicio</h2>
+  <section class="ejercicio" id="ej-tres-recursos">
+    <h3>Ejercicio 6.1 · ¿Hay interbloqueo?</h3>
+    <p>De cada recurso solo hay uno. Di en qué caso hay interbloqueo y qué procesos se quedan parados.</p>
+    <div class="tabla"><table>
+      <tr><th>Proceso</th><th>Caso 1: tiene</th><th>Caso 1: espera</th><th>Caso 2: tiene</th><th>Caso 2: espera</th></tr>
+      <tr><td>A</td><td>Impresora</td><td>Escáner</td><td>Impresora</td><td>Escáner</td></tr>
+      <tr><td>B</td><td>Escáner</td><td>Disco USB</td><td>Escáner</td><td>Disco USB</td></tr>
+      <tr><td>C</td><td>Disco USB</td><td>Nada</td><td>Disco USB</td><td>Impresora</td></tr>
+    </table></div>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p><b>Caso 1: no hay.</b> C no espera nada, así que termina y suelta el disco. Entonces lo coge B, termina y suelta el escáner. Por último lo coge A.</p>
+        <p><b>Caso 2: sí hay.</b> A espera a B, B espera a C y C espera a A. El círculo está cerrado y se quedan parados los tres.</p>
+        <p>El truco es seguir las flechas de quién espera a quién. Si vuelves al proceso del que has salido, hay interbloqueo.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-planificacion-de-procesos/comparacion/"><small>← Anterior</small>Comparación</a>
+    <a class="siguiente" href="/guia-planificacion-de-procesos/procesos-en-linux/"><small>Siguiente →</small>Procesos en Linux</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Planificación de procesos paso a paso</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tareas programadas en Ubuntu Server con cron y anacron</title>
+<meta name="description" content="Cómo programar tareas con crontab: los cinco campos, ejemplos, por qué una tarea no se ejecuta y cuándo usar anacron. Con un probador y ejercicios.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-ubuntu-server/cron-y-anacron/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Tareas programadas en Ubuntu Server con cron y anacron">
+<meta property="og:description" content="Cómo programar tareas con crontab: los cinco campos, ejemplos, por qué una tarea no se ejecuta y cuándo usar anacron. Con un probador y ejercicios.">
+<meta property="og:url" content="https://juanmarosado.com/guia-ubuntu-server/cron-y-anacron/">
+<meta property="og:image" content="https://juanmarosado.com/guia-ubuntu-server/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: montar un servidor con Ubuntu Server en VirtualBox">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Tareas programadas en Ubuntu Server con cron y anacron",
+      "description": "Cómo programar tareas con crontab: los cinco campos, ejemplos, por qué una tarea no se ejecuta y cuándo usar anacron. Con un probador y ejercicios.",
+      "image": "https://juanmarosado.com/guia-ubuntu-server/img/og.png",
+      "url": "https://juanmarosado.com/guia-ubuntu-server/cron-y-anacron/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-ubuntu-server/cron-y-anacron/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ubuntu Server",
+          "item": "https://juanmarosado.com/guia-ubuntu-server/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Cron y anacron",
+          "item": "https://juanmarosado.com/guia-ubuntu-server/cron-y-anacron/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Cron y anacron</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Ubuntu Server</p>
+    <p class="lateral__subtitulo">Ubuntu Server 26.04 LTS</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-ubuntu-server/"><span class="numero">00</span><span>Instalar Ubuntu Server</span></a></li>
+      <li><a href="/guia-ubuntu-server/ip-fija-netplan/"><span class="numero">01</span><span>IP fija con Netplan</span></a></li>
+      <li><a href="/guia-ubuntu-server/webmin/"><span class="numero">02</span><span>Instalar Webmin</span></a></li>
+      <li><a href="/guia-ubuntu-server/apache/"><span class="numero">03</span><span>Servidor web Apache</span></a></li>
+      <li><a href="/guia-ubuntu-server/hosts-virtuales/"><span class="numero">04</span><span>Hosts virtuales en Apache</span></a></li>
+      <li><a href="/guia-ubuntu-server/ftp-proftpd/"><span class="numero">05</span><span>Servidor FTP con ProFTPD</span></a></li>
+      <li><a href="/guia-ubuntu-server/dhcp/"><span class="numero">06</span><span>Servidor DHCP</span></a></li>
+      <li><a href="/guia-ubuntu-server/wordpress/"><span class="numero">07</span><span>Pasar WordPress de XAMPP al servidor</span></a></li>
+      <li><a href="/guia-ubuntu-server/cron-y-anacron/" aria-current="page"><span class="numero">08</span><span>Cron y anacron</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#tu-primera-tarea">Tu primera tarea</a></li>
+          <li><a href="#los-cinco-campos">Los cinco campos</a></li>
+          <li><a href="#probador-de-crontab">Probador de crontab</a></li>
+          <li><a href="#ejemplos-de-crontab">Ejemplos de crontab</a></li>
+          <li><a href="#las-tareas-de-mi-practica">Las tareas de mi práctica</a></li>
+          <li><a href="#ver-y-borrar-tareas">Ver y borrar tareas</a></li>
+          <li><a href="#quien-puede-usar-cron">Quién puede usar cron</a></li>
+          <li><a href="#por-que-no-se-ejecuta-una-tarea">Por qué no se ejecuta una tarea</a></li>
+          <li><a href="#anacron-cuando-el-equipo-se-apaga">Anacron: cuando el equipo se apaga</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-escribe-la-linea">8.1 · Escribe la línea</a></li>
+          <li><a href="#ej-que-hace">8.2 · ¿Cuándo se ejecuta?</a></li>
+          <li><a href="#ej-encuentra-el-fallo">8.3 · Encuentra el fallo</a></li>
+          <li><a href="#ej-anacron">8.4 · Con anacron</a></li>
+        </ol></li>
+      <li><a href="/guia-ubuntu-server/anadir-un-disco/"><span class="numero">09</span><span>Añadir un disco</span></a></li>
+      <li><a href="/guia-ubuntu-server/cuotas-de-disco/"><span class="numero">10</span><span>Cuotas de disco</span></a></li>
+      <li><a href="/guia-ubuntu-server/copias-con-tar-y-cron/"><span class="numero">11</span><span>Copias con tar y cron</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-ubuntu-server/">Ubuntu Server</a> › Cron y anacron</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 8</p>
+  <h1>Tareas programadas con cron y anacron</h1>
+  <p class="entradilla">Cron ejecuta una orden a la hora que le digas, aunque no haya nadie delante. En <a href="/servidor/">mi servidor</a> hace las copias de seguridad de madrugada. Anacron es para los equipos que no están siempre encendidos.</p>
+
+  <h2 id="tu-primera-tarea">Tu primera tarea</h2>
+  <pre data-lenguaje="bash"><code>crontab -e</code></pre>
+  <p>La primera vez pregunta qué editor quieres. El 1 es <code>nano</code>, y para elegirlo basta con pulsar Enter:</p>
+  <pre class="salida"><code>Select an editor.  To change later, run select-editor again.
+  1. /bin/nano        &lt;---- easiest
+  2. /usr/bin/vim.basic
+  3. /usr/bin/vim.tiny
+  4. /bin/ed
+
+Choose 1-4 [1]:</code></pre>
+  <p>Se abre tu lista de tareas. Las líneas que empiezan por <code>#</code> son comentarios. Escribe esta al final, guarda y sal:</p>
+  <pre data-lenguaje="crontab"><code>* * * * * date &gt;&gt; /home/juanma/horas.txt</code></pre>
+  <pre class="salida"><code>crontab: installing new crontab</code></pre>
+  <p>Cada minuto apunta la hora en ese archivo. Espera un poco y míralo:</p>
+  <pre data-lenguaje="bash"><code>cat ~/horas.txt</code></pre>
+  <pre class="salida"><code>vie 25 dic 2026 15:18:01 CET
+vie 25 dic 2026 15:19:01 CET</code></pre>
+
+  <h2 id="los-cinco-campos">Los cinco campos</h2>
+  <p>Delante de la orden van cinco campos separados por espacios:</p>
+  <div class="tabla"><table>
+    <tr><th>Campo</th><th>Valores</th></tr>
+    <tr><td>Minuto</td><td>De 0 a 59</td></tr>
+    <tr><td>Hora</td><td>De 0 a 23</td></tr>
+    <tr><td>Día del mes</td><td>De 1 a 31</td></tr>
+    <tr><td>Mes</td><td>De 1 a 12</td></tr>
+    <tr><td>Día de la semana</td><td>De 0 a 7. El 1 es lunes, y el domingo vale 0 o 7</td></tr>
+  </table></div>
+  <p>En cada uno puedes poner un número o combinarlo con estos signos:</p>
+  <div class="tabla"><table>
+    <tr><th>Signo</th><th>Qué es</th><th>Ejemplo</th></tr>
+    <tr><td><code>*</code></td><td>Cualquiera</td><td><code>*</code> en la hora son todas las horas</td></tr>
+    <tr><td><code>,</code></td><td>Una lista, sin espacios</td><td><code>8,14,20</code> en la hora</td></tr>
+    <tr><td><code>-</code></td><td>Desde uno hasta otro, los dos incluidos</td><td><code>1-5</code> en la semana es de lunes a viernes</td></tr>
+    <tr><td><code>/</code></td><td>Cada cuánto. Va detrás de <code>*</code> o de un rango</td><td><code>*/10</code> en los minutos es cada 10</td></tr>
+  </table></div>
+
+  <h2 id="probador-de-crontab">Probador de crontab</h2>
+  <p>Escribe una línea, con la orden o sin ella. Te dice qué significa cada campo y las próximas veces que se ejecuta, según la hora de tu equipo.</p>
+  <form class="calculadora" id="crontab">
+    <p><label for="cr-linea">Línea de crontab</label><input id="cr-linea" name="linea" value="0 9 * * 1-6" autocomplete="off" autocapitalize="none" spellcheck="false"></p>
+    <p class="calculadora__error" role="alert" hidden></p>
+  </form>
+  <div id="crontab-resultado">
+    <div class="tabla" id="cr-campos"><table>
+      <thead><tr><th>Campo</th><th>Has puesto</th><th>Qué significa</th></tr></thead>
+      <tbody>
+        <tr><td>Minuto</td><td><code>0</code></td><td>0</td></tr>
+        <tr><td>Hora</td><td><code>9</code></td><td>9</td></tr>
+        <tr><td>Día del mes</td><td><code>*</code></td><td>todos los días</td></tr>
+        <tr><td>Mes</td><td><code>*</code></td><td>todos los meses</td></tr>
+        <tr><td>Día de la semana</td><td><code>1-6</code></td><td>de lunes a sábado</td></tr>
+      </tbody>
+    </table></div>
+    <div class="aviso cuidado" id="cr-avisos" hidden></div>
+    <p id="cr-frase" role="status">Se ejecuta de lunes a sábado a las 9:00.</p>
+    <ul id="cr-veces"></ul>
+  </div>
+  <p class="nota">Lo he comparado con el cron de Ubuntu 26.04: puse las mismas líneas en la máquina virtual y fui cambiando el reloj para ver cuáles se ejecutaban.</p>
+  <script src="/guia-ubuntu-server/js/crontab.js?v=20261225" defer></script>
+
+  <h2 id="ejemplos-de-crontab">Ejemplos de crontab</h2>
+  <div class="tabla"><table>
+    <tr><th>Línea</th><th>Cuándo se ejecuta</th></tr>
+    <tr><td><code>*/5 * * * *</code></td><td>Cada 5 minutos</td></tr>
+    <tr><td><code>0 * * * *</code></td><td>Cada hora, en punto</td></tr>
+    <tr><td><code>30 8 * * 1-5</code></td><td>De lunes a viernes a las 8:30</td></tr>
+    <tr><td><code>0 8,14,20 * * *</code></td><td>Todos los días a las 8:00, a las 14:00 y a las 20:00</td></tr>
+    <tr><td><code>0 3 * * 7</code></td><td>Los domingos a las 3:00</td></tr>
+    <tr><td><code>0 0 1 * *</code></td><td>El día 1 de cada mes a las 0:00</td></tr>
+    <tr><td><code>0 22-23,0-6 * * *</code></td><td>Cada hora, desde las diez de la noche hasta las seis de la mañana</td></tr>
+    <tr><td><code>@reboot</code></td><td>Cada vez que arranca el equipo</td></tr>
+    <tr><td><code>@daily</code></td><td>Todos los días a las 0:00. Es lo mismo que <code>0 0 * * *</code></td></tr>
+  </table></div>
+
+  <h2 id="las-tareas-de-mi-practica">Las tareas de mi práctica</h2>
+  <p>Cada usuario tiene su lista. Estas eran del administrador, así que se ponen con <code>sudo crontab -e</code>:</p>
+  <pre data-lenguaje="crontab"><code>0 9 * * 1-6 /usr/local/bin/listar.sh
+59 23 * * * /sbin/shutdown -h now
+@reboot date &gt;&gt; /reinicios.txt</code></pre>
+  <p>La primera ejecuta un script de lunes a sábado a las 9:00. La segunda apaga el equipo todos los días a las 23:59. La tercera apunta la hora de cada arranque.</p>
+  <p>El script guarda lo que hay en la carpeta raíz y apunta cuándo se ha ejecutado:</p>
+  <pre data-lenguaje="bash"><code>#!/bin/bash
+ls -l / &gt; /tmp/listado.txt
+echo "Ejecutado el $(date)" &gt;&gt; /var/log/listar.log</code></pre>
+  <p>Hay que darle permiso de ejecución:</p>
+  <pre data-lenguaje="bash"><code>sudo chmod +x /usr/local/bin/listar.sh</code></pre>
+  <p>Me pedían también cuántas veces se había ejecutado. Como cada vez añade una línea al registro, basta con contarlas:</p>
+  <pre data-lenguaje="bash"><code>wc -l /var/log/listar.log</code></pre>
+
+  <h2 id="ver-y-borrar-tareas">Ver y borrar tareas</h2>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Qué hace</th></tr>
+    <tr><td><code>crontab -l</code></td><td>Enseña tus tareas</td></tr>
+    <tr><td><code>crontab -e</code></td><td>Las edita. Para quitar una, borra su línea</td></tr>
+    <tr><td><code>crontab -i -r</code></td><td>Las borra todas, y pregunta antes</td></tr>
+    <tr><td><code>sudo crontab -u ana -l</code></td><td>Enseña las de <code>ana</code></td></tr>
+    <tr><td><code>sudo crontab -u ana -r</code></td><td>Borra las de <code>ana</code></td></tr>
+    <tr><td><code>sudo ls /var/spool/cron/crontabs</code></td><td>Qué usuarios tienen tareas</td></tr>
+  </table></div>
+  <div class="aviso cuidado"><strong>crontab -r no pregunta</strong>
+    <p>Borra la lista entera en el momento, y la <code>r</code> está al lado de la <code>e</code> en el teclado. Guarda una copia con <code>crontab -l &gt; tareas.txt</code>. Para recuperarla, <code>crontab tareas.txt</code>.</p>
+  </div>
+  <p>Las del sistema están en <code>/etc/crontab</code> y en los archivos de <code>/etc/cron.d</code>. Ahí la línea lleva un campo más: el usuario, delante de la orden.</p>
+  <pre data-lenguaje="crontab"><code>17 * * * * root cd / &amp;&amp; run-parts --report /etc/cron.hourly</code></pre>
+  <p>Esta viene ya puesta. Cada hora ejecuta los scripts que haya en <code>/etc/cron.hourly</code>. También hay carpetas <code>cron.daily</code>, <code>cron.weekly</code> y <code>cron.monthly</code>.</p>
+
+  <h2 id="quien-puede-usar-cron">Quién puede usar cron</h2>
+  <p>Se decide con dos archivos que al principio no existen. Dentro va un usuario en cada línea.</p>
+  <ul>
+    <li><code>/etc/cron.allow</code>: si existe, solo pueden los que estén dentro.</li>
+    <li><code>/etc/cron.deny</code>: pueden todos menos los que estén dentro. Si existe el otro, este no se mira.</li>
+  </ul>
+  <p>El administrador puede siempre. A los demás les sale esto:</p>
+  <pre class="salida"><code>You (juanma) are not allowed to use this program (crontab)
+See crontab(1) for more information</code></pre>
+  <p>Si ese usuario ya tenía tareas, <b>siguen funcionando</b>. Lo probé poniendo mi usuario en <code>cron.deny</code>, y al minuto siguiente mis tareas se ejecutaron igual. Para pararlas hay que borrarlas con <code>sudo crontab -u juanma -r</code>.</p>
+
+  <h2 id="por-que-no-se-ejecuta-una-tarea">Por qué no se ejecuta una tarea</h2>
+  <p>Lo primero es saber si cron la ha lanzado:</p>
+  <pre data-lenguaje="bash"><code>sudo journalctl -u cron -n 20</code></pre>
+  <pre class="salida"><code>dic 25 14:55:01 servidor CRON[2501]: (juanma) CMD (/usr/local/bin/listar.sh)
+dic 25 14:55:01 servidor CRON[2481]: (CRON) info (No MTA installed, discarding output)</code></pre>
+  <p>Si sale tu orden con <code>CMD</code>, cron ha hecho su parte y lo que falla es la orden. Lo que contesta, errores incluidos, cron lo manda por correo al usuario. El servidor no tiene ningún programa de correo, y por eso pone que tira la salida. Guárdala tú en un archivo:</p>
+  <pre data-lenguaje="crontab"><code>* * * * * /home/juanma/copia.sh &gt;&gt; /tmp/copia.log 2&gt;&amp;1</code></pre>
+  <p>Con <code>&gt;&gt;</code> la salida se va añadiendo al archivo, y <code>2&gt;&amp;1</code> manda los errores al mismo sitio. Al minuto ya puedes leer qué pasa:</p>
+  <div class="tabla"><table>
+    <tr><th>Qué sale o qué pasa</th><th>Por qué</th></tr>
+    <tr><td><code>/bin/sh: 1: /home/juanma/copia.sh: Permission denied</code></td><td>Al script le falta <code>chmod +x</code></td></tr>
+    <tr><td><code>/bin/sh: 1: copia: not found</code></td><td>No encuentra el programa. Escribe la ruta entera</td></tr>
+    <tr><td>La orden lleva un <code>%</code> y no hace nada</td><td>Cron corta la línea en el <code>%</code>. Se escribe <code>\%</code>, como en <code>date +\%F</code></td></tr>
+    <tr><td>El rango está al revés: <code>22-6</code> o <code>fri-sun</code></td><td>Lo acepta sin avisar, pero no se ejecuta nunca. Se escribe <code>22-23,0-6</code> y <code>5-7</code></td></tr>
+    <tr><td>Se ejecuta más días de la cuenta</td><td>Has puesto el día del mes y el de la semana, y con que se cumpla uno ya vale. <code>0 0 13 * 5</code> es el día 13 y también todos los viernes</td></tr>
+    <tr><td>Se ejecuta a otra hora</td><td>Cron usa la hora del servidor. Mírala con <code>timedatectl</code></td></tr>
+  </table></div>
+  <p>Cron usa <code>sh</code>, no <code>bash</code>. Si tu orden necesita <code>bash</code>, métela en un script que empiece por <code>#!/bin/bash</code>.</p>
+
+  <h3>El fallo que tuve en mi servidor</h3>
+  <p>El volcado de la base de datos estuvo semanas sin hacerse. A mano funcionaba. Desde cron no encontraba el programa <code>qm</code>, y yo no lo sabía porque mandaba los errores a <code>/dev/null</code>, que es tirarlos. Mi servidor es Proxmox, que va sobre Debian, y ahí cron solo busca en <code>/usr/bin</code> y <code>/bin</code>. En Ubuntu 26.04 busca en las mismas carpetas que tú, así que no me habría pasado.</p>
+  <p>Para que dé igual dónde esté, pon esta línea al principio de la lista:</p>
+  <pre data-lenguaje="crontab"><code>PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin</code></pre>
+
+  <h3>Errores al guardar</h3>
+  <p>Si un campo está mal, no guarda nada y te deja volver a editar:</p>
+  <pre class="salida"><code>"/tmp/crontab.8j6zqy/crontab":23: bad minute
+errors in crontab file, can't install.
+Do you want to retry the same edit? (y/n)</code></pre>
+  <p>El número es la línea, y <code>bad minute</code> dice qué campo es. Si pone <code>bad day-of-week</code> y no has tocado los días, seguramente te falte un campo: cron está leyendo la orden como si fuera el día de la semana.</p>
+
+  <h2 id="anacron-cuando-el-equipo-se-apaga">Anacron: cuando el equipo se apaga</h2>
+  <p>Cron no recupera nada. Si a las 9:00 el equipo estaba apagado, la tarea de ese día se pierde. Anacron cuenta días en vez de horas: al arrancar mira si ya toca y, si toca, la hace.</p>
+  <pre data-lenguaje="bash"><code>sudo apt install anacron
+sudo mkdir /copias
+sudo nano /etc/anacrontab</code></pre>
+  <p>Cada línea tiene cuatro partes: cada cuántos días, cuántos minutos espera, un nombre y la orden. Esta es la de mi práctica, una copia diaria de la carpeta de un usuario:</p>
+  <pre data-lenguaje="anacrontab"><code>1 2 Copiausuario cp -a /home/juanma /copias</code></pre>
+  <p>En clase usé <code>cp -r</code>, pero así todo lo copiado pasa a ser de <code>root</code>. Con <code>-a</code> cada archivo conserva su dueño.</p>
+  <p>Comprueba que la has escrito bien. Si no contesta nada, está bien:</p>
+  <pre data-lenguaje="bash"><code>sudo anacron -T</code></pre>
+  <p>Al reiniciar espera los dos minutos y la hace. Se ve en el registro, con <code>sudo journalctl -u anacron -b</code>:</p>
+  <pre class="salida"><code>dic 25 14:56:28 servidor anacron[1023]: Will run job `Copiausuario' in 2 min.
+dic 25 14:58:28 servidor anacron[1023]: Job `Copiausuario' started
+dic 25 14:58:28 servidor anacron[1023]: Job `Copiausuario' terminated</code></pre>
+  <p>Después apunta la fecha en un archivo que se llama como la tarea. Así sabe que la de hoy ya está hecha:</p>
+  <pre class="salida"><code>juanma@servidor:~$ sudo cat /var/spool/anacron/Copiausuario
+20261225</code></pre>
+  <p>Para probarla sin reiniciar, <code>-f</code> la hace aunque no toque, <code>-n</code> quita la espera y <code>-d</code> lo cuenta por pantalla:</p>
+  <pre data-lenguaje="bash"><code>sudo anacron -d -f -n Copiausuario</code></pre>
+  <p>En Ubuntu anacron se despierta además cada hora, sobre las y media, de 7:30 a 23:30. Si dejas el equipo encendido de un día para otro, la hace entonces.</p>
+  <div class="aviso cuidado"><strong>Primero los días y después los minutos</strong>
+    <p>En otra práctica puse <code>10 1 procesos /procesos.sh</code> pensando que esperaba 10 minutos. Es al revés: esa tarea se hace cada 10 días, un minuto después de arrancar.</p>
+  </div>
+  <div class="tabla"><table>
+    <tr><th></th><th>Cron</th><th>Anacron</th></tr>
+    <tr><td>Cuándo se ejecuta</td><td>A una hora exacta</td><td>Cada cierto número de días</td></tr>
+    <tr><td>Lo más seguido</td><td>Cada minuto</td><td>Cada día</td></tr>
+    <tr><td>Si estaba apagado</td><td>Se la salta</td><td>La hace al arrancar</td></tr>
+    <tr><td>Dónde encaja</td><td>En un servidor</td><td>En un portátil o en un equipo de oficina</td></tr>
+  </table></div>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-escribe-la-linea">
+    <h3>Ejercicio 8.1 · Escribe la línea</h3>
+    <ol>
+      <li>Cada 15 minutos.</li>
+      <li>Los lunes y los miércoles a las 19:45.</li>
+      <li>De lunes a viernes, cada dos horas, desde las 8:00 hasta las 20:00.</li>
+      <li>El 1 de enero y el 1 de julio a las 0:00.</li>
+    </ol>
+    <details class="solucion"><summary>Ver mi solución</summary><div class="respuesta">
+      <pre data-lenguaje="crontab"><code>*/15 * * * *
+45 19 * * 1,3
+0 8-20/2 * * 1-5
+0 0 1 1,7 *</code></pre>
+    </div></details>
+  </section>
+  <section class="ejercicio" id="ej-que-hace">
+    <h3>Ejercicio 8.2 · ¿Cuándo se ejecuta?</h3>
+    <pre data-lenguaje="crontab"><code>0 */6 * * *
+30 23 * * 0
+0 0 1,15 * 5
+*/10 9-13 * * 1-5</code></pre>
+    <details class="solucion"><summary>Ver mi solución</summary><div class="respuesta">
+      <ol>
+        <li>Todos los días a las 0:00, 6:00, 12:00 y 18:00.</li>
+        <li>Los domingos a las 23:30.</li>
+        <li>Los días 1 y 15 de cada mes y, además, todos los viernes.</li>
+        <li>De lunes a viernes cada 10 minutos, desde las 9:00 hasta las 13:50. El 13 incluye la hora entera.</li>
+      </ol>
+    </div></details>
+  </section>
+  <section class="ejercicio" id="ej-encuentra-el-fallo">
+    <h3>Ejercicio 8.3 · Encuentra el fallo</h3>
+    <p>Ninguna de estas hace lo que se quería. ¿Por qué?</p>
+    <ol>
+      <li>Una vez al día, a las 3 de la mañana: <code>* 3 * * * /copia.sh</code></li>
+      <li>Cada hora durante la noche: <code>0 22-6 * * * /copia.sh</code></li>
+      <li>Una copia con la fecha en el nombre: <code>0 2 * * * tar -czf /copias/$(date +%F).tgz /home/ana</code></li>
+      <li>Cada hora y media: <code>*/90 * * * * /copia.sh</code></li>
+    </ol>
+    <details class="solucion"><summary>Ver mi solución</summary><div class="respuesta">
+      <ol>
+        <li>Con <code>*</code> en el minuto se ejecuta 60 veces, desde las 3:00 hasta las 3:59. Es <code>0 3 * * *</code>.</li>
+        <li>El rango está al revés y no se ejecuta nunca. Es <code>0 22-23,0-6 * * *</code>.</li>
+        <li>Al <code>%</code> le falta la barra: <code>$(date +\%F)</code>.</li>
+        <li>Los minutos acaban en 59, así que solo se ejecuta en el 0 de cada hora. Hacen falta dos líneas: <code>0 0-21/3 * * *</code> para las 0:00, 3:00, 6:00… y <code>30 1-22/3 * * *</code> para la 1:30, 4:30, 7:30…</li>
+      </ol>
+    </div></details>
+  </section>
+  <section class="ejercicio" id="ej-anacron">
+    <h3>Ejercicio 8.4 · Con anacron</h3>
+    <p>Un portátil tiene que guardar cada semana una copia de <code>/etc</code> en <code>/copias</code>, cinco minutos después de encenderlo. ¿Qué línea pones y en qué archivo?</p>
+    <details class="solucion"><summary>Ver mi solución</summary><div class="respuesta">
+      <p>En <code>/etc/anacrontab</code>:</p>
+      <pre data-lenguaje="anacrontab"><code>7 5 Copiaetc cp -a /etc /copias</code></pre>
+      <p>Si el día que toca no lo enciendes, la hace la próxima vez que arranque.</p>
+    </div></details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-ubuntu-server/wordpress/"><small>← Anterior</small>Pasar WordPress de XAMPP al servidor</a>
+    <a class="siguiente" href="/guia-ubuntu-server/anadir-un-disco/"><small>Siguiente →</small>Añadir un disco</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Ubuntu Server en VirtualBox</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

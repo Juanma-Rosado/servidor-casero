@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rutas absolutas y relativas en Linux, ls y comodines</title>
+<meta name="description" content="Qué es una ruta absoluta y una relativa en Linux, qué hace cada opción de ls (-l, -a, -t, -R…) y cómo se usan los comodines *, ? y []. Con ejercicios.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-linux/rutas-y-ls/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Rutas absolutas y relativas en Linux, ls y comodines">
+<meta property="og:description" content="Qué es una ruta absoluta y una relativa en Linux, qué hace cada opción de ls (-l, -a, -t, -R…) y cómo se usan los comodines *, ? y []. Con ejercicios.">
+<meta property="og:url" content="https://juanmarosado.com/guia-linux/rutas-y-ls/">
+<meta property="og:image" content="https://juanmarosado.com/guia-linux/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: comandos de Linux con ejercicios resueltos y calculadora de permisos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Rutas absolutas y relativas en Linux, ls y comodines",
+      "description": "Qué es una ruta absoluta y una relativa en Linux, qué hace cada opción de ls (-l, -a, -t, -R…) y cómo se usan los comodines *, ? y []. Con ejercicios.",
+      "image": "https://juanmarosado.com/guia-linux/img/og.png",
+      "url": "https://juanmarosado.com/guia-linux/rutas-y-ls/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-linux/rutas-y-ls/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Comandos de Linux",
+          "item": "https://juanmarosado.com/guia-linux/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Rutas, ls y comodines",
+          "item": "https://juanmarosado.com/guia-linux/rutas-y-ls/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-linux/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Rutas, ls y comodines</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Comandos de Linux</p>
+    <p class="lateral__subtitulo">Con ejercicios y calculadora de permisos</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-linux/"><span class="numero">00</span><span>Qué es y lista</span></a></li>
+      <li><a href="/guia-linux/rutas-y-ls/" aria-current="page"><span class="numero">01</span><span>Rutas, ls y comodines</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#moverse-con-cd">Moverse con cd</a></li>
+          <li><a href="#ruta-absoluta-y-ruta-relativa">Ruta absoluta y ruta relativa</a></li>
+          <li><a href="#ls-y-sus-opciones">ls y sus opciones</a></li>
+          <li><a href="#que-significa-cada-columna-de-ls-l">Qué significa cada columna de ls -l</a></li>
+          <li><a href="#comodines">Comodines</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-dos-rutas">1.1 · Las dos rutas</a></li>
+          <li><a href="#ej-comodines">1.2 · Escribe el patrón</a></li>
+        </ol></li>
+      <li><a href="/guia-linux/copiar-mover-y-borrar/"><span class="numero">02</span><span>Copiar, mover y borrar</span></a></li>
+      <li><a href="/guia-linux/ver-ficheros/"><span class="numero">03</span><span>Ver ficheros</span></a></li>
+      <li><a href="/guia-linux/grep-sort-y-cut/"><span class="numero">04</span><span>grep, sort y cut</span></a></li>
+      <li><a href="/guia-linux/find/"><span class="numero">05</span><span>find</span></a></li>
+      <li><a href="/guia-linux/usuarios-y-grupos/"><span class="numero">06</span><span>Usuarios y grupos</span></a></li>
+      <li><a href="/guia-linux/permisos/"><span class="numero">07</span><span>Permisos y chmod</span></a></li>
+      <li><a href="/guia-linux/errores/"><span class="numero">08</span><span>Errores</span></a></li>
+      <li><a href="/guia-linux/ejercicios-resueltos/"><span class="numero">09</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-linux/">Comandos de Linux</a> › Rutas, ls y comodines</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 1</p>
+  <h1>Rutas, ls y comodines</h1>
+  <p class="entradilla">En Linux no hay letras de unidad como en las <a href="/guia-cmd/rutas/">rutas de Windows</a>. Todo cuelga de una sola carpeta, la raíz, que se escribe <code>/</code>. Una ruta dice cómo se llega desde ahí, o desde donde estás, hasta un fichero.</p>
+
+  <h2 id="moverse-con-cd">Moverse con cd</h2>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Qué hace</th></tr>
+    <tr><td><code>cd facturas</code></td><td>Entra en esa carpeta, que está dentro de la tuya</td></tr>
+    <tr><td><code>cd ..</code></td><td>Sube un nivel. Entre <code>cd</code> y los puntos va un espacio</td></tr>
+    <tr><td><code>cd ../..</code></td><td>Sube dos</td></tr>
+    <tr><td><code>cd /</code></td><td>Va a la raíz</td></tr>
+    <tr><td><code>cd /etc</code></td><td>Va a esa carpeta estés donde estés</td></tr>
+    <tr><td><code>cd</code></td><td>Sin nada detrás, va a tu carpeta personal</td></tr>
+    <tr><td><code>cd ~/tienda</code></td><td>Va a <code>tienda</code>, que está en tu carpeta personal</td></tr>
+    <tr><td><code>pwd</code></td><td>Dice en qué carpeta estás</td></tr>
+  </table></div>
+
+  <h2 id="ruta-absoluta-y-ruta-relativa">Ruta absoluta y ruta relativa</h2>
+  <p>Estás en <code>fotos</code> y quieres ir a <code>proveedores/2026</code>:</p>
+  <figure class="diagrama"><img src="/guia-linux/img/rutas.svg" width="505" height="262" alt="Árbol de carpetas. Desde fotos se sube a tienda con punto punto, y después se baja a proveedores y a 2026"></figure>
+  <ul>
+    <li><b>Absoluta:</b> <code class="largo">cd /home/juanma/tienda/proveedores/2026</code>. Empieza por <code>/</code> y vale desde cualquier sitio.</li>
+    <li><b>Relativa:</b> <code>cd ../proveedores/2026</code>. Empieza en la carpeta en la que estás.</li>
+  </ul>
+  <p>Para la relativa hay que buscar la carpeta que tienen en común las dos, que aquí es <code>tienda</code>. Se pone un <code>..</code> por cada nivel que hay que subir hasta ella, y desde ahí se baja por el nombre.</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ cd fotos
+juanma@servidor:~/tienda/fotos$ cd ../proveedores/2026
+juanma@servidor:~/tienda/proveedores/2026$ pwd
+/home/juanma/tienda/proveedores/2026
+juanma@servidor:~/tienda/proveedores/2026$ cd /home/juanma/tienda</code></pre>
+  <div class="aviso error"><strong>cd /facturas no entra en facturas</strong><p>Con la barra delante, Linux la busca en la raíz, y ahí no está. Desde <code>tienda</code> es <code>cd facturas</code>, sin barra.</p></div>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ cd /facturas
+bash: cd: /facturas: No such file or directory</code></pre>
+
+  <h2 id="ls-y-sus-opciones">ls y sus opciones</h2>
+  <div class="tabla"><table>
+    <tr><th>Opción</th><th>Qué hace</th></tr>
+    <tr><td><code>-l</code></td><td>Todos los datos, con un fichero en cada línea</td></tr>
+    <tr><td><code>-a</code></td><td>También los ocultos, que son los que empiezan por un punto</td></tr>
+    <tr><td><code>-t</code></td><td>Lo último que ha cambiado, primero</td></tr>
+    <tr><td><code>-r</code></td><td>Al revés</td></tr>
+    <tr><td><code>-R</code></td><td>También lo que hay dentro de cada carpeta</td></tr>
+    <tr><td><code>-d</code></td><td>La carpeta, y no lo que tiene dentro</td></tr>
+    <tr><td><code>-i</code></td><td>El número de inodo, que sale en los <a href="/guia-linux/copiar-mover-y-borrar/#enlaces-con-ln">enlaces</a></td></tr>
+    <tr><td><code>-n</code></td><td>Como <code>-l</code>, con el número del usuario y del grupo en vez de su nombre</td></tr>
+    <tr><td><code>-m</code></td><td>Los nombres seguidos, separados por comas</td></tr>
+    <tr><td><code>-x</code></td><td>En columnas, ordenado por filas</td></tr>
+  </table></div>
+  <p>Se pueden juntar: <code>ls -la</code> es lo mismo que <code>ls -l -a</code>, y <code>ls -ltr</code> deja lo más nuevo al final. En los apuntes tenía que <code>-t</code> ordena por la fecha de creación, pero es la de la última modificación.</p>
+
+  <h2 id="que-significa-cada-columna-de-ls-l">Qué significa cada columna de ls -l</h2>
+  <pre data-lenguaje="bash"><code>ls -la</code></pre>
+  <pre class="salida"><code>total 32
+drwxrwxr-x 5 juanma juanma 4096 Dec 14 10:15 .
+drwxr-x--- 6 juanma juanma 4096 Dec 25 03:11 ..
+-rw-rw-r-- 1 juanma juanma   22 Dec 14 10:15 .notas
+-rw-rw-r-- 1 juanma juanma   20 Dec 14 10:15 abrir.sh
+-rw-rw-r-- 1 juanma juanma  156 Dec 14 10:15 bicis.txt
+drwxrwxr-x 2 juanma juanma 4096 Dec 14 10:15 facturas
+drwxrwxr-x 2 juanma juanma 4096 Dec 14 10:15 fotos
+drwxrwxr-x 4 juanma juanma 4096 Dec 14 10:15 proveedores</code></pre>
+  <p>En la línea de <code>bicis.txt</code>, de izquierda a derecha:</p>
+  <div class="tabla"><table>
+    <tr><th>Trozo</th><th>Qué es</th></tr>
+    <tr><td><code>-</code></td><td>El tipo: <code>-</code> es un fichero, <code>d</code> una carpeta y <code>l</code> un enlace</td></tr>
+    <tr><td><code>rw-rw-r--</code></td><td>Los <a href="/guia-linux/permisos/">permisos</a></td></tr>
+    <tr><td><code>1</code></td><td>Cuántos nombres tiene ese fichero. Sube si le haces un enlace duro</td></tr>
+    <tr><td><code>juanma juanma</code></td><td>El dueño y el grupo</td></tr>
+    <tr><td><code>156</code></td><td>El tamaño, en bytes</td></tr>
+    <tr><td><code>Dec 14 10:15</code></td><td>Cuándo se cambió por última vez</td></tr>
+    <tr><td><code>bicis.txt</code></td><td>El nombre</td></tr>
+  </table></div>
+  <p>El punto solo es la carpeta en la que estás y los dos puntos, la de arriba. <code>.notas</code> está oculto porque empieza por un punto: sin <code>-a</code> no sale.</p>
+  <p>Una carpeta suele marcar 4096 bytes aunque tenga mucho dentro. Lo que ocupa de verdad se ve con <code>du</code>.</p>
+  <div class="aviso error"><strong>ls -l facturas no enseña los permisos de facturas</strong><p>Enseña lo que hay dentro. Para ver la línea de la propia carpeta hace falta la <code>-d</code>.</p></div>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ ls -ld facturas
+drwxrwxr-x 2 juanma juanma 4096 Dec 14 10:15 facturas</code></pre>
+
+  <h2 id="comodines">Comodines</h2>
+  <p>Sirven para elegir varios ficheros con una sola orden. Valen para <code>ls</code>, <code>cp</code>, <code>mv</code>, <code>rm</code> y casi todo lo demás.</p>
+  <div class="tabla"><table>
+    <tr><th>Signo</th><th>Vale por</th></tr>
+    <tr><td><code>*</code></td><td>Cualquier cosa, y también nada</td></tr>
+    <tr><td><code>?</code></td><td>Un carácter, y solo uno</td></tr>
+    <tr><td><code>[abc]</code></td><td>Uno de los que hay entre los corchetes</td></tr>
+    <tr><td><code>[0-9]</code></td><td>Un número. También valen trozos, como <code>[3-5]</code></td></tr>
+    <tr><td><code>[!abc]</code></td><td>Uno que no sea ninguno de esos</td></tr>
+  </table></div>
+  <p>Dentro de <code>fotos</code>:</p>
+  <div class="tabla"><table>
+    <tr><th>Patrón</th><th>Qué pide</th><th>Salen</th></tr>
+    <tr><td><code>*.jpg</code></td><td>Que termine en .jpg</td><td><code>b01.jpg</code>, <code>b02.jpg</code>, <code>b03.jpg</code>, <code>b10.jpg</code>, <code>escaparate.jpg</code></td></tr>
+    <tr><td><code>b0?.jpg</code></td><td>Que solo cambie un carácter</td><td><code>b01.jpg</code>, <code>b02.jpg</code>, <code>b03.jpg</code></td></tr>
+    <tr><td><code>b[1-9]*</code></td><td>Que después de la b haya un número que no sea el 0</td><td><code>b10.jpg</code>, <code>b10.png</code></td></tr>
+    <tr><td><code>*[0-9].jpg</code></td><td>Que haya un número justo antes de .jpg</td><td><code>b01.jpg</code>, <code>b02.jpg</code>, <code>b03.jpg</code>, <code>b10.jpg</code></td></tr>
+    <tr><td><code>[!b]*</code></td><td>Que no empiece por b</td><td><code>escaparate.jpg</code>, <code>Logo.png</code></td></tr>
+  </table></div>
+  <p>Hay tres cosas que cambian respecto a los <a href="/guia-cmd/comodines/">comodines de CMD</a>:</p>
+  <ul>
+    <li><code>*.JPG</code> no saca nada, porque aquí las mayúsculas cuentan.</li>
+    <li><code>*.*</code> no son todos. Pide que haya un punto, y en <code>tienda</code> solo salen <code>abrir.sh</code> y <code>bicis.txt</code>.</li>
+    <li>Los ocultos no salen con <code>*</code>. Hay que escribir el punto: <code>ls -d .n*</code>.</li>
+  </ul>
+  <p>El patrón no lo lee <code>ls</code>. La terminal lo cambia antes por los nombres que encuentra, y se puede ver con <code>echo</code>:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ echo fotos/*.png
+fotos/b10.png fotos/Logo.png</code></pre>
+  <div class="aviso error"><strong>ls pro* enseña lo de dentro</strong><p>Si el comodín encuentra una carpeta, <code>ls</code> enseña su contenido y no su nombre. Con <code>-d</code> sale el nombre.</p></div>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ ls pro*
+2025  2026
+juanma@servidor:~/tienda$ ls -d pro*
+proveedores</code></pre>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-dos-rutas">
+    <h3>Ejercicio 1.1 · Las dos rutas</h3>
+    <p>Escribe cada orden con la ruta absoluta y con la relativa.</p>
+    <ol>
+      <li>Estás en <code>2025</code>. Ve a <code>proveedores</code>.</li>
+      <li>Estás en <code>2025</code>. Ve a <code>fotos</code>.</li>
+      <li>Estás en <code>fotos</code>. Mira lo que hay en <code>facturas</code>, sin moverte.</li>
+      <li>Estás en <code>2026</code>. Mira los datos de <code>bicis.txt</code>.</li>
+      <li>Estás en tu carpeta personal. Ve a <code>2026</code>.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <div class="tabla"><table class="dos-rutas">
+          <tr><th></th><th>Absoluta</th><th>Relativa</th></tr>
+          <tr><td>1</td><td><code>cd /home/<wbr>juanma/<wbr>tienda/<wbr>proveedores</code></td><td><code>cd ..</code></td></tr>
+          <tr><td>2</td><td><code>cd /home/<wbr>juanma/<wbr>tienda/<wbr>fotos</code></td><td><code>cd ../../fotos</code></td></tr>
+          <tr><td>3</td><td><code>ls /home/<wbr>juanma/<wbr>tienda/<wbr>facturas</code></td><td><code>ls ../facturas</code></td></tr>
+          <tr><td>4</td><td><code>ls -l /home/<wbr>juanma/<wbr>tienda/<wbr>bicis.txt</code></td><td><code>ls -l ../../bicis.txt</code></td></tr>
+          <tr><td>5</td><td><code>cd /home/<wbr>juanma/<wbr>tienda/<wbr>proveedores/<wbr>2026</code></td><td><code>cd tienda/<wbr>proveedores/<wbr>2026</code></td></tr>
+        </table></div>
+        <p>En todas las absolutas se puede escribir <code>~</code> en vez de <code>/home/juanma</code>, que es más corto.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-comodines">
+    <h3>Ejercicio 1.2 · Escribe el patrón</h3>
+    <p>Crea esta carpeta y entra en ella:</p>
+    <pre data-lenguaje="bash"><code>mkdir ~/tienda/piezas
+cd ~/tienda/piezas
+touch freno1.txt freno2.txt freno10.txt faro.txt Faro.txt rueda26.txt rueda29.old</code></pre>
+    <p>Escribe un patrón para sacar:</p>
+    <ol>
+      <li><code>freno1.txt</code> y <code>freno2.txt</code>, pero no <code>freno10.txt</code>.</li>
+      <li>Los dos faros, el de la mayúscula y el de la minúscula.</li>
+      <li>Los que tienen un 2 en cualquier sitio.</li>
+      <li>Los que no empiezan por una f minúscula.</li>
+      <li>Los que tienen un número justo antes de <code>.txt</code>.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <div class="tabla"><table>
+          <tr><th></th><th>Patrón</th><th>Salen</th></tr>
+          <tr><td>1</td><td><code>freno?.txt</code></td><td><code>freno1.txt</code>, <code>freno2.txt</code></td></tr>
+          <tr><td>2</td><td><code>[fF]aro.txt</code></td><td><code>faro.txt</code>, <code>Faro.txt</code></td></tr>
+          <tr><td>3</td><td><code>*2*</code></td><td><code>freno2.txt</code>, <code>rueda26.txt</code>, <code>rueda29.old</code></td></tr>
+          <tr><td>4</td><td><code>[!f]*</code></td><td><code>Faro.txt</code>, <code>rueda26.txt</code>, <code>rueda29.old</code></td></tr>
+          <tr><td>5</td><td><code>*[0-9].txt</code></td><td><code>freno1.txt</code>, <code>freno2.txt</code>, <code>freno10.txt</code>, <code>rueda26.txt</code></td></tr>
+        </table></div>
+        <p>En el 2 también vale <code>?aro.txt</code>, pero sacaría un <code>Paro.txt</code> si lo hubiera. Hay más de una solución: lo que importa es que no salga ninguno de más.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-linux/"><small>← Anterior</small>Qué es y lista</a>
+    <a class="siguiente" href="/guia-linux/copiar-mover-y-borrar/"><small>Siguiente →</small>Copiar, mover y borrar</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Comandos de Linux con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

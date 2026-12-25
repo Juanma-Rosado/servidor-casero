@@ -21,7 +21,6 @@ const TEXTOS = {
     revisa: "Revisa los campos marcados.",
     enviando: "Enviando…",
     enviado: "Mensaje enviado. Te contesto lo antes posible.",
-    abriendoCorreo: "Abriendo tu programa de correo…",
     falloEnvio: "No se pudo enviar. Abriendo tu programa de correo…",
     asunto: "Contacto desde el portfolio: ",
     de: "De: "
@@ -35,7 +34,6 @@ const TEXTOS = {
     revisa: "Please check the marked fields.",
     enviando: "Sending…",
     enviado: "Message sent. I'll reply as soon as I can.",
-    abriendoCorreo: "Opening your email app…",
     falloEnvio: "It couldn't be sent. Opening your email app…",
     asunto: "Contact from the portfolio: ",
     de: "From: "
@@ -115,6 +113,8 @@ function iniciarFormulario() {
     const resultados = [...campos].map(validar);
     if (!resultados.every(Boolean)) {
       estado.textContent = texto.revisa;
+      // Llevo el foco al primer campo que está mal
+      campos[resultados.indexOf(false)].focus();
       return;
     }
 
@@ -124,12 +124,7 @@ function iniciarFormulario() {
       texto: formulario.mensaje.value.trim()
     };
 
-    if (CLAVE_WEB3FORMS) {
-      enviarConWeb3Forms(formulario, estado, mensaje);
-    } else {
-      abrirCorreo(estado, mensaje);
-      formulario.reset();
-    }
+    enviarConWeb3Forms(formulario, estado, mensaje);
   });
 }
 
@@ -164,7 +159,7 @@ async function enviarConWeb3Forms(formulario, estado, mensaje) {
     formulario.reset();
   } catch (error) {
     // Si el servicio falla, abro el correo para que el mensaje no se pierda
-    abrirCorreo(estado, mensaje);
+    abrirCorreo(mensaje);
     estado.textContent = texto.falloEnvio;
   } finally {
     boton.disabled = false;
@@ -172,13 +167,12 @@ async function enviarConWeb3Forms(formulario, estado, mensaje) {
 }
 
 // Abre el programa de correo del visitante con el mensaje ya escrito
-function abrirCorreo(estado, mensaje) {
+function abrirCorreo(mensaje) {
   const asunto = texto.asunto + mensaje.nombre;
   const cuerpo = mensaje.texto + "\n\n" + texto.de + mensaje.nombre + " (" + mensaje.email + ")";
   window.location.href = "mailto:" + EMAIL_DESTINO
     + "?subject=" + encodeURIComponent(asunto)
     + "&body=" + encodeURIComponent(cuerpo);
-  estado.textContent = texto.abriendoCorreo;
 }
 
 // Comprueba un campo y escribe el error debajo. Devuelve true si está bien.

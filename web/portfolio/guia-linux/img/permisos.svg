@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-28.04 -44 410 172" width="410" height="172" role="img">
+<title>Los permisos -rwxr-xr-- por partes: el guion es un fichero, el dueño tiene 7, el grupo 5 y los otros 4</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .carpeta { fill: #efe6d8; }
+  .resalta { fill: #e9bfb0; }
+  .nombre { font-weight: bold; }
+  .terminal { font-family: Consolas, 'DejaVu Sans Mono', 'Courier New', monospace; font-weight: bold; }
+  line.camino { stroke: #b0442a; stroke-width: 2.4; }
+  polygon.camino { fill: #b0442a; stroke: #b0442a; }
+  text.camino { fill: #b0442a; font-weight: bold; }
+</style>
+<rect x="-28.04" y="-44" width="410" height="172" style="fill: #fdfcf9; stroke: none"/>
+<rect class="carpeta" x="0" y="0" width="32" height="38"/>
+<rect class="resalta" x="48" y="0" width="32" height="38"/>
+<rect class="resalta" x="80" y="0" width="32" height="38"/>
+<rect class="resalta" x="112" y="0" width="32" height="38"/>
+<rect class="resalta" x="80" y="72" width="32" height="38"/>
+<rect class="resalta" x="158" y="0" width="32" height="38"/>
+<rect class="carpeta" x="190" y="0" width="32" height="38"/>
+<rect class="resalta" x="222" y="0" width="32" height="38"/>
+<rect class="resalta" x="190" y="72" width="32" height="38"/>
+<rect class="resalta" x="268" y="0" width="32" height="38"/>
+<rect class="carpeta" x="300" y="0" width="32" height="38"/>
+<rect class="carpeta" x="332" y="0" width="32" height="38"/>
+<rect class="resalta" x="300" y="72" width="32" height="38"/>
+<text x="16" y="-12" text-anchor="middle" font-size="14" class="nombre">tipo</text>
+<text x="16" y="26.92" text-anchor="middle" font-size="22" class="terminal">-</text>
+<text x="16" y="60" text-anchor="middle" font-size="12">fichero</text>
+<text x="96" y="-12" text-anchor="middle" font-size="14" class="nombre">dueño</text>
+<text x="64" y="26.92" text-anchor="middle" font-size="22" class="terminal">r</text>
+<text x="96" y="26.92" text-anchor="middle" font-size="22" class="terminal">w</text>
+<text x="128" y="26.92" text-anchor="middle" font-size="22" class="terminal">x</text>
+<text x="96" y="60" text-anchor="middle" font-size="14">4 + 2 + 1</text>
+<text x="96" y="99.64" text-anchor="middle" font-size="24" class="terminal">7</text>
+<text x="206" y="-12" text-anchor="middle" font-size="14" class="nombre">grupo</text>
+<text x="174" y="26.92" text-anchor="middle" font-size="22" class="terminal">r</text>
+<text x="206" y="26.92" text-anchor="middle" font-size="22" class="terminal">-</text>
+<text x="238" y="26.92" text-anchor="middle" font-size="22" class="terminal">x</text>
+<text x="206" y="60" text-anchor="middle" font-size="14">4 + 1</text>
+<text x="206" y="99.64" text-anchor="middle" font-size="24" class="terminal">5</text>
+<text x="316" y="-12" text-anchor="middle" font-size="14" class="nombre">otros</text>
+<text x="284" y="26.92" text-anchor="middle" font-size="22" class="terminal">r</text>
+<text x="316" y="26.92" text-anchor="middle" font-size="22" class="terminal">-</text>
+<text x="348" y="26.92" text-anchor="middle" font-size="22" class="terminal">-</text>
+<text x="316" y="60" text-anchor="middle" font-size="14">4</text>
+<text x="316" y="99.64" text-anchor="middle" font-size="24" class="terminal">4</text>
+</svg>

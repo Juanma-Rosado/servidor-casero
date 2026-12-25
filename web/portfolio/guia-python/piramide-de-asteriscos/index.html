@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pirámide de asteriscos en Python y otras figuras</title>
+<meta name="description" content="Cómo se dibuja una pirámide de asteriscos en Python, normal, invertida o con bucles anidados, y también triángulos, un rombo y un árbol. Con la cuenta de cada fila.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-python/piramide-de-asteriscos/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Pirámide de asteriscos en Python y otras figuras">
+<meta property="og:description" content="Cómo se dibuja una pirámide de asteriscos en Python, normal, invertida o con bucles anidados, y también triángulos, un rombo y un árbol. Con la cuenta de cada fila.">
+<meta property="og:url" content="https://juanmarosado.com/guia-python/piramide-de-asteriscos/">
+<meta property="og:image" content="https://juanmarosado.com/guia-python/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: ejercicios de Python resueltos, de fácil a difícil">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Pirámide de asteriscos en Python y otras figuras",
+      "description": "Cómo se dibuja una pirámide de asteriscos en Python, normal, invertida o con bucles anidados, y también triángulos, un rombo y un árbol. Con la cuenta de cada fila.",
+      "image": "https://juanmarosado.com/guia-python/img/og.png",
+      "url": "https://juanmarosado.com/guia-python/piramide-de-asteriscos/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-python/piramide-de-asteriscos/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ejercicios de Python",
+          "item": "https://juanmarosado.com/guia-python/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Figuras con asteriscos",
+          "item": "https://juanmarosado.com/guia-python/piramide-de-asteriscos/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-python/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Figuras con asteriscos</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Ejercicios de Python</p>
+    <p class="lateral__subtitulo">Resueltos y explicados</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-python/"><span class="numero">00</span><span>Lista de ejercicios</span></a></li>
+      <li><a href="/guia-python/variables-e-input/"><span class="numero">01</span><span>Variables e input</span></a></li>
+      <li><a href="/guia-python/condicionales/"><span class="numero">02</span><span>Condicionales</span></a></li>
+      <li><a href="/guia-python/bucle-for/"><span class="numero">03</span><span>Bucle for</span></a></li>
+      <li><a href="/guia-python/bucle-while/"><span class="numero">04</span><span>Bucle while</span></a></li>
+      <li><a href="/guia-python/piramide-de-asteriscos/" aria-current="page"><span class="numero">05</span><span>Figuras con asteriscos</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#el-triangulo">El triángulo</a></li>
+          <li><a href="#al-reves-y-a-la-derecha">Al revés y a la derecha</a></li>
+          <li><a href="#la-piramide">La pirámide</a></li>
+          <li><a href="#con-bucles-anidados">Con bucles anidados</a></li>
+          <li><a href="#la-piramide-invertida">La pirámide invertida</a></li>
+          <li><a href="#dibujar-una-figura">Dibujar una figura</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-rombo">5.1 · El rombo</a></li>
+          <li><a href="#ej-cuadrado-hueco">5.2 · El cuadrado hueco</a></li>
+          <li><a href="#ej-arbol">5.3 · El árbol de Navidad</a></li>
+        </ol></li>
+      <li><a href="/guia-python/funciones/"><span class="numero">06</span><span>Funciones</span></a></li>
+      <li><a href="/guia-python/listas-y-cadenas/"><span class="numero">07</span><span>Listas y cadenas</span></a></li>
+      <li><a href="/guia-python/slicing/"><span class="numero">08</span><span>Slicing</span></a></li>
+      <li><a href="/guia-python/diccionarios/"><span class="numero">09</span><span>Diccionarios</span></a></li>
+      <li><a href="/guia-python/excepciones/"><span class="numero">10</span><span>Excepciones</span></a></li>
+      <li><a href="/guia-python/clases-y-objetos/"><span class="numero">11</span><span>Clases y objetos</span></a></li>
+      <li><a href="/guia-python/errores/"><span class="numero">12</span><span>Errores de Python</span></a></li>
+      <li><a href="/guia-python/como-los-de-examen/"><span class="numero">13</span><span>Como los de examen</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-python/">Ejercicios de Python</a> › Figuras con asteriscos</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 5</p>
+  <h1>Pirámides y otras figuras con asteriscos</h1>
+  <p class="entradilla">Este ejercicio cae siempre con los bucles. El truco es no pensar en el dibujo entero, sino en una fila: cuántos espacios lleva y cuántos asteriscos.</p>
+
+  <h2 id="el-triangulo">El triángulo</h2>
+  <pre data-lenguaje="python"><code>altura = int(input("Altura: "))
+
+for fila in range(1, altura + 1):
+    print("*" * fila)</code></pre>
+    <pre class="salida"><code>Altura: <kbd>5</kbd>
+*
+**
+***
+****
+*****</code></pre>
+  <p>La fila 1 lleva un asterisco, la 2 lleva dos… El número de asteriscos es el de la fila. En Python, multiplicar un texto por un número lo repite: <code>"*" * 3</code> es <code>***</code>.</p>
+
+  <h2 id="al-reves-y-a-la-derecha">Al revés y a la derecha</h2>
+  <p>Para que empiece por la fila larga, <code>range</code> cuenta hacia atrás:</p>
+  <pre data-lenguaje="python"><code>altura = int(input("Altura: "))
+
+for fila in range(altura, 0, -1):
+    print("*" * fila)</code></pre>
+    <pre class="salida"><code>Altura: <kbd>5</kbd>
+*****
+****
+***
+**
+*</code></pre>
+  <p>Para pegarlo a la derecha hacen falta espacios delante. En la primera fila van cuatro y en la última, ninguno. Son los que faltan hasta la altura:</p>
+  <pre data-lenguaje="python"><code>altura = int(input("Altura: "))
+
+for fila in range(1, altura + 1):
+    print(" " * (altura - fila) + "*" * fila)</code></pre>
+    <pre class="salida"><code>Altura: <kbd>5</kbd>
+    *
+   **
+  ***
+ ****
+*****</code></pre>
+
+  <h2 id="la-piramide">La pirámide</h2>
+  <pre data-lenguaje="python"><code>altura = int(input("Altura: "))
+
+for fila in range(1, altura + 1):
+    espacios = altura - fila
+    asteriscos = 2 * fila - 1
+    print(" " * espacios + "*" * asteriscos)</code></pre>
+    <pre class="salida"><code>Altura: <kbd>5</kbd>
+    *
+   ***
+  *****
+ *******
+*********</code></pre>
+  <p>Los espacios son los mismos que en el triángulo de la derecha. Los asteriscos van de dos en dos, porque en cada fila sale uno más por cada lado:</p>
+  <div class="tabla"><table class="traza">
+    <tr><th>Fila</th><th>Espacios (5 − fila)</th><th>Asteriscos (2 × fila − 1)</th></tr>
+    <tr><td>1</td><td>4</td><td>1</td></tr>
+    <tr><td>2</td><td>3</td><td>3</td></tr>
+    <tr><td>3</td><td>2</td><td>5</td></tr>
+    <tr><td>4</td><td>1</td><td>7</td></tr>
+    <tr><td>5</td><td>0</td><td>9</td></tr>
+  </table></div>
+  <p>Haz esta tabla en papel antes de escribir nada. Cuando tienes las dos columnas, el programa sale solo.</p>
+
+  <h2 id="con-bucles-anidados">Con bucles anidados</h2>
+  <p>Si no te dejan multiplicar textos, cada fila necesita dos bucles, uno para los espacios y otro para los asteriscos:</p>
+  <pre data-lenguaje="python"><code>altura = int(input("Altura: "))
+
+for fila in range(1, altura + 1):
+    for i in range(altura - fila):
+        print(" ", end="")
+    for i in range(2 * fila - 1):
+        print("*", end="")
+    # Al acabar la fila se salta a la siguiente línea
+    print()</code></pre>
+  <p>Sale lo mismo. El <code>end=""</code> hace que <code>print</code> no salte de línea, y el <code>print()</code> vacío del final es el que salta. Si lo metes dentro de uno de los bucles, sale todo descolocado.</p>
+
+  <h2 id="la-piramide-invertida">La pirámide invertida</h2>
+  <pre data-lenguaje="python"><code>altura = int(input("Altura: "))
+
+for fila in range(altura, 0, -1):
+    print(" " * (altura - fila) + "*" * (2 * fila - 1))</code></pre>
+    <pre class="salida"><code>Altura: <kbd>5</kbd>
+*********
+ *******
+  *****
+   ***
+    *</code></pre>
+  <p>Las cuentas de cada fila no cambian. Solo se recorren al revés, de la última a la primera.</p>
+
+  <h2 id="dibujar-una-figura">Dibujar una figura</h2>
+  <p>Elige la figura y la altura para ver cómo queda y cuántos espacios y asteriscos lleva cada fila.</p>
+  <noscript><div class="aviso cuidado"><strong>Hace falta JavaScript</strong><p>Sin él solo se ve el ejemplo.</p></div></noscript>
+  <form class="calculadora" id="figuras">
+    <p><label for="fig-figura">Figura</label><select id="fig-figura" name="figura">
+      <option value="triangulo">Triángulo</option>
+      <option value="triangulo_invertido">Triángulo al revés</option>
+      <option value="triangulo_derecha">Triángulo a la derecha</option>
+      <option value="piramide" selected>Pirámide</option>
+      <option value="piramide_invertida">Pirámide invertida</option>
+      <option value="rombo">Rombo</option>
+      <option value="arbol">Árbol</option>
+    </select></p>
+    <p><label for="fig-altura">Altura</label><input id="fig-altura" name="altura" type="number" min="1" max="15" value="4" inputmode="numeric"></p>
+    <p class="calculadora__error" role="alert" hidden></p>
+  </form>
+  <pre class="salida figura" id="fig-dibujo" role="img" aria-label="Pirámide de altura 4"><code>   *
+  ***
+ *****
+*******</code></pre>
+  <div class="tabla"><table class="traza" id="fig-tabla"><tr><th>Fila</th><th>Espacios</th><th>Asteriscos</th></tr><tr><td>1</td><td>3</td><td>1</td></tr><tr><td>2</td><td>2</td><td>3</td></tr><tr><td>3</td><td>1</td><td>5</td></tr><tr><td>4</td><td>0</td><td>7</td></tr></table></div>
+  <script src="/guia-python/js/figuras.js?v=20261225" defer></script>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-rombo">
+    <h3>Ejercicio 5.1 · El rombo</h3>
+    <p>Pide la altura de la mitad de arriba, contando la fila del medio, y dibuja un rombo.</p>
+    <pre class="salida"><code>Altura de la mitad: <kbd>4</kbd>
+   *
+  ***
+ *****
+*******
+ *****
+  ***
+   *</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>rombo.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>altura = int(input("Altura de la mitad: "))
+
+for fila in range(1, altura + 1):
+    print(" " * (altura - fila) + "*" * (2 * fila - 1))
+
+# La fila del medio ya está puesta: se empieza una por debajo
+for fila in range(altura - 1, 0, -1):
+    print(" " * (altura - fila) + "*" * (2 * fila - 1))</code></pre>
+        <p>Es una pirámide y debajo otra invertida. La segunda empieza en <code>altura - 1</code> para que la fila del medio no salga dos veces.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-cuadrado-hueco">
+    <h3>Ejercicio 5.2 · El cuadrado hueco</h3>
+    <p>Pide el lado y dibuja un cuadrado con solo el borde.</p>
+    <pre class="salida"><code>Lado: <kbd>6</kbd>
+******
+*    *
+*    *
+*    *
+*    *
+******</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>cuadrado_hueco.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>lado = int(input("Lado: "))
+
+for fila in range(1, lado + 1):
+    if fila == 1 or fila == lado:
+        print("*" * lado)
+    else:
+        print("*" + " " * (lado - 2) + "*")</code></pre>
+        <p>La primera fila y la última van enteras. En las demás hay un asterisco en cada punta y, en medio, el lado menos esos dos.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-arbol">
+    <h3>Ejercicio 5.3 · El árbol de Navidad</h3>
+    <p>Dibuja una pirámide de la altura que se pida y ponle un tronco de dos filas en el centro.</p>
+    <pre class="salida"><code>Altura: <kbd>5</kbd>
+    *
+   ***
+  *****
+ *******
+*********
+    *
+    *</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>arbol.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>altura = int(input("Altura: "))
+
+for fila in range(1, altura + 1):
+    print(" " * (altura - fila) + "*" * (2 * fila - 1))
+
+# El tronco: dos filas de un asterisco, debajo de la punta
+for fila in range(2):
+    print(" " * (altura - 1) + "*")</code></pre>
+        <p>El tronco va debajo de la punta, así que lleva los mismos espacios que la primera fila: <code>altura - 1</code>.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-python/bucle-while/"><small>← Anterior</small>Bucle while</a>
+    <a class="siguiente" href="/guia-python/funciones/"><small>Siguiente →</small>Funciones</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Ejercicios de Python resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

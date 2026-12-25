@@ -39,7 +39,7 @@
       "mainEntityOfPage": "https://juanmarosado.com/guia-java/variables-y-operadores/",
       "inLanguage": "es",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "author": {
         "@type": "Person",
         "@id": "https://juanmarosado.com/#persona",
@@ -79,7 +79,7 @@
 <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
 <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/comun/css/fonts.css">
-<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
 <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body>
@@ -233,7 +233,7 @@ IO.println(17 % 5);</code></pre>
     <tr><td>Texto</td><td>Decimal</td><td><code>Double.parseDouble("1.78")</code></td><td>1.78</td></tr>
     <tr><td>Entero</td><td>Decimal</td><td><code>(double) 17 / 5</code></td><td>3.4</td></tr>
     <tr><td>Decimal</td><td>Entero, cortando</td><td><code>(int) 70.7</code></td><td>70</td></tr>
-    <tr><td>Decimal</td><td>Entero, redondeando</td><td><code>Math.round(70.7)</code></td><td>71</td></tr>
+    <tr><td>Decimal</td><td>Entero, redondeando</td><td><code>(int) Math.round(70.7)</code></td><td>71</td></tr>
     <tr><td>Número</td><td>Texto</td><td><code>String.valueOf(19)</code></td><td>"19"</td></tr>
   </table></div>
   <p>De un tipo pequeño a uno grande Java convierte solo, porque un <code>int</code> cabe en un <code>double</code>. Al revés hay que pedirlo poniendo el tipo entre paréntesis. A eso se le llama hacer un <i>cast</i>, y pierde lo que no cabe.</p>
@@ -302,9 +302,9 @@ El módulo de 17 y 5 es 2</code></pre>
   <section class="ejercicio" id="ej-inversion">
     <h3>Ejercicio 2.2 · Reparto de una inversión</h3>
     <p>Tres personas ponen dinero en un negocio. Pide lo que ha puesto cada una y enseña qué porcentaje del total le corresponde a cada una.</p>
-    <pre class="salida"><code>¿Cuanto ha invertido la persona1?: <kbd>1000</kbd>
-¿Cuanto ha invertido la persona2?: <kbd>2500</kbd>
-¿Cuanto ha invertido la persona3?: <kbd>1500</kbd>
+    <pre class="salida"><code>¿Cuánto ha invertido la persona1?: <kbd>1000</kbd>
+¿Cuánto ha invertido la persona2?: <kbd>2500</kbd>
+¿Cuánto ha invertido la persona3?: <kbd>1500</kbd>
 El porcentaje de inversión de cada persona es:
 Persona 1: 20.0%
 Persona 2: 50.0%
@@ -313,13 +313,13 @@ Persona 3: 30.0%</code></pre>
       <summary>Ver mi solución <span>PorcentajeInversion.java</span></summary>
       <pre data-lenguaje="java"><code>void main() {
   // Pido la cantidad invertida de la persona1
-  double inversionPersona1 = Double.parseDouble(IO.readln("¿Cuanto ha invertido la persona1?: "));
+  double inversionPersona1 = Double.parseDouble(IO.readln("¿Cuánto ha invertido la persona1?: "));
 
   // Pido la cantidad invertida de la persona2
-  double inversionPersona2 = Double.parseDouble(IO.readln("¿Cuanto ha invertido la persona2?: "));
+  double inversionPersona2 = Double.parseDouble(IO.readln("¿Cuánto ha invertido la persona2?: "));
 
   // Pido la cantidad invertida de la persona3
-  double inversionPersona3 = Double.parseDouble(IO.readln("¿Cuanto ha invertido la persona3?: "));
+  double inversionPersona3 = Double.parseDouble(IO.readln("¿Cuánto ha invertido la persona3?: "));
 
   // Calculo la inversión total
   double inversionTotal = inversionPersona1 + inversionPersona2 + inversionPersona3;
@@ -366,7 +366,7 @@ Tu piscina tiene un total de 48000.0L, y llenarla costará 96.0€</code></pre>
   // Pedimos el precio por litro de agua
   double precioLitroAgua = Double.parseDouble(IO.readln("Introduce el precio por litro de agua: "));
 
-  // Calculamos el volumen de la piscina (l3)
+  // Calculamos el volumen de la piscina (m3)
   double volumen = largo * ancho * altura;
 
   // Calculamos los litros de la piscina
@@ -386,18 +386,18 @@ Tu piscina tiene un total de 48000.0L, y llenarla costará 96.0€</code></pre>
     <h3>Ejercicio 2.4 · ¿No tiene dos cifras?</h3>
     <p>Pide un número entero y enseña <code>true</code> si <b>no</b> tiene exactamente dos cifras y <code>false</code> si las tiene. Sin <code>if</code>: solo con operadores de comparación y lógicos.</p>
     <pre class="salida"><code>Introduce un número entero: <kbd>150</kbd>
-¿No tiene 2 digitos?: true</code></pre>
+¿No tiene 2 dígitos?: true</code></pre>
     <details class="solucion">
       <summary>Ver mi solución <span>NoDosDigitos.java</span></summary>
       <pre data-lenguaje="java"><code>void main() {
   // Pedimos un numero entero
   int numero = Integer.parseInt(IO.readln("Introduce un número entero: "));
 
-  // Creamos una variable boleana para ver si no tiene 2 digitos
+  // Creamos una variable booleana para ver si no tiene 2 digitos
   boolean noTiene2Digitos = !(numero &gt;= 10 &amp;&amp; numero &lt; 100);
 
   // Imprimimos el resultado
-  IO.println("¿No tiene 2 digitos?: " + noTiene2Digitos);
+  IO.println("¿No tiene 2 dígitos?: " + noTiene2Digitos);
 
 }</code></pre>
     </details>
@@ -405,14 +405,14 @@ Tu piscina tiene un total de 48000.0L, y llenarla costará 96.0€</code></pre>
 
   <section class="ejercicio" id="ej-temperaturas">
     <h3>Ejercicio 2.5 · Grados Celsius a Fahrenheit y Kelvin</h3>
-    <p>Pide una temperatura en grados Celsius y enseña cuánto es en Fahrenheit (<code>C × 9/5 + 32</code>) y en Kelvin (<code>C + 273,15</code>), los dos sin decimales. Guarda el 273,15 en una constante.</p>
+    <p>Pide una temperatura en grados Celsius y enseña cuánto es en Fahrenheit (<code>C × 9/5 + 32</code>) y en kelvin (<code>C + 273,15</code>), los dos sin decimales: córtalos, no redondees. Guarda el 273,15 en una constante.</p>
     <pre class="salida"><code>CONVERSIÓN DE TEMPERATURAS
 Introduzca una temperatura en grados Celsius: <kbd>21.5</kbd>
-La temperatura 21.5 en grados Celsius equivale a 70 grados Fahrenheit y 294 grados Kelvin</code></pre>
+La temperatura 21.5 en grados Celsius equivale a 70 grados Fahrenheit y 294 kelvin</code></pre>
     <details class="solucion">
       <summary>Ver mi solución <span>ConversionTemperaturas.java</span></summary>
       <pre data-lenguaje="java"><code>void main() {
-  // Creamos la constante de la equivalencia entre celcius y kelvin
+  // Creamos la constante de la equivalencia entre Celsius y kelvin
   final double KELVIN_BASE = 273.15;
 
   // Imprimimos el enunciado
@@ -428,7 +428,7 @@ La temperatura 21.5 en grados Celsius equivale a 70 grados Fahrenheit y 294 grad
   int kelvin = (int) (celsius + KELVIN_BASE);
 
   // Imprimimos los resultados
-  IO.println("La temperatura " + celsius + " en grados Celsius equivale a " + fahrenheit + " grados Fahrenheit y " + kelvin + " grados Kelvin");
+  IO.println("La temperatura " + celsius + " en grados Celsius equivale a " + fahrenheit + " grados Fahrenheit y " + kelvin + " kelvin");
 }</code></pre>
     </details>
   </section>
@@ -447,8 +447,8 @@ La temperatura 21.5 en grados Celsius equivale a 70 grados Fahrenheit y 294 grad
 
 Introduzca la distancia total del viaje (km): <kbd>520</kbd>
 Introduzca el precio del combustible por litro (euros): <kbd>1.55</kbd>
-Introduzca el consumo del vehiculo (litros por cada 100 km): <kbd>6.5</kbd>
-Introduzca la velocidad media del vehiculo (km/h): <kbd>100</kbd>
+Introduzca el consumo del vehículo (litros por cada 100 km): <kbd>6.5</kbd>
+Introduzca la velocidad media del vehículo (km/h): <kbd>100</kbd>
 Introduzca el número de pasajeros del vehículo, incluyendo al conductor: <kbd>3</kbd>
 ==================================================
 RESULTADOS
@@ -478,10 +478,10 @@ FIN DEL PROGRAMA</code></pre>
   double precioCombustible = Double.parseDouble(IO.readln("Introduzca el precio del combustible por litro (euros): "));
 
   // Pedimos el consumo del vehiculo en litros por cada 100 km
-  double consumoVehiculo = Double.parseDouble(IO.readln("Introduzca el consumo del vehiculo (litros por cada 100 km): "));
+  double consumoVehiculo = Double.parseDouble(IO.readln("Introduzca el consumo del vehículo (litros por cada 100 km): "));
 
   // Pedimos la velocidad media del vehiculo en km/h
-  int velocidadMedia = Integer.parseInt(IO.readln("Introduzca la velocidad media del vehiculo (km/h): "));
+  int velocidadMedia = Integer.parseInt(IO.readln("Introduzca la velocidad media del vehículo (km/h): "));
 
   // Pedimos el número de pasajeros del vehículo, incluyendo al conductor
   int numeroPasajeros = Integer.parseInt(IO.readln("Introduzca el número de pasajeros del vehículo, incluyendo al conductor: "));
@@ -559,12 +559,12 @@ FIN DEL PROGRAMA</code></pre>
       </a>
       <span><i>Aprender Java desde cero</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. El código de las soluciones lo puedes copiar y usar como quieras.</span>
     </p>
-    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
-    <p>Otras guías: <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
   </div>
   </div></main>
 </div>
-<script src="/js/main.js?v=20261126d"></script>
-<script src="/comun/js/guia.js?v=20261224"></script>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
 </body>
 </html>

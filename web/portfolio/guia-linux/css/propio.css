@@ -1,0 +1,139 @@
+/* propio.css: estilos que solo usa la guía de Linux.
+   El resto está en /comun/css/guia.css, compartido con las demás guías. */
+
+/* Las tablas y los bloques de las soluciones, separados del borde de la caja */
+.respuesta > .tabla,
+.respuesta > pre {
+  margin: 12px 0;
+}
+
+/* En Linux las mayúsculas cuentan: los comandos del título de un aviso y el nombre
+   de fichero que va encima de un bloque se dejan como están escritos */
+.aviso > strong:first-child {
+  font-size: .84rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+pre[data-lenguaje]::before,
+th code {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Un comando no se parte al llegar al final de la línea: -mtime y rw-r--r-- se cortarían por un guion */
+:not(pre) > code {
+  white-space: nowrap;
+}
+
+/* LA CALCULADORA DE PERMISOS */
+
+/* El número, las letras y el tipo, en la misma fila */
+.permisos {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Las nueve casillas, en la fila de abajo */
+.permisos__casillas {
+  grid-column: 1 / -1;
+  max-width: 460px;
+  margin: 0;
+}
+
+.permisos__casillas th,
+.permisos__casillas td {
+  vertical-align: middle;
+}
+
+.permisos__casillas th {
+  font: 600 .88rem var(--letra);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--texto);
+}
+
+.permisos__casillas small {
+  display: block;
+  font: .8rem var(--mono);
+  color: var(--suave);
+}
+
+/* La última fila no lleva raya. En las demás tablas ya la quita guia.css, pero solo en las celdas td */
+.permisos__casillas tr:last-child th {
+  border-bottom: 0;
+}
+
+/* guia.css pone todas las casillas de una calculadora a lo ancho: estas van a 24 px, que es cómodo para el dedo */
+.permisos__casillas input {
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--acento);
+  cursor: pointer;
+}
+
+/* La suma, en una línea */
+#per-tabla td:nth-child(3) {
+  white-space: nowrap;
+}
+
+/* EN EL MÓVIL */
+@media (max-width: 560px) {
+  /* Los comandos más largos no caben en una línea */
+  .largo,
+  .dos-rutas code {
+    white-space: normal;
+  }
+
+  /* El dibujo de los permisos cabe entero. Los demás se mueven de lado */
+  .diagrama--entero img {
+    min-width: 0;
+  }
+
+  /* En la calculadora, el tipo pasa a la fila de abajo */
+  .permisos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .permisos__tipo {
+    grid-column: 1 / -1;
+  }
+
+  /* Hay dos tablas en las que la última columna se queda muy estrecha: pasa debajo de las otras */
+  #per-tabla tr,
+  .dos-rutas tr {
+    display: grid;
+    border-bottom: 1px solid var(--linea);
+  }
+
+  #per-tabla tr {
+    grid-template-columns: 1fr 1fr 2fr;
+  }
+
+  .dos-rutas tr {
+    grid-template-columns: 34px 1fr;
+  }
+
+  #per-tabla tr:last-child,
+  #per-tabla th,
+  #per-tabla td,
+  .dos-rutas tr:last-child,
+  .dos-rutas th,
+  .dos-rutas td {
+    border-bottom: 0;
+  }
+
+  #per-tabla th:last-child,
+  #per-tabla td:last-child {
+    grid-column: 1 / -1;
+    padding-top: 0;
+  }
+
+  /* La ruta relativa, debajo de la absoluta y no del número */
+  .dos-rutas th:last-child,
+  .dos-rutas td:last-child {
+    grid-column: 2;
+    padding-top: 0;
+  }
+}

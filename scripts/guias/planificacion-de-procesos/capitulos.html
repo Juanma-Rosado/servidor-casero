@@ -1,0 +1,1020 @@
+<!-- Capítulos de la guía de planificación de procesos, uno por página. Los monta scripts/guias/montar.py -->
+<!-- Las secuencias las dibuja diagramas.py con lo que calcula planificador.py, en esta misma carpeta -->
+
+<!-- Página principal: qué es un proceso, los algoritmos y cómo se hace un ejercicio -->
+<article data-ruta="" data-nombre="Qué es y cómo se hace"
+  data-titulo="Planificación de procesos: algoritmos con ejemplos"
+  data-descripcion="Cómo reparte el sistema operativo la CPU: FIFO, Round Robin, prioridades y SRT con los mismos procesos. Con ejercicios resueltos y un simulador.">
+  <p class="antetitulo">Sistemas Operativos Monopuesto · 1.º SMR</p>
+  <h1>Planificación de procesos: algoritmos y ejemplos</h1>
+  <p class="entradilla">Un núcleo del procesador solo puede ejecutar un proceso cada vez. Los demás esperan, y el planificador decide quién entra después. Con los mismos procesos, cada algoritmo da un resultado distinto.</p>
+  <ul class="ficha">
+    <li><b>Algoritmos:</b> FIFO, Round Robin, prioridades y SRT</li>
+    <li><b>Ejercicios:</b> 13 resueltos</li>
+    <li><b>Para comprobar:</b> <a href="/guia-planificacion-de-procesos/simulador/">simulador</a></li>
+    <li><b>Última revisión:</b> {{REVISION}}</li>
+  </ul>
+
+  <h2>Qué es un proceso y en qué estado puede estar</h2>
+  <p>Un proceso es un programa que se está ejecutando. Con dos consolas abiertas en Linux hay un solo programa, <code>bash</code>, y dos procesos.</p>
+  <p>El sistema guarda los datos de cada uno en su PCB, el bloque de control de proceso: el PID, que es su número, la prioridad, la memoria que tiene asignada y por qué instrucción iba. Con eso puede pararlo y seguir después en el mismo punto.</p>
+  <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/estados.svg" width="488" height="221" alt="Los tres estados de un proceso: preparado, en ejecución y bloqueado. De preparado a ejecución se pasa por despacho, de ejecución a preparado por tiempo excedido, de ejecución a bloqueado por bloqueo y de bloqueado a preparado por despertar"></figure>
+  <ul>
+    <li><b>Despacho.</b> El planificador lo mete en la CPU.</li>
+    <li><b>Tiempo excedido.</b> Se le acaba el turno y vuelve a la cola.</li>
+    <li><b>Bloqueo.</b> Necesita algo que tarda, como leer del disco, y suelta la CPU.</li>
+    <li><b>Despertar.</b> Ya tiene lo que esperaba y vuelve a la cola.</li>
+  </ul>
+  <p>De bloqueado no se pasa directamente a ejecución. Primero hay que ponerse otra vez a la cola.</p>
+
+  <h2>Los algoritmos</h2>
+  <p>Hay de dos tipos. En los <b>no apropiativos</b>, el proceso que está en la CPU no la suelta hasta que termina o se bloquea. En los <b>apropiativos</b>, el planificador se la puede quitar.</p>
+  <div class="tabla"><table>
+    <tr><th>Algoritmo</th><th>Quién entra</th><th>¿Le pueden quitar la CPU?</th></tr>
+    <tr><td><a href="/guia-planificacion-de-procesos/fifo/">FIFO</a></td><td>El que llegó antes</td><td>No</td></tr>
+    <tr><td><a href="/guia-planificacion-de-procesos/round-robin/">Round Robin</a></td><td>El primero de la cola, durante un tiempo fijo que se llama quantum</td><td>Sí, cuando se le acaba el quantum</td></tr>
+    <tr><td><a href="/guia-planificacion-de-procesos/prioridades/">Por prioridades</a></td><td>El que tiene más prioridad</td><td>Sí, si llega otro con más prioridad</td></tr>
+    <tr><td><a href="/guia-planificacion-de-procesos/srt/">SRT</a></td><td>Al que le quedan menos ciclos</td><td>Sí, si llega otro más corto</td></tr>
+  </table></div>
+  <p>Hay tres más que solo dimos en teoría:</p>
+  <ul>
+    <li><b>Intervalos de espera.</b> El turno de cada proceso se va haciendo más largo o más corto según su prioridad.</li>
+    <li><b>Colas múltiples.</b> En vez de una cola para todos hay una por cada prioridad.</li>
+    <li><b>Colas múltiples con traspaso.</b> Lo mismo, pero los procesos pueden cambiar de cola. Así los de poca prioridad no se quedan esperando para siempre.</li>
+  </ul>
+
+  <h2>Cómo se hace un ejercicio</h2>
+  <p>El enunciado da los procesos con su llegada y los ciclos de CPU que necesitan. Estos cuatro son los de toda la guía. La prioridad 1 es la más alta:</p>
+  <div class="tabla"><table>
+    <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Prioridad</th></tr>
+    <tr><td>A</td><td>0</td><td>5</td><td>3 (baja)</td></tr>
+    <tr><td>B</td><td>1</td><td>3</td><td>1 (alta)</td></tr>
+    <tr><td>C</td><td>4</td><td>6</td><td>2 (media)</td></tr>
+    <tr><td>D</td><td>5</td><td>2</td><td>1 (alta)</td></tr>
+  </table></div>
+  <ol>
+    <li><b>Dibuja la cuadrícula.</b> Una fila por proceso y una columna por ciclo. Aquí son 5 + 3 + 6 + 2 = 16 columnas.</li>
+    <li><b>Pon los números en las líneas, no en las casillas.</b> La primera casilla es el ciclo que va del 0 al 1. Así el final se lee directamente y no hay que sumar 1.</li>
+    <li><b>Avanza de instante en instante.</b> En cada uno mira tres cosas y en este orden: si llega alguien, si el que está en la CPU tiene que salir y quién entra.</li>
+    <li><b>Haz las cuentas al final</b>, cuando esté la cuadrícula entera.</li>
+  </ol>
+  <p>Con FIFO queda así:</p>
+  <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/fifo.svg" width="489" height="224" alt="Secuencia con FIFO: A del 0 al 5, B del 5 al 8, C del 8 al 14 y D del 14 al 16"></figure>
+  <p>En los ejercicios se supone que cambiar de un proceso a otro no gasta ningún ciclo. En un ordenador sí gasta un poco, porque hay que guardar el estado de uno y cargar el del otro. Se llama cambio de contexto.</p>
+
+  <h2>Las cuentas: retorno y espera</h2>
+  <div class="tabla"><table>
+    <tr><th>Qué se calcula</th><th>Fórmula</th><th>El proceso C del dibujo</th></tr>
+    <tr><td>Tiempo de retorno</td><td>fin − llegada</td><td>14 − 4 = 10</td></tr>
+    <tr><td>Tiempo de espera</td><td>retorno − ciclos</td><td>10 − 6 = 4</td></tr>
+    <tr><td>Penalización</td><td>retorno ÷ ciclos</td><td>10 ÷ 6 = 1,67</td></tr>
+  </table></div>
+  <p>El retorno es todo lo que pasa desde que el proceso llega hasta que termina. La espera es la parte de ese tiempo que ha estado fuera de la CPU. La penalización dice cuántas veces ha tardado más de lo que necesitaba, y lo mejor que puede salir es 1.</p>
+  <p>Para comparar dos algoritmos se hace la media de todos los procesos. Los nombres cambian de unos apuntes a otros, así que mira cómo los llaman en los tuyos.</p>
+
+  <h2>Capítulos</h2>
+  <div class="tabla"><table>
+    <tr><th>Capítulo</th><th>Qué explica</th></tr>
+    <tr><td><a href="/guia-planificacion-de-procesos/fifo/">1. FIFO</a></td><td>El más sencillo, y por qué un proceso largo hace esperar a todos</td></tr>
+    <tr><td><a href="/guia-planificacion-de-procesos/round-robin/">2. Round Robin</a></td><td>La cola en cada instante y cómo afecta el quantum</td></tr>
+    <tr><td><a href="/guia-planificacion-de-procesos/prioridades/">3. Prioridades</a></td><td>Quitando la CPU y sin quitarla, y qué es la inanición</td></tr>
+    <tr><td><a href="/guia-planificacion-de-procesos/srt/">4. SRT</a></td><td>El que da la espera media más baja</td></tr>
+    <tr><td><a href="/guia-planificacion-de-procesos/comparacion/">5. Comparación</a></td><td>Los cuatro a la vez y cuándo viene bien cada uno</td></tr>
+    <tr><td><a href="/guia-planificacion-de-procesos/interbloqueo/">6. Interbloqueo</a></td><td>Las cuatro condiciones y la sección crítica</td></tr>
+    <tr><td><a href="/guia-planificacion-de-procesos/procesos-en-linux/">7. Procesos en Linux</a></td><td>Verlo en un servidor con ps, top, jobs y kill</td></tr>
+    <tr><td><a href="/guia-planificacion-de-procesos/ejercicios-resueltos/">8. Ejercicios resueltos</a></td><td>Ocho, y uno es como los de examen</td></tr>
+    <tr><td><a href="/guia-planificacion-de-procesos/simulador/">9. Simulador</a></td><td>Para comprobar los tuyos, con la cola paso a paso</td></tr>
+  </table></div>
+
+  <h2>Fuentes</h2>
+  <ul>
+    <li>Lo que di en Sistemas Operativos Monopuesto, 1.º de SMR, IES Belén (Málaga). Los ejemplos y los enunciados son míos.</li>
+    <li>Cómo lo hacen los sistemas de verdad, en inglés: <a href="https://learn.microsoft.com/en-us/windows/win32/procthread/scheduling-priorities" target="_blank" rel="noopener">las prioridades de Windows</a> y <a href="https://man7.org/linux/man-pages/man7/sched.7.html" target="_blank" rel="noopener">el planificador de Linux (sched)</a>.</li>
+    <li>Los comandos del capítulo de Linux: <a href="https://man7.org/linux/man-pages/man1/ps.1.html" target="_blank" rel="noopener">ps</a> y <a href="https://man7.org/linux/man-pages/man1/kill.1.html" target="_blank" rel="noopener">kill</a>.</li>
+  </ul>
+</article>
+
+<!-- Capítulo 1: FIFO -->
+<article data-ruta="fifo" data-nombre="FIFO"
+  data-titulo="Algoritmo FIFO (FCFS) con un ejemplo resuelto"
+  data-descripcion="El algoritmo FIFO o FCFS paso a paso: la secuencia en la CPU, el tiempo de retorno y el de espera de cada proceso, y qué pasa cuando llega uno muy largo.">
+  <p class="antetitulo">Capítulo 1</p>
+  <h1>FIFO: el primero en llegar es el primero en entrar</h1>
+  <p class="entradilla">Funciona como la cola del supermercado. El proceso que está en la CPU no la suelta hasta que termina, aunque detrás haya otros mucho más cortos. También lo verás como FCFS, de <i>First Come, First Served</i>.</p>
+
+  <h2>El ejemplo, paso a paso</h2>
+  <p>Llegan A en el instante 0 (5 ciclos), B en el 1 (3 ciclos), C en el 4 (6 ciclos) y D en el 5 (2 ciclos).</p>
+  <ol>
+    <li><b>Instante 0.</b> Llega A y entra, porque no hay nadie.</li>
+    <li><b>Instantes 1 y 4.</b> Llegan B y C, y se ponen a la cola.</li>
+    <li><b>Instante 5.</b> Termina A y entra B. Justo entonces llega D, que se pone detrás de C.</li>
+    <li><b>Instante 8.</b> Termina B y entra C.</li>
+    <li><b>Instante 14.</b> Termina C y entra D, que acaba en el 16.</li>
+  </ol>
+  <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/fifo.svg" width="489" height="224" alt="Secuencia con FIFO: A del 0 al 5, B del 5 al 8, C del 8 al 14 y D del 14 al 16"></figure>
+
+  <h2>Las cuentas</h2>
+  <div class="tabla"><table class="cuentas">
+    <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Fin</th><th>Retorno</th><th>Espera</th></tr>
+    <tr><td>A</td><td>0</td><td>5</td><td>5</td><td>5</td><td>0</td></tr>
+    <tr><td>B</td><td>1</td><td>3</td><td>8</td><td>7</td><td>4</td></tr>
+    <tr><td>C</td><td>4</td><td>6</td><td>14</td><td>10</td><td>4</td></tr>
+    <tr><td>D</td><td>5</td><td>2</td><td>16</td><td>11</td><td>9</td></tr>
+    <tr><td>Media</td><td></td><td></td><td></td><td>8,25</td><td>4,25</td></tr>
+  </table></div>
+  <p class="nota"><a href="/guia-planificacion-de-procesos/simulador/#fifo:0,5,3;1,3,1;4,6,2;5,2,1">Abrir este ejemplo en el simulador</a></p>
+
+  <h2>El problema de los procesos largos</h2>
+  <p>D solo necesita 2 ciclos y espera 9, porque le ha tocado detrás de C. Su penalización es 11 ÷ 2 = 5,5.</p>
+  <p>Con FIFO todo depende de quién llegue primero. Aquí llegan tres procesos en el instante 0, uno de 10 ciclos y dos de 1:</p>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Lo que espera cada uno</th><th>Espera media</th></tr>
+    <tr><td>El largo primero: 10, 1, 1</td><td>0, 10 y 11</td><td>7</td></tr>
+    <tr><td>El largo al final: 1, 1, 10</td><td>0, 1 y 2</td><td>1</td></tr>
+  </table></div>
+  <p>Son los mismos procesos y el mismo trabajo. En los libros lo llaman efecto convoy: todos van detrás del más lento.</p>
+
+  <h2>Ejercicio</h2>
+  <section class="ejercicio" id="ej-hueco">
+    <h3>Ejercicio 1.1 · Con la CPU parada</h3>
+    <p>Haz la secuencia con FIFO y las cuentas de estos procesos: A llega en el 0 y necesita 3 ciclos, B llega en el 2 y necesita 2, C llega en el 7 y necesita 4, y D llega en el 8 y necesita 1.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>B termina en el instante 5 y no hay nadie en la cola. La CPU se queda parada hasta que llega C, en el 7.</p>
+        <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/ej-hueco.svg" width="460" height="224" alt="Secuencia: A del 0 al 3, B del 3 al 5, la CPU parada del 5 al 7, C del 7 al 11 y D del 11 al 12" loading="lazy"></figure>
+        <div class="tabla"><table class="cuentas">
+          <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Fin</th><th>Retorno</th><th>Espera</th></tr>
+          <tr><td>A</td><td>0</td><td>3</td><td>3</td><td>3</td><td>0</td></tr>
+          <tr><td>B</td><td>2</td><td>2</td><td>5</td><td>3</td><td>1</td></tr>
+          <tr><td>C</td><td>7</td><td>4</td><td>11</td><td>4</td><td>0</td></tr>
+          <tr><td>D</td><td>8</td><td>1</td><td>12</td><td>4</td><td>3</td></tr>
+          <tr><td>Media</td><td></td><td></td><td></td><td>3,5</td><td>1</td></tr>
+        </table></div>
+        <p class="nota"><a href="/guia-planificacion-de-procesos/simulador/#fifo:0,3,1;2,2,1;7,4,1;8,1,1">Abrir este ejercicio en el simulador</a></p>
+        <p>Los ciclos suman 10 y la secuencia acaba en el 12. Los 2 de diferencia son los del hueco.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 2: Round Robin, con la cola en cada instante -->
+<article data-ruta="round-robin" data-nombre="Round Robin"
+  data-titulo="Algoritmo Round Robin: ejercicio resuelto con quantum 2"
+  data-descripcion="Un ejercicio de Round Robin resuelto con la cola en cada instante, las cuentas de retorno y espera, qué hacer en los empates y cómo afecta el quantum.">
+  <p class="antetitulo">Capítulo 2</p>
+  <h1>Round Robin, con la cola en cada paso</h1>
+  <p class="entradilla">Cada proceso usa la CPU durante un tiempo fijo, el quantum. Si al acabarse no ha terminado, vuelve al final de la cola y entra el siguiente. La idea es fácil. Donde se falla casi siempre es en la cola.</p>
+
+  <h2>La regla de la cola</h2>
+  <p>Cuando a un proceso se le acaba el quantum, la cola queda en este orden:</p>
+  <ol>
+    <li>Los que ya estaban esperando.</li>
+    <li>El que llega justo en ese instante.</li>
+    <li>El que sale de la CPU.</li>
+  </ol>
+  <div class="aviso cuidado"><strong>Pregunta esto antes del examen</strong><p>Así lo dimos en clase, pero hay profesores que ponen al que sale delante del que llega. Con los mismos datos el resultado es otro. Lo comparo más abajo.</p></div>
+
+  <h2>El ejemplo con quantum 2</h2>
+  <p>Son los procesos de siempre: A llega en el 0 (5 ciclos), B en el 1 (3), C en el 4 (6) y D en el 5 (2).</p>
+  <div class="tabla"><table>
+    <tr><th>Instante</th><th>Qué pasa</th><th>En la CPU</th><th>Cola</th></tr>
+    <tr><td>0</td><td>Llega A.</td><td>A</td><td>Nadie</td></tr>
+    <tr><td>1</td><td>Llega B.</td><td>A</td><td>B</td></tr>
+    <tr><td>2</td><td>A gasta su quantum. Le quedan 3 ciclos.</td><td>B</td><td>A</td></tr>
+    <tr><td>4</td><td>Llega C. B gasta su quantum. Le queda 1 ciclo.</td><td>A</td><td>C, B</td></tr>
+    <tr><td>5</td><td>Llega D.</td><td>A</td><td>C, B, D</td></tr>
+    <tr><td>6</td><td>A gasta su quantum. Le queda 1 ciclo.</td><td>C</td><td>B, D, A</td></tr>
+    <tr><td>8</td><td>C gasta su quantum. Le quedan 4 ciclos.</td><td>B</td><td>D, A, C</td></tr>
+    <tr><td>9</td><td>Termina B.</td><td>D</td><td>A, C</td></tr>
+    <tr><td>11</td><td>Termina D.</td><td>A</td><td>C</td></tr>
+    <tr><td>12</td><td>Termina A.</td><td>C</td><td>Nadie</td></tr>
+    <tr><td>14</td><td>C gasta su quantum y sigue, porque no espera nadie.</td><td>C</td><td>Nadie</td></tr>
+    <tr><td>16</td><td>Termina C.</td><td>Nadie</td><td>Nadie</td></tr>
+  </table></div>
+  <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/round-robin.svg" width="489" height="224" alt="Secuencia de Round Robin con quantum 2: A del 0 al 2, B del 2 al 4, A del 4 al 6, C del 6 al 8, B del 8 al 9, D del 9 al 11, A del 11 al 12 y C del 12 al 16"></figure>
+  <p>Hay dos momentos en los que hay que tener cuidado:</p>
+  <ul>
+    <li><b>Instante 4.</b> C llega a la vez que B gasta su quantum. A ya estaba esperando, así que entra A. Después van C, que llega, y B, que sale.</li>
+    <li><b>Instante 9.</b> B solo necesitaba 1 ciclo más. Cuando termina no se espera a que se acabe su quantum: entra D enseguida, y con un quantum entero.</li>
+  </ul>
+
+  <h2>Las cuentas</h2>
+  <div class="tabla"><table class="cuentas">
+    <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Fin</th><th>Retorno</th><th>Espera</th></tr>
+    <tr><td>A</td><td>0</td><td>5</td><td>12</td><td>12</td><td>7</td></tr>
+    <tr><td>B</td><td>1</td><td>3</td><td>9</td><td>8</td><td>5</td></tr>
+    <tr><td>C</td><td>4</td><td>6</td><td>16</td><td>12</td><td>6</td></tr>
+    <tr><td>D</td><td>5</td><td>2</td><td>11</td><td>6</td><td>4</td></tr>
+    <tr><td>Media</td><td></td><td></td><td></td><td>9,5</td><td>5,5</td></tr>
+  </table></div>
+  <p class="nota"><a href="/guia-planificacion-de-procesos/simulador/#rr-2:0,5,3;1,3,1;4,6,2;5,2,1">Abrir este ejemplo en el simulador</a></p>
+  <p>La espera también se puede contar en el dibujo: son las casillas claras de cada fila.</p>
+
+  <h2>Si va antes el que sale</h2>
+  <p>Con la otra regla, en el instante 4 la cola queda A, B, C en vez de A, C, B. Entra A en los dos casos, pero después cambia todo:</p>
+  <pre class="salida"><code>Va antes el que llega   AABBAACCBDDACCCC   espera media 5,5
+Va antes el que sale    AABBAABCCDDACCCC   espera media 5</code></pre>
+  <p>Las dos están bien, cada una con su regla. En el <a href="/guia-planificacion-de-procesos/simulador/#rr-2-sale:0,5,3;1,3,1;4,6,2;5,2,1">simulador</a> se puede elegir.</p>
+
+  <h2>Cuánto tiene que durar el quantum</h2>
+  <p>Los mismos procesos con varios quantum:</p>
+  <div class="tabla"><table>
+    <tr><th>Quantum</th><th>Secuencia</th><th>Espera media</th><th>Cambios de proceso</th></tr>
+    <tr><td>1</td><td><code>ABABACBDACDACCCC</code></td><td>5</td><td>12</td></tr>
+    <tr><td>2</td><td><code>AABBAACCBDDACCCC</code></td><td>5,5</td><td>7</td></tr>
+    <tr><td>5</td><td><code>AAAAABBBCCCCCDDC</code></td><td>4,5</td><td>4</td></tr>
+    <tr><td>6</td><td><code>AAAAABBBCCCCCCDD</code></td><td>4,25</td><td>3</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Muy corto:</b> se está cambiando de proceso todo el rato, y en un ordenador cada cambio gasta tiempo.</li>
+    <li><b>Muy largo:</b> todos terminan en su primer turno y se convierte en FIFO. Aquí pasa a partir de 6, que son los ciclos del más largo.</li>
+  </ul>
+
+  <h2>Ejercicio</h2>
+  <section class="ejercicio" id="ej-empate">
+    <h3>Ejercicio 2.1 · Quantum 3 con un empate</h3>
+    <p>Haz la secuencia con Round Robin y <b>quantum 3</b>. A llega en el 0 y necesita 4 ciclos, B llega en el 2 y necesita 7, y C llega en el 3 y necesita 3.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>El empate está en el instante 3: C llega cuando A gasta su quantum. La cola queda B, C, A y entra B.</p>
+        <div class="tabla"><table>
+          <tr><th>Instante</th><th>Qué pasa</th><th>En la CPU</th><th>Cola</th></tr>
+          <tr><td>0</td><td>Llega A.</td><td>A</td><td>Nadie</td></tr>
+          <tr><td>2</td><td>Llega B.</td><td>A</td><td>B</td></tr>
+          <tr><td>3</td><td>Llega C. A gasta su quantum. Le queda 1 ciclo.</td><td>B</td><td>C, A</td></tr>
+          <tr><td>6</td><td>B gasta su quantum. Le quedan 4 ciclos.</td><td>C</td><td>A, B</td></tr>
+          <tr><td>9</td><td>Termina C.</td><td>A</td><td>B</td></tr>
+          <tr><td>10</td><td>Termina A.</td><td>B</td><td>Nadie</td></tr>
+          <tr><td>13</td><td>B gasta su quantum y sigue, porque no espera nadie.</td><td>B</td><td>Nadie</td></tr>
+          <tr><td>14</td><td>Termina B.</td><td>Nadie</td><td>Nadie</td></tr>
+        </table></div>
+        <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/ej-empate.svg" width="460" height="199" alt="Secuencia: A del 0 al 3, B del 3 al 6, C del 6 al 9, A del 9 al 10 y B del 10 al 14" loading="lazy"></figure>
+        <div class="tabla"><table class="cuentas">
+          <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Fin</th><th>Retorno</th><th>Espera</th></tr>
+          <tr><td>A</td><td>0</td><td>4</td><td>10</td><td>10</td><td>6</td></tr>
+          <tr><td>B</td><td>2</td><td>7</td><td>14</td><td>12</td><td>5</td></tr>
+          <tr><td>C</td><td>3</td><td>3</td><td>9</td><td>6</td><td>3</td></tr>
+          <tr><td>Media</td><td></td><td></td><td></td><td>9,33</td><td>4,67</td></tr>
+        </table></div>
+        <p class="nota"><a href="/guia-planificacion-de-procesos/simulador/#rr-3:0,4,1;2,7,1;3,3,1">Abrir este ejercicio en el simulador</a></p>
+        <p>En el 13 B gasta otro quantum, pero ya no queda nadie y sigue él.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 3: por prioridades -->
+<article data-ruta="prioridades" data-nombre="Prioridades"
+  data-titulo="Planificación por prioridades: ejercicio resuelto"
+  data-descripcion="Planificación por prioridades resuelta paso a paso, quitando la CPU y sin quitarla. Con las cuentas de retorno y espera, y qué es la inanición.">
+  <p class="antetitulo">Capítulo 3</p>
+  <h1>Planificación por prioridades</h1>
+  <p class="entradilla">Entra en la CPU el proceso con más prioridad de los que están esperando. Si mientras tanto llega otro con más todavía, le quita el sitio. Entre dos iguales va antes el que llegó primero.</p>
+  <div class="aviso cuidado"><strong>Mira qué número es el más alto</strong><p>Aquí la prioridad 1 es la más alta. En otros ejercicios es al revés, y manda el número mayor. En los sistemas también cambia: en Windows van del 0 al 31 y la más alta es la 31.</p></div>
+
+  <h2>El ejemplo, paso a paso</h2>
+  <p>A tiene prioridad baja (3), C media (2), y B y D alta (1). Las llegadas y los ciclos son los de siempre.</p>
+  <div class="tabla"><table>
+    <tr><th>Instante</th><th>Qué pasa</th><th>En la CPU</th><th>Esperan (prioridad)</th></tr>
+    <tr><td>0</td><td>Llega A.</td><td>A</td><td>Nadie</td></tr>
+    <tr><td>1</td><td>Llega B. B le quita la CPU a A.</td><td>B</td><td>A (3)</td></tr>
+    <tr><td>4</td><td>Llega C. Termina B.</td><td>C</td><td>A (3)</td></tr>
+    <tr><td>5</td><td>Llega D. D le quita la CPU a C.</td><td>D</td><td>A (3), C (2)</td></tr>
+    <tr><td>7</td><td>Termina D.</td><td>C</td><td>A (3)</td></tr>
+    <tr><td>12</td><td>Termina C.</td><td>A</td><td>Nadie</td></tr>
+    <tr><td>16</td><td>Termina A.</td><td>Nadie</td><td>Nadie</td></tr>
+  </table></div>
+  <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/prioridades.svg" width="489" height="224" alt="Secuencia por prioridades: A del 0 al 1, B del 1 al 4, C del 4 al 5, D del 5 al 7, C del 7 al 12 y A del 12 al 16"></figure>
+  <p>En el instante 5 D le quita la CPU a C, que solo había hecho 1 de sus 6 ciclos. C no los pierde: cuando vuelve a entrar en el 7, sigue por donde iba y hace los 5 que le faltan.</p>
+
+  <h2>Las cuentas</h2>
+  <div class="tabla"><table class="cuentas">
+    <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Fin</th><th>Retorno</th><th>Espera</th></tr>
+    <tr><td>A</td><td>0</td><td>5</td><td>16</td><td>16</td><td>11</td></tr>
+    <tr><td>B</td><td>1</td><td>3</td><td>4</td><td>3</td><td>0</td></tr>
+    <tr><td>C</td><td>4</td><td>6</td><td>12</td><td>8</td><td>2</td></tr>
+    <tr><td>D</td><td>5</td><td>2</td><td>7</td><td>2</td><td>0</td></tr>
+    <tr><td>Media</td><td></td><td></td><td></td><td>7,25</td><td>3,25</td></tr>
+  </table></div>
+  <p class="nota"><a href="/guia-planificacion-de-procesos/simulador/#prioridades:0,5,3;1,3,1;4,6,2;5,2,1">Abrir este ejemplo en el simulador</a></p>
+  <p>B y D no esperan nada. A llegó el primero y es el último en terminar.</p>
+
+  <h2>La inanición</h2>
+  <p>Si no paran de llegar procesos de prioridad alta, A no vuelve a entrar nunca. Eso se llama inanición.</p>
+  <p>Para evitarlo, el sistema le sube la prioridad al que lleva mucho rato esperando. Antes o después le toca.</p>
+
+  <h2>Sin quitar la CPU</h2>
+  <p>También hay una versión no apropiativa: el que está en la CPU termina, y solo entonces se mira quién es el más prioritario.</p>
+  <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/prioridades-sin-quitar.svg" width="489" height="224" alt="Secuencia por prioridades sin quitar la CPU: A del 0 al 5, B del 5 al 8, D del 8 al 10 y C del 10 al 16" loading="lazy"></figure>
+  <p>La espera media sale igual, 3,25, pero cambia quién espera. Ahora los de prioridad alta se quedan parados: B espera 4 ciclos y D espera 3. Si el enunciado no dice cuál de las dos es, pregúntalo.</p>
+
+  <h2>Ejercicio</h2>
+  <section class="ejercicio" id="ej-cuatro-prioridades">
+    <h3>Ejercicio 3.1 · Dos con la misma prioridad</h3>
+    <p>Hazlo por prioridades, quitando la CPU. La 1 es la más alta.</p>
+    <div class="tabla"><table>
+      <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Prioridad</th></tr>
+      <tr><td>A</td><td>0</td><td>4</td><td>2</td></tr>
+      <tr><td>B</td><td>1</td><td>5</td><td>3</td></tr>
+      <tr><td>C</td><td>2</td><td>2</td><td>1</td></tr>
+      <tr><td>D</td><td>8</td><td>3</td><td>2</td></tr>
+    </table></div>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <div class="tabla"><table>
+          <tr><th>Instante</th><th>Qué pasa</th><th>En la CPU</th><th>Esperan (prioridad)</th></tr>
+          <tr><td>0</td><td>Llega A.</td><td>A</td><td>Nadie</td></tr>
+          <tr><td>1</td><td>Llega B.</td><td>A</td><td>B (3)</td></tr>
+          <tr><td>2</td><td>Llega C. C le quita la CPU a A.</td><td>C</td><td>B (3), A (2)</td></tr>
+          <tr><td>4</td><td>Termina C.</td><td>A</td><td>B (3)</td></tr>
+          <tr><td>6</td><td>Termina A.</td><td>B</td><td>Nadie</td></tr>
+          <tr><td>8</td><td>Llega D. D le quita la CPU a B.</td><td>D</td><td>B (3)</td></tr>
+          <tr><td>11</td><td>Termina D.</td><td>B</td><td>Nadie</td></tr>
+          <tr><td>14</td><td>Termina B.</td><td>Nadie</td><td>Nadie</td></tr>
+        </table></div>
+        <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/ej-cuatro-prioridades.svg" width="460" height="224" alt="Secuencia: A del 0 al 2, C del 2 al 4, A del 4 al 6, B del 6 al 8, D del 8 al 11 y B del 11 al 14" loading="lazy"></figure>
+        <div class="tabla"><table class="cuentas">
+          <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Fin</th><th>Retorno</th><th>Espera</th></tr>
+          <tr><td>A</td><td>0</td><td>4</td><td>6</td><td>6</td><td>2</td></tr>
+          <tr><td>B</td><td>1</td><td>5</td><td>14</td><td>13</td><td>8</td></tr>
+          <tr><td>C</td><td>2</td><td>2</td><td>4</td><td>2</td><td>0</td></tr>
+          <tr><td>D</td><td>8</td><td>3</td><td>11</td><td>3</td><td>0</td></tr>
+          <tr><td>Media</td><td></td><td></td><td></td><td>6</td><td>2,5</td></tr>
+        </table></div>
+        <p class="nota"><a href="/guia-planificacion-de-procesos/simulador/#prioridades:0,4,2;1,5,3;2,2,1;8,3,2">Abrir este ejercicio en el simulador</a></p>
+        <p>A y D tienen la misma prioridad, pero no llegan a coincidir. B es el que peor lo pasa: empieza en el 6 y en el 8 ya le quitan la CPU.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 4: SRT -->
+<article data-ruta="srt" data-nombre="SRT"
+  data-titulo="Algoritmo SRT (SRTF) con un ejemplo resuelto"
+  data-descripcion="El algoritmo SRT o SRTF resuelto paso a paso, con lo que le queda a cada proceso en cada instante. Por qué da la espera media más baja y por qué no se usa.">
+  <p class="antetitulo">Capítulo 4</p>
+  <h1>SRT: entra al que le queda menos</h1>
+  <p class="entradilla">SRT significa <i>Shortest Remaining Time</i>, el tiempo restante más corto. Entra el proceso al que le faltan menos ciclos para terminar. Si llega uno más corto, le quita la CPU al que está. En algunos libros pone SRTF y es lo mismo.</p>
+
+  <h2>El ejemplo, paso a paso</h2>
+  <p>Hay que llevar la cuenta de los ciclos que le quedan a cada uno. Solo hace falta mirarla cuando llega un proceso o cuando termina otro. En negrita, el que entra:</p>
+  <div class="tabla"><table>
+    <tr><th>Instante</th><th>A</th><th>B</th><th>C</th><th>D</th><th>En la CPU</th></tr>
+    <tr><td>0</td><td><b>5</b></td><td></td><td></td><td></td><td>A</td></tr>
+    <tr><td>1</td><td>4</td><td><b>3</b></td><td></td><td></td><td>B</td></tr>
+    <tr><td>4</td><td><b>4</b></td><td>Fin</td><td>6</td><td></td><td>A</td></tr>
+    <tr><td>5</td><td>3</td><td></td><td>6</td><td><b>2</b></td><td>D</td></tr>
+    <tr><td>7</td><td><b>3</b></td><td></td><td>6</td><td>Fin</td><td>A</td></tr>
+    <tr><td>10</td><td>Fin</td><td></td><td><b>6</b></td><td></td><td>C</td></tr>
+    <tr><td>16</td><td></td><td></td><td>Fin</td><td></td><td>Nadie</td></tr>
+  </table></div>
+  <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/srt.svg" width="489" height="224" alt="Secuencia con SRT: A del 0 al 1, B del 1 al 4, A del 4 al 5, D del 5 al 7, A del 7 al 10 y C del 10 al 16"></figure>
+  <p>En el instante 5 llega D, que necesita 2, y a A le quedan 3. Por eso D le quita la CPU. Lo que se compara es lo que le queda a cada uno, no los ciclos que tenía al principio.</p>
+  <p>Si empatan, sigue el que ya está en la CPU. Cambiarlo no serviría de nada.</p>
+
+  <h2>Las cuentas</h2>
+  <div class="tabla"><table class="cuentas">
+    <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Fin</th><th>Retorno</th><th>Espera</th></tr>
+    <tr><td>A</td><td>0</td><td>5</td><td>10</td><td>10</td><td>5</td></tr>
+    <tr><td>B</td><td>1</td><td>3</td><td>4</td><td>3</td><td>0</td></tr>
+    <tr><td>C</td><td>4</td><td>6</td><td>16</td><td>12</td><td>6</td></tr>
+    <tr><td>D</td><td>5</td><td>2</td><td>7</td><td>2</td><td>0</td></tr>
+    <tr><td>Media</td><td></td><td></td><td></td><td>6,75</td><td>2,75</td></tr>
+  </table></div>
+  <p class="nota"><a href="/guia-planificacion-de-procesos/simulador/#srt:0,5,3;1,3,1;4,6,2;5,2,1">Abrir este ejemplo en el simulador</a></p>
+  <p>Es la espera media más baja de los cuatro algoritmos. Pasa siempre, con cualquier ejercicio: si se quitan de en medio primero los más cortos, hacen esperar poco a los demás.</p>
+
+  <h2>Por qué no lo usan los sistemas</h2>
+  <ul>
+    <li><b>No se sabe cuánto va a tardar un proceso.</b> En el ejercicio lo dice el enunciado. Un sistema operativo no tiene ese dato cuando abres el navegador.</li>
+    <li><b>Un proceso largo puede no entrar nunca</b>, si siguen llegando cortos. Es la <a href="/guia-planificacion-de-procesos/prioridades/#la-inanicion">inanición</a> otra vez.</li>
+  </ul>
+
+  <h2>SRT y SJF</h2>
+  <p>En muchos apuntes sale otro que se llama SJF, <i>Shortest Job First</i>. También entra el más corto, pero se queda en la CPU hasta que termina. En mi clase solo dimos SRT. Si te piden SJF, el <a href="/guia-planificacion-de-procesos/simulador/#srt-no:0,5,3;1,3,1;4,6,2;5,2,1">simulador</a> lo hace: elige SRT y «Espera a que termine el otro».</p>
+
+  <h2>Ejercicio</h2>
+  <section class="ejercicio" id="ej-srt-empate">
+    <h3>Ejercicio 4.1 · Un empate en el instante 2</h3>
+    <p>Haz la secuencia con SRT. A llega en el 0 y necesita 6 ciclos, B llega en el 2 y necesita 4, C llega en el 3 y necesita 1, y D llega en el 8 y necesita 2.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>En el instante 2 llega B con 4 ciclos y a A le quedan otros 4. Es un empate, así que sigue A.</p>
+        <div class="tabla"><table>
+          <tr><th>Instante</th><th>Qué pasa</th><th>En la CPU</th><th>Esperan (lo que les queda)</th></tr>
+          <tr><td>0</td><td>Llega A.</td><td>A</td><td>Nadie</td></tr>
+          <tr><td>2</td><td>Llega B.</td><td>A</td><td>B (4)</td></tr>
+          <tr><td>3</td><td>Llega C. C le quita la CPU a A.</td><td>C</td><td>B (4), A (3)</td></tr>
+          <tr><td>4</td><td>Termina C.</td><td>A</td><td>B (4)</td></tr>
+          <tr><td>7</td><td>Termina A.</td><td>B</td><td>Nadie</td></tr>
+          <tr><td>8</td><td>Llega D. D le quita la CPU a B.</td><td>D</td><td>B (3)</td></tr>
+          <tr><td>10</td><td>Termina D.</td><td>B</td><td>Nadie</td></tr>
+          <tr><td>13</td><td>Termina B.</td><td>Nadie</td><td>Nadie</td></tr>
+        </table></div>
+        <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/ej-srt-empate.svg" width="460" height="224" alt="Secuencia: A del 0 al 3, C del 3 al 4, A del 4 al 7, B del 7 al 8, D del 8 al 10 y B del 10 al 13" loading="lazy"></figure>
+        <div class="tabla"><table class="cuentas">
+          <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Fin</th><th>Retorno</th><th>Espera</th></tr>
+          <tr><td>A</td><td>0</td><td>6</td><td>7</td><td>7</td><td>1</td></tr>
+          <tr><td>B</td><td>2</td><td>4</td><td>13</td><td>11</td><td>7</td></tr>
+          <tr><td>C</td><td>3</td><td>1</td><td>4</td><td>1</td><td>0</td></tr>
+          <tr><td>D</td><td>8</td><td>2</td><td>10</td><td>2</td><td>0</td></tr>
+          <tr><td>Media</td><td></td><td></td><td></td><td>5,25</td><td>2</td></tr>
+        </table></div>
+        <p class="nota"><a href="/guia-planificacion-de-procesos/simulador/#srt:0,6,1;2,4,1;3,1,1;8,2,1">Abrir este ejercicio en el simulador</a></p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 5: los cuatro algoritmos con los mismos datos -->
+<article data-ruta="comparacion" data-nombre="Comparación"
+  data-titulo="FIFO, Round Robin, prioridades y SRT comparados"
+  data-descripcion="Los cuatro algoritmos de planificación con los mismos procesos: qué secuencia da cada uno, cuál tiene menos espera media y cuándo viene bien cada uno.">
+  <p class="antetitulo">Capítulo 5</p>
+  <h1>Los cuatro algoritmos con los mismos procesos</h1>
+  <p class="entradilla">El trabajo es el mismo en los cuatro casos: 16 ciclos de CPU. Lo único que cambia es el orden, y con eso basta para que la espera media pase de 5,5 a 2,75.</p>
+
+  <h2>Las cuatro secuencias</h2>
+  <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/comparacion.svg" width="545" height="183" alt="Las secuencias de FIFO, Round Robin con quantum 2, prioridades y SRT, una debajo de otra. Cada proceso va de un color"></figure>
+  <div class="tabla"><table>
+    <tr><th>Algoritmo</th><th>Retorno medio</th><th>Espera media</th><th>Cambios de proceso</th></tr>
+    <tr><td>FIFO</td><td>8,25</td><td>4,25</td><td>3</td></tr>
+    <tr><td>Round Robin (quantum 2)</td><td>9,5</td><td>5,5</td><td>7</td></tr>
+    <tr><td>Por prioridades</td><td>7,25</td><td>3,25</td><td>5</td></tr>
+    <tr><td>SRT</td><td>6,75</td><td>2,75</td><td>5</td></tr>
+  </table></div>
+  <p>Estos números son de este ejercicio. Con otros procesos cambian, menos una cosa: SRT siempre da la espera media más baja.</p>
+
+  <h2>Cuándo acaba cada proceso</h2>
+  <div class="tabla"><table>
+    <tr><th>Proceso</th><th>FIFO</th><th>Round Robin</th><th>Prioridades</th><th>SRT</th></tr>
+    <tr><td>A</td><td>5</td><td>12</td><td>16</td><td>10</td></tr>
+    <tr><td>B</td><td>8</td><td>9</td><td>4</td><td>4</td></tr>
+    <tr><td>C</td><td>14</td><td>16</td><td>12</td><td>16</td></tr>
+    <tr><td>D</td><td>16</td><td>11</td><td>7</td><td>7</td></tr>
+  </table></div>
+  <p>Con Round Robin nadie termina pronto, pero todos van avanzando. D es corto y con FIFO es el último. A tiene prioridad baja y por prioridades acaba en el 16, cuando con FIFO había acabado en el 5.</p>
+
+  <h2>Cuándo viene bien cada uno</h2>
+  <div class="tabla"><table>
+    <tr><th>Algoritmo</th><th>A favor</th><th>En contra</th></tr>
+    <tr><td>FIFO</td><td>Es el más fácil y casi no hay cambios de proceso</td><td>Uno largo hace esperar a todos</td></tr>
+    <tr><td>Round Robin</td><td>Reparte la CPU por igual. Si hay alguien delante de la pantalla, no se le queda nada parado</td><td>Se tarda más en acabar y hay muchos cambios</td></tr>
+    <tr><td>Prioridades</td><td>Lo importante va primero</td><td>Lo que tiene poca prioridad puede no entrar nunca</td></tr>
+    <tr><td>SRT</td><td>La espera media más baja</td><td>Hay que saber cuánto le queda a cada proceso, y eso no se sabe</td></tr>
+  </table></div>
+
+  <h2>Qué hace un sistema de verdad</h2>
+  <p>Los mezcla. Windows tiene 32 prioridades, de la 0 a la 31. Entra siempre lo que tiene la más alta, y entre los que empatan hace Round Robin. Es la idea de las colas múltiples: una cola por prioridad.</p>
+  <p>En el <a href="/guia-planificacion-de-procesos/procesos-en-linux/">capítulo 7</a> se ve en Linux cómo se reparten la CPU tres procesos iguales.</p>
+</article>
+
+<!-- Capítulo 6: interbloqueo y sección crítica -->
+<article data-ruta="interbloqueo" data-nombre="Interbloqueo"
+  data-titulo="Interbloqueo: las cuatro condiciones, con ejemplos"
+  data-descripcion="Qué es un interbloqueo o deadlock, las cuatro condiciones que tienen que darse a la vez, cómo se evita y qué es la sección crítica. Con un ejercicio.">
+  <p class="antetitulo">Capítulo 6</p>
+  <h1>Interbloqueo: cuándo pasa y cómo se evita</h1>
+  <p class="entradilla">Dos procesos se quedan esperándose el uno al otro y ninguno puede seguir. También se llama <i>deadlock</i> o abrazo mortal.</p>
+
+  <h2>Un ejemplo con dos procesos</h2>
+  <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/interbloqueo.svg" width="512" height="256" alt="El proceso A tiene la impresora y espera el escáner. El proceso B tiene el escáner y espera la impresora"></figure>
+  <ol>
+    <li>A pide la impresora y se la dan.</li>
+    <li>B pide el escáner y se lo dan.</li>
+    <li>A pide el escáner. Lo tiene B, así que se bloquea.</li>
+    <li>B pide la impresora. La tiene A, así que también se bloquea.</li>
+  </ol>
+  <p>A no suelta la impresora hasta tener el escáner, y B no suelta el escáner hasta tener la impresora. Se quedan así para siempre.</p>
+
+  <h2>Las cuatro condiciones</h2>
+  <p>Tienen que darse las cuatro a la vez. Si falta una, no hay interbloqueo.</p>
+  <div class="tabla"><table>
+    <tr><th>Condición</th><th>Qué significa</th><th>En el ejemplo</th></tr>
+    <tr><td>Exclusión mutua</td><td>El recurso solo lo puede usar uno a la vez</td><td>La impresora no puede mezclar dos trabajos</td></tr>
+    <tr><td>Posesión y espera</td><td>Un proceso tiene un recurso y espera otro sin soltar el suyo</td><td>A espera el escáner con la impresora cogida</td></tr>
+    <tr><td>No apropiación</td><td>El recurso no se le puede quitar. Lo suelta él cuando termina</td><td>El sistema no le quita la impresora a A</td></tr>
+    <tr><td>Espera circular</td><td>Cada uno espera algo que tiene el siguiente, y el último espera al primero</td><td>A espera a B y B espera a A</td></tr>
+  </table></div>
+
+  <h2>Qué puede hacer el sistema</h2>
+  <ul>
+    <li><b>Prevenir.</b> Se ponen reglas para que una de las cuatro no se pueda dar. Por ejemplo, pedir siempre los recursos en el mismo orden: primero la impresora y después el escáner. Así B no tendría el escáner sin tener antes la impresora, y no hay espera circular.</li>
+    <li><b>Evitar.</b> Antes de dar un recurso, el sistema mira si eso puede acabar en un bloqueo. Si puede, hace esperar al que lo pide.</li>
+    <li><b>Detectar y recuperar.</b> Deja que pase, lo busca cada cierto tiempo y lo rompe. Lo normal es terminar uno de los procesos.</li>
+    <li><b>Algoritmo del avestruz.</b> No hacer nada. Si pasa muy pocas veces, sale más barato reiniciar que estar comprobándolo siempre.</li>
+  </ul>
+
+  <h2>Interbloqueo o inanición</h2>
+  <p>Se confunden mucho. En el interbloqueo no avanza ninguno de los que se esperan. En la <a href="/guia-planificacion-de-procesos/prioridades/#la-inanicion">inanición</a> los demás sí avanzan, y hay uno al que no le toca nunca.</p>
+
+  <h2>La sección crítica</h2>
+  <p>Es la parte de un programa donde usa algo que comparte con otros. Si dos procesos entran a la vez, el resultado puede salir mal. Aquí los dos quieren sumar 1 a un contador que vale 10:</p>
+  <div class="tabla"><table>
+    <tr><th>Instante</th><th>Proceso A</th><th>Proceso B</th><th>Contador</th></tr>
+    <tr><td>1</td><td>Lee 10</td><td></td><td>10</td></tr>
+    <tr><td>2</td><td></td><td>Lee 10</td><td>10</td></tr>
+    <tr><td>3</td><td>Suma y guarda 11</td><td></td><td>11</td></tr>
+    <tr><td>4</td><td></td><td>Suma y guarda 11</td><td>11</td></tr>
+  </table></div>
+  <p>Debería valer 12. La solución es la exclusión mutua: mientras uno está en su sección crítica, los demás esperan fuera. Se puede esperar de dos formas:</p>
+  <ul>
+    <li><b>Espera activa.</b> El proceso pregunta una y otra vez si ya puede entrar. Mientras pregunta está gastando CPU.</li>
+    <li><b>Espera no activa.</b> El proceso se bloquea y el sistema lo despierta cuando le toca.</li>
+  </ul>
+
+  <h2>Ejercicio</h2>
+  <section class="ejercicio" id="ej-tres-recursos">
+    <h3>Ejercicio 6.1 · ¿Hay interbloqueo?</h3>
+    <p>De cada recurso solo hay uno. Di en qué caso hay interbloqueo y qué procesos se quedan parados.</p>
+    <div class="tabla"><table>
+      <tr><th>Proceso</th><th>Caso 1: tiene</th><th>Caso 1: espera</th><th>Caso 2: tiene</th><th>Caso 2: espera</th></tr>
+      <tr><td>A</td><td>Impresora</td><td>Escáner</td><td>Impresora</td><td>Escáner</td></tr>
+      <tr><td>B</td><td>Escáner</td><td>Disco USB</td><td>Escáner</td><td>Disco USB</td></tr>
+      <tr><td>C</td><td>Disco USB</td><td>Nada</td><td>Disco USB</td><td>Impresora</td></tr>
+    </table></div>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p><b>Caso 1: no hay.</b> C no espera nada, así que termina y suelta el disco. Entonces lo coge B, termina y suelta el escáner. Por último lo coge A.</p>
+        <p><b>Caso 2: sí hay.</b> A espera a B, B espera a C y C espera a A. El círculo está cerrado y se quedan parados los tres.</p>
+        <p>El truco es seguir las flechas de quién espera a quién. Si vuelves al proceso del que has salido, hay interbloqueo.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 7: los procesos en Linux. Lo que sale en los bloques es lo que contestó el servidor de pruebas -->
+<article data-ruta="procesos-en-linux" data-nombre="Procesos en Linux"
+  data-titulo="Procesos en Linux: ps, top, jobs y kill"
+  data-descripcion="Ver los procesos de Linux y su estado con ps y top, pararlos, mandarlos a segundo plano con bg y terminarlos con kill. Con la salida de cada comando.">
+  <p class="antetitulo">Capítulo 7</p>
+  <h1>Ver, parar y terminar procesos en Linux</h1>
+  <p class="entradilla">Lo de los capítulos anteriores se puede ver en cualquier Linux. El comando <code>yes</code> escribe una «y» detrás de otra sin parar, y si se manda a <code>/dev/null</code> solo gasta CPU. Viene muy bien para probar.</p>
+  <p>Lo he hecho en el Ubuntu Server de <a href="/guia-ubuntu-server/">esta otra guía</a>, que es una máquina virtual con un solo núcleo. Si no has usado nunca la terminal, empieza por los <a href="/guia-linux/">comandos de Linux</a>. Los mensajes salen en inglés. En otro equipo pueden salir en español.</p>
+
+  <h2>Parar un proceso y mandarlo a segundo plano</h2>
+  <pre data-lenguaje="bash"><code>yes &gt; /dev/null</code></pre>
+  <p>La consola se queda ocupada. Con <kbd>Ctrl</kbd> + <kbd>Z</kbd> el proceso se para, pero no termina:</p>
+  <pre class="salida"><code>^Z
+[1]+  Stopped                    yes &gt; /dev/null</code></pre>
+  <p>El 1 entre corchetes es el número de tarea de esta consola. Con <code>bg</code> sigue en segundo plano y la consola queda libre:</p>
+  <pre data-lenguaje="bash"><code>bg %1
+jobs</code></pre>
+  <pre class="salida"><code>[1]+ yes &gt; /dev/null &amp;
+[1]+  Running                    yes &gt; /dev/null &amp;</code></pre>
+  <p>Para lanzarlo en segundo plano desde el principio se le pone <code>&amp;</code> al final. Y con <code>fg %1</code> vuelve a primer plano.</p>
+
+  <h2>En qué estado está cada proceso</h2>
+  <pre data-lenguaje="bash"><code>ps -o pid,ppid,stat,pcpu,cmd</code></pre>
+  <p>Si lo lanzas con el <code>yes</code> parado, antes del <code>bg</code>, contesta esto:</p>
+  <pre class="salida"><code>    PID    PPID STAT %CPU CMD
+   1629    1628 Ss    0.0 bash
+   1655    1629 T    26.5 yes
+   1697    1629 R+   66.6 ps -o pid,ppid,stat,pcpu,cmd</code></pre>
+  <p>PID es el número del proceso y PPID, el del proceso que lo ha creado. Los dos últimos los ha creado <code>bash</code>, y por eso su PPID es 1629. La primera letra de STAT es el estado:</p>
+  <div class="tabla"><table>
+    <tr><th>Letra</th><th>Qué significa en Linux</th><th>En la teoría</th></tr>
+    <tr><td>R</td><td>En la CPU o esperando su turno</td><td>En ejecución o preparado</td></tr>
+    <tr><td>S</td><td>Dormido, esperando algo</td><td>Bloqueado</td></tr>
+    <tr><td>D</td><td>Esperando al disco. No se le puede interrumpir</td><td>Bloqueado</td></tr>
+    <tr><td>T</td><td>Parado, por ejemplo con Ctrl + Z</td><td>Ninguno de los tres</td></tr>
+    <tr><td>Z</td><td>Zombi: ha terminado, pero su padre todavía no lo ha recogido</td><td>Ninguno de los tres</td></tr>
+  </table></div>
+  <p>Linux no separa los dos primeros estados de la teoría: preparado y en ejecución salen con la misma R.</p>
+
+  <h2>Cómo se reparten la CPU tres procesos</h2>
+  <p>Con tres <code>yes</code> a la vez y un solo núcleo, a cada uno le toca un tercio:</p>
+  <pre data-lenguaje="bash"><code>yes &gt; /dev/null &amp;
+yes &gt; /dev/null &amp;
+yes &gt; /dev/null &amp;
+top</code></pre>
+  <pre class="salida"><code>    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+   2041 juanma    20   0   18812   8604   6260 R  33,1   0,5   0:02.10 yes
+   2042 juanma    20   0   18812   8616   6276 R  33,1   0,5   0:02.10 yes
+   2043 juanma    20   0   18812   8740   6396 R  32,9   0,5   0:02.09 yes</code></pre>
+  <p>Van turnándose, como en <a href="/guia-planificacion-de-procesos/round-robin/">Round Robin</a>, pero tan rápido que parece que se ejecutan a la vez. Si tu equipo tiene varios núcleos, cada <code>yes</code> se va a uno distinto y salen todos cerca del 100 %. Se sale de <code>top</code> con <kbd>Q</kbd>.</p>
+
+  <h2>A la vez o en fila</h2>
+  <p>Con <code>yes</code> no se ve cuándo acaba cada uno, porque no acaba. Para eso he usado una tarea que tarda 1,4 segundos ella sola. La he lanzado tres veces a la vez y después las tres en fila:</p>
+  <div class="tabla"><table>
+    <tr><th></th><th>Acaba A</th><th>Acaba B</th><th>Acaba C</th><th>Media</th></tr>
+    <tr><td>Las tres a la vez</td><td>4,4 s</td><td>4,4 s</td><td>4,4 s</td><td>4,4 s</td></tr>
+    <tr><td>En fila, una detrás de otra</td><td>1,5 s</td><td>3,0 s</td><td>4,5 s</td><td>3,0 s</td></tr>
+  </table></div>
+  <p>Es lo mismo que sale en los ejercicios. Repartiendo la CPU, como en Round Robin, avanzan todas y acaban todas tarde. En fila, como en FIFO, la media es mejor, pero la última no empieza hasta que terminan las otras dos.</p>
+  <pre data-lenguaje="bash"><code># La tarea: calcular el SHA-256 de 1200 MB de ceros
+time head -c 1200M /dev/zero | sha256sum</code></pre>
+
+  <h2>Terminar un proceso</h2>
+  <pre data-lenguaje="bash"><code># Por su número de tarea
+kill %1
+
+# Por su PID
+kill 1797
+
+# Todos los que se llaman así
+killall yes</code></pre>
+  <p>Con <code>kill</code> el sistema le pide que termine, y al proceso le da tiempo a cerrar sus cosas. Si no hace caso, <code>kill -9</code> lo corta sin preguntar. Es mejor probar primero sin el 9.</p>
+  <pre class="salida"><code>$ jobs
+[1]-  Terminated                 yes &gt; /dev/null
+[3]+  Running                    yes &gt; /dev/null &amp;</code></pre>
+
+  <h2>Quién ha creado a quién</h2>
+  <pre data-lenguaje="bash"><code>pstree -p $$</code></pre>
+  <pre class="salida"><code>bash(1629)─┬─pstree(1856)
+           └─yes(1797)</code></pre>
+  <p><code>$$</code> es el PID de la consola en la que estás. Sin nada detrás, <code>pstree</code> enseña el árbol del sistema entero, que empieza en <code>systemd</code>, el proceso 1.</p>
+
+  <h2>Chuleta</h2>
+  <div class="tabla"><table>
+    <tr><th>Comando</th><th>Para qué</th></tr>
+    <tr><td><code>ps aux</code></td><td>Todos los procesos del sistema</td></tr>
+    <tr><td><code>top</code></td><td>Lo mismo, actualizándose. Con <kbd>S</kbd> se cambia cada cuántos segundos</td></tr>
+    <tr><td><code>jobs</code></td><td>Las tareas de esta consola</td></tr>
+    <tr><td><code>bg %1</code></td><td>Que la tarea 1 siga en segundo plano</td></tr>
+    <tr><td><code>fg %1</code></td><td>Que la tarea 1 vuelva a primer plano</td></tr>
+    <tr><td><code>kill PID</code></td><td>Pedirle a un proceso que termine</td></tr>
+    <tr><td><code>pstree -p</code></td><td>El árbol de procesos, con sus PID</td></tr>
+  </table></div>
+</article>
+
+<!-- Capítulo 8: ejercicios -->
+<article data-ruta="ejercicios-resueltos" data-nombre="Ejercicios resueltos"
+  data-titulo="Ejercicios resueltos de planificación de procesos"
+  data-descripcion="Ocho ejercicios de planificación de procesos resueltos: FIFO, Round Robin, prioridades y SRT, uno como los de examen, encontrar fallos e interbloqueo.">
+  <p class="antetitulo">Capítulo 8</p>
+  <h1>Ejercicios resueltos de planificación de procesos</h1>
+  <p class="entradilla">Hazlos en papel cuadriculado antes de abrir la solución. Si no te sale igual, busca el primer instante en el que cambia: a partir de ahí ya va todo mal. Cada solución se puede abrir también en el simulador.</p>
+
+  <h2>Con un algoritmo</h2>
+  <section class="ejercicio" id="ej-cinco-fifo">
+    <h3>Ejercicio 8.1 · FIFO con cinco procesos</h3>
+    <p>Haz la secuencia y las cuentas con FIFO. ¿Cuál tiene la penalización más alta?</p>
+    <div class="tabla"><table>
+      <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th></tr>
+      <tr><td>A</td><td>0</td><td>4</td></tr>
+      <tr><td>B</td><td>1</td><td>7</td></tr>
+      <tr><td>C</td><td>3</td><td>2</td></tr>
+      <tr><td>D</td><td>6</td><td>3</td></tr>
+      <tr><td>E</td><td>9</td><td>1</td></tr>
+    </table></div>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/ej-cinco-fifo.svg" width="514" height="249" alt="Secuencia: A del 0 al 4, B del 4 al 11, C del 11 al 13, D del 13 al 16 y E del 16 al 17" loading="lazy"></figure>
+        <div class="tabla"><table class="cuentas">
+          <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Fin</th><th>Retorno</th><th>Espera</th></tr>
+          <tr><td>A</td><td>0</td><td>4</td><td>4</td><td>4</td><td>0</td></tr>
+          <tr><td>B</td><td>1</td><td>7</td><td>11</td><td>10</td><td>3</td></tr>
+          <tr><td>C</td><td>3</td><td>2</td><td>13</td><td>10</td><td>8</td></tr>
+          <tr><td>D</td><td>6</td><td>3</td><td>16</td><td>10</td><td>7</td></tr>
+          <tr><td>E</td><td>9</td><td>1</td><td>17</td><td>8</td><td>7</td></tr>
+          <tr><td>Media</td><td></td><td></td><td></td><td>8,4</td><td>5</td></tr>
+        </table></div>
+        <p class="nota"><a href="/guia-planificacion-de-procesos/simulador/#fifo:0,4,1;1,7,1;3,2,1;6,3,1;9,1,1">Abrir este ejercicio en el simulador</a></p>
+        <p>La de E: 8 ÷ 1 = <b>8</b>. Necesita un solo ciclo y tarda 8 desde que llega. C tarda más, 10, pero necesitaba 2 y su penalización es 5.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-dos-quantum">
+    <h3>Ejercicio 8.2 · Round Robin con dos quantum</h3>
+    <p>Hazlo con <b>quantum 2</b> y con <b>quantum 4</b>. ¿Con cuál se espera menos?</p>
+    <div class="tabla"><table>
+      <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th></tr>
+      <tr><td>A</td><td>0</td><td>6</td></tr>
+      <tr><td>B</td><td>1</td><td>4</td></tr>
+      <tr><td>C</td><td>3</td><td>5</td></tr>
+    </table></div>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p><b>Quantum 2:</b></p>
+        <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/ej-quantum-2.svg" width="464" height="199" alt="Secuencia con quantum 2: A del 0 al 2, B del 2 al 4, A del 4 al 6, C del 6 al 8, B del 8 al 10, A del 10 al 12 y C del 12 al 15" loading="lazy"></figure>
+        <div class="tabla"><table class="cuentas">
+          <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Fin</th><th>Retorno</th><th>Espera</th></tr>
+          <tr><td>A</td><td>0</td><td>6</td><td>12</td><td>12</td><td>6</td></tr>
+          <tr><td>B</td><td>1</td><td>4</td><td>10</td><td>9</td><td>5</td></tr>
+          <tr><td>C</td><td>3</td><td>5</td><td>15</td><td>12</td><td>7</td></tr>
+          <tr><td>Media</td><td></td><td></td><td></td><td>11</td><td>6</td></tr>
+        </table></div>
+        <p class="nota"><a href="/guia-planificacion-de-procesos/simulador/#rr-2:0,6,1;1,4,1;3,5,1">Abrir este ejercicio en el simulador</a></p>
+        <p><b>Quantum 4:</b></p>
+        <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/ej-quantum-4.svg" width="464" height="199" alt="Secuencia con quantum 4: A del 0 al 4, B del 4 al 8, C del 8 al 12, A del 12 al 14 y C del 14 al 15" loading="lazy"></figure>
+        <div class="tabla"><table class="cuentas">
+          <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Fin</th><th>Retorno</th><th>Espera</th></tr>
+          <tr><td>A</td><td>0</td><td>6</td><td>14</td><td>14</td><td>8</td></tr>
+          <tr><td>B</td><td>1</td><td>4</td><td>8</td><td>7</td><td>3</td></tr>
+          <tr><td>C</td><td>3</td><td>5</td><td>15</td><td>12</td><td>7</td></tr>
+          <tr><td>Media</td><td></td><td></td><td></td><td>11</td><td>6</td></tr>
+        </table></div>
+        <p class="nota"><a href="/guia-planificacion-de-procesos/simulador/#rr-4:0,6,1;1,4,1;3,5,1">Abrir este ejercicio en el simulador</a></p>
+        <p><b>La espera media es la misma, 6.</b> Lo que cambia es a quién le toca esperar: con quantum 4, B termina en su primer turno y A sale perdiendo. También hay menos cambios de proceso, 4 en vez de 6.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-quitando-o-no">
+    <h3>Ejercicio 8.3 · Prioridades, quitando la CPU y sin quitarla</h3>
+    <p>La prioridad 1 es la más alta. Haz las dos versiones.</p>
+    <div class="tabla"><table>
+      <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Prioridad</th></tr>
+      <tr><td>A</td><td>0</td><td>6</td><td>3</td></tr>
+      <tr><td>B</td><td>2</td><td>4</td><td>1</td></tr>
+      <tr><td>C</td><td>3</td><td>3</td><td>2</td></tr>
+      <tr><td>D</td><td>5</td><td>2</td><td>1</td></tr>
+    </table></div>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p><b>Quitando la CPU:</b></p>
+        <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/ej-quitando.svg" width="464" height="224" alt="Secuencia quitando la CPU: A del 0 al 2, B del 2 al 6, D del 6 al 8, C del 8 al 11 y A del 11 al 15" loading="lazy"></figure>
+        <div class="tabla"><table class="cuentas">
+          <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Fin</th><th>Retorno</th><th>Espera</th></tr>
+          <tr><td>A</td><td>0</td><td>6</td><td>15</td><td>15</td><td>9</td></tr>
+          <tr><td>B</td><td>2</td><td>4</td><td>6</td><td>4</td><td>0</td></tr>
+          <tr><td>C</td><td>3</td><td>3</td><td>11</td><td>8</td><td>5</td></tr>
+          <tr><td>D</td><td>5</td><td>2</td><td>8</td><td>3</td><td>1</td></tr>
+          <tr><td>Media</td><td></td><td></td><td></td><td>7,5</td><td>3,75</td></tr>
+        </table></div>
+        <p class="nota"><a href="/guia-planificacion-de-procesos/simulador/#prioridades:0,6,3;2,4,1;3,3,2;5,2,1">Abrir este ejercicio en el simulador</a></p>
+        <p>D llega en el 5 con la misma prioridad que B, que está en la CPU. Como no tiene más, espera a que termine.</p>
+        <p><b>Sin quitarla:</b></p>
+        <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/ej-sin-quitar.svg" width="464" height="224" alt="Secuencia sin quitar la CPU: A del 0 al 6, B del 6 al 10, D del 10 al 12 y C del 12 al 15" loading="lazy"></figure>
+        <div class="tabla"><table class="cuentas">
+          <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Fin</th><th>Retorno</th><th>Espera</th></tr>
+          <tr><td>A</td><td>0</td><td>6</td><td>6</td><td>6</td><td>0</td></tr>
+          <tr><td>B</td><td>2</td><td>4</td><td>10</td><td>8</td><td>4</td></tr>
+          <tr><td>C</td><td>3</td><td>3</td><td>15</td><td>12</td><td>9</td></tr>
+          <tr><td>D</td><td>5</td><td>2</td><td>12</td><td>7</td><td>5</td></tr>
+          <tr><td>Media</td><td></td><td></td><td></td><td>8,25</td><td>4,5</td></tr>
+        </table></div>
+        <p class="nota"><a href="/guia-planificacion-de-procesos/simulador/#prioridades-no:0,6,3;2,4,1;3,3,2;5,2,1">Abrir este ejercicio en el simulador</a></p>
+        <p>A, que es el de menos prioridad, no espera nada y hace esperar a los demás. La media sube de 3,75 a 4,5.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-cinco-srt">
+    <h3>Ejercicio 8.4 · SRT con cinco procesos</h3>
+    <div class="tabla"><table>
+      <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th></tr>
+      <tr><td>A</td><td>0</td><td>7</td></tr>
+      <tr><td>B</td><td>2</td><td>4</td></tr>
+      <tr><td>C</td><td>3</td><td>1</td></tr>
+      <tr><td>D</td><td>5</td><td>2</td></tr>
+      <tr><td>E</td><td>12</td><td>3</td></tr>
+    </table></div>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <div class="tabla"><table>
+          <tr><th>Instante</th><th>Qué pasa</th><th>En la CPU</th><th>Esperan (lo que les queda)</th></tr>
+          <tr><td>0</td><td>Llega A.</td><td>A</td><td>Nadie</td></tr>
+          <tr><td>2</td><td>Llega B. B le quita la CPU a A.</td><td>B</td><td>A (5)</td></tr>
+          <tr><td>3</td><td>Llega C. C le quita la CPU a B.</td><td>C</td><td>A (5), B (3)</td></tr>
+          <tr><td>4</td><td>Termina C.</td><td>B</td><td>A (5)</td></tr>
+          <tr><td>5</td><td>Llega D.</td><td>B</td><td>A (5), D (2)</td></tr>
+          <tr><td>7</td><td>Termina B.</td><td>D</td><td>A (5)</td></tr>
+          <tr><td>9</td><td>Termina D.</td><td>A</td><td>Nadie</td></tr>
+          <tr><td>12</td><td>Llega E.</td><td>A</td><td>E (3)</td></tr>
+          <tr><td>14</td><td>Termina A.</td><td>E</td><td>Nadie</td></tr>
+          <tr><td>17</td><td>Termina E.</td><td>Nadie</td><td>Nadie</td></tr>
+        </table></div>
+        <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/ej-cinco-srt.svg" width="514" height="249" alt="Secuencia: A del 0 al 2, B del 2 al 3, C del 3 al 4, B del 4 al 7, D del 7 al 9, A del 9 al 14 y E del 14 al 17" loading="lazy"></figure>
+        <div class="tabla"><table class="cuentas">
+          <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Fin</th><th>Retorno</th><th>Espera</th></tr>
+          <tr><td>A</td><td>0</td><td>7</td><td>14</td><td>14</td><td>7</td></tr>
+          <tr><td>B</td><td>2</td><td>4</td><td>7</td><td>5</td><td>1</td></tr>
+          <tr><td>C</td><td>3</td><td>1</td><td>4</td><td>1</td><td>0</td></tr>
+          <tr><td>D</td><td>5</td><td>2</td><td>9</td><td>4</td><td>2</td></tr>
+          <tr><td>E</td><td>12</td><td>3</td><td>17</td><td>5</td><td>2</td></tr>
+          <tr><td>Media</td><td></td><td></td><td></td><td>5,8</td><td>2,4</td></tr>
+        </table></div>
+        <p class="nota"><a href="/guia-planificacion-de-procesos/simulador/#srt:0,7,1;2,4,1;3,1,1;5,2,1;12,3,1">Abrir este ejercicio en el simulador</a></p>
+        <p>Hay dos momentos que engañan. En el 5 llega D con 2 ciclos y a B le quedan otros 2: es un empate y sigue B. En el 12 llega E con 3, pero a A solo le quedan 2, así que sigue A.</p>
+      </div>
+    </details>
+  </section>
+
+  <h2>Uno como los de examen</h2>
+  <section class="ejercicio" id="ej-examen">
+    <h3>Ejercicio 8.5 · Cuatro procesos y tres algoritmos</h3>
+    <p>Llegan cuatro procesos seguidos: A en el 0, B en el 1, C en el 2 y D en el 3. A necesita 4 ciclos, B necesita 5, C necesita 3 y D necesita 4. C es de prioridad alta, A y D de prioridad media, y B de prioridad baja.</p>
+    <p>Haz la secuencia y las cuentas por prioridades y con Round Robin de quantum 1. Con FIFO, solo la secuencia.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p><b>Por prioridades.</b> Pongo alta = 1, media = 2 y baja = 3.</p>
+        <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/ej-examen-prioridades.svg" width="489" height="224" alt="Secuencia por prioridades: A del 0 al 2, C del 2 al 5, A del 5 al 7, D del 7 al 11 y B del 11 al 16" loading="lazy"></figure>
+        <div class="tabla"><table class="cuentas">
+          <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Fin</th><th>Retorno</th><th>Espera</th></tr>
+          <tr><td>A</td><td>0</td><td>4</td><td>7</td><td>7</td><td>3</td></tr>
+          <tr><td>B</td><td>1</td><td>5</td><td>16</td><td>15</td><td>10</td></tr>
+          <tr><td>C</td><td>2</td><td>3</td><td>5</td><td>3</td><td>0</td></tr>
+          <tr><td>D</td><td>3</td><td>4</td><td>11</td><td>8</td><td>4</td></tr>
+          <tr><td>Media</td><td></td><td></td><td></td><td>8,25</td><td>4,25</td></tr>
+        </table></div>
+        <p class="nota"><a href="/guia-planificacion-de-procesos/simulador/#prioridades:0,4,2;1,5,3;2,3,1;3,4,2">Abrir este ejercicio en el simulador</a></p>
+        <p>Cuando C termina, en el 5, esperan A y D con la misma prioridad. Entra A, que llegó antes.</p>
+        <p><b>Round Robin con quantum 1.</b> Aquí hay que ir escribiendo la cola en cada instante:</p>
+        <div class="tabla"><table>
+          <tr><th>Instante</th><th>Qué pasa</th><th>En la CPU</th><th>Cola</th></tr>
+          <tr><td>0</td><td>Llega A.</td><td>A</td><td>Nadie</td></tr>
+          <tr><td>1</td><td>Llega B. A gasta su quantum. Le quedan 3 ciclos.</td><td>B</td><td>A</td></tr>
+          <tr><td>2</td><td>Llega C. B gasta su quantum. Le quedan 4 ciclos.</td><td>A</td><td>C, B</td></tr>
+          <tr><td>3</td><td>Llega D. A gasta su quantum. Le quedan 2 ciclos.</td><td>C</td><td>B, D, A</td></tr>
+          <tr><td>4</td><td>C gasta su quantum. Le quedan 2 ciclos.</td><td>B</td><td>D, A, C</td></tr>
+          <tr><td>5</td><td>B gasta su quantum. Le quedan 3 ciclos.</td><td>D</td><td>A, C, B</td></tr>
+          <tr><td>6</td><td>D gasta su quantum. Le quedan 3 ciclos.</td><td>A</td><td>C, B, D</td></tr>
+          <tr><td>7</td><td>A gasta su quantum. Le queda 1 ciclo.</td><td>C</td><td>B, D, A</td></tr>
+          <tr><td>8</td><td>C gasta su quantum. Le queda 1 ciclo.</td><td>B</td><td>D, A, C</td></tr>
+          <tr><td>9</td><td>B gasta su quantum. Le quedan 2 ciclos.</td><td>D</td><td>A, C, B</td></tr>
+          <tr><td>10</td><td>D gasta su quantum. Le quedan 2 ciclos.</td><td>A</td><td>C, B, D</td></tr>
+          <tr><td>11</td><td>Termina A.</td><td>C</td><td>B, D</td></tr>
+          <tr><td>12</td><td>Termina C.</td><td>B</td><td>D</td></tr>
+          <tr><td>13</td><td>B gasta su quantum. Le queda 1 ciclo.</td><td>D</td><td>B</td></tr>
+          <tr><td>14</td><td>D gasta su quantum. Le queda 1 ciclo.</td><td>B</td><td>D</td></tr>
+          <tr><td>15</td><td>Termina B.</td><td>D</td><td>Nadie</td></tr>
+          <tr><td>16</td><td>Termina D.</td><td>Nadie</td><td>Nadie</td></tr>
+        </table></div>
+        <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/ej-examen-round-robin.svg" width="489" height="224" alt="Secuencia de Round Robin con quantum 1: A, B, A, C, B, D, A, C, B, D, A, C, B, D, B y D" loading="lazy"></figure>
+        <div class="tabla"><table class="cuentas">
+          <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Fin</th><th>Retorno</th><th>Espera</th></tr>
+          <tr><td>A</td><td>0</td><td>4</td><td>11</td><td>11</td><td>7</td></tr>
+          <tr><td>B</td><td>1</td><td>5</td><td>15</td><td>14</td><td>9</td></tr>
+          <tr><td>C</td><td>2</td><td>3</td><td>12</td><td>10</td><td>7</td></tr>
+          <tr><td>D</td><td>3</td><td>4</td><td>16</td><td>13</td><td>9</td></tr>
+          <tr><td>Media</td><td></td><td></td><td></td><td>12</td><td>8</td></tr>
+        </table></div>
+        <p class="nota"><a href="/guia-planificacion-de-procesos/simulador/#rr-1:0,4,2;1,5,3;2,3,1;3,4,2">Abrir este ejercicio en el simulador</a></p>
+        <p><b>FIFO:</b></p>
+        <pre class="salida"><code>AAAABBBBBCCCDDDD</code></pre>
+      </div>
+    </details>
+  </section>
+
+  <h2>Al revés: de la secuencia al algoritmo</h2>
+  <section class="ejercicio" id="ej-que-algoritmo">
+    <h3>Ejercicio 8.6 · ¿Qué algoritmo es?</h3>
+    <p>Las cuatro secuencias son de los mismos procesos. Di qué algoritmo se ha usado en cada una.</p>
+    <div class="tabla"><table>
+      <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Prioridad</th></tr>
+      <tr><td>A</td><td>0</td><td>5</td><td>2</td></tr>
+      <tr><td>B</td><td>2</td><td>3</td><td>1</td></tr>
+      <tr><td>C</td><td>3</td><td>2</td><td>3</td></tr>
+    </table></div>
+    <pre class="salida"><code>1.  AABBBAAACC
+2.  AAAAACCBBB
+3.  AABBAACCBA
+4.  AAAAABBBCC</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ol>
+          <li><b>Prioridades.</b> B llega en el 2 y le quita la CPU a A. B necesita 3 y a A le quedan 3, así que no puede ser SRT.</li>
+          <li><b>SRT.</b> A termina de un tirón, y después C, que es más corto, pasa por delante de B.</li>
+          <li><b>Round Robin con quantum 2.</b> Todos los turnos son de 2, menos cuando a un proceso le queda 1.</li>
+          <li><b>FIFO.</b> A, B y C enteros, en el orden en que llegan.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-fallo">
+    <h3>Ejercicio 8.7 · Encuentra el fallo</h3>
+    <p>Esta solución es de Round Robin con quantum 2 y está mal. El guion es la CPU parada. ¿Dónde está el fallo?</p>
+    <div class="tabla"><table>
+      <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th></tr>
+      <tr><td>A</td><td>0</td><td>3</td></tr>
+      <tr><td>B</td><td>1</td><td>5</td></tr>
+      <tr><td>C</td><td>4</td><td>2</td></tr>
+    </table></div>
+    <pre class="salida"><code>AABBA–CCBBB</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>En el instante 5 A termina a mitad de su quantum, y la CPU se queda parada hasta el 6 con C y B esperando. Cuando un proceso termina antes de tiempo, el siguiente entra enseguida.</p>
+        <p>Se puede ver sin repetir el ejercicio: los ciclos suman 3 + 5 + 2 = 10 y la secuencia tiene 11 casillas. Si siempre hay alguien esperando, tienen que salir 10.</p>
+        <figure class="diagrama"><img src="/guia-planificacion-de-procesos/img/ej-fallo.svg" width="460" height="199" alt="Secuencia correcta: A del 0 al 2, B del 2 al 4, A del 4 al 5, C del 5 al 7 y B del 7 al 10" loading="lazy"></figure>
+        <div class="tabla"><table class="cuentas">
+          <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Fin</th><th>Retorno</th><th>Espera</th></tr>
+          <tr><td>A</td><td>0</td><td>3</td><td>5</td><td>5</td><td>2</td></tr>
+          <tr><td>B</td><td>1</td><td>5</td><td>10</td><td>9</td><td>4</td></tr>
+          <tr><td>C</td><td>4</td><td>2</td><td>7</td><td>3</td><td>1</td></tr>
+          <tr><td>Media</td><td></td><td></td><td></td><td>5,67</td><td>2,33</td></tr>
+        </table></div>
+        <p class="nota"><a href="/guia-planificacion-de-procesos/simulador/#rr-2:0,3,1;1,5,1;4,2,1">Abrir este ejercicio en el simulador</a></p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-romper-circulo">
+    <h3>Ejercicio 8.8 · Romper un interbloqueo</h3>
+    <p>P1 tiene el fichero X y espera el Y. P2 tiene el Y y espera el Z. P3 tiene el Z y espera el X. P4 no tiene nada y espera el Y. ¿Quiénes están en el interbloqueo? ¿A cuál terminarías?</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>P1 espera a P2, P2 espera a P3 y P3 espera a P1. <b>El círculo lo forman P1, P2 y P3.</b> P4 también está parado, pero no forma parte: nadie espera nada suyo.</p>
+        <p>Hay que terminar uno de los tres, el que sea. Si se termina P3, suelta el Z, lo coge P2, acaba y suelta el Y. A partir de ahí siguen los demás. Terminar P4 no arregla nada.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 9: el simulador. Las tablas que vienen escritas son lo que calcula simulador.js con el ejemplo -->
+<article data-ruta="simulador" data-nombre="Simulador"
+  data-titulo="Simulador de planificación de procesos online"
+  data-descripcion="Simulador de FIFO, Round Robin, prioridades y SRT. Pones los procesos y saca la secuencia de la CPU, la cola paso a paso y los tiempos de retorno y espera.">
+  <p class="antetitulo">Capítulo 9</p>
+  <h1>Simulador de planificación de procesos</h1>
+  <p class="entradilla">Escribe tus procesos y elige el algoritmo. Saca la secuencia, lo que pasa en cada instante y las cuentas. Haz antes el ejercicio a mano y úsalo para encontrar en qué paso te has equivocado.</p>
+  <noscript><div class="aviso cuidado"><strong>Hace falta JavaScript</strong><p>Sin él solo se ve el resultado del ejemplo.</p></div></noscript>
+
+  <h2>Los datos</h2>
+  <form class="calculadora" id="simulador">
+    <p><label for="sim-algoritmo">Algoritmo</label><select id="sim-algoritmo" name="algoritmo">
+      <option value="fifo">FIFO</option>
+      <option value="rr" selected>Round Robin</option>
+      <option value="prioridades">Por prioridades</option>
+      <option value="srt">SRT</option>
+    </select></p>
+    <p data-solo="rr"><label for="sim-quantum">Quantum</label><input id="sim-quantum" name="quantum" type="number" min="1" max="30" value="2"></p>
+    <p data-solo="rr"><label for="sim-empate">Si llega otro al acabar el quantum</label><select id="sim-empate" name="empate">
+      <option value="llega">Va antes el que llega</option>
+      <option value="sale">Va antes el que sale</option>
+    </select></p>
+    <p data-solo="prioridades srt" hidden><label for="sim-quitar">Si llega uno que va antes</label><select id="sim-quitar" name="quitar">
+      <option value="si">Le quita la CPU al otro</option>
+      <option value="no">Espera a que termine el otro</option>
+    </select></p>
+    <div class="simulador__procesos tabla"><table id="sim-procesos">
+      <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Prioridad</th><td></td></tr>
+      <tr><td>A</td><td><input name="llegada" type="number" min="0" max="50" value="0" aria-label="Llegada de A"></td><td><input name="ciclos" type="number" min="1" max="30" value="5" aria-label="Ciclos de A"></td><td><input name="prioridad" type="number" min="1" max="9" value="3" aria-label="Prioridad de A"></td><td><button type="button" class="simulador__quitar" aria-label="Quitar el proceso A">Quitar</button></td></tr>
+      <tr><td>B</td><td><input name="llegada" type="number" min="0" max="50" value="1" aria-label="Llegada de B"></td><td><input name="ciclos" type="number" min="1" max="30" value="3" aria-label="Ciclos de B"></td><td><input name="prioridad" type="number" min="1" max="9" value="1" aria-label="Prioridad de B"></td><td><button type="button" class="simulador__quitar" aria-label="Quitar el proceso B">Quitar</button></td></tr>
+      <tr><td>C</td><td><input name="llegada" type="number" min="0" max="50" value="4" aria-label="Llegada de C"></td><td><input name="ciclos" type="number" min="1" max="30" value="6" aria-label="Ciclos de C"></td><td><input name="prioridad" type="number" min="1" max="9" value="2" aria-label="Prioridad de C"></td><td><button type="button" class="simulador__quitar" aria-label="Quitar el proceso C">Quitar</button></td></tr>
+      <tr><td>D</td><td><input name="llegada" type="number" min="0" max="50" value="5" aria-label="Llegada de D"></td><td><input name="ciclos" type="number" min="1" max="30" value="2" aria-label="Ciclos de D"></td><td><input name="prioridad" type="number" min="1" max="9" value="1" aria-label="Prioridad de D"></td><td><button type="button" class="simulador__quitar" aria-label="Quitar el proceso D">Quitar</button></td></tr>
+    </table></div>
+    <p class="calculadora__botones"><button type="button" id="sim-anadir">Añadir proceso</button><button type="button" id="sim-copiar">Copiar enlace</button></p>
+    <p class="calculadora__error" role="alert" hidden></p>
+  </form>
+  <p class="nota">La prioridad 1 es la más alta y solo cuenta en el algoritmo por prioridades. El enlace lleva tus datos: sirve para guardar el ejercicio o mandárselo a alguien.</p>
+
+  <div id="simulador-resultado">
+    <h2>La secuencia</h2>
+    <div class="tabla"><table class="cuadricula" id="sim-cuadricula">
+      <tr><td></td><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th></tr>
+      <tr><th>A</th><td class="en-cpu">A</td><td class="en-cpu">A</td><td class="espera">·</td><td class="espera">·</td><td class="en-cpu">A</td><td class="en-cpu">A</td><td class="espera">·</td><td class="espera">·</td><td class="espera">·</td><td class="espera">·</td><td class="espera">·</td><td class="en-cpu">A</td><td></td><td></td><td></td><td></td></tr>
+      <tr><th>B</th><td></td><td class="espera">·</td><td class="en-cpu">B</td><td class="en-cpu">B</td><td class="espera">·</td><td class="espera">·</td><td class="espera">·</td><td class="espera">·</td><td class="en-cpu">B</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th>C</th><td></td><td></td><td></td><td></td><td class="espera">·</td><td class="espera">·</td><td class="en-cpu">C</td><td class="en-cpu">C</td><td class="espera">·</td><td class="espera">·</td><td class="espera">·</td><td class="espera">·</td><td class="en-cpu">C</td><td class="en-cpu">C</td><td class="en-cpu">C</td><td class="en-cpu">C</td></tr>
+      <tr><th>D</th><td></td><td></td><td></td><td></td><td></td><td class="espera">·</td><td class="espera">·</td><td class="espera">·</td><td class="espera">·</td><td class="en-cpu">D</td><td class="en-cpu">D</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr class="fila-cpu"><th>CPU</th><td>A</td><td>A</td><td>B</td><td>B</td><td>A</td><td>A</td><td>C</td><td>C</td><td>B</td><td>D</td><td>D</td><td>A</td><td>C</td><td>C</td><td>C</td><td>C</td></tr>
+    </table></div>
+    <p id="sim-resumen" role="status">Espera media: 5,5 ciclos. Retorno medio: 9,5 ciclos.</p>
+
+    <h2>Paso a paso</h2>
+    <div class="tabla"><table id="sim-pasos">
+      <tr><th>Instante</th><th>Qué pasa</th><th>En la CPU</th><th>Cola</th></tr>
+      <tr><td>0</td><td>Llega A.</td><td>A</td><td>Nadie</td></tr>
+      <tr><td>1</td><td>Llega B.</td><td>A</td><td>B</td></tr>
+      <tr><td>2</td><td>A gasta su quantum. Le quedan 3 ciclos.</td><td>B</td><td>A</td></tr>
+      <tr><td>4</td><td>Llega C. B gasta su quantum. Le queda 1 ciclo.</td><td>A</td><td>C, B</td></tr>
+      <tr><td>5</td><td>Llega D.</td><td>A</td><td>C, B, D</td></tr>
+      <tr><td>6</td><td>A gasta su quantum. Le queda 1 ciclo.</td><td>C</td><td>B, D, A</td></tr>
+      <tr><td>8</td><td>C gasta su quantum. Le quedan 4 ciclos.</td><td>B</td><td>D, A, C</td></tr>
+      <tr><td>9</td><td>Termina B.</td><td>D</td><td>A, C</td></tr>
+      <tr><td>11</td><td>Termina D.</td><td>A</td><td>C</td></tr>
+      <tr><td>12</td><td>Termina A.</td><td>C</td><td>Nadie</td></tr>
+      <tr><td>14</td><td>C gasta su quantum y sigue, porque no espera nadie.</td><td>C</td><td>Nadie</td></tr>
+      <tr><td>16</td><td>Termina C.</td><td>Nadie</td><td>Nadie</td></tr>
+    </table></div>
+
+    <h2>Las cuentas</h2>
+    <div class="tabla"><table class="cuentas" id="sim-cuentas">
+      <tr><th>Proceso</th><th>Llegada</th><th>Ciclos</th><th>Fin</th><th>Retorno</th><th>Espera</th></tr>
+      <tr><td>A</td><td>0</td><td>5</td><td>12</td><td>12</td><td>7</td></tr>
+      <tr><td>B</td><td>1</td><td>3</td><td>9</td><td>8</td><td>5</td></tr>
+      <tr><td>C</td><td>4</td><td>6</td><td>16</td><td>12</td><td>6</td></tr>
+      <tr><td>D</td><td>5</td><td>2</td><td>11</td><td>6</td><td>4</td></tr>
+      <tr><td>Media</td><td></td><td></td><td></td><td>9,5</td><td>5,5</td></tr>
+    </table></div>
+    <p>El retorno es fin − llegada. La espera es retorno − ciclos.</p>
+
+    <h2>Los mismos procesos con los cuatro algoritmos</h2>
+    <div class="tabla"><table id="sim-comparacion">
+      <tr><th>Algoritmo</th><th>Retorno medio</th><th>Espera media</th><th>Cambios de proceso</th></tr>
+      <tr><td>FIFO</td><td>8,25</td><td>4,25</td><td>3</td></tr>
+      <tr><td>Round Robin (quantum 2)</td><td>9,5</td><td>5,5</td><td>7</td></tr>
+      <tr><td>Por prioridades</td><td>7,25</td><td>3,25</td><td>5</td></tr>
+      <tr><td>SRT</td><td>6,75</td><td>2,75</td><td>5</td></tr>
+    </table></div>
+  </div>
+
+  <p class="nota">Las cuentas las hace tu navegador. Lo que escribes no se manda a ningún sitio.</p>
+  <script src="/guia-planificacion-de-procesos/js/simulador.js?v=20261225" defer></script>
+</article>

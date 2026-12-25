@@ -1,0 +1,1545 @@
+<!-- Capítulos de la guía de comandos de CMD, uno por página. Los monta scripts/guias/montar.py -->
+<!-- Lo que contesta cada comando está copiado de la consola de mi PC, con Windows 11.
+     Solo he cambiado el número de serie del disco -->
+
+<!-- Página principal: cómo se abre, la carpeta de prácticas y la lista de comandos -->
+<article data-ruta="" data-nombre="Qué es y lista"
+  data-titulo="Comandos de CMD: lista con ejemplos y ejercicios"
+  data-descripcion="Los comandos de CMD (MS-DOS) que dimos en clase: dir, cd, copy, xcopy, attrib, find, ping… Con lo que contesta cada uno, 19 ejercicios resueltos y los errores.">
+  <p class="antetitulo">Sistemas Operativos Monopuesto · 1.º SMR</p>
+  <h1>Comandos de CMD con ejercicios resueltos</h1>
+  <p class="entradilla">El CMD es la ventana negra de Windows donde se escriben los comandos. En clase le llamábamos MS-DOS, porque casi todos vienen de allí. Aquí están los que dimos, con lo que contesta cada uno en Windows 11.</p>
+  <ul class="ficha">
+    <li><b>Comandos:</b> 36</li>
+    <li><b>Ejercicios:</b> 19 resueltos</li>
+    <li><b>Probado en:</b> Windows 11</li>
+    <li><b>Última revisión:</b> {{REVISION}}</li>
+  </ul>
+
+  <h2>Abrir el CMD</h2>
+  <p>Pulsa <kbd>Windows</kbd> + <kbd>R</kbd>, escribe <code>cmd</code> y pulsa Intro. También sale en el menú Inicio como «Símbolo del sistema».</p>
+  <figure class="captura"><img src="/guia-cmd/img/cmd.webp" width="846" height="453" alt="Ventana del CMD en Windows 11. En la carpeta TALLER se han escrito dir /b, cd, type y find, y debajo de cada uno sale lo que contesta" loading="lazy"><figcaption>Así se ve en Windows 11. El prompt cambia al entrar en otra carpeta.</figcaption></figure>
+  <p>Lo que hay al principio de la línea es el prompt, y dice en qué carpeta estás. En <code>C:\TALLER&gt;</code> estás en la carpeta <code>TALLER</code> de la unidad <code>C:</code>.</p>
+  <ul>
+    <li>Da igual escribir en mayúsculas o en minúsculas: <code>DIR</code> y <code>dir</code> son lo mismo.</li>
+    <li>Con la flecha hacia arriba vuelve la orden anterior. Con el tabulador se completan los nombres.</li>
+    <li><kbd>Ctrl</kbd> + <kbd>C</kbd> corta una orden que no termina y <code>cls</code> borra la pantalla.</li>
+    <li>La ayuda de cada comando sale con <code>/?</code> detrás, por ejemplo <code>dir /?</code>. Con <code>help dir</code> sale lo mismo.</li>
+  </ul>
+  <p>Los comandos que cambian un disco, como <code>format</code> o <code>chkdsk</code>, necesitan permisos. Para esos abre el CMD con el botón derecho y «Ejecutar como administrador».</p>
+
+  <h2>La carpeta de prácticas</h2>
+  <p>Todos los ejemplos son con esta carpeta, la de un taller de ordenadores:</p>
+  <pre class="salida"><code>C:\TALLER
+│   equipos.txt
+├───CLIENTES
+│   ├───2025
+│   └───2026
+├───DRIVERS
+│   ├───RED
+│   │       e1000.inf
+│   │       e1000.sys
+│   │       leeme.html
+│   │       leeme.txt
+│   │       rtl8139.inf
+│   │       rtl8139.sys
+│   │       rtl8168.inf
+│   │       rtl8168.sys
+│   └───VIDEO
+└───FACTURAS
+        enero.bak
+        enero.txt
+        febrero.txt
+        marzo.txt
+        total.dat</code></pre>
+  <p>Para hacerla en tu PC, copia esto y pégalo en el CMD:</p>
+  <pre data-lenguaje="cmd"><code>md C:\TALLER\CLIENTES\2025 C:\TALLER\CLIENTES\2026
+md C:\TALLER\DRIVERS\RED C:\TALLER\DRIVERS\VIDEO C:\TALLER\FACTURAS
+cd /d C:\TALLER\DRIVERS\RED
+type nul &gt; e1000.inf
+type nul &gt; e1000.sys
+type nul &gt; leeme.html
+type nul &gt; leeme.txt
+type nul &gt; rtl8139.inf
+type nul &gt; rtl8139.sys
+type nul &gt; rtl8168.inf
+type nul &gt; rtl8168.sys
+cd /d C:\TALLER\FACTURAS
+type nul &gt; enero.bak
+type nul &gt; enero.txt
+type nul &gt; febrero.txt
+type nul &gt; marzo.txt
+type nul &gt; total.dat
+cd ..
+notepad equipos.txt</code></pre>
+  <p><code>type nul &gt;</code> crea un fichero vacío. La última línea abre el Bloc de notas. Pega esta tabla y guárdala. Cada columna empieza en su sitio, en las posiciones 1, 11, 21 y 31:</p>
+  <pre data-lenguaje="equipos.txt"><code>PC01      Aula1     Windows   16
+PC02      Aula1     Linux     8
+PC03      Aula2     Windows   8
+PC04      Aula2     Windows   32
+PC05      Taller    Linux     16
+PC06      Taller    windows   4
+PC07      Aula1     Windows   8</code></pre>
+  <div class="aviso cuidado"><strong>No practiques con tus documentos</strong><p>Lo que borras con <code>del</code> o con <code>rd</code> no pasa por la Papelera, así que después no se puede restaurar.</p></div>
+
+  <h2>Lista de comandos</h2>
+  <div class="tabla"><table>
+    <tr><th>Comando</th><th>Para qué</th><th>Capítulo</th></tr>
+    <tr><td><code>cd</code></td><td>Cambiar de carpeta</td><td rowspan="4"><a href="/guia-cmd/rutas/">Rutas y carpetas</a></td></tr>
+    <tr><td><code>md</code></td><td>Crear carpetas</td></tr>
+    <tr><td><code>rd</code></td><td>Borrar carpetas</td></tr>
+    <tr><td><code>tree</code></td><td>Ver el árbol de carpetas</td></tr>
+    <tr><td><code>dir</code></td><td>Ver lo que hay en una carpeta</td><td><a href="/guia-cmd/dir/">dir</a> y <a href="/guia-cmd/comodines/">comodines</a></td></tr>
+    <tr><td><code>copy</code></td><td>Copiar ficheros o unir varios en uno</td><td rowspan="5"><a href="/guia-cmd/copiar-mover-y-borrar/">Copiar, mover y borrar</a></td></tr>
+    <tr><td><code>xcopy</code></td><td>Copiar carpetas con todo lo que tienen dentro</td></tr>
+    <tr><td><code>move</code></td><td>Mover ficheros y carpetas</td></tr>
+    <tr><td><code>ren</code></td><td>Cambiar el nombre</td></tr>
+    <tr><td><code>del</code></td><td>Borrar ficheros</td></tr>
+    <tr><td><code>attrib</code></td><td>Ocultar o proteger ficheros</td><td><a href="/guia-cmd/attrib/">attrib</a></td></tr>
+    <tr><td><code>type</code></td><td>Ver el contenido de un fichero</td><td rowspan="4"><a href="/guia-cmd/buscar-y-ordenar/">Buscar y ordenar</a></td></tr>
+    <tr><td><code>more</code></td><td>Parar en cada pantalla</td></tr>
+    <tr><td><code>find</code></td><td>Buscar las líneas que tienen un texto</td></tr>
+    <tr><td><code>sort</code></td><td>Ordenar líneas</td></tr>
+    <tr><td><code>ver</code> y <code>vol</code></td><td>La versión de Windows y el nombre del disco</td><td rowspan="8"><a href="/guia-cmd/path-y-sistema/">PATH y sistema</a></td></tr>
+    <tr><td><code>date</code> y <code>time</code></td><td>La fecha y la hora</td></tr>
+    <tr><td><code>prompt</code></td><td>Cambiar el prompt</td></tr>
+    <tr><td><code>path</code> y <code>set</code></td><td>Dónde busca Windows los programas, y las demás variables</td></tr>
+    <tr><td><code>subst</code></td><td>Ponerle una letra de unidad a una carpeta</td></tr>
+    <tr><td><code>fc</code></td><td>Comparar dos ficheros</td></tr>
+    <tr><td><code>format</code> y <code>label</code></td><td>Formatear un disco y ponerle nombre</td></tr>
+    <tr><td><code>chkdsk</code></td><td>Buscar errores en un disco</td></tr>
+    <tr><td><code>ipconfig</code></td><td>La IP, la máscara y el router de tu equipo</td><td rowspan="6"><a href="/guia-cmd/comandos-de-red/">Comandos de red</a></td></tr>
+    <tr><td><code>ping</code></td><td>Si llegas a otro equipo</td></tr>
+    <tr><td><code>nslookup</code></td><td>La IP de una web</td></tr>
+    <tr><td><code>tracert</code></td><td>Los routers por los que pasas</td></tr>
+    <tr><td><code>netstat</code></td><td>Las conexiones y los puertos abiertos</td></tr>
+    <tr><td><code>arp</code></td><td>Las MAC de tu red</td></tr>
+    <tr><td><code>cls</code>, <code>help</code> y <code>chcp</code></td><td>Borrar la pantalla, la ayuda y las tildes</td><td>Esta página y <a href="/guia-cmd/buscar-y-ordenar/">Buscar y ordenar</a></td></tr>
+  </table></div>
+  <p>En los apuntes salen además <code>diskcopy</code>, <code>diskcomp</code> y las opciones de <code>format</code> para disquetes de arranque. Son de cuando había disquetera y aquí no los he puesto.</p>
+
+  <h2>Capítulos</h2>
+  <div class="tabla"><table>
+    <tr><th>Capítulo</th><th>Qué explica</th></tr>
+    <tr><td><a href="/guia-cmd/rutas/">1. Rutas y carpetas</a></td><td>Absolutas y relativas, con <code>cd</code>, <code>md</code>, <code>rd</code> y <code>tree</code></td></tr>
+    <tr><td><a href="/guia-cmd/dir/">2. dir</a></td><td>Ordenar por tamaño, ver los ocultos o buscar en las subcarpetas</td></tr>
+    <tr><td><a href="/guia-cmd/comodines/">3. Comodines * y ?</a></td><td>Con un probador para ver qué ficheros salen</td></tr>
+    <tr><td><a href="/guia-cmd/copiar-mover-y-borrar/">4. Copiar, mover y borrar</a></td><td><code>copy</code>, <code>xcopy</code>, <code>move</code>, <code>ren</code> y <code>del</code></td></tr>
+    <tr><td><a href="/guia-cmd/attrib/">5. attrib</a></td><td>Solo lectura, oculto, sistema y archivo</td></tr>
+    <tr><td><a href="/guia-cmd/buscar-y-ordenar/">6. Buscar y ordenar</a></td><td><code>find</code> y <code>sort</code>, y qué hacen &gt;, &gt;&gt;, &lt; y |</td></tr>
+    <tr><td><a href="/guia-cmd/path-y-sistema/">7. PATH y sistema</a></td><td>Qué pasa si se borra el PATH, <code>prompt</code>, <code>subst</code> y <code>format</code></td></tr>
+    <tr><td><a href="/guia-cmd/comandos-de-red/">8. Comandos de red</a></td><td><code>ping</code>, <code>ipconfig</code>, <code>tracert</code> y cómo saber qué falla sin Internet</td></tr>
+    <tr><td><a href="/guia-cmd/errores/">9. Errores</a></td><td>Qué significa cada mensaje y cómo se arregla</td></tr>
+    <tr><td><a href="/guia-cmd/ejercicios-resueltos/">10. Ejercicios resueltos</a></td><td>Siete más largos, y uno es como los de examen</td></tr>
+  </table></div>
+
+  <h2>Fuentes</h2>
+  <ul>
+    <li>Lo que di en Sistemas Operativos Monopuesto, 1.º de SMR, IES Belén (Málaga). La carpeta del taller y los enunciados son míos.</li>
+    <li><a href="https://learn.microsoft.com/es-es/windows-server/administration/windows-commands/windows-commands" target="_blank" rel="noopener">Los comandos de Windows en la documentación de Microsoft</a>, de la A a la Z.</li>
+  </ul>
+</article>
+
+<!-- Capítulo 1: rutas y carpetas -->
+<article data-ruta="rutas" data-nombre="Rutas y carpetas"
+  data-titulo="Ruta absoluta y relativa en Windows, con ejemplos en CMD"
+  data-descripcion="Qué es una ruta absoluta y una relativa en CMD, cómo se usan los dos puntos (..) y cómo se crean y borran carpetas con md y rd. Con ejercicios resueltos.">
+  <p class="antetitulo">Capítulo 1</p>
+  <h1>Rutas absolutas y relativas</h1>
+  <p class="entradilla">Una ruta dice dónde está una carpeta o un fichero. La absoluta empieza en la unidad y sirve desde cualquier sitio. La relativa empieza en la carpeta en la que estás.</p>
+
+  <h2>Moverse con cd</h2>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Qué hace</th></tr>
+    <tr><td><code>cd FACTURAS</code></td><td>Entra en esa carpeta, que está dentro de la tuya</td></tr>
+    <tr><td><code>cd ..</code></td><td>Sube un nivel</td></tr>
+    <tr><td><code>cd ..\..</code></td><td>Sube dos</td></tr>
+    <tr><td><code>cd \</code></td><td>Va a la raíz de la unidad</td></tr>
+    <tr><td><code>cd C:\TALLER\CLIENTES</code></td><td>Va a esa carpeta estés donde estés</td></tr>
+    <tr><td><code>cd</code></td><td>Sin nada detrás, dice en qué carpeta estás</td></tr>
+    <tr><td><code>D:</code></td><td>Cambia de unidad</td></tr>
+    <tr><td><code>cd /d D:\COPIAS</code></td><td>Cambia de unidad y de carpeta a la vez</td></tr>
+  </table></div>
+
+  <h2>La misma carpeta de las dos formas</h2>
+  <p>Estás en <code>C:\TALLER\DRIVERS\RED</code> y quieres ir a <code>CLIENTES\2026</code>:</p>
+  <figure class="diagrama"><img src="/guia-cmd/img/rutas.svg" width="564" height="262" alt="Árbol de carpetas. Desde RED se sube a DRIVERS y a TALLER con dos veces punto punto, y después se baja a CLIENTES y a 2026"></figure>
+  <ul>
+    <li><b>Absoluta:</b> <code>cd C:\TALLER\CLIENTES\2026</code></li>
+    <li><b>Relativa:</b> <code>cd ..\..\CLIENTES\2026</code></li>
+  </ul>
+  <p>Para la relativa hay que buscar la carpeta que tienen en común las dos, que aquí es <code>TALLER</code>. Se pone un <code>..</code> por cada nivel que hay que subir hasta ella, y desde ahí se baja por el nombre.</p>
+  <pre class="salida"><code>C:\TALLER&gt;cd DRIVERS\RED
+
+C:\TALLER\DRIVERS\RED&gt;cd ..\..\CLIENTES\2026
+
+C:\TALLER\CLIENTES\2026&gt;cd C:\TALLER\DRIVERS\RED</code></pre>
+  <p>Una ruta que empieza por <code>\</code>, como <code>\TALLER\FACTURAS</code>, sale de la raíz de la unidad en la que estés. Vale desde cualquier carpeta de <code>C:</code>, pero no desde otra unidad.</p>
+
+  <h2>Crear carpetas con md</h2>
+  <pre data-lenguaje="cmd"><code>md BACKUP
+md CLIENTES\2027
+md C:\TALLER\FACTURAS\2026\ENERO</code></pre>
+  <p>No hace falta estar en la carpeta donde la quieres crear. En la última línea no existía <code>2026</code>, y la crea también. Para hacer varias de una vez se escriben separadas por espacios:</p>
+  <pre data-lenguaje="cmd"><code>md BACKUP\LUNES BACKUP\MARTES</code></pre>
+  <div class="aviso error"><strong>md MIS FACTURAS crea dos carpetas</strong><p>El espacio separa un nombre de otro, así que salen <code>MIS</code> y <code>FACTURAS</code>. Si el nombre lleva espacios, va entre comillas: <code>md "MIS FACTURAS"</code>.</p></div>
+
+  <h2>Borrar carpetas con rd</h2>
+  <pre class="salida"><code>C:\TALLER&gt;rd CLIENTES\2027
+
+C:\TALLER&gt;rd BACKUP
+El directorio no está vacío.
+
+C:\TALLER&gt;rd /s BACKUP
+BACKUP, ¿Está seguro (S/N)? s</code></pre>
+  <p><code>rd</code> solo borra carpetas vacías. Con <code>/s</code> borra la carpeta con todo lo que tenga dentro, y antes pregunta. Con <code>/q</code> además no pregunta, así que mira dos veces la ruta.</p>
+  <p>Tampoco se puede borrar la carpeta en la que estás. Hay que salir antes con <code>cd ..</code>.</p>
+
+  <h2>Ver el árbol con tree</h2>
+  <pre data-lenguaje="cmd"><code>tree
+tree /f
+tree /f &gt; arbol.txt</code></pre>
+  <p><code>tree</code> enseña las carpetas y con <code>/f</code> también los ficheros. La tercera línea lo guarda en un fichero. Si lo abres con el Bloc de notas y las líneas salen con letras raras, usa <code>tree /f /a</code>, que las dibuja con guiones y barras.</p>
+  <p>En Linux las rutas van con la otra barra, <code>/</code>, y no hay letras de unidad. Está en la <a href="/guia-linux/rutas-y-ls/">guía de Linux</a>.</p>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-dos-formas">
+    <h3>Ejercicio 1.1 · Las dos formas</h3>
+    <p>Escribe cada orden con la ruta absoluta y con la relativa.</p>
+    <ol>
+      <li>Estás en <code>2025</code>. Ve a <code>CLIENTES</code>.</li>
+      <li>Estás en <code>2025</code>. Ve a <code>VIDEO</code>.</li>
+      <li>Estás en <code>FACTURAS</code>. Mira lo que hay en <code>RED</code>, sin moverte.</li>
+      <li>Estás en <code>VIDEO</code>. Crea dentro de <code>FACTURAS</code> la carpeta <code>ANTIGUAS</code>.</li>
+      <li>Estás en <code>RED</code>. Borra <code>ANTIGUAS</code>.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <div class="tabla"><table>
+          <tr><th></th><th>Absoluta</th><th>Relativa</th></tr>
+          <tr><td>1</td><td><code>cd C:\TALLER\CLIENTES</code></td><td><code>cd ..</code></td></tr>
+          <tr><td>2</td><td><code>cd C:\TALLER\DRIVERS\VIDEO</code></td><td><code>cd ..\..\DRIVERS\VIDEO</code></td></tr>
+          <tr><td>3</td><td><code>dir C:\TALLER\DRIVERS\RED</code></td><td><code>dir ..\DRIVERS\RED</code></td></tr>
+          <tr><td>4</td><td><code>md C:\TALLER\FACTURAS\ANTIGUAS</code></td><td><code>md ..\..\FACTURAS\ANTIGUAS</code></td></tr>
+          <tr><td>5</td><td><code>rd C:\TALLER\FACTURAS\ANTIGUAS</code></td><td><code>rd ..\..\FACTURAS\ANTIGUAS</code></td></tr>
+        </table></div>
+        <p>Las rutas funcionan igual en todos los comandos. En el 3 no se sube dos niveles, porque <code>FACTURAS</code> está justo debajo de <code>TALLER</code>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-sin-moverse">
+    <h3>Ejercicio 1.2 · Sin moverse de la raíz</h3>
+    <p>Estás en <code>C:\</code>. Crea esta estructura sin usar <code>cd</code> y con las menos órdenes que puedas. Después bórrala con una sola.</p>
+    <pre class="salida"><code>C:\TALLER
+└───AVERIAS
+    ├───IMPRESORAS
+    └───PORTATILES
+        ├───HP
+        └───LENOVO</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="cmd"><code>md TALLER\AVERIAS\IMPRESORAS TALLER\AVERIAS\PORTATILES\HP TALLER\AVERIAS\PORTATILES\LENOVO
+tree TALLER\AVERIAS
+rd /s TALLER\AVERIAS</code></pre>
+        <p>Se hace con un solo <code>md</code>. Basta con escribir las carpetas del final, porque <code>AVERIAS</code> y <code>PORTATILES</code> se crean solas por el camino.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 2: dir -->
+<article data-ruta="dir" data-nombre="dir"
+  data-titulo="Comando dir en CMD: opciones, orden y ejemplos"
+  data-descripcion="El comando dir con todas sus opciones: ordenar por tamaño, fecha o extensión con /o, ver los ocultos o solo las carpetas con /a y buscar con /s. Con ejercicios.">
+  <p class="antetitulo">Capítulo 2</p>
+  <h1>dir: ver lo que hay en una carpeta</h1>
+  <p class="entradilla"><code>dir</code> enseña los ficheros y las carpetas. Con sus opciones también los ordena, encuentra los ocultos o busca en todo el disco.</p>
+
+  <h2>Lo que sale</h2>
+  <pre data-lenguaje="cmd"><code>dir</code></pre>
+  <pre class="salida"><code> El volumen de la unidad C no tiene etiqueta.
+ El número de serie del volumen es: 1A2B-3C4D
+
+ Directorio de C:\TALLER
+
+14/12/2026  10:15    &lt;DIR&gt;          .
+14/12/2026  10:15    &lt;DIR&gt;          CLIENTES
+14/12/2026  10:15    &lt;DIR&gt;          DRIVERS
+14/12/2026  10:15               234 equipos.txt
+14/12/2026  10:15    &lt;DIR&gt;          FACTURAS
+               1 archivos            234 bytes
+               4 dirs  214.748.364.800 bytes libres</code></pre>
+  <ul>
+    <li>Primero van la fecha y la hora del último cambio.</li>
+    <li>Las carpetas llevan <code>&lt;DIR&gt;</code> y los ficheros, su tamaño en bytes.</li>
+    <li>El punto es la carpeta en la que estás. Dentro de otra carpeta salen también dos puntos, que son la de arriba.</li>
+  </ul>
+
+  <h2>Las opciones</h2>
+  <div class="tabla"><table>
+    <tr><th>Opción</th><th>Qué hace</th></tr>
+    <tr><td><code>/p</code></td><td>Para en cada pantalla hasta que pulsas una tecla</td></tr>
+    <tr><td><code>/w</code></td><td>Solo los nombres, en varias columnas</td></tr>
+    <tr><td><code>/b</code></td><td>Solo los nombres, uno por línea</td></tr>
+    <tr><td><code>/s</code></td><td>Busca también en todas las subcarpetas</td></tr>
+    <tr><td><code>/o</code></td><td>Ordena</td></tr>
+    <tr><td><code>/a</code></td><td>Elige por los atributos: ocultos, carpetas…</td></tr>
+  </table></div>
+
+  <h2>Ordenar con /o</h2>
+  <div class="tabla"><table>
+    <tr><th>Opción</th><th>Ordena por</th><th>Al revés</th></tr>
+    <tr><td><code>/o:n</code></td><td>Nombre, de la A a la Z</td><td><code>/o:-n</code></td></tr>
+    <tr><td><code>/o:e</code></td><td>Extensión</td><td><code>/o:-e</code></td></tr>
+    <tr><td><code>/o:s</code></td><td>Tamaño, de menor a mayor</td><td><code>/o:-s</code></td></tr>
+    <tr><td><code>/o:d</code></td><td>Fecha, primero lo más antiguo</td><td><code>/o:-d</code></td></tr>
+    <tr><td><code>/o:g</code></td><td>Las carpetas primero</td><td><code>/o:-g</code></td></tr>
+  </table></div>
+  <p>Las letras vienen del inglés: <i>name</i>, <i>extension</i>, <i>size</i>, <i>date</i> y <i>group</i>. El guion le da la vuelta. Se pueden juntar varias: <code>/o:gn</code> pone las carpetas delante y lo ordena todo por nombre.</p>
+
+  <h2>Elegir qué sale con /a</h2>
+  <div class="tabla"><table>
+    <tr><th>Opción</th><th>Solo salen</th><th>Con guion</th></tr>
+    <tr><td><code>/a:d</code></td><td>Las carpetas</td><td><code>/a:-d</code>, solo los ficheros</td></tr>
+    <tr><td><code>/a:h</code></td><td>Los ocultos</td><td><code>/a:-h</code>, los que no lo están</td></tr>
+    <tr><td><code>/a:r</code></td><td>Los de solo lectura</td><td><code>/a:-r</code>, los que se pueden cambiar</td></tr>
+    <tr><td><code>/a:s</code></td><td>Los del sistema</td><td><code>/a:-s</code>, los demás</td></tr>
+    <tr><td><code>/a:a</code></td><td>Los que tienen el atributo de archivo</td><td><code>/a:-a</code>, los que no</td></tr>
+    <tr><td><code>/a</code></td><td>Todo, también lo oculto</td><td></td></tr>
+  </table></div>
+  <p>Los atributos están en el capítulo de <a href="/guia-cmd/attrib/">attrib</a>.</p>
+  <div class="aviso error"><strong>dir no enseña los ficheros ocultos</strong><p>Si una carpeta parece vacía pero <code>rd</code> dice que no lo está, prueba con <code>dir /a</code>. Seguramente hay algo oculto.</p></div>
+
+  <h2>Juntar opciones</h2>
+  <p>Los ficheros de <code>FACTURAS</code>, sin las carpetas y del más grande al más pequeño:</p>
+  <pre data-lenguaje="cmd"><code>dir FACTURAS /a:-d /o:-s</code></pre>
+  <pre class="salida"><code> El volumen de la unidad C no tiene etiqueta.
+ El número de serie del volumen es: 1A2B-3C4D
+
+ Directorio de C:\TALLER\FACTURAS
+
+14/12/2026  10:15                20 febrero.txt
+14/12/2026  10:15                18 enero.txt
+14/12/2026  10:15                18 marzo.txt
+14/12/2026  10:15                18 enero.bak
+14/12/2026  10:15                 6 total.dat
+               5 archivos             80 bytes
+               0 dirs  214.748.364.800 bytes libres</code></pre>
+  <p>Todos los <code>.txt</code>, estén en la carpeta que estén:</p>
+  <pre data-lenguaje="cmd"><code>dir *.txt /s /b</code></pre>
+  <pre class="salida"><code>C:\TALLER\equipos.txt
+C:\TALLER\DRIVERS\RED\leeme.txt
+C:\TALLER\FACTURAS\enero.txt
+C:\TALLER\FACTURAS\febrero.txt
+C:\TALLER\FACTURAS\marzo.txt</code></pre>
+  <p>Con <code>/s</code> y <code>/b</code> juntos sale la ruta entera, y se puede copiar y pegar.</p>
+
+  <h2>Ejercicio</h2>
+  <section class="ejercicio" id="ej-dir-windows">
+    <h3>Ejercicio 2.1 · Con la carpeta de Windows</h3>
+    <p>Escribe la orden para ver en <code>C:\Windows</code>:</p>
+    <ol>
+      <li>Solo las carpetas, de la Z a la A.</li>
+      <li>Solo los ficheros, ordenados por extensión.</li>
+      <li>Los ficheros ocultos, en varias columnas.</li>
+      <li>Los <code>.exe</code> del más grande al más pequeño, parando en cada pantalla.</li>
+      <li>Todos los <code>.ini</code> de <code>C:\Windows</code> y de sus subcarpetas, solo con la ruta.</li>
+      <li>Lo último que ha cambiado, primero.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="cmd"><code>dir C:\Windows /a:d /o:-n
+dir C:\Windows /a:-d /o:e
+dir C:\Windows /a:h-d /w
+dir C:\Windows\*.exe /o:-s /p
+dir C:\Windows\*.ini /s /b
+dir C:\Windows /o:-d</code></pre>
+        <p>En el 3 hacen falta las dos letras juntas: <code>h</code> para los ocultos y <code>-d</code> para que no salgan las carpetas. En el 5 aparecen avisos de «Acceso denegado» si no abres el CMD como administrador.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 3: los comodines. El probador lo lleva js/comodines.js, con las mismas reglas que dir -->
+<article data-ruta="comodines" data-nombre="Comodines * y ?"
+  data-titulo="Comodines * y ? en CMD, con un probador online"
+  data-descripcion="Qué significan el asterisco y la interrogación en CMD, las tres trampas que tienen y un probador para ver qué ficheros salen con cada patrón. Con ejercicios.">
+  <p class="antetitulo">Capítulo 3</p>
+  <h1>Los comodines * y ?</h1>
+  <p class="entradilla">Sirven para elegir varios ficheros con una sola orden. El asterisco vale por cualquier cosa y la interrogación, por una letra. Funcionan en <code>dir</code>, <code>copy</code>, <code>move</code>, <code>ren</code>, <code>del</code> y <code>attrib</code>.</p>
+
+  <h2>Cómo funcionan</h2>
+  <ul>
+    <li><code>*</code> vale por las letras que haga falta, y también por ninguna.</li>
+    <li><code>?</code> vale por una letra cualquiera, y solo una.</li>
+  </ul>
+  <p>Con los ficheros de <code>DRIVERS\RED</code>:</p>
+  <div class="tabla"><table>
+    <tr><th>Patrón</th><th>Qué pide</th><th>Salen</th></tr>
+    <tr><td><code>*.inf</code></td><td>Que la extensión sea inf</td><td><code>e1000.inf</code>, <code>rtl8139.inf</code>, <code>rtl8168.inf</code></td></tr>
+    <tr><td><code>r*</code></td><td>Que empiece por r</td><td><code>rtl8139.inf</code>, <code>rtl8139.sys</code>, <code>rtl8168.inf</code>, <code>rtl8168.sys</code></td></tr>
+    <tr><td><code>*8.*</code></td><td>Que el nombre termine en 8</td><td><code>rtl8168.inf</code>, <code>rtl8168.sys</code></td></tr>
+    <tr><td><code>*39*</code></td><td>Que tenga 39 en algún sitio</td><td><code>rtl8139.inf</code>, <code>rtl8139.sys</code></td></tr>
+    <tr><td><code>?1*</code></td><td>Que la segunda letra sea un 1</td><td><code>e1000.inf</code>, <code>e1000.sys</code></td></tr>
+    <tr><td><code>rtl81?8.sys</code></td><td>Que solo cambie una letra</td><td><code>rtl8168.sys</code></td></tr>
+    <tr><td><code>???????.sys</code></td><td>Siete letras y extensión sys</td><td><code>e1000.sys</code>, <code>rtl8139.sys</code>, <code>rtl8168.sys</code></td></tr>
+  </table></div>
+  <p>La última fila tiene truco, y es la primera de las trampas.</p>
+
+  <h2>Las tres trampas</h2>
+  <h3>? al final también vale por nada</h3>
+  <p><code>???????.sys</code> parece que pide siete letras justas, pero sale <code>e1000.sys</code>, que tiene cinco. Al final del nombre, o justo antes del punto, la interrogación puede quedarse sin letra. Significa «siete letras como mucho».</p>
+  <h3>*.htm también saca los .html</h3>
+  <pre data-lenguaje="cmd"><code>dir *.htm /b</code></pre>
+  <pre class="salida"><code>leeme.html</code></pre>
+  <p>Windows puede guardar de cada fichero dos nombres: el suyo y otro corto de los tiempos de MS-DOS, con ocho letras y tres de extensión. <code>dir</code> mira los dos. Los cortos se ven con <code>dir /x</code>, y aquí el de <code>leeme.html</code> es <code>LEEME~1.HTM</code>. Pasa con cualquier patrón que tenga tres letras de extensión, así que cuidado con <code>del *.htm</code>.</p>
+  <p>Depende del disco. En los que se han formateado hace poco no suele haber nombres cortos.</p>
+  <h3>*.* son todos</h3>
+  <p>Aunque lleve un punto, <code>*.*</code> saca también los ficheros sin extensión y las carpetas. Es lo mismo que <code>*</code>. Para ver solo lo que no tiene extensión se pone <code>*.</code>, con el punto al final.</p>
+
+  <h2>Cómo se traduce un enunciado</h2>
+  <div class="tabla"><table class="patrones">
+    <tr><th>Lo que piden</th><th>Patrón</th></tr>
+    <tr><td>Que empiece por d</td><td><code>d*</code></td></tr>
+    <tr><td>Que el nombre termine en s</td><td><code>*s.*</code></td></tr>
+    <tr><td>Que contenga win</td><td><code>*win*</code></td></tr>
+    <tr><td>Que empiece por v y la tercera letra sea una i</td><td><code>v?i*</code></td></tr>
+    <tr><td>Que la segunda sea una o y tenga una e a partir de la cuarta</td><td><code>?o?*e*</code></td></tr>
+    <tr><td>Que la extensión contenga una l</td><td><code>*.*l*</code></td></tr>
+    <tr><td>Que la extensión empiece por d y tenga tres letras o menos</td><td><code>*.d??</code></td></tr>
+  </table></div>
+  <p>Cuenta las posiciones con interrogaciones. Si piden algo en la tercera letra, delante van dos <code>?</code>. Si piden «a partir de la cuarta», delante van tres posiciones y después un <code>*</code>.</p>
+
+  <h2>Probador de comodines</h2>
+  <p>Escribe un patrón y mira qué ficheros salen. La lista se puede cambiar.</p>
+  <noscript><div class="aviso cuidado"><strong>Hace falta JavaScript</strong><p>Sin él solo se ve el resultado del ejemplo.</p></div></noscript>
+  <form class="calculadora probador" id="probador">
+    <p><label for="pro-patron">Patrón</label><input id="pro-patron" name="patron" value="?1*" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false"></p>
+    <p><label for="pro-nombres">Ficheros, uno por línea</label><textarea id="pro-nombres" name="nombres" rows="8" autocapitalize="none" spellcheck="false">e1000.inf
+e1000.sys
+leeme.html
+leeme.txt
+rtl8139.inf
+rtl8139.sys
+rtl8168.inf
+rtl8168.sys</textarea></p>
+    <p class="calculadora__error" role="alert" hidden></p>
+  </form>
+  <div id="probador-resultado">
+    <p id="pro-resumen" role="status">Salen 2 de 8.</p>
+    <div class="tabla"><table id="pro-tabla"><tr><th>Fichero</th><th>¿Sale?</th></tr><tr class="sale"><td>e1000.inf</td><td>Sí</td></tr><tr class="sale"><td>e1000.sys</td><td>Sí</td></tr><tr><td>leeme.html</td><td>No</td></tr><tr><td>leeme.txt</td><td>No</td></tr><tr><td>rtl8139.inf</td><td>No</td></tr><tr><td>rtl8139.sys</td><td>No</td></tr><tr><td>rtl8168.inf</td><td>No</td></tr><tr><td>rtl8168.sys</td><td>No</td></tr></table></div>
+  </div>
+  <p class="nota">Mira solo el nombre completo. Con un patrón como <code>*.htm</code>, en tu disco pueden salir además los <code>.html</code>. Lo que escribes no se manda a ningún sitio.</p>
+  <script src="/guia-cmd/js/comodines.js?v=20261225" defer></script>
+  <p>En Linux no son iguales: <code>*.*</code> solo saca los que llevan un punto en el nombre. Lo tienes en la <a href="/guia-linux/rutas-y-ls/">guía de Linux</a>.</p>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-que-patron">
+    <h3>Ejercicio 3.1 · Escribe el patrón</h3>
+    <p>En una carpeta están <code>router1.cfg</code>, <code>router2.cfg</code>, <code>router10.cfg</code>, <code>switch1.cfg</code>, <code>switch1.old</code>, <code>red.txt</code> y <code>redes.docx</code>. Escribe un patrón para sacar:</p>
+    <ol>
+      <li>Los de los routers.</li>
+      <li>Los que llevan un 1 al final del nombre.</li>
+      <li><code>router1.cfg</code> y <code>router2.cfg</code>, pero no <code>router10.cfg</code>.</li>
+      <li>Los que tienen una <code>d</code> en la extensión.</li>
+      <li>Los que tienen una <code>e</code> en la segunda letra.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <div class="tabla"><table>
+          <tr><th></th><th>Patrón</th><th>Salen</th></tr>
+          <tr><td>1</td><td><code>router*</code></td><td><code>router1.cfg</code>, <code>router2.cfg</code>, <code>router10.cfg</code></td></tr>
+          <tr><td>2</td><td><code>*1.*</code></td><td><code>router1.cfg</code>, <code>switch1.cfg</code>, <code>switch1.old</code></td></tr>
+          <tr><td>3</td><td><code>router?.cfg</code></td><td><code>router1.cfg</code>, <code>router2.cfg</code></td></tr>
+          <tr><td>4</td><td><code>*.*d*</code></td><td><code>switch1.old</code>, <code>redes.docx</code></td></tr>
+          <tr><td>5</td><td><code>?e*</code></td><td><code>red.txt</code>, <code>redes.docx</code></td></tr>
+        </table></div>
+        <p>En el 1 también vale <code>ro*</code>. Hay más de una solución: lo que importa es que no salga ninguno de más.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-que-sale">
+    <h3>Ejercicio 3.2 · ¿Qué sale?</h3>
+    <p>En la misma carpeta, di qué ficheros salen con <code>*.???</code>, <code>red*</code>, <code>*e*.*g</code> y <code>??????</code>.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <div class="tabla"><table>
+          <tr><th></th><th>Patrón</th><th>Salen</th></tr>
+          <tr><td>1</td><td><code>*.???</code></td><td><code>router1.cfg</code>, <code>router2.cfg</code>, <code>router10.cfg</code>, <code>switch1.cfg</code>, <code>switch1.old</code>, <code>red.txt</code></td></tr>
+          <tr><td>2</td><td><code>red*</code></td><td><code>red.txt</code>, <code>redes.docx</code></td></tr>
+          <tr><td>3</td><td><code>*e*.*g</code></td><td><code>router1.cfg</code>, <code>router2.cfg</code>, <code>router10.cfg</code></td></tr>
+          <tr><td>4</td><td><code>??????</code></td><td>Ninguno</td></tr>
+        </table></div>
+        <p>Con el primero no sale <code>redes.docx</code>, que tiene cuatro letras de extensión. En un disco con nombres cortos sí saldría, por la segunda trampa.</p>
+        <p>Con el último no sale ninguno. No lleva punto, así que pide un nombre de seis letras o menos y sin extensión.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 4: copy, xcopy, move, ren y del -->
+<article data-ruta="copiar-mover-y-borrar" data-nombre="Copiar, mover y borrar"
+  data-titulo="copy, xcopy, move, ren y del en CMD con ejemplos"
+  data-descripcion="Copiar, mover, renombrar y borrar ficheros en CMD: la diferencia entre copy y xcopy, unir varios ficheros en uno y las trampas de ren y copy. Con ejercicios.">
+  <p class="antetitulo">Capítulo 4</p>
+  <h1>Copiar, mover, renombrar y borrar</h1>
+  <p class="entradilla">Todos se escriben igual: el comando, lo que quieres copiar o mover y dónde. Casi todos tienen algo que no te esperas, y suele ser por el destino.</p>
+
+  <h2>copy</h2>
+  <pre class="salida"><code>C:\TALLER\FACTURAS&gt;copy enero.txt copia.txt
+        1 archivo(s) copiado(s).
+
+C:\TALLER\FACTURAS&gt;copy *.txt ..\CLIENTES\2026
+copia.txt
+enero.txt
+febrero.txt
+marzo.txt
+        4 archivo(s) copiado(s).</code></pre>
+  <p>Si el destino es una carpeta que ya existe, los mete dentro. Si es un nombre, la copia se llama así. Si ya había un fichero con ese nombre, pregunta. Con <code>/y</code> no pregunta.</p>
+  <p>También une varios ficheros en uno, con el signo más:</p>
+  <pre data-lenguaje="cmd"><code>copy enero.txt+febrero.txt+marzo.txt trimestre.txt
+type trimestre.txt</code></pre>
+  <pre class="salida"><code>enero.txt
+febrero.txt
+marzo.txt
+        1 archivo(s) copiado(s).
+Enero: 420 euros
+Febrero: 385 euros
+Marzo: 510 euros</code></pre>
+  <div class="aviso error"><strong>Copié una carpeta entera en un solo fichero</strong><p>Con <code>copy DRIVERS\RED COPIA</code>, si <code>COPIA</code> no existe, <code>copy</code> cree que es un fichero y los une todos ahí. La pista está en el final: enseña ocho nombres y dice «1 archivo(s) copiado(s)». Crea antes la carpeta con <code>md</code>.</p></div>
+  <p>Para escribir un fichero corto sin abrir el Bloc de notas se copia desde el teclado, que para el CMD se llama <code>con</code>. Se termina con <kbd>Ctrl</kbd> + <kbd>Z</kbd> e Intro:</p>
+  <pre class="salida"><code>C:\TALLER\FACTURAS&gt;copy con nota.txt
+Llamar a Ana
+Recoger el PC03
+^Z
+        1 archivo(s) copiado(s).</code></pre>
+
+  <h2>xcopy</h2>
+  <p><code>copy</code> no copia las subcarpetas. <code>xcopy</code> sí, con estas opciones:</p>
+  <div class="tabla"><table>
+    <tr><th>Opción</th><th>Qué hace</th></tr>
+    <tr><td><code>/s</code></td><td>Copia las subcarpetas, menos las vacías</td></tr>
+    <tr><td><code>/e</code></td><td>Copia las subcarpetas, también las vacías</td></tr>
+    <tr><td><code>/i</code></td><td>Si el destino no existe, crea una carpeta sin preguntar</td></tr>
+    <tr><td><code>/h</code></td><td>Copia también los ocultos y los del sistema</td></tr>
+    <tr><td><code>/d</code></td><td>Solo lo que es más nuevo que lo que hay en el destino</td></tr>
+    <tr><td><code>/m</code></td><td>Solo lo que ha cambiado desde la última copia. Lo sabe por el atributo de archivo, y se lo quita</td></tr>
+    <tr><td><code>/y</code></td><td>Sobrescribe sin preguntar</td></tr>
+  </table></div>
+  <pre class="salida"><code>C:\TALLER&gt;xcopy DRIVERS COPIA /e /i
+DRIVERS\RED\e1000.inf
+DRIVERS\RED\e1000.sys
+DRIVERS\RED\leeme.html
+DRIVERS\RED\leeme.txt
+DRIVERS\RED\rtl8139.inf
+DRIVERS\RED\rtl8139.sys
+DRIVERS\RED\rtl8168.inf
+DRIVERS\RED\rtl8168.sys
+8 archivo(s) copiado(s)</code></pre>
+  <p>Sin <code>/i</code> hace esta pregunta. Hay que contestar <code>D</code>, de directorio:</p>
+  <pre class="salida"><code>C:\TALLER&gt;xcopy FACTURAS COPIA2
+¿COPIA2 especifica un archivo
+o un directorio como destino
+(F = archivo, D = directorio)? d
+FACTURAS\copia.txt
+FACTURAS\enero.bak
+FACTURAS\enero.txt
+FACTURAS\febrero.txt
+FACTURAS\marzo.txt
+FACTURAS\nota.txt
+FACTURAS\total.dat
+FACTURAS\trimestre.txt
+8 archivo(s) copiado(s)</code></pre>
+  <h3>copy o xcopy</h3>
+  <div class="tabla"><table>
+    <tr><th></th><th>copy</th><th>xcopy</th></tr>
+    <tr><td>Subcarpetas</td><td>No</td><td>Sí, con <code>/s</code> o <code>/e</code></td></tr>
+    <tr><td>Unir ficheros</td><td>Sí, con <code>+</code></td><td>No</td></tr>
+    <tr><td>Solo lo que ha cambiado</td><td>No</td><td>Sí, con <code>/d</code> o <code>/m</code></td></tr>
+    <tr><td>Si la carpeta de destino no existe</td><td>Lo junta todo en un fichero</td><td>Pregunta, o la crea con <code>/i</code></td></tr>
+  </table></div>
+
+  <h2>move</h2>
+  <pre class="salida"><code>C:\TALLER&gt;move COPIA2\enero.bak CLIENTES\2025
+Se han movido         1 archivos.
+
+C:\TALLER&gt;move COPIA2 COBROS
+Se ha(n) movido         1 directorio(s).</code></pre>
+  <p>La primera mueve un fichero. La segunda le cambia el nombre a la carpeta, porque <code>COBROS</code> no existía. Si hubiera existido, <code>COPIA2</code> estaría ahora dentro.</p>
+
+  <h2>ren</h2>
+  <p>Cambia el nombre y no mueve nada. Por eso el nombre nuevo va sin ruta:</p>
+  <pre data-lenguaje="cmd"><code>ren C:\TALLER\COBROS\marzo.txt abril.txt
+cd COBROS
+ren *.txt *.old
+dir /b</code></pre>
+  <p>La tercera les cambia la extensión a todos de golpe.</p>
+  <div class="aviso error"><strong>ren no añade letras delante, las cambia</strong><p>Quería que todos empezaran por <code>F</code> y escribí <code>ren *.old F*.old</code>. En vez de <code>Fabril.old</code> salió <code>Fbril.old</code>. La <code>F</code> ocupa el sitio de la primera letra. Con <code>ISO*</code> se comería las tres primeras.</p></div>
+  <pre class="salida"><code>C:\TALLER\COBROS&gt;ren *.old F*.old
+
+C:\TALLER\COBROS&gt;dir /b
+Fbril.old
+Febrero.old
+Fnero.old
+Fopia.old
+Fota.old
+Frimestre.old
+total.dat</code></pre>
+
+  <h2>del</h2>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Qué borra</th></tr>
+    <tr><td><code>del nota.txt</code></td><td>Ese fichero, sin preguntar</td></tr>
+    <tr><td><code>del *.bak</code></td><td>Todos los <code>.bak</code> de la carpeta</td></tr>
+    <tr><td><code>del *.txt /p</code></td><td>Los <code>.txt</code>, preguntando uno por uno</td></tr>
+    <tr><td><code>del *.tmp /s</code></td><td>Los <code>.tmp</code> de la carpeta y de todas las que tiene dentro</td></tr>
+    <tr><td><code>del CLIENTES</code></td><td>Todos los ficheros de esa carpeta, y antes pregunta. La carpeta se queda</td></tr>
+  </table></div>
+  <p>Antes de borrar con comodines, prueba el mismo patrón con <code>dir</code>. Lo que salga ahí es lo que se va a borrar, y no va a la Papelera.</p>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-copias">
+    <h3>Ejercicio 4.1 · Copias y nombres</h3>
+    <p>Estás en <code>C:\TALLER</code>. Haz esto sin cambiar de carpeta:</p>
+    <ol>
+      <li>Crea <code>BACKUP</code> y copia dentro todos los <code>.sys</code> de <code>RED</code>.</li>
+      <li>Une los tres meses en <code>BACKUP\trimestre.txt</code>.</li>
+      <li>Haz una copia de <code>equipos.txt</code> que se llame <code>equipos.bak</code>.</li>
+      <li>Cámbiales la extensión a los <code>.sys</code> de <code>BACKUP</code> para que sea <code>.old</code>.</li>
+      <li>Mueve <code>total.dat</code> a <code>BACKUP</code>.</li>
+      <li>Borra <code>BACKUP</code> con todo lo que tiene.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="cmd"><code>md BACKUP
+copy DRIVERS\RED\*.sys BACKUP
+copy FACTURAS\enero.txt+FACTURAS\febrero.txt+FACTURAS\marzo.txt BACKUP\trimestre.txt
+copy equipos.txt equipos.bak
+ren BACKUP\*.sys *.old
+move FACTURAS\total.dat BACKUP
+dir BACKUP /b
+rd /s BACKUP</code></pre>
+        <p>Si quitas el primer <code>md</code>, el segundo comando junta los tres <code>.sys</code> en un fichero que se llama <code>BACKUP</code>, y todo lo que viene después falla.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-sin-copy">
+    <h3>Ejercicio 4.2 · Copiar sin copy</h3>
+    <p>Haz una copia de <code>equipos.txt</code> que se llame <code>copia.txt</code> sin usar <code>copy</code>. Busca dos formas.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="cmd"><code>type equipos.txt &gt; copia.txt
+xcopy equipos.txt copia2.txt
+fc equipos.txt copia.txt</code></pre>
+        <p><code>type</code> enseña el contenido, y con <code>&gt;</code> se guarda en un fichero en vez de salir por la pantalla. Con <code>xcopy</code> hay que contestar <code>F</code>, de fichero. El <a href="/guia-cmd/path-y-sistema/#comparar-dos-ficheros-con-fc"><code>fc</code></a> del final sirve para comprobar que son iguales.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 5: attrib -->
+<article data-ruta="attrib" data-nombre="attrib"
+  data-titulo="Comando attrib en CMD: ocultar y mostrar archivos"
+  data-descripcion="Cómo se oculta o se protege un fichero con attrib en CMD, qué significan R, H, S y A, y por qué sale «El archivo oculto no se restablece». Con un ejercicio.">
+  <p class="antetitulo">Capítulo 5</p>
+  <h1>attrib: ocultar y proteger ficheros</h1>
+  <p class="entradilla">Cada fichero tiene unas marcas que se llaman atributos. Con ellos se oculta o se impide que lo cambien. Son las casillas «Solo lectura» y «Oculto» que salen en sus Propiedades.</p>
+
+  <h2>Los cuatro atributos</h2>
+  <div class="tabla"><table>
+    <tr><th>Letra</th><th>Atributo</th><th>Qué hace</th></tr>
+    <tr><td>R</td><td>Solo lectura</td><td>No se puede cambiar ni borrar con <code>del</code></td></tr>
+    <tr><td>H</td><td>Oculto</td><td>No sale con <code>dir</code></td></tr>
+    <tr><td>S</td><td>Sistema</td><td>Lo usa Windows. Tampoco sale con <code>dir</code></td></tr>
+    <tr><td>A</td><td>Archivo</td><td>Ha cambiado desde la última copia de seguridad</td></tr>
+  </table></div>
+
+  <h2>Poner y quitar</h2>
+  <p>Con <code>+</code> se pone y con <code>-</code> se quita. Sin ninguno de los dos, enseña los que hay:</p>
+  <pre class="salida"><code>C:\TALLER\FACTURAS&gt;attrib +r enero.txt
+
+C:\TALLER\FACTURAS&gt;attrib +h febrero.txt
+
+C:\TALLER\FACTURAS&gt;attrib +r +h marzo.txt
+
+C:\TALLER\FACTURAS&gt;attrib
+A                    C:\TALLER\FACTURAS\enero.bak
+A    R               C:\TALLER\FACTURAS\enero.txt
+A   H                C:\TALLER\FACTURAS\febrero.txt
+A   HR               C:\TALLER\FACTURAS\marzo.txt
+A                    C:\TALLER\FACTURAS\total.dat</code></pre>
+  <p>Un fichero nuevo tiene ya la A, porque todavía no se ha copiado a ningún sitio.</p>
+  <figure class="captura"><img src="/guia-cmd/img/propiedades.webp" width="405" height="509" alt="Propiedades de marzo.txt en Windows, con las casillas Solo lectura y Oculto marcadas" loading="lazy"><figcaption>Las propiedades de <code>marzo.txt</code> después de <code>attrib +r +h</code>.</figcaption></figure>
+
+  <h2>Qué pasa con cada uno</h2>
+  <pre class="salida"><code>C:\TALLER\FACTURAS&gt;del enero.txt
+C:\TALLER\FACTURAS\enero.txt
+Acceso denegado.
+
+C:\TALLER\FACTURAS&gt;dir /b
+enero.bak
+enero.txt
+total.dat
+
+C:\TALLER\FACTURAS&gt;del febrero.txt
+No se pudo encontrar C:\TALLER\FACTURAS\febrero.txt
+
+C:\TALLER\FACTURAS&gt;type febrero.txt
+Febrero: 385 euros
+
+C:\TALLER\FACTURAS&gt;dir /b /a:h
+febrero.txt
+marzo.txt</code></pre>
+  <p>El oculto sigue ahí. <code>type</code> lo abre si sabes cómo se llama, pero <code>del</code> dice que no lo encuentra. Para borrarlo sin quitarle el atributo está <code>del /a:h febrero.txt</code>, y para uno de solo lectura, <code>del /f enero.txt</code>.</p>
+
+  <h2>«El archivo oculto no se restablece»</h2>
+  <pre class="salida"><code>C:\TALLER\FACTURAS&gt;attrib +r febrero.txt
+El archivo oculto no se restablece: C:\TALLER\FACTURAS\febrero.txt
+
+C:\TALLER\FACTURAS&gt;attrib +r -h febrero.txt</code></pre>
+  <p>Si un fichero está oculto, <code>attrib</code> no le cambia nada más. Hay que quitarle la <code>H</code> en la misma orden. Con los del sistema pasa lo mismo y el mensaje es «El archivo del sistema no se restablece». Si lo quieres oculto y de solo lectura, pon los dos a la vez: <code>attrib +r +h</code>.</p>
+
+  <h2>Carpetas y subcarpetas</h2>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Qué cambia</th></tr>
+    <tr><td><code>attrib +h CLIENTES</code></td><td>Oculta la carpeta. Lo de dentro sigue igual</td></tr>
+    <tr><td><code>attrib +r *.txt /s</code></td><td>Los <code>.txt</code> de esta carpeta y de todas las de dentro</td></tr>
+    <tr><td><code>attrib -h *.* /s /d</code></td><td>Lo mismo, y con <code>/d</code> también las carpetas</td></tr>
+    <tr><td><code>attrib -r -h -s *.* /s /d</code></td><td>Quita los tres a la vez. Sirve para volver a ver todo lo que hay en un pendrive</td></tr>
+  </table></div>
+  <p>Esto no es seguridad. Cualquiera que abra la carpeta puede quitar los atributos, y los ocultos salen en el Explorador en cuanto se marca «Elementos ocultos». Para que otro usuario no pueda entrar están los permisos, como los de la <a href="/guia-active-directory/redirigir-carpetas-gpo/">guía de Active Directory</a>.</p>
+  <p>En Linux no hay atributos. Un archivo está oculto si su nombre empieza por un punto, y el de solo lectura se hace con los <a href="/guia-linux/permisos/">permisos</a>.</p>
+
+  <h2>Ejercicio</h2>
+  <section class="ejercicio" id="ej-proteger">
+    <h3>Ejercicio 5.1 · Proteger las facturas</h3>
+    <p>Estás en <code>C:\TALLER</code>. Escribe las órdenes para:</p>
+    <ol>
+      <li>Que no se pueda cambiar ningún fichero de <code>FACTURAS</code>.</li>
+      <li>Ocultar <code>total.dat</code>, que ya es de solo lectura.</li>
+      <li>Ver solo los ocultos de esa carpeta.</li>
+      <li>Ver los que no son de solo lectura.</li>
+      <li>Dejarlo todo como estaba.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="cmd"><code>attrib +r FACTURAS\*.*
+attrib +h FACTURAS\total.dat
+dir FACTURAS /a:h /b
+dir FACTURAS /a:-r-d /b
+attrib -r -h FACTURAS\*.*</code></pre>
+        <p>El 2 no da error, porque <code>attrib</code> solo se queja con los ocultos y los del sistema. En el 4 no sale ninguno: todos son de solo lectura. El <code>-d</code> es para que no salgan las carpetas.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 6: type, more, find, sort y las redirecciones -->
+<article data-ruta="buscar-y-ordenar" data-nombre="Buscar y ordenar"
+  data-titulo="find y sort en CMD, con &gt;, &gt;&gt; y | explicados"
+  data-descripcion="Buscar y ordenar líneas en CMD con find y sort, guardar el resultado con &gt; y &gt;&gt; y unir comandos con la tubería |. Con una tabla de ejemplo y ejercicios.">
+  <p class="antetitulo">Capítulo 6</p>
+  <h1>Buscar con find y ordenar con sort</h1>
+  <p class="entradilla">Con dos comandos y un par de signos se puede sacar casi cualquier cosa de una lista. Lo que cuesta al principio es juntar varias órdenes en una.</p>
+  <p>El ejemplo es <code>equipos.txt</code>, con el nombre del equipo, dónde está, su sistema y los GB de RAM:</p>
+  <pre data-lenguaje="cmd"><code>type equipos.txt</code></pre>
+  <pre class="salida"><code>PC01      Aula1     Windows   16
+PC02      Aula1     Linux     8
+PC03      Aula2     Windows   8
+PC04      Aula2     Windows   32
+PC05      Taller    Linux     16
+PC06      Taller    windows   4
+PC07      Aula1     Windows   8</code></pre>
+
+  <h2>find: las líneas que tienen un texto</h2>
+  <pre data-lenguaje="cmd"><code>find "Linux" &lt; equipos.txt</code></pre>
+  <pre class="salida"><code>PC02      Aula1     Linux     8
+PC05      Taller    Linux     16</code></pre>
+  <p>El texto va siempre entre comillas. Sin ellas contesta «FIND: formato de parámetros incorrecto».</p>
+  <div class="tabla"><table>
+    <tr><th>Opción</th><th>Qué hace</th></tr>
+    <tr><td><code>/i</code></td><td>Le dan igual las mayúsculas</td></tr>
+    <tr><td><code>/v</code></td><td>Al revés: las líneas que no lo tienen</td></tr>
+    <tr><td><code>/n</code></td><td>Pone delante el número de cada línea</td></tr>
+    <tr><td><code>/c</code></td><td>Solo dice cuántas son</td></tr>
+  </table></div>
+  <pre class="salida"><code>C:\TALLER&gt;find /v /n "Aula1" &lt; equipos.txt
+[3]PC03      Aula2     Windows   8
+[4]PC04      Aula2     Windows   32
+[5]PC05      Taller    Linux     16
+[6]PC06      Taller    windows   4
+
+C:\TALLER&gt;find /c "Windows" &lt; equipos.txt
+4
+
+C:\TALLER&gt;find /c /i "windows" &lt; equipos.txt
+5</code></pre>
+  <p>Hay cinco equipos con Windows, pero la segunda orden dice cuatro. El PC06 lo tiene escrito con minúscula, y sin <code>/i</code> no cuenta.</p>
+  <p>También se puede escribir <code>find "Linux" equipos.txt</code>, sin el signo <code>&lt;</code>. Hace lo mismo, pero pone encima una línea con el nombre del fichero.</p>
+
+  <h2>sort: ordenar</h2>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Ordena por</th></tr>
+    <tr><td><code>sort equipos.txt</code></td><td>El principio de la línea</td></tr>
+    <tr><td><code>sort /r equipos.txt</code></td><td>Lo mismo, al revés</td></tr>
+    <tr><td><code>sort /+11 equipos.txt</code></td><td>Lo que hay a partir de la posición 11, la segunda columna</td></tr>
+  </table></div>
+  <pre data-lenguaje="cmd"><code>sort /+11 equipos.txt</code></pre>
+  <pre class="salida"><code>PC02      Aula1     Linux     8
+PC01      Aula1     Windows   16
+PC07      Aula1     Windows   8
+PC04      Aula2     Windows   32
+PC03      Aula2     Windows   8
+PC05      Taller    Linux     16
+PC06      Taller    windows   4</code></pre>
+  <p>El número es la letra en la que empieza la columna, no el número de columna. Hay que contar los espacios también.</p>
+  <div class="aviso error"><strong>sort no entiende de números</strong><p>Al ordenar por la RAM con <code>sort /+31</code>, el 16 y el 32 salen antes que el 4 y el 8. Compara letra a letra, y el 1 va antes que el 4. Para que salga bien, todos los números tienen que tener las mismas cifras: 04, 08, 16, 32.</p></div>
+  <pre data-lenguaje="cmd"><code>sort /+31 equipos.txt</code></pre>
+  <pre class="salida"><code>PC01      Aula1     Windows   16
+PC05      Taller    Linux     16
+PC04      Aula2     Windows   32
+PC06      Taller    windows   4
+PC02      Aula1     Linux     8
+PC03      Aula2     Windows   8
+PC07      Aula1     Windows   8</code></pre>
+
+  <h2>Guardar el resultado: &gt; y &gt;&gt;</h2>
+  <div class="tabla"><table>
+    <tr><th>Signo</th><th>Qué hace</th></tr>
+    <tr><td><code>&gt;</code></td><td>Guarda la salida en un fichero. Si ya existía, borra lo que tenía</td></tr>
+    <tr><td><code>&gt;&gt;</code></td><td>La añade al final, sin borrar lo que hay</td></tr>
+    <tr><td><code>&lt;</code></td><td>Le da al comando un fichero en vez del teclado</td></tr>
+  </table></div>
+  <pre data-lenguaje="cmd"><code>find "Aula1" &lt; equipos.txt &gt; lista.txt
+find "Taller" &lt; equipos.txt &gt;&gt; lista.txt
+type lista.txt</code></pre>
+  <div class="aviso error"><strong>Ordené un fichero sobre sí mismo y se quedó vacío</strong><p>Con <code>sort equipos.txt &gt; equipos.txt</code>, lo primero que hace el CMD es vaciar el fichero del final. Cuando <code>sort</code> va a leerlo, da un error y ya no queda nada dentro. Guárdalo con otro nombre, o usa <code>sort equipos.txt /o equipos.txt</code>, que está hecho para eso.</p></div>
+
+  <h2>La tubería |</h2>
+  <p>Lo que saca el primer comando pasa al segundo, sin guardarlo en ningún sitio. Los equipos con Windows que están en Aula1:</p>
+  <pre data-lenguaje="cmd"><code>find /i "windows" &lt; equipos.txt | find "Aula1"</code></pre>
+  <pre class="salida"><code>PC01      Aula1     Windows   16
+PC07      Aula1     Windows   8</code></pre>
+  <p>Y los que tienen Windows, ordenados por el sitio donde están:</p>
+  <pre data-lenguaje="cmd"><code>find /i "windows" &lt; equipos.txt | sort /+11</code></pre>
+  <pre class="salida"><code>PC01      Aula1     Windows   16
+PC07      Aula1     Windows   8
+PC04      Aula2     Windows   32
+PC03      Aula2     Windows   8
+PC06      Taller    windows   4</code></pre>
+  <p>Con <code>more</code> al final se para en cada pantalla, por ejemplo <code>dir C:\Windows | more</code>.</p>
+  <p>Es mejor filtrar primero y ordenar después. El resultado es el mismo y <code>sort</code> tiene menos que hacer.</p>
+
+  <h2>CON, NUL y PRN</h2>
+  <p>El CMD trata el teclado, la pantalla y la impresora como si fueran ficheros, con estos nombres:</p>
+  <ul>
+    <li><b><code>con</code></b> es la consola: el teclado si lees de él y la pantalla si escribes.</li>
+    <li><b><code>nul</code></b> es nada. Lo que mandas ahí desaparece, y si lo lees está vacío. Por eso <code>type nul &gt; fichero.txt</code> crea un fichero vacío.</li>
+    <li><b><code>prn</code></b> es la impresora.</li>
+  </ul>
+  <p>Con esos nombres no se puede crear una carpeta ni un fichero.</p>
+
+  <h2>Las tildes salen mal</h2>
+  <pre class="salida"><code>C:\TALLER&gt;type notas.txt
+Reparaci├│n: a├▒o 2026
+Precio: 20 Ôé¼
+
+C:\TALLER&gt;chcp 65001
+Página de códigos activa: 65001
+
+C:\TALLER&gt;type notas.txt
+Reparación: año 2026
+Precio: 20 €</code></pre>
+  <p>El Bloc de notas guarda en UTF-8 y el CMD lee con la tabla de letras de MS-DOS, la 850. Con <code>chcp 65001</code> usa UTF-8 en esa ventana. Esto no lo dimos, pero es lo primero que te encuentras al abrir un fichero con tildes.</p>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-equipos">
+    <h3>Ejercicio 6.1 · La lista de equipos</h3>
+    <p>Con <code>equipos.txt</code>, escribe una sola orden para cada cosa:</p>
+    <ol>
+      <li>Ver los equipos de Aula2.</li>
+      <li>Saber cuántos hay en Taller.</li>
+      <li>Ver los que no tienen Linux, con su número de línea.</li>
+      <li>Ordenarlos por el sistema.</li>
+      <li>Ver los de Aula1 que tienen Windows, de la Z a la A por el nombre.</li>
+      <li>Guardar en <code>fuera.txt</code> los que no están ni en Aula1 ni en Aula2.</li>
+      <li>Añadir a <code>fuera.txt</code> los de Linux, sin borrar lo que hay.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="cmd"><code>find "Aula2" &lt; equipos.txt
+find /c "Taller" &lt; equipos.txt
+find /v /n "Linux" &lt; equipos.txt
+sort /+21 equipos.txt
+find "Aula1" &lt; equipos.txt | find "Windows" | sort /r
+find /v "Aula1" &lt; equipos.txt | find /v "Aula2" &gt; fuera.txt
+find "Linux" &lt; equipos.txt &gt;&gt; fuera.txt
+type fuera.txt</code></pre>
+        <p>En el 6 hacen falta dos <code>find /v</code>, uno detrás de otro. También vale <code>find /v "Aula"</code>, que quita los dos a la vez.</p>
+        <p>Al final PC05 sale dos veces en <code>fuera.txt</code>, porque está en Taller y tiene Linux.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 7: PATH y los comandos del sistema -->
+<article data-ruta="path-y-sistema" data-nombre="PATH y sistema"
+  data-titulo="PATH, prompt, set, subst y format en CMD"
+  data-descripcion="Qué es el PATH de Windows, qué pasa si se borra y cómo se arregla. También cambiar el prompt, crear una unidad con subst, comparar con fc y formatear.">
+  <p class="antetitulo">Capítulo 7</p>
+  <h1>El PATH y los comandos del sistema</h1>
+  <p class="entradilla">Estos se usan menos, pero en mi examen cayó el PATH: qué es, cómo se borra y cómo se arregla.</p>
+
+  <h2>Qué es el PATH</h2>
+  <p>Hay dos clases de comandos. <code>dir</code>, <code>cd</code>, <code>copy</code>, <code>del</code> o <code>type</code> los lleva dentro el propio CMD. Otros, como <code>tree</code>, <code>find</code>, <code>sort</code> o <code>xcopy</code>, son programas que están en <code>C:\Windows\System32</code>.</p>
+  <p>Cuando escribes el nombre de un programa, Windows lo busca en la carpeta en la que estás y después en las del PATH, por orden. Es una lista de carpetas separadas por punto y coma, y se ve con <code>path</code>.</p>
+
+  <h2>Qué pasa si se borra</h2>
+  <pre class="salida"><code>C:\TALLER&gt;path ;
+
+C:\TALLER&gt;path
+PATH=(null)
+
+C:\TALLER&gt;tree
+"tree" no se reconoce como un comando interno o externo,
+programa o archivo por lotes ejecutable.
+
+C:\TALLER&gt;dir /b
+CLIENTES
+DRIVERS
+equipos.txt
+FACTURAS</code></pre>
+  <p><code>tree</code> sigue en el disco, pero ya no lo encuentra. <code>dir</code> funciona porque es del CMD. Y un programa se puede abrir igual escribiendo la ruta entera: <code>C:\Windows\System32\tree.com</code>.</p>
+  <p>Para arreglarlo se cierra la ventana y se abre otra. <code>path</code> solo cambia el de esa ventana, no el de Windows.</p>
+
+  <h2>Añadir una carpeta</h2>
+  <pre data-lenguaje="cmd"><code>path %path%;C:\TALLER</code></pre>
+  <p><code>%path%</code> es lo que ya había. Si lo olvidas y escribes <code>path C:\TALLER</code>, te quedas solo con esa carpeta. En el PATH van carpetas, no ficheros.</p>
+  <p>Para que se quede guardado hay que cambiarlo en Windows: busca «variables de entorno» en el menú Inicio.</p>
+
+  <h2>Las demás variables: set</h2>
+  <pre class="salida"><code>C:\TALLER&gt;set sitio=Taller
+
+C:\TALLER&gt;find "%sitio%" &lt; equipos.txt
+PC05      Taller    Linux     16
+PC06      Taller    windows   4
+
+C:\TALLER&gt;set sitio=</code></pre>
+  <p>Sin nada detrás, <code>set</code> enseña todas las variables. Con un nombre y un valor crea una, y para usarla se escribe entre porcentajes. Si no pones nada detrás del igual, la borra.</p>
+
+  <h2>Cambiar el prompt</h2>
+  <div class="tabla"><table>
+    <tr><th>Código</th><th>Qué pone</th></tr>
+    <tr><td><code>$p</code></td><td>La carpeta en la que estás</td></tr>
+    <tr><td><code>$g</code></td><td>El signo &gt;</td></tr>
+    <tr><td><code>$q</code></td><td>El signo =</td></tr>
+    <tr><td><code>$d</code> y <code>$t</code></td><td>La fecha y la hora</td></tr>
+    <tr><td><code>$v</code></td><td>La versión de Windows</td></tr>
+    <tr><td><code>$_</code></td><td>Un salto de línea</td></tr>
+  </table></div>
+  <pre class="salida"><code>C:\TALLER&gt;prompt Dime$g
+Dime&gt;prompt $d$g
+25/12/2026&gt;prompt $p$g
+C:\TALLER&gt;</code></pre>
+  <p>El normal es <code>$p$g</code>. Con <code>prompt</code> sin nada vuelve a él.</p>
+
+  <h2>Una carpeta con letra de unidad: subst</h2>
+  <pre class="salida"><code>C:\TALLER&gt;subst T: C:\TALLER\DRIVERS
+
+C:\TALLER&gt;dir T:\ /b
+RED
+VIDEO
+
+C:\TALLER&gt;subst T: /d</code></pre>
+  <p>Hasta que la quitas con <code>/d</code>, <code>T:</code> sale en el Explorador como si fuera otro disco. Al cerrar la sesión de Windows también desaparece.</p>
+
+  <h2>Comparar dos ficheros con fc</h2>
+  <pre class="salida"><code>C:\TALLER&gt;fc FACTURAS\enero.txt FACTURAS\enero.bak
+Comparando archivos FACTURAS\enero.txt y FACTURAS\ENERO.BAK
+***** FACTURAS\enero.txt
+Enero: 420 euros
+***** FACTURAS\ENERO.BAK
+Enero: 400 euros
+*****</code></pre>
+  <p>Enseña las líneas que cambian en cada uno. Si son iguales, contesta «FC: no se han encontrado diferencias».</p>
+
+  <h2>Fecha, hora y versión</h2>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Qué hace</th></tr>
+    <tr><td><code>date /t</code> y <code>time /t</code></td><td>Enseñan la fecha y la hora</td></tr>
+    <tr><td><code>date</code> y <code>time</code></td><td>Además dejan cambiarlas. Con Intro se quedan igual</td></tr>
+    <tr><td><code>ver</code></td><td>La versión de Windows</td></tr>
+    <tr><td><code>vol</code></td><td>El nombre y el número de serie del disco</td></tr>
+  </table></div>
+
+  <h2>Discos: label, format y chkdsk</h2>
+  <p>Necesitan el CMD abierto como administrador. Los ejemplos son para un pendrive que está en <code>E:</code>.</p>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Qué hace</th></tr>
+    <tr><td><code>label E: COPIAS</code></td><td>Le pone de nombre COPIAS</td></tr>
+    <tr><td><code>format E: /fs:exfat /q /v:COPIAS</code></td><td>Lo formatea en rápido, con ese sistema de archivos y ese nombre</td></tr>
+    <tr><td><code>chkdsk E:</code></td><td>Busca errores y no cambia nada</td></tr>
+    <tr><td><code>chkdsk E: /f</code></td><td>Los busca y los arregla</td></tr>
+  </table></div>
+  <div class="aviso cuidado"><strong>format lo borra todo</strong><p>Comprueba la letra antes con <code>vol E:</code> o en el Explorador. En los apuntes salen <code>/s</code> y <code>/u</code>, que eran de MS-DOS: en Windows 11 <code>/s</code> es otra cosa y <code>/u</code> ya no está.</p></div>
+
+  <h2>Ejercicio</h2>
+  <section class="ejercicio" id="ej-sin-path">
+    <h3>Ejercicio 7.1 · Sin PATH</h3>
+    <p>Alguien ha escrito <code>path ;</code> en una ventana de CMD. Di cuáles de estas órdenes siguen funcionando en ella: <code>cd ..</code>, <code>sort equipos.txt</code>, <code>type equipos.txt</code>, <code>attrib</code>, <code>copy equipos.txt e.txt</code> y <code>ren e.txt f.txt</code>. ¿Y en otra ventana que ya estaba abierta?</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>Funcionan <code>cd</code>, <code>type</code>, <code>copy</code> y <code>ren</code>, que son del CMD. <code>sort</code> y <code>attrib</code> no, porque son programas de <code>System32</code>. Se puede comprobar con <code>where sort</code>, antes de borrar el PATH: si contesta una ruta, es un programa.</p>
+        <p>En la otra ventana funciona todo. Cada una tiene su propio PATH.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 8: comandos de red. Las salidas son de una máquina virtual con Windows 11 y la traza, de mi PC.
+     He cambiado las MAC y las IP de mi operadora -->
+<article data-ruta="comandos-de-red" data-nombre="Comandos de red"
+  data-titulo="Comandos de red en CMD: ping, ipconfig, tracert y netstat"
+  data-descripcion="Los comandos de red de CMD explicados con lo que contestan: ping, ipconfig, tracert, nslookup, netstat y arp. Cómo saber qué falla cuando no hay Internet.">
+  <p class="antetitulo">Capítulo 8</p>
+  <h1>Comandos de red en CMD</h1>
+  <p class="entradilla">Con estos comandos sabes qué falla cuando no hay Internet: tu equipo, el router o el DNS. No son de MS-DOS. Los dimos en Redes Locales y los he repetido en una máquina virtual con Windows 11.</p>
+
+  <h2>Cuál usar</h2>
+  <div class="tabla"><table>
+    <tr><th>Quiero saber</th><th>Comando</th></tr>
+    <tr><td>Mi IP, mi máscara y la IP de mi router</td><td><code>ipconfig</code></td></tr>
+    <tr><td>Mi MAC y los DNS que tengo puestos</td><td><code>ipconfig /all</code></td></tr>
+    <tr><td>Si llego a otro equipo</td><td><code>ping</code></td></tr>
+    <tr><td>Qué IP tiene una web</td><td><code>nslookup</code></td></tr>
+    <tr><td>Por qué routers paso hasta llegar</td><td><code>tracert</code></td></tr>
+    <tr><td>Qué conexiones y qué puertos tengo abiertos</td><td><code>netstat</code></td></tr>
+    <tr><td>La MAC de los equipos de mi red</td><td><code>arp -a</code></td></tr>
+  </table></div>
+
+  <h2>Qué falla cuando no hay Internet</h2>
+  <p>Prueba estas cuatro cosas en orden. La primera que falle te dice dónde está el problema.</p>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Si falla, el problema está en</th></tr>
+    <tr><td><code>ipconfig</code></td><td>Tu equipo, el cable o el wifi. No tienes IP o empieza por <code>169.254</code></td></tr>
+    <tr><td><code>ping 192.168.50.1</code>, con la IP de tu router</td><td>Tu red, entre el equipo y el router</td></tr>
+    <tr><td><code>ping 8.8.8.8</code></td><td>La salida a Internet: el router o la operadora</td></tr>
+    <tr><td><code>ping juanmarosado.com</code></td><td>El DNS. Lo demás va bien, pero tu equipo no sabe qué IP tiene esa web</td></tr>
+  </table></div>
+
+  <h2>ipconfig: la configuración de tu equipo</h2>
+  <pre class="salida"><code>C:\TALLER&gt;ipconfig
+
+Configuración IP de Windows
+
+Adaptador de Ethernet Ethernet:
+
+   Sufijo DNS específico para la conexión. . :
+   Vínculo: dirección IPv6 local. . . : fe80::1c2d:3e4f:5a6b:7c8d%11
+   Dirección IPv4. . . . . . . . . . . . . . : 192.168.50.3
+   Máscara de subred . . . . . . . . . . . . : 255.255.255.0
+   Puerta de enlace predeterminada . . . . . : 192.168.50.1</code></pre>
+  <p>La puerta de enlace es tu router. Con <code>ipconfig /all</code> sale mucho más, y casi siempre lo que buscas es una de estas líneas:</p>
+  <ul>
+    <li><b>Dirección física:</b> la MAC de la tarjeta.</li>
+    <li><b>DHCP habilitado:</b> si pone «sí», la IP te la da el router. Si pone «no», es fija.</li>
+    <li><b>Servidores DNS:</b> a quién le pregunta tu equipo la IP de las webs.</li>
+  </ul>
+
+  <h3>Soltar la IP y pedir otra</h3>
+  <p><code>ipconfig /release</code> devuelve la IP al DHCP y <code>ipconfig /renew</code> pide una. No hace falta ser administrador. Entre las dos te quedas sin red:</p>
+  <pre class="salida"><code>C:\TALLER&gt;ipconfig /release
+
+Configuración IP de Windows
+
+Adaptador de Ethernet Ethernet:
+
+   Sufijo DNS específico para la conexión. . :
+   Vínculo: dirección IPv6 local. . . : fe80::1c2d:3e4f:5a6b:7c8d%11
+   Puerta de enlace predeterminada . . . . . :
+
+C:\TALLER&gt;ping -n 1 8.8.8.8
+
+Haciendo ping a 8.8.8.8 con 32 bytes de datos:
+PING: error en la transmisión. Error general.</code></pre>
+  <p>Si al rato no ha contestado ningún DHCP, Windows se pone él mismo una IP que empieza por <code>169.254</code>. Con ella no sales a Internet. Cuando la veas, mira el cable, el wifi o el router.</p>
+  <p>Con una IP fija no hay nada que soltar, y las dos órdenes contestan lo mismo:</p>
+  <pre class="salida"><code>Error en la operación. No hay ningún adaptador permitido para
+esta operación.</code></pre>
+  <p>Hay otra que también se usa mucho, <code>ipconfig /flushdns</code>. Borra las IP de las webs que tu equipo tiene guardadas. Sirve cuando una web se ha mudado de servidor y tú sigues yendo al de antes.</p>
+
+  <h2>ping: si llego a otro equipo</h2>
+  <pre class="salida"><code>C:\TALLER&gt;ping 8.8.8.8
+
+Haciendo ping a 8.8.8.8 con 32 bytes de datos:
+Respuesta desde 8.8.8.8: bytes=32 tiempo=20ms TTL=119
+Respuesta desde 8.8.8.8: bytes=32 tiempo=13ms TTL=119
+Respuesta desde 8.8.8.8: bytes=32 tiempo=13ms TTL=119
+Respuesta desde 8.8.8.8: bytes=32 tiempo=13ms TTL=119
+
+Estadísticas de ping para 8.8.8.8:
+    Paquetes: enviados = 4, recibidos = 4, perdidos = 0
+    (0% perdidos),
+Tiempos aproximados de ida y vuelta en milisegundos:
+    Mínimo = 13ms, Máximo = 20ms, Media = 14ms</code></pre>
+  <p>Manda cuatro mensajes de 32 bytes y espera la respuesta. <b>Tiempo</b> es lo que tarda en ir y volver. <b>TTL</b> son los routers por los que todavía podía pasar el mensaje: cada uno resta 1, y cuando llega a 0 lo tiran.</p>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Qué hace</th></tr>
+    <tr><td><code>ping -t 8.8.8.8</code></td><td>No para hasta que pulses <kbd>Ctrl</kbd> + <kbd>C</kbd>. Va bien para mover un cable y ver cuándo vuelve</td></tr>
+    <tr><td><code>ping -n 10 8.8.8.8</code></td><td>Manda diez en vez de cuatro</td></tr>
+    <tr><td><code>ping -l 1000 8.8.8.8</code></td><td>Los mensajes son de 1000 bytes</td></tr>
+  </table></div>
+
+  <h3>Lo que contesta cuando falla</h3>
+  <div class="tabla"><table>
+    <tr><th>Mensaje</th><th>Qué significa</th></tr>
+    <tr><td><code>Tiempo de espera agotado para esta solicitud.</code></td><td>No contesta nadie. El equipo está apagado, no existe o su firewall no deja. Es lo que sale con <code>ping 1.2.3.4</code></td></tr>
+    <tr><td><code>Host de destino inaccesible.</code></td><td>En tu red no hay ningún equipo encendido con esa IP</td></tr>
+    <tr><td><code>La solicitud de ping no pudo encontrar el host…</code></td><td>No sabe qué IP tiene ese nombre. Está mal escrito o falla el DNS</td></tr>
+    <tr><td><code>PING: error en la transmisión. Error general.</code></td><td>Tu equipo no tiene IP</td></tr>
+  </table></div>
+  <p>El segundo engaña, porque las estadísticas dicen que ha ido bien:</p>
+  <pre class="salida"><code>C:\TALLER&gt;ping -n 2 192.168.50.77
+
+Haciendo ping a 192.168.50.77 con 32 bytes de datos:
+Respuesta desde 192.168.50.3: Host de destino inaccesible.
+Respuesta desde 192.168.50.3: Host de destino inaccesible.
+
+Estadísticas de ping para 192.168.50.77:
+    Paquetes: enviados = 2, recibidos = 2, perdidos = 0
+    (0% perdidos),</code></pre>
+  <p>Mira quién responde. <code>192.168.50.3</code> es mi propio equipo, que avisa de que no encuentra al otro.</p>
+  <div class="aviso cuidado"><strong>Windows 11 no contesta al ping</strong><p>Su firewall trae esa regla apagada. Si haces ping al ordenador de un compañero y se agota el tiempo, puede que esté encendido y bien conectado. Prueba antes con el router.</p></div>
+
+  <h2>nslookup: la IP de una web</h2>
+  <pre class="salida"><code>C:\TALLER&gt;nslookup juanmarosado.com
+Respuesta no autoritativa:
+
+Servidor:  dns.google
+Address:  8.8.8.8
+
+Nombre:  juanmarosado.com
+Addresses:  2a06:98c1:3120::5
+	  2a06:98c1:3121::5
+	  188.114.97.5
+	  188.114.96.5</code></pre>
+  <p>Arriba sale el DNS que ha contestado y abajo, las IP de la web. «No autoritativa» quiere decir que ese DNS no es el que lleva el dominio, solo te pasa la respuesta.</p>
+  <p>Mi web está en un servidor de mi casa, pero esas IP son de Cloudflare, que es por donde se entra. Si escribes una en el navegador no sale mi web, sale <code>error code: 1003</code>. En la misma IP hay muchas webs, y sin el nombre no sabe cuál quieres.</p>
+  <ul>
+    <li><code>nslookup juanmarosado.com 8.8.8.8</code> le pregunta a otro DNS, en este caso al de Google. Si con el tuyo falla y con ese no, ya sabes cuál está mal.</li>
+    <li><code>nslookup 8.8.8.8</code> lo hace al revés: le das la IP y te dice el nombre, <code>dns.google</code>.</li>
+    <li><code>Non-existent domain</code> es que ese nombre no existe.</li>
+    <li><code>No response from server</code> es que el DNS no contesta.</li>
+  </ul>
+
+  <h2>tracert: por dónde pasa</h2>
+  <pre class="salida"><code>C:\TALLER&gt;tracert -d 8.8.8.8
+
+Traza a 8.8.8.8 sobre caminos de 30 saltos como máximo.
+
+  1    &lt;1 ms    &lt;1 ms    &lt;1 ms  192.168.0.1
+  2     7 ms     3 ms     3 ms  203.0.113.1
+  3    13 ms    13 ms    13 ms  198.51.100.10
+  4    13 ms    13 ms    12 ms  198.51.100.20
+  5    13 ms    13 ms    13 ms  198.51.100.30
+  6    14 ms    13 ms    13 ms  198.51.100.40
+  7    13 ms    12 ms    12 ms  8.8.8.8
+
+Traza completa.</code></pre>
+  <p>Cada línea es un router y se llama <b>salto</b>. El primero es tu puerta de enlace y el último, el sitio al que vas. Los tres tiempos son tres pruebas. Esta traza es de mi casa, con las IP del 2 al 6 cambiadas por otras de ejemplo.</p>
+  <p>Con <code>-d</code> no busca el nombre de cada IP y acaba antes. Si en una línea salen asteriscos pero las siguientes contestan, no pasa nada: ese router no responde a estas pruebas. Si a partir de un salto ya no contesta ninguno, el corte puede estar ahí.</p>
+
+  <h2>netstat: conexiones y puertos</h2>
+  <p>He abierto dos conexiones con mi web y después he escrito esto. He quitado líneas para que se vea mejor:</p>
+  <pre class="salida"><code>C:\TALLER&gt;netstat -ano
+
+Conexiones activas
+
+  Proto  Dirección local          Dirección remota        Estado           PID
+  TCP    0.0.0.0:135            0.0.0.0:0              LISTENING       464
+  TCP    0.0.0.0:445            0.0.0.0:0              LISTENING       4
+  TCP    192.168.50.3:55603     188.114.97.5:443       ESTABLISHED     5128
+  TCP    192.168.50.3:55604     188.114.97.5:80        CLOSE_WAIT      5128</code></pre>
+  <p>Lo que va detrás de los dos puntos es el puerto. El de la web es el 443 si entras por <code>https</code> y el 80 si es <code>http</code>. El de mi equipo, 55603, lo elige Windows cada vez.</p>
+  <div class="tabla"><table>
+    <tr><th>Estado</th><th>Qué significa</th></tr>
+    <tr><td><code>LISTENING</code></td><td>Un programa espera a que alguien se conecte a ese puerto</td></tr>
+    <tr><td><code>ESTABLISHED</code></td><td>La conexión está abierta</td></tr>
+    <tr><td><code>CLOSE_WAIT</code></td><td>El otro equipo ya ha cerrado y mi programa todavía no</td></tr>
+    <tr><td><code>TIME_WAIT</code></td><td>Está cerrada. Windows la guarda un rato por si llega algo tarde</td></tr>
+  </table></div>
+  <div class="tabla"><table>
+    <tr><th>Opción</th><th>Qué añade</th></tr>
+    <tr><td><code>-a</code></td><td>Los puertos que están esperando</td></tr>
+    <tr><td><code>-n</code></td><td>Números en vez de nombres. Sale mucho más rápido</td></tr>
+    <tr><td><code>-o</code></td><td>El PID, que es el número del programa</td></tr>
+    <tr><td><code>-b</code></td><td>El nombre del programa. Hay que abrir el CMD como administrador</td></tr>
+  </table></div>
+  <p>Para saber de quién es una conexión sin ser administrador, saca el PID y búscalo:</p>
+  <pre data-lenguaje="cmd"><code>netstat -ano | find ":443"
+tasklist /fi "PID eq 5128"</code></pre>
+
+  <h2>arp -a: las MAC de tu red</h2>
+  <pre class="salida"><code>C:\TALLER&gt;arp -a
+
+Interfaz: 192.168.50.3 --- 0xb
+  Dirección de Internet          Dirección física      Tipo
+  192.168.50.1          08-00-27-1a-2b-3c     dinámico
+  192.168.50.255        ff-ff-ff-ff-ff-ff     estático
+  224.0.0.22            01-00-5e-00-00-16     estático</code></pre>
+  <p>Tu equipo apunta aquí la MAC de cada uno con el que habla. Para ver la de un compañero, hazle antes un <code>ping</code>. La que acaba en 255 y las que empiezan por 224 no son equipos: sirven para hablar con toda la red o con un grupo.</p>
+  <p>En la práctica había que cambiar a mano la MAC del router por la de un compañero, para entender qué es el <b>ARP spoofing</b>. Si alguien hace eso en tu equipo, lo que mandas a Internet pasa antes por el suyo. En Windows 11, <code>arp -s</code> me contesta «Acceso denegado» hasta como administrador.</p>
+
+  <h2>Los mismos en Linux</h2>
+  <p>En otra práctica los hicimos en Debian. Cambia el nombre, pero dicen lo mismo:</p>
+  <div class="tabla"><table>
+    <tr><th>Windows</th><th>Linux</th></tr>
+    <tr><td><code>ipconfig</code></td><td><code>ip a</code>, y <code>ip route</code> para la puerta de enlace</td></tr>
+    <tr><td><code>ping -n 4</code></td><td><code>ping -c 4</code>. Sin el <code>-c</code> no para</td></tr>
+    <tr><td><code>tracert</code></td><td><code>traceroute</code></td></tr>
+    <tr><td><code>nslookup</code></td><td><code>nslookup</code>, <code>host</code> o <code>dig</code></td></tr>
+    <tr><td><code>netstat -ano</code></td><td><code>netstat -anpt</code></td></tr>
+  </table></div>
+  <p>Los de ficheros y permisos están en la <a href="/guia-linux/">guía de comandos de Linux</a>. Y si lo que no entiendes es la máscara, mira la de <a href="/guia-subredes/">subredes</a>.</p>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-que-falla">
+    <h3>Ejercicio 8.1 · Dónde está el fallo</h3>
+    <p>En estos cuatro equipos no se puede entrar en una web. La IP del router es <code>192.168.1.1</code>. ¿Qué falla en cada uno?</p>
+    <ol>
+      <li><code>ipconfig</code> dice que la IP es <code>169.254.72.2</code>.</li>
+      <li><code>ping 192.168.1.1</code> contesta, pero con <code>ping 8.8.8.8</code> sale «Tiempo de espera agotado para esta solicitud».</li>
+      <li><code>ping 8.8.8.8</code> contesta, pero con <code>ping juanmarosado.com</code> sale «no pudo encontrar el host».</li>
+      <li><code>ping 192.168.1.1</code> contesta «Respuesta desde 192.168.1.20: Host de destino inaccesible», con 0% perdidos.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ol>
+          <li>No ha encontrado el DHCP. Hay que mirar el cable o el wifi y, si están bien, el router.</li>
+          <li>La red de casa está bien. Falla la salida a Internet, del router hacia fuera.</li>
+          <li>Hay Internet y falla el DNS. Se comprueba con <code>nslookup juanmarosado.com 8.8.8.8</code>: si así responde, hay que cambiar el DNS del equipo.</li>
+          <li>No llega ni al router, aunque ponga 0% perdidos. La <code>192.168.1.20</code> es la del propio equipo. El router está apagado o el cable va a otro sitio.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-ordenes-de-red">
+    <h3>Ejercicio 8.2 · Escribe la orden</h3>
+    <ol>
+      <li>Mandar diez mensajes de 500 bytes a <code>8.8.8.8</code>.</li>
+      <li>Ver la MAC de tu tarjeta y los DNS que tienes.</li>
+      <li>Preguntarle al DNS de Google qué IP tiene <code>wikipedia.org</code>.</li>
+      <li>Ver las conexiones que usan el puerto 443, con su PID.</li>
+      <li>Guardar en <code>traza.txt</code> los saltos hasta <code>8.8.8.8</code>, sin buscar los nombres.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="cmd"><code>ping -n 10 -l 500 8.8.8.8
+ipconfig /all
+nslookup wikipedia.org 8.8.8.8
+netstat -ano | find ":443"
+tracert -d 8.8.8.8 &gt; traza.txt</code></pre>
+        <p>En la última no sale nada en pantalla hasta que termina, porque todo va al fichero. Lo de <code>&gt;</code> y <code>|</code> está en <a href="/guia-cmd/buscar-y-ordenar/">Buscar y ordenar</a>.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 9: los mensajes de error -->
+<article data-ruta="errores" data-nombre="Errores"
+  data-titulo="Errores de CMD: qué significa cada mensaje"
+  data-descripcion="«No se reconoce como un comando interno o externo», «El directorio no está vacío», «Acceso denegado»… Por qué sale cada error de CMD y cómo se arregla.">
+  <p class="antetitulo">Capítulo 9</p>
+  <h1>Errores de CMD y cómo se arreglan</h1>
+  <p class="entradilla">Los mensajes del CMD dicen poco, pero siempre son los mismos. Estos me han salido probando los comandos de la guía.</p>
+
+  <h2>«No se reconoce como un comando interno o externo»</h2>
+  <pre class="salida"><code>C:\TALLER&gt;direc
+"direc" no se reconoce como un comando interno o externo,
+programa o archivo por lotes ejecutable.</code></pre>
+  <p>Está mal escrito, o es un programa que no está en el <a href="/guia-cmd/path-y-sistema/">PATH</a>. Si es un programa que acabas de instalar, cierra el CMD y ábrelo otra vez: el PATH solo se lee al abrirlo.</p>
+
+  <h2>«El sistema no puede encontrar la ruta especificada»</h2>
+  <pre class="salida"><code>C:\TALLER&gt;cd FACTURAS\ENERO
+El sistema no puede encontrar la ruta especificada.</code></pre>
+  <p>Alguna carpeta de la ruta no existe. Lo normal es que falte un <code>..</code> o que no estés donde crees. Mira el prompt.</p>
+
+  <h2>«El sistema no puede encontrar el archivo especificado»</h2>
+  <pre class="salida"><code>C:\TALLER&gt;type enero.txt
+El sistema no puede encontrar el archivo especificado.</code></pre>
+  <p>La carpeta está bien y el fichero no está ahí. Compruébalo con <code>dir</code>. Si Windows esconde las extensiones, puede que se llame <code>enero.txt.txt</code>. Con <code>dir</code> se ve el nombre entero.</p>
+
+  <h2>«La sintaxis del comando no es correcta»</h2>
+  <pre class="salida"><code>C:\TALLER&gt;ren FACTURAS\enero.txt FACTURAS\enero2.txt
+La sintaxis del comando no es correcta.</code></pre>
+  <p>Falta algo o sobra algo. En <code>ren</code> casi siempre es por poner la ruta también en el nombre nuevo. Es <code>ren FACTURAS\enero.txt enero2.txt</code>.</p>
+
+  <h2>«El directorio no está vacío»</h2>
+  <pre class="salida"><code>C:\TALLER&gt;rd FACTURAS
+El directorio no está vacío.</code></pre>
+  <p>Dentro hay ficheros o carpetas. Para borrarlo todo es <code>rd /s FACTURAS</code>. Si parece vacía, mira los ocultos con <code>dir /a</code>.</p>
+
+  <h2>«El proceso no tiene acceso al archivo porque está siendo utilizado por otro proceso»</h2>
+  <pre class="salida"><code>C:\TALLER\VACIA&gt;rd C:\TALLER\VACIA
+El proceso no tiene acceso al archivo porque está siendo utilizado por otro proceso.</code></pre>
+  <p>Aquí el «otro proceso» es el propio CMD: estás dentro de la carpeta que quieres borrar. Sal con <code>cd ..</code>. Si no es eso, la tiene abierta otro programa, como el Bloc de notas u otra ventana.</p>
+
+  <h2>«Acceso denegado»</h2>
+  <pre class="salida"><code>C:\TALLER&gt;del FACTURAS\enero.txt
+C:\TALLER\FACTURAS\enero.txt
+Acceso denegado.</code></pre>
+  <p>Es de solo lectura. Se quita con <code>attrib -r</code> o se borra con <code>del /f</code>. Si te pasa en <code>C:\Windows</code> o con <code>chkdsk</code>, lo que falta es abrir el CMD como administrador.</p>
+
+  <h2>«No se pudo encontrar», pero el fichero está</h2>
+  <pre class="salida"><code>C:\TALLER&gt;del FACTURAS\febrero.txt
+No se pudo encontrar C:\TALLER\FACTURAS\febrero.txt</code></pre>
+  <p>Está oculto, y <code>del</code> no ve los ocultos. Quítaselo con <a href="/guia-cmd/attrib/"><code>attrib -h</code></a>.</p>
+
+  <h2>«Ya existe el subdirectorio o el archivo»</h2>
+  <pre class="salida"><code>C:\TALLER&gt;md FACTURAS
+Ya existe el subdirectorio o el archivo FACTURAS.</code></pre>
+  <p>Ya hay una carpeta con ese nombre, o un fichero. No pueden llamarse igual aunque uno sea una carpeta y el otro no.</p>
+
+  <h2>«FIND: formato de parámetros incorrecto»</h2>
+  <pre class="salida"><code>C:\TALLER&gt;find Linux equipos.txt
+FIND: formato de parámetros incorrecto</code></pre>
+  <p>Al texto le faltan las comillas: <code>find "Linux" equipos.txt</code>.</p>
+
+  <h2>Los que no avisan</h2>
+  <p>Estos son peores, porque no sale ningún error:</p>
+  <div class="tabla"><table>
+    <tr><th>Lo que ves después</th><th>Por qué</th><th>Dónde está</th></tr>
+    <tr><td>Un fichero donde querías una carpeta</td><td><code>copy</code> a una carpeta que no existe</td><td><a href="/guia-cmd/copiar-mover-y-borrar/#copy">copy</a></td></tr>
+    <tr><td>Dos carpetas en vez de una</td><td><code>md</code> con un nombre con espacios y sin comillas</td><td><a href="/guia-cmd/rutas/#crear-carpetas-con-md">md</a></td></tr>
+    <tr><td>Nombres sin las primeras letras</td><td><code>ren</code> con letras delante del asterisco</td><td><a href="/guia-cmd/copiar-mover-y-borrar/#ren">ren</a></td></tr>
+    <tr><td>Un fichero vacío</td><td>Guardar con <code>&gt;</code> en el mismo fichero que se está leyendo</td><td><a href="/guia-cmd/buscar-y-ordenar/#guardar-el-resultado-y">&gt; y &gt;&gt;</a></td></tr>
+    <tr><td>Ficheros de más</td><td>Un comodín con tres letras de extensión</td><td><a href="/guia-cmd/comodines/#las-tres-trampas">comodines</a></td></tr>
+    <tr><td>Letras raras en vez de tildes</td><td>El fichero está en UTF-8</td><td><a href="/guia-cmd/buscar-y-ordenar/#las-tildes-salen-mal">chcp</a></td></tr>
+  </table></div>
+</article>
+
+<!-- Capítulo 10: ejercicios -->
+<article data-ruta="ejercicios-resueltos" data-nombre="Ejercicios resueltos"
+  data-titulo="Ejercicios de comandos CMD (MS-DOS) resueltos"
+  data-descripcion="Siete ejercicios de comandos de CMD resueltos y probados en Windows 11: rutas, comodines, copias de seguridad, find y sort, atributos y uno como los de examen.">
+  <p class="antetitulo">Capítulo 10</p>
+  <h1>Ejercicios de CMD resueltos</h1>
+  <p class="entradilla">Son con la <a href="/guia-cmd/#la-carpeta-de-practicas">carpeta del taller</a>. Hazlos en el CMD y no solo en papel, que así ves si te has equivocado. Todas las soluciones las he probado en Windows 11.</p>
+
+  <h2>Por temas</h2>
+  <section class="ejercicio" id="ej-mudanza">
+    <h3>Ejercicio 10.1 · Cambiar la estructura</h3>
+    <p>Estás en <code>C:\TALLER\FACTURAS</code>. Sin moverte de ahí y con rutas relativas:</p>
+    <ol>
+      <li>Crea dentro de <code>FACTURAS</code> la carpeta <code>2026</code>, con <code>PAGADAS</code> y <code>PENDIENTES</code> dentro.</li>
+      <li>Mueve los tres meses a <code>PAGADAS</code>.</li>
+      <li>Cambia el nombre de <code>DRIVERS\VIDEO</code> por <code>GRAFICAS</code>.</li>
+      <li>Mueve la carpeta <code>CLIENTES\2025</code> dentro de <code>GRAFICAS</code>.</li>
+      <li>Enseña el árbol de todo el taller, con los ficheros.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="cmd"><code>md 2026\PAGADAS 2026\PENDIENTES
+move *.txt 2026\PAGADAS
+ren ..\DRIVERS\VIDEO GRAFICAS
+move ..\CLIENTES\2025 ..\DRIVERS\GRAFICAS
+tree .. /f</code></pre>
+        <p>En el 3 el nombre nuevo va solo, sin <code>..\DRIVERS\</code> delante. En el 4 no hace falta escribir otra vez <code>2025</code>, porque el destino es una carpeta que ya existe.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-system32">
+    <h3>Ejercicio 10.2 · Comodines en System32</h3>
+    <p>Escribe la orden para ver en <code>C:\Windows\System32</code>:</p>
+    <ol>
+      <li>Los <code>.exe</code> que empiezan por d, de la Z a la A.</li>
+      <li>Lo que empieza por m y tiene una r en la tercera letra.</li>
+      <li>Solo las carpetas que tienen un guion en la tercera posición.</li>
+      <li>Los que tienen una e en la segunda letra y un 3 a partir de la cuarta, sin carpetas y en columnas.</li>
+      <li>Cuántos <code>.dll</code> hay.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="cmd"><code>cd /d C:\Windows\System32
+dir d*.exe /o:-n
+dir m?r*.*
+dir ??-* /a:d
+dir ?e?*3* /a:-d /w
+dir *.dll /b | find /c /i ".dll"</code></pre>
+        <p>Las carpetas del 3 son las de los idiomas: <code>es-ES</code>, <code>en-US</code>… En el 5, con <code>/b</code> sale un fichero por línea y <code>find /c</code> cuenta las líneas. También se puede mirar el total que pone <code>dir *.dll</code> al final.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-copia-seguridad">
+    <h3>Ejercicio 10.3 · Una copia de seguridad</h3>
+    <ol>
+      <li>Copia <code>C:\TALLER\FACTURAS</code> en <code>C:\TALLER\COPIA</code>, de forma que después se pueda saber qué ha cambiado.</li>
+      <li>Crea la factura de abril.</li>
+      <li>Copia solo lo nuevo.</li>
+      <li>¿Qué pasa si repites la última orden?</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre class="salida"><code>C:\TALLER&gt;xcopy FACTURAS COPIA /i /m
+FACTURAS\enero.bak
+FACTURAS\enero.txt
+FACTURAS\febrero.txt
+FACTURAS\marzo.txt
+FACTURAS\total.dat
+5 archivo(s) copiado(s)
+
+C:\TALLER&gt;copy con FACTURAS\abril.txt
+Abril: 295 euros
+^Z
+        1 archivo(s) copiado(s).
+
+C:\TALLER&gt;xcopy FACTURAS COPIA /i /m
+FACTURAS\abril.txt
+1 archivo(s) copiado(s)
+
+C:\TALLER&gt;xcopy FACTURAS COPIA /i /m
+0 archivo(s) copiado(s)</code></pre>
+        <p>Con <code>/m</code>, <code>xcopy</code> copia los que tienen el atributo de archivo y se lo quita. El fichero nuevo lo tiene, así que en la segunda copia va solo ese. La tercera no copia nada, porque no ha cambiado ninguno.</p>
+        <p>Es una copia incremental, la misma idea que usan los programas de copias.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-inventario">
+    <h3>Ejercicio 10.4 · El inventario</h3>
+    <p>Crea <code>averias.txt</code> con estas columnas, que empiezan en las posiciones 1, 12, 24 y 36:</p>
+    <pre data-lenguaje="averias.txt"><code>Portatil   Pantalla    Marta       Pendiente
+Impresora  Atasco      Luis        Terminada
+Sobremesa  Fuente      Ana         Pendiente
+Portatil   Bateria     Luis        Terminada
+Impresora  Rodillo     Ana         Pendiente
+Portatil   Teclado     Marta       Terminada
+Sobremesa  Disco       Luis        Pendiente
+Impresora  Cable       Marta       Terminada</code></pre>
+    <p>Escribe una orden para cada cosa:</p>
+    <ol>
+      <li>Las que están pendientes, ordenadas por el nombre del técnico.</li>
+      <li>Cuántas impresoras hay.</li>
+      <li>Las que no son de Luis, con su número de línea y al revés, de la última a la primera.</li>
+      <li>Añadir a <code>resumen.txt</code> los portátiles terminados, sin borrar lo que tenga.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="cmd"><code>find "Pendiente" &lt; averias.txt | sort /+24
+find /c "Impresora" &lt; averias.txt
+find /v /n "Luis" &lt; averias.txt | sort /r
+find "Portatil" &lt; averias.txt | find "Terminada" &gt;&gt; resumen.txt</code></pre>
+        <p>La primera saca esto:</p>
+        <pre class="salida"><code>Impresora  Rodillo     Ana         Pendiente
+Sobremesa  Fuente      Ana         Pendiente
+Sobremesa  Disco       Luis        Pendiente
+Portatil   Pantalla    Marta       Pendiente</code></pre>
+        <p>Con el <code>/n</code>, cada línea empieza por su número entre corchetes y <code>sort /r</code> las deja del último al primero. Solo sale bien hasta la línea 9: el [10] iría antes que el [2], porque <code>sort</code> compara letra a letra.</p>
+      </div>
+    </details>
+  </section>
+
+  <h2>Encontrar el fallo</h2>
+  <section class="ejercicio" id="ej-fallos">
+    <h3>Ejercicio 10.5 · Seis órdenes que están mal</h3>
+    <p>Estás en <code>C:\TALLER</code>. Di qué falla en cada una y cómo tendría que ser.</p>
+    <pre class="salida"><code>1.  cd FACTURAS\..\RED
+2.  md Facturas pagadas
+3.  find 'Linux' equipos.txt
+4.  sort /+2 equipos.txt &gt; equipos.txt
+5.  copy DRIVERS COPIA
+6.  attrib r+ equipos.txt</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ol>
+          <li><code>FACTURAS\..</code> es otra vez <code>TALLER</code>, y ahí no hay ninguna <code>RED</code>. Es <code>cd DRIVERS\RED</code>.</li>
+          <li>Crea dos carpetas, porque faltan las comillas: <code>md "Facturas pagadas"</code>.</li>
+          <li>Las comillas tienen que ser dobles: <code>find "Linux" equipos.txt</code>.</li>
+          <li>Tiene dos fallos. Borra <code>equipos.txt</code>, porque lo guarda encima de sí mismo. Y para ordenar por la segunda columna hay que poner su posición: <code>sort /+11 equipos.txt &gt; ordenado.txt</code>.</li>
+          <li>No copia nada: <code>copy</code> no entra en las subcarpetas y <code>DRIVERS</code> no tiene ficheros sueltos. Es <code>xcopy DRIVERS COPIA /e /i</code>.</li>
+          <li>El signo va delante: <code>attrib +r equipos.txt</code>.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <h2>Como los de examen</h2>
+  <section class="ejercicio" id="ej-dos-rutas">
+    <h3>Ejercicio 10.6 · Desde RED y con las dos rutas</h3>
+    <p>Estás en <code>C:\TALLER\DRIVERS\RED</code>. Escribe cada orden con la ruta absoluta y con la relativa.</p>
+    <ol>
+      <li>Copia <code>DRIVERS</code> entera, con las carpetas vacías, en <code>CLIENTES\2026\DRIVERS</code>.</li>
+      <li>Mueve <code>enero.bak</code> a <code>CLIENTES\2025</code>.</li>
+      <li>Oculta todos los <code>.txt</code> de <code>FACTURAS</code>.</li>
+      <li>Borra la carpeta <code>VIDEO</code>.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p><b>Absolutas:</b></p>
+        <pre data-lenguaje="cmd"><code>xcopy C:\TALLER\DRIVERS C:\TALLER\CLIENTES\2026\DRIVERS /e /i
+move C:\TALLER\FACTURAS\enero.bak C:\TALLER\CLIENTES\2025
+attrib +h C:\TALLER\FACTURAS\*.txt
+rd C:\TALLER\DRIVERS\VIDEO</code></pre>
+        <p><b>Relativas:</b></p>
+        <pre data-lenguaje="cmd"><code>xcopy .. ..\..\CLIENTES\2026\DRIVERS /e /i
+move ..\..\FACTURAS\enero.bak ..\..\CLIENTES\2025
+attrib +h ..\..\FACTURAS\*.txt
+rd ..\VIDEO</code></pre>
+        <p>En la primera, <code>..</code> solo ya es <code>DRIVERS</code>, porque es la carpeta de arriba. <code>VIDEO</code> está vacía y por eso no hace falta <code>/s</code>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-examen">
+    <h3>Ejercicio 10.7 · Todo junto</h3>
+    <p>Estás en <code>C:\TALLER</code>. Escribe una orden para cada apartado:</p>
+    <ol>
+      <li>Guarda en <code>arbol.txt</code> la estructura del taller, con sus ficheros.</li>
+      <li>Añade al final del mismo fichero la lista de equipos ordenada por el sitio.</li>
+      <li>Crea <code>windows.txt</code> con los equipos que tienen Windows, estén en mayúsculas o en minúsculas, ordenados al revés.</li>
+      <li>Une <code>arbol.txt</code> y <code>windows.txt</code> en <code>informe.txt</code>.</li>
+      <li>Haz que <code>informe.txt</code> no se pueda cambiar y no se vea.</li>
+      <li>Comprueba que está, sin quitarle nada.</li>
+      <li>Ponle a <code>CLIENTES</code> la letra de unidad <code>T:</code> y mira lo que tiene.</li>
+      <li>Haz que el prompt sea <code>Examen=</code>.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="cmd"><code>tree /f &gt; arbol.txt
+sort /+11 equipos.txt &gt;&gt; arbol.txt
+find /i "windows" &lt; equipos.txt | sort /r &gt; windows.txt
+copy arbol.txt+windows.txt informe.txt
+attrib +r +h informe.txt
+dir informe.txt /a:h
+subst T: C:\TALLER\CLIENTES
+dir T:\</code></pre>
+        <pre data-lenguaje="cmd"><code>prompt Examen$q</code></pre>
+        <p>En el 5 van los dos atributos en la misma orden. Si primero lo ocultas y después pones <code>+r</code>, sale «El archivo oculto no se restablece». Al terminar, quita la unidad con <code>subst T: /d</code>.</p>
+      </div>
+    </details>
+  </section>
+</article>

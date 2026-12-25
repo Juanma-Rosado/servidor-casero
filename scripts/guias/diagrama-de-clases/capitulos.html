@@ -205,7 +205,7 @@
     <li><b>Un</b> cliente, ¿cuántas mascotas tiene? Una o varias. Se escribe <code>1..*</code> al lado de <code>Mascota</code>.</li>
     <li><b>Una</b> mascota, ¿de cuántos clientes es? De uno. Se escribe <code>1</code> al lado de <code>Cliente</code>.</li>
   </ol>
-  <p>El número va al lado de la clase que estás contando. Encima de la línea se pone un verbo, que es el nombre de la asociación.</p>
+  <p>El número va al lado de la clase que estás contando. Encima de la línea se pone un verbo, que es el nombre de la asociación. Si vienes de Bases de Datos, compáralo con <a href="/guia-entidad-relacion/cardinalidad/">la cardinalidad del entidad-relación</a>.</p>
 
   <h2>Los números que se usan</h2>
   <div class="tabla"><table>
@@ -269,7 +269,7 @@
 
   <section class="ejercicio" id="ej-multiplicidades">
     <h3>Ejercicio 2.2 · Cinco relaciones</h3>
-    <p>Saca la multiplicidad de los dos lados. Lo que no diga el enunciado, supónlo tú.</p>
+    <p>Saca la multiplicidad de los dos lados. Lo que no diga el enunciado, suponlo tú.</p>
     <ol>
       <li>Un vuelo lleva dos pilotos. Un piloto hace muchos vuelos, y si es nuevo todavía no ha hecho ninguno.</li>
       <li>Una película tiene de uno a tres directores. En el programa solo están los directores que tienen alguna película.</li>
@@ -304,11 +304,11 @@
 
   <h2>Agregación: rombo blanco</h2>
   <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/agregacion.svg" width="471" height="74" alt="Agregación: una Clinica tiene uno o varios Veterinarios, con un rombo blanco en Clinica"></figure>
-  <p>Una clínica tiene veterinarios. Si la clínica cierra, los veterinarios siguen existiendo y se pueden ir a otra. El rombo va pegado al todo, que es la clínica.</p>
+  <p>Una clínica tiene veterinarios. Si la clínica cierra, los veterinarios siguen existiendo y se pueden ir a otra. El rombo va pegado al todo, que es la clínica. Para practicar, tienes <a href="/guia-diagrama-de-clases/ejercicios-resueltos/">6 ejercicios resueltos de diagramas de clases</a>.</p>
 
   <h2>Composición: rombo negro</h2>
   <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/composicion.svg" width="480" height="74" alt="Composición: una Factura tiene una o varias LineaFactura, con un rombo negro en Factura" loading="lazy"></figure>
-  <p>Una factura tiene líneas. Cada línea es de una sola factura y, si borras la factura, sus líneas ya no sirven para nada. Al lado del todo siempre va un <code>1</code>.</p>
+  <p>Una factura tiene líneas. Cada línea es de una sola factura y, si borras la factura, sus líneas ya no sirven para nada. Al lado del todo va un <code>1</code>. UML también deja poner <code>0..1</code>, si la parte puede estar un tiempo suelta, pero nunca más de uno.</p>
 
   <h2>Las diferencias</h2>
   <div class="tabla"><table>
@@ -629,7 +629,7 @@ private List&lt;LineaFactura&gt; lineas = new ArrayList&lt;LineaFactura&gt;();</
 
 <!-- Capítulo 7: Modelio, con capturas y errores reales -->
 <article data-ruta="modelio" data-nombre="Modelio paso a paso"
-  data-titulo="Modelio: del diagrama de clases al código Java"
+  data-titulo="Tutorial de Modelio: del diagrama de clases al código Java"
   data-descripcion="Tutorial de Modelio con capturas: crear el proyecto, dibujar el diagrama de clases, generar el código Java, hacer la ingeniería inversa y arreglar los errores.">
   <p class="antetitulo">Capítulo 7</p>
   <h1>Modelio: del diagrama de clases al código Java</h1>
@@ -787,7 +787,7 @@ public class Cliente {
   <section class="ejercicio" id="ej-biblioteca">
     <h3>Ejercicio 8.2 · Sistema de biblioteca</h3>
     <p>De cada libro se guarda el ISBN y el título, y de cada autor, el nombre y el país. Un libro tiene uno o varios autores. La biblioteca tiene uno o varios ejemplares de cada libro, con un código y su estado: nuevo, usado o roto.</p>
-    <p>Los socios, con número y nombre, se llevan ejemplares en préstamo. De cada préstamo se guarda el día en que se lo lleva y el día en que lo devuelve. Un socio puede llevarse el mismo ejemplar más de una vez.</p>
+    <p>Los socios, con número y nombre, se llevan ejemplares en préstamo. De cada préstamo se guarda el día en que se lo lleva y el día en que lo devuelve. Tienen 15 días para devolverlo. Un socio puede llevarse el mismo ejemplar más de una vez.</p>
     <p>El programa tiene que decir si un ejemplar está prestado, apuntar una devolución y calcular los días de retraso.</p>
     <details class="solucion">
       <summary>Ver mi solución <span>clase normal en medio</span></summary>

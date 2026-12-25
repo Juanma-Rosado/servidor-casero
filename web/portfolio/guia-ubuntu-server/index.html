@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Instalar Ubuntu Server en VirtualBox y entrar por SSH</title>
+<title>Instalar Ubuntu Server 26.04 en VirtualBox y entrar por SSH</title>
 <meta name="description" content="Cómo instalar Ubuntu Server 26.04 en VirtualBox paso a paso, qué elegir en cada pantalla y cómo entrar por SSH desde Windows. Con capturas.">
 <!-- Google puede enseñar las capturas en grande -->
 <meta name="robots" content="max-image-preview:large">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Juanma Rosado">
-<meta property="og:title" content="Instalar Ubuntu Server en VirtualBox y entrar por SSH">
+<meta property="og:title" content="Instalar Ubuntu Server 26.04 en VirtualBox y entrar por SSH">
 <meta property="og:description" content="Cómo instalar Ubuntu Server 26.04 en VirtualBox paso a paso, qué elegir en cada pantalla y cómo entrar por SSH desde Windows. Con capturas.">
 <meta property="og:url" content="https://juanmarosado.com/guia-ubuntu-server/">
 <meta property="og:image" content="https://juanmarosado.com/guia-ubuntu-server/img/og.png">
@@ -32,14 +32,14 @@
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "Instalar Ubuntu Server en VirtualBox y entrar por SSH",
+      "headline": "Instalar Ubuntu Server 26.04 en VirtualBox y entrar por SSH",
       "description": "Cómo instalar Ubuntu Server 26.04 en VirtualBox paso a paso, qué elegir en cada pantalla y cómo entrar por SSH desde Windows. Con capturas.",
       "image": "https://juanmarosado.com/guia-ubuntu-server/img/og.png",
       "url": "https://juanmarosado.com/guia-ubuntu-server/",
       "mainEntityOfPage": "https://juanmarosado.com/guia-ubuntu-server/",
       "inLanguage": "es",
       "datePublished": "2026-12-24",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "author": {
         "@type": "Person",
         "@id": "https://juanmarosado.com/#persona",
@@ -73,7 +73,7 @@
 <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
 <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/comun/css/fonts.css">
-<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
 <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body>
@@ -106,19 +106,23 @@
       <li><a href="/guia-ubuntu-server/ftp-proftpd/"><span class="numero">05</span><span>Servidor FTP con ProFTPD</span></a></li>
       <li><a href="/guia-ubuntu-server/dhcp/"><span class="numero">06</span><span>Servidor DHCP</span></a></li>
       <li><a href="/guia-ubuntu-server/wordpress/"><span class="numero">07</span><span>Pasar WordPress de XAMPP al servidor</span></a></li>
+      <li><a href="/guia-ubuntu-server/cron-y-anacron/"><span class="numero">08</span><span>Cron y anacron</span></a></li>
+      <li><a href="/guia-ubuntu-server/anadir-un-disco/"><span class="numero">09</span><span>Añadir un disco</span></a></li>
+      <li><a href="/guia-ubuntu-server/cuotas-de-disco/"><span class="numero">10</span><span>Cuotas de disco</span></a></li>
+      <li><a href="/guia-ubuntu-server/copias-con-tar-y-cron/"><span class="numero">11</span><span>Copias con tar y cron</span></a></li>
     </ol>
   </aside>
 
   <main class="contenido" id="contenido"><div class="hoja">
 <nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › Ubuntu Server</nav>
 <article class="capitulo visible">
-  <p class="antetitulo">Servicios en Red · 2.º SMR</p>
+  <p class="antetitulo">Servicios en Red y Sistemas Operativos en Red · 2.º SMR</p>
   <h1>Instalar Ubuntu Server en VirtualBox y entrar por SSH</h1>
-  <p class="entradilla">En 2.º de SMR monté un servidor con Ubuntu y le fui poniendo servicios: una web con Apache, un FTP, un DHCP y un WordPress. Aquí están esas prácticas en orden, repetidas con Ubuntu Server 26.04 para que los comandos y las capturas sean de la versión de ahora.</p>
+  <p class="entradilla">En 2.º de SMR monté un servidor con Ubuntu y le fui poniendo servicios: una web con Apache, un FTP, un DHCP y un WordPress. También programé tareas, añadí un disco y puse cuotas a los usuarios. Las copias de seguridad son como las que hago ahora en mi servidor. Aquí están esas prácticas en orden, repetidas con Ubuntu Server 26.04 para que los comandos y las capturas sean de la versión de ahora.</p>
   <ul class="ficha">
     <li><b>Servidor:</b> Ubuntu Server 26.04 LTS</li>
     <li><b>Desde dónde lo manejo:</b> Windows 11, con PowerShell y el navegador</li>
-    <li><b>Última revisión:</b> 24 de diciembre de 2026</li>
+    <li><b>Última revisión:</b> 25 de diciembre de 2026</li>
   </ul>
 
   <h2 id="que-tiene-de-distinto">Qué tiene de distinto</h2>
@@ -182,7 +186,7 @@
 enp0s3           UP             192.168.50.6/24 metric 100</code></pre>
 
   <h2 id="entrar-por-ssh-desde-windows">Entrar por SSH desde Windows</h2>
-  <p>Con SSH abres la consola del servidor en una ventana de tu ordenador. Puedes copiar y pegar comandos, que en la ventana de VirtualBox no se puede. Windows ya trae el programa. Abre PowerShell y escribe tu usuario y la IP del servidor:</p>
+  <p>Con SSH abres la consola del servidor en una ventana de tu ordenador. Puedes copiar y pegar comandos, que en la ventana de VirtualBox no se puede. Windows ya trae el programa. Abre PowerShell y escribe tu usuario y la IP que te ha salido. La mía aquí ya es la fija del capítulo 1:</p>
   <pre data-lenguaje="powershell"><code>ssh <!--email_off-->juanma@192.168.50.20<!--/email_off--></code></pre>
   <p>La primera vez pregunta si te fías de ese servidor. Hay que escribir <code>yes</code> entero.</p>
   <figure class="captura"><img src="/guia-ubuntu-server/img/ssh-powershell.webp" width="1000" height="641" alt="PowerShell de Windows conectado por SSH al servidor, con la bienvenida de Ubuntu 26.04" loading="lazy"><figcaption>Dentro del servidor, desde el PowerShell de Windows. La contraseña no se ve mientras la escribes.</figcaption></figure>
@@ -210,14 +214,19 @@ sudo apt upgrade</code></pre>
     <tr><td><a href="/guia-ubuntu-server/ftp-proftpd/">5. FTP con ProFTPD</a></td><td>Usuarios enjaulados, anónimo y límites</td></tr>
     <tr><td><a href="/guia-ubuntu-server/dhcp/">6. DHCP</a></td><td>Repartir direcciones y dar Internet a una red interna</td></tr>
     <tr><td><a href="/guia-ubuntu-server/wordpress/">7. WordPress</a></td><td>Pasar una web de XAMPP al servidor</td></tr>
+    <tr><td><a href="/guia-ubuntu-server/cron-y-anacron/">8. Cron y anacron</a></td><td>Tareas programadas, con un probador de crontab y ejercicios</td></tr>
+    <tr><td><a href="/guia-ubuntu-server/anadir-un-disco/">9. Añadir un disco</a></td><td>Particiones, formato y montaje, y qué hacer si ya no arranca</td></tr>
+    <tr><td><a href="/guia-ubuntu-server/cuotas-de-disco/">10. Cuotas de disco</a></td><td>Que un usuario no llene el disco de todos</td></tr>
+    <tr><td><a href="/guia-ubuntu-server/copias-con-tar-y-cron/">11. Copias con tar y cron</a></td><td>Un script que copia cada noche, borra las viejas y apunta si falla</td></tr>
   </table></div>
-  <p>El 1 es el que necesitan todos los demás. Los otros los puedes hacer en el orden que quieras, menos el 4 y el 7, que parten de Apache.</p>
+  <p>El 1 es el que necesitan todos los demás. Los otros los puedes hacer en el orden que quieras, menos el 4 y el 7, que parten de Apache, y el 10 y el 11, que usan un disco como el del 9.</p>
 
   <h2 id="fuentes">Fuentes</h2>
   <ul>
-    <li>Mis prácticas de Servicios en Red, 2.º de SMR, IES Belén (Málaga).</li>
+    <li>Mis prácticas de Servicios en Red y de Sistemas Operativos en Red, 2.º de SMR, IES Belén (Málaga).</li>
     <li><a href="https://documentation.ubuntu.com/server/" target="_blank" rel="noopener">Documentación de Ubuntu Server</a>.</li>
     <li><a href="https://netplan.readthedocs.io/" target="_blank" rel="noopener">Documentación de Netplan</a>, <a href="https://httpd.apache.org/docs/2.4/" target="_blank" rel="noopener">de Apache</a> y <a href="http://www.proftpd.org/docs/" target="_blank" rel="noopener">de ProFTPD</a>.</li>
+    <li>Los manuales que trae el propio servidor: <code>man 5 crontab</code>, <code>man anacron</code>, <code>man fstab</code> y <code>man setquota</code>.</li>
   </ul>
 </article>
   <nav class="paginador" aria-label="Capítulo anterior y siguiente">
@@ -238,12 +247,12 @@ sudo apt upgrade</code></pre>
       </a>
       <span><i>Ubuntu Server en VirtualBox</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
     </p>
-    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
-    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
   </div>
   </div></main>
 </div>
-<script src="/js/main.js?v=20261126d"></script>
-<script src="/comun/js/guia.js?v=20261224"></script>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
 </body>
 </html>

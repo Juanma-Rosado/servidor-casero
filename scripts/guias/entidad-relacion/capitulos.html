@@ -90,7 +90,7 @@
     <li><b>Un</b> técnico, ¿cuántos equipos repara? Puede que ninguno, si acaba de llegar, y puede que muchos. Es <code>(0,N)</code> y se escribe al lado de <code>EQUIPO</code>.</li>
     <li><b>Un</b> equipo, ¿cuántos técnicos lo reparan? Al menos uno, y pueden ser varios. Es <code>(1,N)</code> y se escribe al lado de <code>TÉCNICO</code>.</li>
   </ol>
-  <p>El par se pone en el lado contrario al de la entidad por la que preguntas. Así el diagrama se lee seguido: un técnico repara de 0 a N equipos.</p>
+  <p>El par se pone en el lado contrario al de la entidad por la que preguntas. Así el diagrama se lee seguido: un técnico repara de 0 a N equipos. En los diagramas de clases el número va en el mismo lado: lo tienes en <a href="/guia-diagrama-de-clases/multiplicidad/">la multiplicidad en UML</a>.</p>
   <div class="aviso cuidado"><strong>Mira qué criterio usan en tu clase</strong><p>Hay libros que escriben el par en el otro lado, junto a la entidad por la que preguntas. El diagrama dice lo mismo, pero si mezclas los dos criterios sale al revés. En esta guía va siempre en el lado contrario, que es como lo he dado yo.</p></div>
 
   <h2>Los cuatro pares posibles</h2>
@@ -130,7 +130,7 @@
   <p>En una reflexiva el mínimo casi nunca es 1. Si pusieras que todo empleado tiene jefe, el jefe de todos necesitaría otro, y ese otro, y no acabarías nunca.</p>
 
   <h2>Practica</h2>
-  <p>Saca la participación y la cardinalidad antes de abrir la solución. Lo que no diga el enunciado, supónlo tú.</p>
+  <p>Saca la participación y la cardinalidad antes de abrir la solución. Lo que no diga el enunciado, suponlo tú.</p>
   <section class="ejercicio" id="ej-cinco-relaciones">
     <h3>Ejercicio 1.1 · Cinco relaciones</h3>
     <ol>
@@ -166,7 +166,7 @@
   <p class="entradilla">Una relación ternaria une tres entidades a la vez. El truco para sacar las cardinalidades es fijar dos y preguntar por la tercera.</p>
 
   <h2>Un ejemplo de relación ternaria</h2>
-  <p>Un festival dura varios días y tiene varios escenarios. Un grupo toca como mucho en un escenario cada día, aunque puede repetir otro día. En un escenario tocan varios grupos el mismo día.</p>
+  <p>Un festival dura varios días y tiene varios escenarios. Un grupo toca como mucho una vez al día, aunque puede repetir otro día. En un escenario tocan varios grupos el mismo día.</p>
   <figure class="diagrama"><img src="/guia-entidad-relacion/img/ternaria.svg" width="612" height="241" alt="Relación ternaria Toca entre GRUPO, DÍA y ESCENARIO, con cardinalidad N:M:1"></figure>
 
   <h2>Fija dos y pregunta por la tercera</h2>
@@ -292,7 +292,7 @@ SALA (<b><u>cod_cine</u></b>, <u>num_sala</u>, aforo)</code></pre>
 
 <!-- Capítulo 4: jerarquías y restricciones entre relaciones -->
 <article data-ruta="modelo-extendido" data-nombre="Modelo extendido"
-  data-titulo="Modelo entidad-relación extendido: jerarquías y restricciones"
+  data-titulo="Modelo entidad-relación extendido: ejemplos y jerarquías"
   data-descripcion="Jerarquías exclusivas, solapadas, totales y parciales, y las restricciones de exclusividad, exclusión, inclusividad e inclusión, con un ejemplo de cada una.">
   <p class="antetitulo">Capítulo 4</p>
   <h1>Modelo <span class="junto">entidad-relación</span> extendido</h1>
@@ -358,7 +358,7 @@ SALA (<b><u>cod_cine</u></b>, <u>num_sala</u>, aforo)</code></pre>
       <div class="respuesta">
         <ol>
           <li>Jerarquía <b>exclusiva y total</b>: es una de las dos y no hay más.</li>
-          <li><b>Exclusividad</b>: estar en una relación impide estar en la otra.</li>
+          <li><b>Exclusividad</b>: estar en una relación impide estar en la otra. También vale una jerarquía exclusiva y parcial, si los tutores o los jefes de estudios tienen datos propios.</li>
           <li><b>Inclusión</b>: tiene que ser el mismo hotel.</li>
           <li>Jerarquía con un solo subtipo, <b>parcial</b>: hay trabajadores que no son profesores.</li>
           <li><b>Exclusión</b>: solo afecta al mismo trabajo.</li>
@@ -370,8 +370,8 @@ SALA (<b><u>cod_cine</u></b>, <u>num_sala</u>, aforo)</code></pre>
 
 <!-- Capítulo 5: las reglas para llegar al modelo relacional -->
 <article data-ruta="pasar-a-tablas" data-nombre="Pasar a tablas"
-  data-titulo="Pasar del modelo entidad-relación al relacional, regla a regla"
-  data-descripcion="Las reglas para convertir un diagrama entidad-relación en tablas: 1:1, 1:N, N:M, ternarias, reflexivas, entidades débiles y jerarquías, con un ejemplo de cada una.">
+  data-titulo="Pasar de entidad-relación a modelo relacional, con ejemplos"
+  data-descripcion="Las reglas para pasar un diagrama entidad-relación a tablas: 1:1, 1:N, N:M, ternarias, reflexivas, entidades débiles y jerarquías, con ejemplos.">
   <p class="antetitulo">Capítulo 5</p>
   <h1>Pasar del modelo <span class="junto">entidad-relación</span> al relacional</h1>
   <p class="entradilla">El modelo relacional son las tablas con sus claves. Se llega a él aplicando unas reglas fijas, y casi todas acaban igual: o se mueve una clave de una tabla a otra, o se crea una tabla nueva.</p>
@@ -461,7 +461,7 @@ SOBREMESA (<u>num_serie</u>, marca, tamaño_caja)</code></pre>
   <pre data-lenguaje="modelo relacional"><code>EQUIPO (<u>num_serie</u>, marca, tipo)
 PORTÁTIL (<b><u>num_serie</u></b>, batería)
 SOBREMESA (<b><u>num_serie</u></b>, tamaño_caja)</code></pre>
-  <p>Con la opción 2, si la jerarquía es solapada, un equipo podría ser de dos tipos. Entonces <code>tipo</code> entra también en la clave primaria y los datos comunes se repiten.</p>
+  <p>Con la opción 2, si la jerarquía es solapada, un equipo podría ser de dos tipos. Entonces <code>tipo</code> entra también en la clave primaria y los datos comunes se repiten: la tabla deja de estar en <a href="/guia-entidad-relacion/normalizacion/#segunda-forma-normal-2fn">2FN</a>. Para una jerarquía solapada va mejor la opción 3.</p>
 
   <h2>Cuando la fecha tiene varios valores</h2>
   <p>Un libro se puede prestar muchas veces al mismo socio. Si la clave de <code>PRÉSTAMO</code> fuera solo socio y ejemplar, no podría llevárselo dos veces. Hay que meter la fecha en la clave, pero sin que sobre nada:</p>
@@ -544,13 +544,14 @@ USA (<b><u>num_parte</u></b>, <b><u>cod_pieza</u></b>, cantidad)</code></pre>
 
   <h2>Tercera forma normal (3FN)</h2>
   <p><b>Está en 2FN y ningún dato depende de otro que no sea la clave.</b> En <code>PARTE</code>, el nombre del cliente depende de <code>num_cliente</code>, que no es la clave. Es una dependencia transitiva: del parte se llega al cliente, y del cliente a su nombre.</p>
+  <p>La clave alternativa no cuenta. En <code>ALUMNO (num_expediente, dni, nombre)</code> el nombre también depende del DNI, pero el DNI no se repite y podría ser la clave. Esa tabla está en 3FN.</p>
   <p>Se saca a otra tabla y <code>num_cliente</code> se queda como clave foránea:</p>
   <pre data-lenguaje="modelo relacional"><code>CLIENTE (<u>num_cliente</u>, cliente)
 PARTE (<u>num_parte</u>, fecha, <b>num_cliente</b>)
 PIEZA (<u>cod_pieza</u>, pieza)
 USA (<b><u>num_parte</u></b>, <b><u>cod_pieza</u></b>, cantidad)</code></pre>
   <p>Ahora Lucía está escrita una vez, puedes guardar piezas sin usar y al borrar un parte no pierdes nada más.</p>
-  <p>Estas tablas son las mismas que salen al <a href="/guia-entidad-relacion/ejercicios-resueltos/#ej-taller">hacer el diagrama del taller</a> y aplicar las reglas. Un buen modelo entidad-relación suele dar tablas que ya están en 3FN, y la normalización sirve para comprobarlo.</p>
+  <p>Si <a href="/guia-entidad-relacion/ejercicios-resueltos/#ej-taller">haces el diagrama del taller</a> y aplicas las reglas, salen casi las mismas. Allí hay una más, la de las bicicletas, y al cliente se llega por ella. Un buen modelo entidad-relación suele dar tablas que ya están en 3FN, y la normalización sirve para comprobarlo.</p>
 
   <h2>Las tres formas normales en una tabla</h2>
   <div class="tabla"><table>
@@ -653,7 +654,7 @@ USA (<b><u>num_parte</u></b>, <b><u>cod_pieza</u></b>, cantidad)</code></pre>
           <li><b>El aula se une al supertipo.</b> Da igual el tipo de equipo, así que la relación se pone una vez y no dos.</li>
           <li><b>El monitor es opcional</b>, con línea discontinua.</li>
         </ul>
-        <p>Dejo las tres tablas, para no tener columnas vacías ni repetir la relación con el aula:</p>
+        <p>Dejo las tres tablas. Así no repito la relación con el aula, y la única columna que puede quedar vacía es <code>monitor</code>:</p>
         <pre data-lenguaje="modelo relacional"><code>AULA (<u>número</u>, planta)
 EQUIPO (<u>num_serie</u>, marca, fecha_compra, tipo, <b>num_aula</b>)
 PORTÁTIL (<b><u>num_serie</u></b>, pulgadas, batería)
@@ -688,7 +689,7 @@ PRÉSTAMO (<b><u>isbn</u></b>, <b><u>num_ejemplar</u></b>, <u>fecha_préstamo</u
 
   <section class="ejercicio" id="ej-festival">
     <h3>Ejercicio 7.4 · Festival de música</h3>
-    <p>Un festival dura varios días y tiene varios escenarios, cada uno con un código y un aforo. De los grupos se guarda el nombre, que no se repite, y el estilo. Cada día, un grupo toca como mucho en un escenario, aunque puede volver a tocar otro día. En un escenario tocan varios grupos el mismo día. Se quiere saber a qué hora toca cada uno.</p>
+    <p>Un festival dura varios días y tiene varios escenarios, cada uno con un código y un aforo. De los grupos se guarda el nombre, que no se repite, y el estilo. Un grupo toca como mucho una vez al día, aunque puede volver a tocar otro día. En un escenario tocan varios grupos el mismo día. Se quiere saber a qué hora toca cada uno.</p>
     <details class="solucion">
       <summary>Ver mi solución <span>relación ternaria</span></summary>
       <div class="respuesta">
@@ -696,7 +697,7 @@ PRÉSTAMO (<b><u>isbn</u></b>, <b><u>num_ejemplar</u></b>, <u>fecha_préstamo</u
         <ul>
           <li><b>Es ternaria</b> porque el hecho es «este grupo toca este día en este escenario». Con relaciones de dos en dos no se sabría dónde tocó cada día. Lo explico en el <a href="/guia-entidad-relacion/relacion-ternaria/">capítulo de ternarias</a>.</li>
           <li><b>Junto a <code>ESCENARIO</code> va <code>(0,1)</code></b>: un grupo y un día dan un escenario como mucho.</li>
-          <li><b>La hora es de la relación.</b> Depende del grupo, del día y del escenario.</li>
+          <li><b>La hora es de la relación.</b> No es del grupo, ni del día, ni del escenario: es de esa actuación.</li>
         </ul>
         <pre data-lenguaje="modelo relacional"><code>GRUPO (<u>nombre</u>, estilo)
 ESCENARIO (<u>cod_escenario</u>, aforo)

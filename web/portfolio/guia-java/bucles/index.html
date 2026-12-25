@@ -39,7 +39,7 @@
       "mainEntityOfPage": "https://juanmarosado.com/guia-java/bucles/",
       "inLanguage": "es",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "author": {
         "@type": "Person",
         "@id": "https://juanmarosado.com/#persona",
@@ -79,7 +79,7 @@
 <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
 <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/comun/css/fonts.css">
-<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
 <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body>
@@ -238,7 +238,7 @@ while (numero &gt; 0) {
   <p>El depurador de Eclipse hace esa misma tabla por ti. Está en el <a href="/guia-java/excepciones/#depurar-con-eclipse">capítulo 6</a>.</p>
 
   <h2 id="break-y-continue">break y continue</h2>
-  <p><code>break</code> sale del bucle en el momento y <code>continue</code> salta a la vuelta siguiente. Casi siempre se puede escribir una condición mejor, y el código se entiende más sin ellos. En mis soluciones no los uso.</p>
+  <p><code>break</code> sale del bucle en el momento y <code>continue</code> salta a la vuelta siguiente. Casi siempre se puede escribir una condición mejor, y el código se entiende más sin ellos. En mis soluciones no los uso para eso. El <code>break</code> que sale en la calculadora del ejercicio 5.7 es el del <code>switch</code>: termina el <code>switch</code>, y el bucle sigue.</p>
 
   <h2 id="errores-tipicos">Errores típicos</h2>
   <div class="tabla"><table>
@@ -248,6 +248,8 @@ while (numero &gt; 0) {
     <tr><td>El bloque se hace una sola vez</td><td>Hay un punto y coma detrás del paréntesis: <code>for (…);</code>. El bucle da sus vueltas sin hacer nada y el bloque va aparte.</td></tr>
     <tr><td>Un bucle con decimales no acaba</td><td>Sumando 0.1 diez veces sale 0.9999999999999999, no 1. Con decimales no compares con <code>!=</code>, usa <code>&lt;</code>.</td></tr>
   </table></div>
+
+  <p class="nota">En Python solo hay dos: <a href="/guia-python/bucle-for/">for</a> y <a href="/guia-python/bucle-while/">while</a>.</p>
 
   <h2 id="ejercicios">Ejercicios</h2>
 
@@ -412,7 +414,7 @@ La media de todos los números vale: 4.625</code></pre>
   <section class="ejercicio" id="ej-factores">
     <h3>Ejercicio 5.5 · Factores primos</h3>
     <p>Pide un número mayor que 1 y descomponlo en factores primos. Prueba a dividir desde 2 en adelante y, mientras un número divida, apúntalo y divide.</p>
-    <pre class="salida"><code>CALCULO DE FACTORES PRIMOS
+    <pre class="salida"><code>CÁLCULO DE FACTORES PRIMOS
 Introduce un número entero mayor que 1 para descomponerlo en factores primos: <kbd>60</kbd>
 2 es un factor primo
 2 es un factor primo
@@ -422,7 +424,7 @@ Introduce un número entero mayor que 1 para descomponerlo en factores primos: <
       <summary>Ver mi solución <span>FactoresPrimosApp.java</span></summary>
       <pre data-lenguaje="java"><code>void main() {
   // Imprimimos la cabecera
-  IO.println("CALCULO DE FACTORES PRIMOS");
+  IO.println("CÁLCULO DE FACTORES PRIMOS");
 
   // Solicitamos un número entero mayor que 1
   int num = Integer.parseInt(IO.readln("Introduce un número entero mayor que 1 para descomponerlo en factores primos: "));
@@ -440,7 +442,7 @@ Introduce un número entero mayor que 1 para descomponerlo en factores primos: <
 
   <section class="ejercicio" id="ej-triangulo">
     <h3>Ejercicio 5.6 · Triángulo de números</h3>
-    <p>Pide una altura (repite si no es mayor que cero) y dibuja un triángulo donde cada fila sube hasta su número y vuelve a bajar. Hacen falta bucles dentro de otro bucle.</p>
+    <p>Pide una altura (repite si no es mayor que cero) y dibuja un triángulo donde cada fila sube hasta su número y vuelve a bajar. Hacen falta bucles dentro de otro bucle. Con asteriscos lo tengo hecho en <a href="/guia-python/piramide-de-asteriscos/">la pirámide de asteriscos en Python</a>.</p>
     <pre class="salida"><code>TRIÁNGULO DE NÚMEROS
 Introduce la altura del triángulo (entero mayor que cero): <kbd>0</kbd>
 Error. La altura tiene que ser mayor que cero.
@@ -485,7 +487,7 @@ Introduce la altura del triángulo (entero mayor que cero): <kbd>4</kbd>
     <pre class="salida"><code>CALCULADORA POR MENU AVANZADA
 Introduzca un número entero: <kbd>17</kbd>
 Introduzca otro número entero: <kbd>5</kbd>
-Introduzca la operación a realizar (s=suma, r=resta, p=producto, d=division, m=resto de la división): <kbd>d</kbd>
+Introduzca la operación a realizar (s=suma, r=resta, p=producto, d=división, m=resto de la división): <kbd>d</kbd>
 El cociente de la división de 17 entre 5 vale 3
 ¿Quiere continuar realizando operaciones (c) o terminar (t): <kbd>t</kbd>
 Terminando programa</code></pre>
@@ -507,7 +509,7 @@ Terminando programa</code></pre>
     num2 = Integer.parseInt(IO.readln("Introduzca otro número entero: "));
     letra = IO
         .readln(
-            "Introduzca la operación a realizar (s=suma, r=resta, p=producto, d=division, m=resto de la división): ")
+            "Introduzca la operación a realizar (s=suma, r=resta, p=producto, d=división, m=resto de la división): ")
         .toLowerCase();
     switch (letra) {
       case "s":
@@ -533,6 +535,9 @@ Terminando programa</code></pre>
   IO.println("Terminando programa");
 }</code></pre>
     </details>
+    <div class="aviso error"><strong>Le falta una comprobación</strong>
+      <p>Si el segundo número es 0 y eliges <code>d</code> o <code>m</code>, se para con <code>ArithmeticException</code>. Pon un <code>if</code> en esos dos casos que avise en vez de dividir.</p>
+    </div>
   </section>
 
   <section class="ejercicio" id="ej-adivina">
@@ -649,12 +654,12 @@ void main() {
       </a>
       <span><i>Aprender Java desde cero</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. El código de las soluciones lo puedes copiar y usar como quieras.</span>
     </p>
-    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
-    <p>Otras guías: <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
   </div>
   </div></main>
 </div>
-<script src="/js/main.js?v=20261126d"></script>
-<script src="/comun/js/guia.js?v=20261224"></script>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
 </body>
 </html>

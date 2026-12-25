@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crear usuarios y grupos en Linux con useradd</title>
+<meta name="description" content="Crear y borrar usuarios y grupos en Linux con useradd, passwd, groupadd y userdel, qué hacen -m, -g y -G, y qué hay en /etc/passwd. Con un ejercicio resuelto.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-linux/usuarios-y-grupos/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Crear usuarios y grupos en Linux con useradd">
+<meta property="og:description" content="Crear y borrar usuarios y grupos en Linux con useradd, passwd, groupadd y userdel, qué hacen -m, -g y -G, y qué hay en /etc/passwd. Con un ejercicio resuelto.">
+<meta property="og:url" content="https://juanmarosado.com/guia-linux/usuarios-y-grupos/">
+<meta property="og:image" content="https://juanmarosado.com/guia-linux/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: comandos de Linux con ejercicios resueltos y calculadora de permisos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Crear usuarios y grupos en Linux con useradd",
+      "description": "Crear y borrar usuarios y grupos en Linux con useradd, passwd, groupadd y userdel, qué hacen -m, -g y -G, y qué hay en /etc/passwd. Con un ejercicio resuelto.",
+      "image": "https://juanmarosado.com/guia-linux/img/og.png",
+      "url": "https://juanmarosado.com/guia-linux/usuarios-y-grupos/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-linux/usuarios-y-grupos/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Comandos de Linux",
+          "item": "https://juanmarosado.com/guia-linux/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Usuarios y grupos",
+          "item": "https://juanmarosado.com/guia-linux/usuarios-y-grupos/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-linux/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Usuarios y grupos</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Comandos de Linux</p>
+    <p class="lateral__subtitulo">Con ejercicios y calculadora de permisos</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-linux/"><span class="numero">00</span><span>Qué es y lista</span></a></li>
+      <li><a href="/guia-linux/rutas-y-ls/"><span class="numero">01</span><span>Rutas, ls y comodines</span></a></li>
+      <li><a href="/guia-linux/copiar-mover-y-borrar/"><span class="numero">02</span><span>Copiar, mover y borrar</span></a></li>
+      <li><a href="/guia-linux/ver-ficheros/"><span class="numero">03</span><span>Ver ficheros</span></a></li>
+      <li><a href="/guia-linux/grep-sort-y-cut/"><span class="numero">04</span><span>grep, sort y cut</span></a></li>
+      <li><a href="/guia-linux/find/"><span class="numero">05</span><span>find</span></a></li>
+      <li><a href="/guia-linux/usuarios-y-grupos/" aria-current="page"><span class="numero">06</span><span>Usuarios y grupos</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#quien-eres">Quién eres</a></li>
+          <li><a href="#crear-grupos-y-usuarios">Crear grupos y usuarios</a></li>
+          <li><a href="#donde-se-guardan">Dónde se guardan</a></li>
+          <li><a href="#cambiar-de-usuario-su-y-sudo">Cambiar de usuario: su y sudo</a></li>
+          <li><a href="#borrarlos">Borrarlos</a></li>
+          <li><a href="#ejercicio">Ejercicio</a></li>
+          <li><a href="#ej-equipo">6.1 · El equipo de la tienda</a></li>
+        </ol></li>
+      <li><a href="/guia-linux/permisos/"><span class="numero">07</span><span>Permisos y chmod</span></a></li>
+      <li><a href="/guia-linux/errores/"><span class="numero">08</span><span>Errores</span></a></li>
+      <li><a href="/guia-linux/ejercicios-resueltos/"><span class="numero">09</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-linux/">Comandos de Linux</a> › Usuarios y grupos</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 6</p>
+  <h1>Usuarios y grupos</h1>
+  <p class="entradilla">Un equipo con Linux lo pueden usar varias personas a la vez, cada una con su usuario. Los usuarios se juntan en grupos para darles permisos a todos de golpe.</p>
+
+  <h2 id="quien-eres">Quién eres</h2>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Qué dice</th></tr>
+    <tr><td><code>whoami</code></td><td>Tu usuario</td></tr>
+    <tr><td><code>id</code></td><td>Tu número, el de tu grupo y todos tus grupos</td></tr>
+    <tr><td><code>id ana</code></td><td>Lo mismo, de otro usuario</td></tr>
+    <tr><td><code>groups ana</code></td><td>Solo los nombres de sus grupos</td></tr>
+    <tr><td><code>who</code></td><td>Quién está conectado y desde cuándo</td></tr>
+  </table></div>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ whoami
+juanma
+juanma@servidor:~/tienda$ id root
+uid=0(root) gid=0(root) groups=0(root)</code></pre>
+  <p>Linux trabaja con los números, no con los nombres. <code>root</code> es siempre el 0 y los usuarios normales empiezan en el 1000.</p>
+
+  <h2 id="crear-grupos-y-usuarios">Crear grupos y usuarios</h2>
+  <p>Solo puede hacerlo el administrador, por eso todas llevan <code>sudo</code>:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ sudo groupadd taller
+juanma@servidor:~/tienda$ sudo groupadd ventas
+juanma@servidor:~/tienda$ sudo useradd -m -g taller ana
+juanma@servidor:~/tienda$ sudo useradd -m -g taller -G ventas luis
+juanma@servidor:~/tienda$ sudo passwd ana
+New password:
+Retype new password:
+passwd: contraseña actualizada correctamente
+juanma@servidor:~/tienda$ id ana
+uid=1005(ana) gid=1006(taller) groups=1006(taller)
+juanma@servidor:~/tienda$ id luis
+uid=1006(luis) gid=1006(taller) groups=1006(taller),1007(ventas)</code></pre>
+  <div class="tabla"><table>
+    <tr><th>Opción</th><th>Qué hace</th></tr>
+    <tr><td><code>-m</code></td><td>Crea su carpeta personal en <code>/home</code></td></tr>
+    <tr><td><code>-g taller</code></td><td>Su grupo principal. Solo puede ser uno, y tiene que existir antes</td></tr>
+    <tr><td><code>-G ventas</code></td><td>Los demás grupos. Si son varios, van separados por comas y sin espacios</td></tr>
+    <tr><td><code>-d /datos/ana</code></td><td>Otra carpeta personal, en vez de la de <code>/home</code></td></tr>
+  </table></div>
+  <p>Si no pones <code>-g</code>, se crea un grupo que se llama igual que el usuario. Mientras no tenga contraseña, ese usuario no puede iniciar sesión.</p>
+  <div class="aviso error"><strong>useradd sin -m no crea la carpeta</strong><p>El usuario existe, y en <code>/etc/passwd</code> pone que su carpeta es <code>/home/marta</code>, pero la carpeta no está.</p></div>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ sudo useradd marta
+juanma@servidor:~/tienda$ ls -ld /home/marta
+ls: no se puede acceder a '/home/marta': No existe el archivo o directorio</code></pre>
+
+  <h2 id="donde-se-guardan">Dónde se guardan</h2>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ tail -n 3 /etc/passwd
+ana:x:1005:1006::/home/ana:/bin/sh
+luis:x:1006:1006::/home/luis:/bin/sh
+marta:x:1007:1008::/home/marta:/bin/sh
+juanma@servidor:~/tienda$ tail -n 3 /etc/group
+taller:x:1006:
+ventas:x:1007:luis
+marta:x:1008:</code></pre>
+  <p>En <code>/etc/passwd</code> hay una línea por usuario, con siete campos separados por dos puntos. Los que interesan son el nombre, su número, el número de su grupo, la carpeta y la <i>shell</i>, que es el programa que se abre cuando entra. La <code>x</code> es donde antes iba la contraseña. Ahora están cifradas en <code>/etc/shadow</code>, que un usuario normal no puede leer.</p>
+  <p>En <code>/etc/group</code>, al final de cada línea salen los que tienen ese grupo como secundario. Por eso <code>luis</code> sale en <code>ventas</code>, pero en <code>taller</code> no sale nadie.</p>
+  <p>Para ver los nombres de todos se saca la primera columna: <code>cut -d: -f1 /etc/passwd</code>. Salen muchos que no has creado tú, porque los servicios también tienen su usuario.</p>
+
+  <h2 id="cambiar-de-usuario-su-y-sudo">Cambiar de usuario: su y sudo</h2>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ su ana
+Password:
+$ whoami
+ana
+$ pwd
+/home/juanma/tienda
+$ cd
+$ pwd
+/home/ana
+$ exit</code></pre>
+  <p><code>su ana</code> cambia de usuario, pero te deja en la carpeta en la que estabas. Con <code>su - ana</code> entras directamente en la suya. Se vuelve con <code>exit</code>. El prompt es solo un <code>$</code> porque a los que se crean con <code>useradd</code> les pone una <i>shell</i> más simple, <code>/bin/sh</code>.</p>
+  <div class="aviso error"><strong>Entré con su y no podía hacer ni un ls</strong><p>Me pasó en una práctica. Seguía en mi carpeta personal, y otro usuario no puede leerla. Hay que ir a una carpeta que sí sea suya con <code>cd</code>.</p></div>
+  <pre class="salida"><code>juanma@servidor:~$ su ana
+Password:
+$ ls
+ls: no se puede abrir el archivo '.': Permiso denegado
+$ exit</code></pre>
+  <p><code>sudo</code> es otra cosa: hace una sola orden como <code>root</code> y pide tu contraseña, no la suya. En Ubuntu <code>root</code> viene sin contraseña, así que no se puede entrar con <code>su</code> y se usa <code>sudo</code> para todo.</p>
+
+  <h2 id="borrarlos">Borrarlos</h2>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ sudo userdel marta
+juanma@servidor:~/tienda$ sudo userdel luis
+juanma@servidor:~/tienda$ ls -ld /home/luis
+drwxr-x--- 2 1006 taller 4096 Dec 25 14:32 /home/luis
+juanma@servidor:~/tienda$ sudo rm -r /home/luis
+juanma@servidor:~/tienda$ sudo userdel -r ana
+userdel: ana mail spool (/var/mail/ana) not found</code></pre>
+  <p><code>userdel</code> borra al usuario y deja su carpeta. Como ya no hay nadie con ese número, en vez del nombre sale el número suelto. Con <code>-r</code> se borra también la carpeta. El aviso del <i>mail spool</i> no es un fallo: solo dice que <code>ana</code> no tenía correo que borrar.</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ sudo groupdel ventas
+juanma@servidor:~/tienda$ sudo groupdel taller</code></pre>
+  <p>Un grupo no se puede borrar si es el principal de alguien. Hay que borrar antes a ese usuario.</p>
+
+  <h2 id="ejercicio">Ejercicio</h2>
+  <section class="ejercicio" id="ej-equipo">
+    <h3>Ejercicio 6.1 · El equipo de la tienda</h3>
+    <ol>
+      <li>Crea los grupos <code>taller</code> y <code>mostrador</code>.</li>
+      <li>Crea a <code>marcos</code>, con su carpeta y con <code>taller</code> como grupo principal.</li>
+      <li>Crea a <code>lucia</code>, con su carpeta, con <code>mostrador</code> como grupo principal y que esté también en <code>taller</code>.</li>
+      <li>Comprueba en qué grupos está <code>lucia</code>.</li>
+      <li>Enseña solo el nombre y la carpeta de los dos, sacándolos de <code>/etc/passwd</code>.</li>
+      <li>Borra a <code>marcos</code> con su carpeta.</li>
+      <li>Intenta borrar el grupo <code>mostrador</code>. ¿Se puede?</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre class="salida"><code>juanma@servidor:~/tienda$ sudo groupadd taller
+juanma@servidor:~/tienda$ sudo groupadd mostrador
+juanma@servidor:~/tienda$ sudo useradd -m -g taller marcos
+juanma@servidor:~/tienda$ sudo useradd -m -g mostrador -G taller lucia
+juanma@servidor:~/tienda$ groups lucia
+lucia : mostrador taller
+juanma@servidor:~/tienda$ tail -n 2 /etc/passwd | cut -d: -f1,6
+marcos:/home/marcos
+lucia:/home/lucia
+juanma@servidor:~/tienda$ sudo userdel -r marcos
+userdel: marcos mail spool (/var/mail/marcos) not found
+juanma@servidor:~/tienda$ sudo groupdel mostrador
+groupdel: no se pudo eliminar el grupo primario del usuario «lucia»</code></pre>
+        <p>No se puede, porque es el grupo principal de <code>lucia</code>. El grupo <code>taller</code> sí se podría borrar ahora, porque para ella es secundario.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-linux/find/"><small>← Anterior</small>find</a>
+    <a class="siguiente" href="/guia-linux/permisos/"><small>Siguiente →</small>Permisos y chmod</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Comandos de Linux con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejercicios de Python con input, int y float</title>
+<meta name="description" content="Cómo pedir un dato con input, pasarlo a número con int o float y enseñarlo con f-strings. Con la división entera, el resto y cuatro ejercicios resueltos.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-python/variables-e-input/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Ejercicios de Python con input, int y float">
+<meta property="og:description" content="Cómo pedir un dato con input, pasarlo a número con int o float y enseñarlo con f-strings. Con la división entera, el resto y cuatro ejercicios resueltos.">
+<meta property="og:url" content="https://juanmarosado.com/guia-python/variables-e-input/">
+<meta property="og:image" content="https://juanmarosado.com/guia-python/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: ejercicios de Python resueltos, de fácil a difícil">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Ejercicios de Python con input, int y float",
+      "description": "Cómo pedir un dato con input, pasarlo a número con int o float y enseñarlo con f-strings. Con la división entera, el resto y cuatro ejercicios resueltos.",
+      "image": "https://juanmarosado.com/guia-python/img/og.png",
+      "url": "https://juanmarosado.com/guia-python/variables-e-input/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-python/variables-e-input/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ejercicios de Python",
+          "item": "https://juanmarosado.com/guia-python/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Variables e input",
+          "item": "https://juanmarosado.com/guia-python/variables-e-input/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-python/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Variables e input</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Ejercicios de Python</p>
+    <p class="lateral__subtitulo">Resueltos y explicados</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-python/"><span class="numero">00</span><span>Lista de ejercicios</span></a></li>
+      <li><a href="/guia-python/variables-e-input/" aria-current="page"><span class="numero">01</span><span>Variables e input</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#pedir-un-dato">Pedir un dato</a></li>
+          <li><a href="#las-operaciones">Las operaciones</a></li>
+          <li><a href="#ensenar-el-resultado">Enseñar el resultado</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-minutos">1.1 · De minutos a horas</a></li>
+          <li><a href="#ej-cuenta">1.2 · La cuenta del bar</a></li>
+          <li><a href="#ej-iva">1.3 · El IVA</a></li>
+          <li><a href="#ej-billetes">1.4 · El cajero</a></li>
+        </ol></li>
+      <li><a href="/guia-python/condicionales/"><span class="numero">02</span><span>Condicionales</span></a></li>
+      <li><a href="/guia-python/bucle-for/"><span class="numero">03</span><span>Bucle for</span></a></li>
+      <li><a href="/guia-python/bucle-while/"><span class="numero">04</span><span>Bucle while</span></a></li>
+      <li><a href="/guia-python/piramide-de-asteriscos/"><span class="numero">05</span><span>Figuras con asteriscos</span></a></li>
+      <li><a href="/guia-python/funciones/"><span class="numero">06</span><span>Funciones</span></a></li>
+      <li><a href="/guia-python/listas-y-cadenas/"><span class="numero">07</span><span>Listas y cadenas</span></a></li>
+      <li><a href="/guia-python/slicing/"><span class="numero">08</span><span>Slicing</span></a></li>
+      <li><a href="/guia-python/diccionarios/"><span class="numero">09</span><span>Diccionarios</span></a></li>
+      <li><a href="/guia-python/excepciones/"><span class="numero">10</span><span>Excepciones</span></a></li>
+      <li><a href="/guia-python/clases-y-objetos/"><span class="numero">11</span><span>Clases y objetos</span></a></li>
+      <li><a href="/guia-python/errores/"><span class="numero">12</span><span>Errores de Python</span></a></li>
+      <li><a href="/guia-python/como-los-de-examen/"><span class="numero">13</span><span>Como los de examen</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-python/">Ejercicios de Python</a> › Variables e input</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 1</p>
+  <h1>Variables, input y cuentas</h1>
+  <p class="entradilla">Pedir un dato, hacer una cuenta y enseñar el resultado. Con eso ya salen los primeros programas.</p>
+
+  <h2 id="pedir-un-dato">Pedir un dato</h2>
+  <p><code>input</code> enseña un mensaje y espera a que escribas algo. Lo que devuelve es siempre un texto, aunque escribas un número:</p>
+  <pre data-lenguaje="python"><code>edad = input("Edad: ")
+print(edad + edad)</code></pre>
+  <pre class="salida"><code>Edad: <kbd>19</kbd>
+1919</code></pre>
+  <p>Con textos, el <code>+</code> los pega. Para hacer cuentas hay que pasarlo a número:</p>
+  <pre data-lenguaje="python"><code>edad = int(input("Edad: "))
+print(edad + edad)</code></pre>
+  <pre class="salida"><code>Edad: <kbd>19</kbd>
+38</code></pre>
+  <p><code>int</code> es para números enteros y <code>float</code>, para los que llevan decimales. Los decimales se escriben con punto. Si escribes <code>4,5</code> con coma, el programa se para con un <a href="/guia-python/errores/">ValueError</a>.</p>
+
+  <h2 id="las-operaciones">Las operaciones</h2>
+  <div class="tabla"><table>
+    <tr><th>Operación</th><th>Resultado</th><th>Qué hace</th></tr>
+    <tr><td><code>7 + 2 * 3</code></td><td><code>13</code></td><td>Primero multiplica, como en matemáticas</td></tr>
+    <tr><td><code>7 / 2</code></td><td><code>3.5</code></td><td>Divide y siempre saca decimales</td></tr>
+    <tr><td><code>6 / 2</code></td><td><code>3.0</code></td><td>Aunque la división sea exacta</td></tr>
+    <tr><td><code>7 // 2</code></td><td><code>3</code></td><td>Divide y se queda con la parte entera</td></tr>
+    <tr><td><code>7 % 2</code></td><td><code>1</code></td><td>Lo que sobra de la división</td></tr>
+    <tr><td><code>2 ** 10</code></td><td><code>1024</code></td><td>Potencia</td></tr>
+  </table></div>
+  <p><code>//</code> y <code>%</code> van juntos en muchos ejercicios. El primero dice cuántas veces cabe un número en otro, y el segundo lo que queda sin repartir.</p>
+
+  <h2 id="ensenar-el-resultado">Enseñar el resultado</h2>
+  <p>Lo más cómodo es poner una <code>f</code> delante de las comillas y las variables entre llaves. Detrás de dos puntos se dice cómo tiene que salir. Con <code>precio = 4.5</code> y <code>numero = 7</code>:</p>
+  <div class="tabla"><table>
+    <tr><th>Código</th><th>Sale</th><th>Para qué</th></tr>
+    <tr><td><code>f"Cuesta {precio} €"</code></td><td><code>'Cuesta 4.5 €'</code></td><td>El valor tal cual</td></tr>
+    <tr><td><code>f"Cuesta {precio:.2f} €"</code></td><td><code>'Cuesta 4.50 €'</code></td><td>Con dos decimales</td></tr>
+    <tr><td><code>f"{numero:3}"</code></td><td><code>'  7'</code></td><td>Ocupando tres huecos, para que las columnas cuadren</td></tr>
+    <tr><td><code>f"{numero:03}"</code></td><td><code>'007'</code></td><td>Lo mismo, relleno con ceros</td></tr>
+  </table></div>
+  <div class="aviso error"><strong>Salen las llaves en vez del valor</strong><p>Si en la pantalla aparece <code>Cuesta {precio} €</code>, falta la <code>f</code> de delante de las comillas.</p></div>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-minutos">
+    <h3>Ejercicio 1.1 · De minutos a horas</h3>
+    <p>Pide una cantidad de minutos y di cuántas horas y minutos son.</p>
+    <pre class="salida"><code>Minutos: <kbd>135</kbd>
+135 minutos son 2 h y 15 min</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>minutos.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>minutos = int(input("Minutos: "))
+
+horas = minutos // 60
+resto = minutos % 60
+
+print(f"{minutos} minutos son {horas} h y {resto} min")</code></pre>
+        <p>135 // 60 son las 2 horas enteras. 135 % 60 son los 15 minutos que sobran.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-cuenta">
+    <h3>Ejercicio 1.2 · La cuenta del bar</h3>
+    <p>Pide el total de la cuenta y cuántas personas sois. Di lo que paga cada una, con dos decimales.</p>
+    <pre class="salida"><code>Total de la cuenta: <kbd>87.5</kbd>
+¿Cuántos sois? <kbd>4</kbd>
+Cada uno paga 21.88 €</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>cuenta.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>total = float(input("Total de la cuenta: "))
+personas = int(input("¿Cuántos sois? "))
+
+cada_uno = total / personas
+
+print(f"Cada uno paga {cada_uno:.2f} €")</code></pre>
+        <p>El total es <code>float</code>, porque puede llevar céntimos. Las personas son <code>int</code>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-iva">
+    <h3>Ejercicio 1.3 · El IVA</h3>
+    <p>Pide un precio sin IVA y enseña el IVA del 21 % y el total, con las cifras una debajo de otra.</p>
+    <pre class="salida"><code>Precio sin IVA: <kbd>49.9</kbd>
+IVA:      10.48 €
+Total:    60.38 €</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>iva.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>precio = float(input("Precio sin IVA: "))
+
+iva = precio * 21 / 100
+total = precio + iva
+
+print(f"IVA:   {iva:8.2f} €")
+print(f"Total: {total:8.2f} €")</code></pre>
+        <p>En <code>{iva:8.2f}</code>, el 8 es el ancho total. Como los dos números ocupan lo mismo, las comas quedan en la misma columna.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-billetes">
+    <h3>Ejercicio 1.4 · El cajero</h3>
+    <p>Pide una cantidad en euros y repártela en billetes de 50, 20 y 10 y monedas de 1, con los menos posibles.</p>
+    <pre class="salida"><code>Cantidad en euros: <kbd>187</kbd>
+Billetes de 50: 3
+Billetes de 20: 1
+Billetes de 10: 1
+Monedas de 1: 7</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>billetes.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>cantidad = int(input("Cantidad en euros: "))
+
+billetes_50 = cantidad // 50
+resto = cantidad % 50
+
+billetes_20 = resto // 20
+resto = resto % 20
+
+billetes_10 = resto // 10
+resto = resto % 10
+
+print("Billetes de 50:", billetes_50)
+print("Billetes de 20:", billetes_20)
+print("Billetes de 10:", billetes_10)
+print("Monedas de 1:", resto)</code></pre>
+        <p>Se empieza por el billete más grande. Lo que sobra de cada paso es con lo que se sigue en el siguiente.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-python/"><small>← Anterior</small>Lista de ejercicios</a>
+    <a class="siguiente" href="/guia-python/condicionales/"><small>Siguiente →</small>Condicionales</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Ejercicios de Python resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

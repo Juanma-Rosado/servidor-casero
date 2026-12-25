@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejercicios de comandos CMD (MS-DOS) resueltos</title>
+<meta name="description" content="Siete ejercicios de comandos de CMD resueltos y probados en Windows 11: rutas, comodines, copias de seguridad, find y sort, atributos y uno como los de examen.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-cmd/ejercicios-resueltos/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Ejercicios de comandos CMD (MS-DOS) resueltos">
+<meta property="og:description" content="Siete ejercicios de comandos de CMD resueltos y probados en Windows 11: rutas, comodines, copias de seguridad, find y sort, atributos y uno como los de examen.">
+<meta property="og:url" content="https://juanmarosado.com/guia-cmd/ejercicios-resueltos/">
+<meta property="og:image" content="https://juanmarosado.com/guia-cmd/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: comandos de CMD con ejercicios resueltos y un probador de comodines">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Ejercicios de comandos CMD (MS-DOS) resueltos",
+      "description": "Siete ejercicios de comandos de CMD resueltos y probados en Windows 11: rutas, comodines, copias de seguridad, find y sort, atributos y uno como los de examen.",
+      "image": "https://juanmarosado.com/guia-cmd/img/og.png",
+      "url": "https://juanmarosado.com/guia-cmd/ejercicios-resueltos/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-cmd/ejercicios-resueltos/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Comandos de CMD",
+          "item": "https://juanmarosado.com/guia-cmd/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Ejercicios resueltos",
+          "item": "https://juanmarosado.com/guia-cmd/ejercicios-resueltos/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-cmd/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Ejercicios resueltos</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Comandos de CMD</p>
+    <p class="lateral__subtitulo">Con ejercicios y probador de comodines</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-cmd/"><span class="numero">00</span><span>Qué es y lista</span></a></li>
+      <li><a href="/guia-cmd/rutas/"><span class="numero">01</span><span>Rutas y carpetas</span></a></li>
+      <li><a href="/guia-cmd/dir/"><span class="numero">02</span><span>dir</span></a></li>
+      <li><a href="/guia-cmd/comodines/"><span class="numero">03</span><span>Comodines * y ?</span></a></li>
+      <li><a href="/guia-cmd/copiar-mover-y-borrar/"><span class="numero">04</span><span>Copiar, mover y borrar</span></a></li>
+      <li><a href="/guia-cmd/attrib/"><span class="numero">05</span><span>attrib</span></a></li>
+      <li><a href="/guia-cmd/buscar-y-ordenar/"><span class="numero">06</span><span>Buscar y ordenar</span></a></li>
+      <li><a href="/guia-cmd/path-y-sistema/"><span class="numero">07</span><span>PATH y sistema</span></a></li>
+      <li><a href="/guia-cmd/comandos-de-red/"><span class="numero">08</span><span>Comandos de red</span></a></li>
+      <li><a href="/guia-cmd/errores/"><span class="numero">09</span><span>Errores</span></a></li>
+      <li><a href="/guia-cmd/ejercicios-resueltos/" aria-current="page"><span class="numero">10</span><span>Ejercicios resueltos</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#por-temas">Por temas</a></li>
+          <li><a href="#ej-mudanza">10.1 · Cambiar la estructura</a></li>
+          <li><a href="#ej-system32">10.2 · Comodines en System32</a></li>
+          <li><a href="#ej-copia-seguridad">10.3 · Una copia de seguridad</a></li>
+          <li><a href="#ej-inventario">10.4 · El inventario</a></li>
+          <li><a href="#encontrar-el-fallo">Encontrar el fallo</a></li>
+          <li><a href="#ej-fallos">10.5 · Seis órdenes que están mal</a></li>
+          <li><a href="#como-los-de-examen">Como los de examen</a></li>
+          <li><a href="#ej-dos-rutas">10.6 · Desde RED y con las dos rutas</a></li>
+          <li><a href="#ej-examen">10.7 · Todo junto</a></li>
+        </ol></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-cmd/">Comandos de CMD</a> › Ejercicios resueltos</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 10</p>
+  <h1>Ejercicios de CMD resueltos</h1>
+  <p class="entradilla">Son con la <a href="/guia-cmd/#la-carpeta-de-practicas">carpeta del taller</a>. Hazlos en el CMD y no solo en papel, que así ves si te has equivocado. Todas las soluciones las he probado en Windows 11.</p>
+
+  <h2 id="por-temas">Por temas</h2>
+  <section class="ejercicio" id="ej-mudanza">
+    <h3>Ejercicio 10.1 · Cambiar la estructura</h3>
+    <p>Estás en <code>C:\TALLER\FACTURAS</code>. Sin moverte de ahí y con rutas relativas:</p>
+    <ol>
+      <li>Crea dentro de <code>FACTURAS</code> la carpeta <code>2026</code>, con <code>PAGADAS</code> y <code>PENDIENTES</code> dentro.</li>
+      <li>Mueve los tres meses a <code>PAGADAS</code>.</li>
+      <li>Cambia el nombre de <code>DRIVERS\VIDEO</code> por <code>GRAFICAS</code>.</li>
+      <li>Mueve la carpeta <code>CLIENTES\2025</code> dentro de <code>GRAFICAS</code>.</li>
+      <li>Enseña el árbol de todo el taller, con los ficheros.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="cmd"><code>md 2026\PAGADAS 2026\PENDIENTES
+move *.txt 2026\PAGADAS
+ren ..\DRIVERS\VIDEO GRAFICAS
+move ..\CLIENTES\2025 ..\DRIVERS\GRAFICAS
+tree .. /f</code></pre>
+        <p>En el 3 el nombre nuevo va solo, sin <code>..\DRIVERS\</code> delante. En el 4 no hace falta escribir otra vez <code>2025</code>, porque el destino es una carpeta que ya existe.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-system32">
+    <h3>Ejercicio 10.2 · Comodines en System32</h3>
+    <p>Escribe la orden para ver en <code>C:\Windows\System32</code>:</p>
+    <ol>
+      <li>Los <code>.exe</code> que empiezan por d, de la Z a la A.</li>
+      <li>Lo que empieza por m y tiene una r en la tercera letra.</li>
+      <li>Solo las carpetas que tienen un guion en la tercera posición.</li>
+      <li>Los que tienen una e en la segunda letra y un 3 a partir de la cuarta, sin carpetas y en columnas.</li>
+      <li>Cuántos <code>.dll</code> hay.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="cmd"><code>cd /d C:\Windows\System32
+dir d*.exe /o:-n
+dir m?r*.*
+dir ??-* /a:d
+dir ?e?*3* /a:-d /w
+dir *.dll /b | find /c /i ".dll"</code></pre>
+        <p>Las carpetas del 3 son las de los idiomas: <code>es-ES</code>, <code>en-US</code>… En el 5, con <code>/b</code> sale un fichero por línea y <code>find /c</code> cuenta las líneas. También se puede mirar el total que pone <code>dir *.dll</code> al final.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-copia-seguridad">
+    <h3>Ejercicio 10.3 · Una copia de seguridad</h3>
+    <ol>
+      <li>Copia <code>C:\TALLER\FACTURAS</code> en <code>C:\TALLER\COPIA</code>, de forma que después se pueda saber qué ha cambiado.</li>
+      <li>Crea la factura de abril.</li>
+      <li>Copia solo lo nuevo.</li>
+      <li>¿Qué pasa si repites la última orden?</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre class="salida"><code>C:\TALLER&gt;xcopy FACTURAS COPIA /i /m
+FACTURAS\enero.bak
+FACTURAS\enero.txt
+FACTURAS\febrero.txt
+FACTURAS\marzo.txt
+FACTURAS\total.dat
+5 archivo(s) copiado(s)
+
+C:\TALLER&gt;copy con FACTURAS\abril.txt
+Abril: 295 euros
+^Z
+        1 archivo(s) copiado(s).
+
+C:\TALLER&gt;xcopy FACTURAS COPIA /i /m
+FACTURAS\abril.txt
+1 archivo(s) copiado(s)
+
+C:\TALLER&gt;xcopy FACTURAS COPIA /i /m
+0 archivo(s) copiado(s)</code></pre>
+        <p>Con <code>/m</code>, <code>xcopy</code> copia los que tienen el atributo de archivo y se lo quita. El fichero nuevo lo tiene, así que en la segunda copia va solo ese. La tercera no copia nada, porque no ha cambiado ninguno.</p>
+        <p>Es una copia incremental, la misma idea que usan los programas de copias.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-inventario">
+    <h3>Ejercicio 10.4 · El inventario</h3>
+    <p>Crea <code>averias.txt</code> con estas columnas, que empiezan en las posiciones 1, 12, 24 y 36:</p>
+    <pre data-lenguaje="averias.txt"><code>Portatil   Pantalla    Marta       Pendiente
+Impresora  Atasco      Luis        Terminada
+Sobremesa  Fuente      Ana         Pendiente
+Portatil   Bateria     Luis        Terminada
+Impresora  Rodillo     Ana         Pendiente
+Portatil   Teclado     Marta       Terminada
+Sobremesa  Disco       Luis        Pendiente
+Impresora  Cable       Marta       Terminada</code></pre>
+    <p>Escribe una orden para cada cosa:</p>
+    <ol>
+      <li>Las que están pendientes, ordenadas por el nombre del técnico.</li>
+      <li>Cuántas impresoras hay.</li>
+      <li>Las que no son de Luis, con su número de línea y al revés, de la última a la primera.</li>
+      <li>Añadir a <code>resumen.txt</code> los portátiles terminados, sin borrar lo que tenga.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="cmd"><code>find "Pendiente" &lt; averias.txt | sort /+24
+find /c "Impresora" &lt; averias.txt
+find /v /n "Luis" &lt; averias.txt | sort /r
+find "Portatil" &lt; averias.txt | find "Terminada" &gt;&gt; resumen.txt</code></pre>
+        <p>La primera saca esto:</p>
+        <pre class="salida"><code>Impresora  Rodillo     Ana         Pendiente
+Sobremesa  Fuente      Ana         Pendiente
+Sobremesa  Disco       Luis        Pendiente
+Portatil   Pantalla    Marta       Pendiente</code></pre>
+        <p>Con el <code>/n</code>, cada línea empieza por su número entre corchetes y <code>sort /r</code> las deja del último al primero. Solo sale bien hasta la línea 9: el [10] iría antes que el [2], porque <code>sort</code> compara letra a letra.</p>
+      </div>
+    </details>
+  </section>
+
+  <h2 id="encontrar-el-fallo">Encontrar el fallo</h2>
+  <section class="ejercicio" id="ej-fallos">
+    <h3>Ejercicio 10.5 · Seis órdenes que están mal</h3>
+    <p>Estás en <code>C:\TALLER</code>. Di qué falla en cada una y cómo tendría que ser.</p>
+    <pre class="salida"><code>1.  cd FACTURAS\..\RED
+2.  md Facturas pagadas
+3.  find 'Linux' equipos.txt
+4.  sort /+2 equipos.txt &gt; equipos.txt
+5.  copy DRIVERS COPIA
+6.  attrib r+ equipos.txt</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ol>
+          <li><code>FACTURAS\..</code> es otra vez <code>TALLER</code>, y ahí no hay ninguna <code>RED</code>. Es <code>cd DRIVERS\RED</code>.</li>
+          <li>Crea dos carpetas, porque faltan las comillas: <code>md "Facturas pagadas"</code>.</li>
+          <li>Las comillas tienen que ser dobles: <code>find "Linux" equipos.txt</code>.</li>
+          <li>Tiene dos fallos. Borra <code>equipos.txt</code>, porque lo guarda encima de sí mismo. Y para ordenar por la segunda columna hay que poner su posición: <code>sort /+11 equipos.txt &gt; ordenado.txt</code>.</li>
+          <li>No copia nada: <code>copy</code> no entra en las subcarpetas y <code>DRIVERS</code> no tiene ficheros sueltos. Es <code>xcopy DRIVERS COPIA /e /i</code>.</li>
+          <li>El signo va delante: <code>attrib +r equipos.txt</code>.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <h2 id="como-los-de-examen">Como los de examen</h2>
+  <section class="ejercicio" id="ej-dos-rutas">
+    <h3>Ejercicio 10.6 · Desde RED y con las dos rutas</h3>
+    <p>Estás en <code>C:\TALLER\DRIVERS\RED</code>. Escribe cada orden con la ruta absoluta y con la relativa.</p>
+    <ol>
+      <li>Copia <code>DRIVERS</code> entera, con las carpetas vacías, en <code>CLIENTES\2026\DRIVERS</code>.</li>
+      <li>Mueve <code>enero.bak</code> a <code>CLIENTES\2025</code>.</li>
+      <li>Oculta todos los <code>.txt</code> de <code>FACTURAS</code>.</li>
+      <li>Borra la carpeta <code>VIDEO</code>.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p><b>Absolutas:</b></p>
+        <pre data-lenguaje="cmd"><code>xcopy C:\TALLER\DRIVERS C:\TALLER\CLIENTES\2026\DRIVERS /e /i
+move C:\TALLER\FACTURAS\enero.bak C:\TALLER\CLIENTES\2025
+attrib +h C:\TALLER\FACTURAS\*.txt
+rd C:\TALLER\DRIVERS\VIDEO</code></pre>
+        <p><b>Relativas:</b></p>
+        <pre data-lenguaje="cmd"><code>xcopy .. ..\..\CLIENTES\2026\DRIVERS /e /i
+move ..\..\FACTURAS\enero.bak ..\..\CLIENTES\2025
+attrib +h ..\..\FACTURAS\*.txt
+rd ..\VIDEO</code></pre>
+        <p>En la primera, <code>..</code> solo ya es <code>DRIVERS</code>, porque es la carpeta de arriba. <code>VIDEO</code> está vacía y por eso no hace falta <code>/s</code>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-examen">
+    <h3>Ejercicio 10.7 · Todo junto</h3>
+    <p>Estás en <code>C:\TALLER</code>. Escribe una orden para cada apartado:</p>
+    <ol>
+      <li>Guarda en <code>arbol.txt</code> la estructura del taller, con sus ficheros.</li>
+      <li>Añade al final del mismo fichero la lista de equipos ordenada por el sitio.</li>
+      <li>Crea <code>windows.txt</code> con los equipos que tienen Windows, estén en mayúsculas o en minúsculas, ordenados al revés.</li>
+      <li>Une <code>arbol.txt</code> y <code>windows.txt</code> en <code>informe.txt</code>.</li>
+      <li>Haz que <code>informe.txt</code> no se pueda cambiar y no se vea.</li>
+      <li>Comprueba que está, sin quitarle nada.</li>
+      <li>Ponle a <code>CLIENTES</code> la letra de unidad <code>T:</code> y mira lo que tiene.</li>
+      <li>Haz que el prompt sea <code>Examen=</code>.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="cmd"><code>tree /f &gt; arbol.txt
+sort /+11 equipos.txt &gt;&gt; arbol.txt
+find /i "windows" &lt; equipos.txt | sort /r &gt; windows.txt
+copy arbol.txt+windows.txt informe.txt
+attrib +r +h informe.txt
+dir informe.txt /a:h
+subst T: C:\TALLER\CLIENTES
+dir T:\</code></pre>
+        <pre data-lenguaje="cmd"><code>prompt Examen$q</code></pre>
+        <p>En el 5 van los dos atributos en la misma orden. Si primero lo ocultas y después pones <code>+r</code>, sale «El archivo oculto no se restablece». Al terminar, quita la unidad con <code>subst T: /d</code>.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-cmd/errores/"><small>← Anterior</small>Errores</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Comandos de CMD con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

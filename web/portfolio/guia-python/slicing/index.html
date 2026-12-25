@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slicing en Python, con un visor para probarlo</title>
+<meta name="description" content="Cómo coger un trozo de una lista o de un texto en Python con [inicio:fin:paso], qué son los índices negativos y un visor para ver qué letras coge cada uno.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-python/slicing/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Slicing en Python, con un visor para probarlo">
+<meta property="og:description" content="Cómo coger un trozo de una lista o de un texto en Python con [inicio:fin:paso], qué son los índices negativos y un visor para ver qué letras coge cada uno.">
+<meta property="og:url" content="https://juanmarosado.com/guia-python/slicing/">
+<meta property="og:image" content="https://juanmarosado.com/guia-python/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: ejercicios de Python resueltos, de fácil a difícil">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Slicing en Python, con un visor para probarlo",
+      "description": "Cómo coger un trozo de una lista o de un texto en Python con [inicio:fin:paso], qué son los índices negativos y un visor para ver qué letras coge cada uno.",
+      "image": "https://juanmarosado.com/guia-python/img/og.png",
+      "url": "https://juanmarosado.com/guia-python/slicing/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-python/slicing/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ejercicios de Python",
+          "item": "https://juanmarosado.com/guia-python/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Slicing",
+          "item": "https://juanmarosado.com/guia-python/slicing/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-python/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Slicing</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Ejercicios de Python</p>
+    <p class="lateral__subtitulo">Resueltos y explicados</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-python/"><span class="numero">00</span><span>Lista de ejercicios</span></a></li>
+      <li><a href="/guia-python/variables-e-input/"><span class="numero">01</span><span>Variables e input</span></a></li>
+      <li><a href="/guia-python/condicionales/"><span class="numero">02</span><span>Condicionales</span></a></li>
+      <li><a href="/guia-python/bucle-for/"><span class="numero">03</span><span>Bucle for</span></a></li>
+      <li><a href="/guia-python/bucle-while/"><span class="numero">04</span><span>Bucle while</span></a></li>
+      <li><a href="/guia-python/piramide-de-asteriscos/"><span class="numero">05</span><span>Figuras con asteriscos</span></a></li>
+      <li><a href="/guia-python/funciones/"><span class="numero">06</span><span>Funciones</span></a></li>
+      <li><a href="/guia-python/listas-y-cadenas/"><span class="numero">07</span><span>Listas y cadenas</span></a></li>
+      <li><a href="/guia-python/slicing/" aria-current="page"><span class="numero">08</span><span>Slicing</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#las-posiciones">Las posiciones</a></li>
+          <li><a href="#inicio-fin-y-paso">inicio, fin y paso</a></li>
+          <li><a href="#visor-de-slicing">Visor de slicing</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-que-sale">8.1 · ¿Qué sale?</a></li>
+          <li><a href="#ej-telefono">8.2 · Tapar un teléfono</a></li>
+          <li><a href="#ej-iniciales">8.3 · Las iniciales</a></li>
+        </ol></li>
+      <li><a href="/guia-python/diccionarios/"><span class="numero">09</span><span>Diccionarios</span></a></li>
+      <li><a href="/guia-python/excepciones/"><span class="numero">10</span><span>Excepciones</span></a></li>
+      <li><a href="/guia-python/clases-y-objetos/"><span class="numero">11</span><span>Clases y objetos</span></a></li>
+      <li><a href="/guia-python/errores/"><span class="numero">12</span><span>Errores de Python</span></a></li>
+      <li><a href="/guia-python/como-los-de-examen/"><span class="numero">13</span><span>Como los de examen</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-python/">Ejercicios de Python</a> › Slicing</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 8</p>
+  <h1>Slicing: coger un trozo</h1>
+  <p class="entradilla">Con <code>texto[inicio:fin:paso]</code> se coge un trozo de un texto o de una lista. Se escribe rápido, pero al principio cuesta saber qué letras entran.</p>
+
+  <h2 id="las-posiciones">Las posiciones</h2>
+  <p>Cada letra tiene dos números. Uno se cuenta desde el principio, empezando en 0, y el otro desde el final, empezando en −1:</p>
+  <div class="tabla"><table class="posiciones">
+    <tr><th>Desde el principio</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+    <tr><th>Letra</th><td><b>t</b></td><td><b>e</b></td><td><b>c</b></td><td><b>l</b></td><td><b>a</b></td><td><b>d</b></td><td><b>o</b></td></tr>
+    <tr><th>Desde el final</th><td>−7</td><td>−6</td><td>−5</td><td>−4</td><td>−3</td><td>−2</td><td>−1</td></tr>
+  </table></div>
+
+  <h2 id="inicio-fin-y-paso">inicio, fin y paso</h2>
+  <p>Con <code>texto = "teclado"</code>:</p>
+  <div class="tabla"><table>
+    <tr><th>Código</th><th>Resultado</th><th>Se lee</th></tr>
+    <tr><td><code>texto[1:4]</code></td><td><code>'ecl'</code></td><td>Desde la 1 hasta la 4, sin coger la 4</td></tr>
+    <tr><td><code>texto[:4]</code></td><td><code>'tecl'</code></td><td>Las cuatro primeras</td></tr>
+    <tr><td><code>texto[4:]</code></td><td><code>'ado'</code></td><td>Desde la 4 hasta el final</td></tr>
+    <tr><td><code>texto[-3:]</code></td><td><code>'ado'</code></td><td>Las tres últimas</td></tr>
+    <tr><td><code>texto[:-1]</code></td><td><code>'teclad'</code></td><td>Todo menos la última</td></tr>
+    <tr><td><code>texto[::2]</code></td><td><code>'tcao'</code></td><td>Una sí y otra no</td></tr>
+    <tr><td><code>texto[::-1]</code></td><td><code>'odalcet'</code></td><td>Del revés</td></tr>
+    <tr><td><code>texto[5:2]</code></td><td><code>''</code></td><td>Nada: el inicio está después del fin</td></tr>
+    <tr><td><code>texto[2:100]</code></td><td><code>'clado'</code></td><td>No da error aunque se pase</td></tr>
+  </table></div>
+  <ul>
+    <li>El <code>fin</code> no entra, igual que en <code>range</code>.</li>
+    <li>Lo que se deja vacío va hasta la punta.</li>
+    <li>Con listas funciona igual y sale otra lista. <code>[7, 4, 9][:2]</code> es <code>[7, 4]</code>.</li>
+  </ul>
+  <div class="aviso cuidado"><strong>texto[100] sí da error</strong><p>Al coger un trozo no pasa nada si te sales. Al pedir una sola posición que no existe sale un <code>IndexError</code>.</p></div>
+
+  <h2 id="visor-de-slicing">Visor de slicing</h2>
+  <p>Cambia el texto o los números. Las letras que entran salen marcadas, y debajo está el orden en que las coge.</p>
+  <noscript><div class="aviso cuidado"><strong>Hace falta JavaScript</strong><p>Sin él solo se ve el ejemplo.</p></div></noscript>
+  <form class="calculadora cortador" id="visor">
+    <p class="cortador__texto"><label for="vis-texto">Texto</label><input id="vis-texto" name="texto" value="teclado" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false"></p>
+    <p><label for="vis-inicio">Inicio</label><input id="vis-inicio" name="inicio" value="1" maxlength="4" autocomplete="off"></p>
+    <p><label for="vis-fin">Fin</label><input id="vis-fin" name="fin" value="6" maxlength="4" autocomplete="off"></p>
+    <p><label for="vis-paso">Paso</label><input id="vis-paso" name="paso" value="2" maxlength="4" autocomplete="off"></p>
+    <p class="calculadora__error" role="alert" hidden></p>
+  </form>
+  <div id="vis-resultado">
+    <pre class="salida"><code id="vis-codigo" role="status">texto[1:6:2]  →  'eld'</code></pre>
+    <div class="tabla"><table class="posiciones" id="vis-tabla"><tr><th>Desde el principio</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><th>Letra</th><td>t</td><td class="coge">e</td><td>c</td><td class="coge">l</td><td>a</td><td class="coge">d</td><td>o</td></tr><tr><th>Desde el final</th><td>−7</td><td>−6</td><td>−5</td><td>−4</td><td>−3</td><td>−2</td><td>−1</td></tr></table></div>
+    <p id="vis-orden">Coge las posiciones 1, 3 y 5.</p>
+  </div>
+  <p class="nota">Inicio, fin y paso pueden quedarse vacíos o ser negativos. Lo que escribes no se manda a ningún sitio.</p>
+  <script src="/guia-python/js/slicing.js?v=20261225" defer></script>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-que-sale">
+    <h3>Ejercicio 8.1 · ¿Qué sale?</h3>
+    <p>Con <code>palabra = "servidor"</code>, escribe en papel lo que da cada uno: <code>palabra[:3]</code>, <code>palabra[3:6]</code>, <code>palabra[-4:]</code>, <code>palabra[1::3]</code>, <code>palabra[::-2]</code> y <code>palabra[6:2:-1]</code>.</p>
+    <details class="solucion">
+      <summary>Ver la respuesta</summary>
+      <div class="respuesta">
+  <div class="tabla"><table>
+    <tr><th>Código</th><th>Resultado</th><th>Por qué</th></tr>
+    <tr><td><code>palabra[:3]</code></td><td><code>'ser'</code></td><td>Posiciones 0, 1 y 2</td></tr>
+    <tr><td><code>palabra[3:6]</code></td><td><code>'vid'</code></td><td>Posiciones 3, 4 y 5</td></tr>
+    <tr><td><code>palabra[-4:]</code></td><td><code>'idor'</code></td><td>Las cuatro últimas</td></tr>
+    <tr><td><code>palabra[1::3]</code></td><td><code>'eir'</code></td><td>Posiciones 1, 4 y 7</td></tr>
+    <tr><td><code>palabra[::-2]</code></td><td><code>'rdve'</code></td><td>Desde el final y de dos en dos: 7, 5, 3 y 1</td></tr>
+    <tr><td><code>palabra[6:2:-1]</code></td><td><code>'odiv'</code></td><td>Hacia atrás desde la 6, sin llegar a la 2</td></tr>
+  </table></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-telefono">
+    <h3>Ejercicio 8.2 · Tapar un teléfono</h3>
+    <p>Pide un teléfono y enséñalo con asteriscos, menos las tres últimas cifras.</p>
+    <pre class="salida"><code>Teléfono: <kbd>600123456</kbd>
+******456</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>ocultar_telefono.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>telefono = input("Teléfono: ")
+final = telefono[-3:]
+tapado = "*" * (len(telefono) - 3)
+
+print(tapado + final)</code></pre>
+        <p>El teléfono se deja como texto. No se va a sumar nada con él, y así se puede coger un trozo.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-iniciales">
+    <h3>Ejercicio 8.3 · Las iniciales</h3>
+    <p>Pide un nombre completo y saca sus iniciales en mayúscula, con un punto detrás de cada una.</p>
+    <pre class="salida"><code>Nombre completo: <kbd>ada lovelace byron</kbd>
+A.L.B.</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>iniciales.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>nombre = input("Nombre completo: ")
+iniciales = ""
+
+for palabra in nombre.split():
+    iniciales += palabra[0].upper() + "."
+
+print(iniciales)</code></pre>
+        <p><code>split()</code> da la lista de palabras y <code>palabra[0]</code> es la primera letra de cada una. Si hay dos espacios seguidos, <code>split()</code> no hace caso y también sale bien.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-python/listas-y-cadenas/"><small>← Anterior</small>Listas y cadenas</a>
+    <a class="siguiente" href="/guia-python/diccionarios/"><small>Siguiente →</small>Diccionarios</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Ejercicios de Python resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

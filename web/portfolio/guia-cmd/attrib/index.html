@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comando attrib en CMD: ocultar y mostrar archivos</title>
+<meta name="description" content="Cómo se oculta o se protege un fichero con attrib en CMD, qué significan R, H, S y A, y por qué sale «El archivo oculto no se restablece». Con un ejercicio.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-cmd/attrib/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Comando attrib en CMD: ocultar y mostrar archivos">
+<meta property="og:description" content="Cómo se oculta o se protege un fichero con attrib en CMD, qué significan R, H, S y A, y por qué sale «El archivo oculto no se restablece». Con un ejercicio.">
+<meta property="og:url" content="https://juanmarosado.com/guia-cmd/attrib/">
+<meta property="og:image" content="https://juanmarosado.com/guia-cmd/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: comandos de CMD con ejercicios resueltos y un probador de comodines">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Comando attrib en CMD: ocultar y mostrar archivos",
+      "description": "Cómo se oculta o se protege un fichero con attrib en CMD, qué significan R, H, S y A, y por qué sale «El archivo oculto no se restablece». Con un ejercicio.",
+      "image": "https://juanmarosado.com/guia-cmd/img/og.png",
+      "url": "https://juanmarosado.com/guia-cmd/attrib/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-cmd/attrib/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Comandos de CMD",
+          "item": "https://juanmarosado.com/guia-cmd/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "attrib",
+          "item": "https://juanmarosado.com/guia-cmd/attrib/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-cmd/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">attrib</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Comandos de CMD</p>
+    <p class="lateral__subtitulo">Con ejercicios y probador de comodines</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-cmd/"><span class="numero">00</span><span>Qué es y lista</span></a></li>
+      <li><a href="/guia-cmd/rutas/"><span class="numero">01</span><span>Rutas y carpetas</span></a></li>
+      <li><a href="/guia-cmd/dir/"><span class="numero">02</span><span>dir</span></a></li>
+      <li><a href="/guia-cmd/comodines/"><span class="numero">03</span><span>Comodines * y ?</span></a></li>
+      <li><a href="/guia-cmd/copiar-mover-y-borrar/"><span class="numero">04</span><span>Copiar, mover y borrar</span></a></li>
+      <li><a href="/guia-cmd/attrib/" aria-current="page"><span class="numero">05</span><span>attrib</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#los-cuatro-atributos">Los cuatro atributos</a></li>
+          <li><a href="#poner-y-quitar">Poner y quitar</a></li>
+          <li><a href="#que-pasa-con-cada-uno">Qué pasa con cada uno</a></li>
+          <li><a href="#el-archivo-oculto-no-se-restablece">«El archivo oculto no se restablece»</a></li>
+          <li><a href="#carpetas-y-subcarpetas">Carpetas y subcarpetas</a></li>
+          <li><a href="#ejercicio">Ejercicio</a></li>
+          <li><a href="#ej-proteger">5.1 · Proteger las facturas</a></li>
+        </ol></li>
+      <li><a href="/guia-cmd/buscar-y-ordenar/"><span class="numero">06</span><span>Buscar y ordenar</span></a></li>
+      <li><a href="/guia-cmd/path-y-sistema/"><span class="numero">07</span><span>PATH y sistema</span></a></li>
+      <li><a href="/guia-cmd/comandos-de-red/"><span class="numero">08</span><span>Comandos de red</span></a></li>
+      <li><a href="/guia-cmd/errores/"><span class="numero">09</span><span>Errores</span></a></li>
+      <li><a href="/guia-cmd/ejercicios-resueltos/"><span class="numero">10</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-cmd/">Comandos de CMD</a> › attrib</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 5</p>
+  <h1>attrib: ocultar y proteger ficheros</h1>
+  <p class="entradilla">Cada fichero tiene unas marcas que se llaman atributos. Con ellos se oculta o se impide que lo cambien. Son las casillas «Solo lectura» y «Oculto» que salen en sus Propiedades.</p>
+
+  <h2 id="los-cuatro-atributos">Los cuatro atributos</h2>
+  <div class="tabla"><table>
+    <tr><th>Letra</th><th>Atributo</th><th>Qué hace</th></tr>
+    <tr><td>R</td><td>Solo lectura</td><td>No se puede cambiar ni borrar con <code>del</code></td></tr>
+    <tr><td>H</td><td>Oculto</td><td>No sale con <code>dir</code></td></tr>
+    <tr><td>S</td><td>Sistema</td><td>Lo usa Windows. Tampoco sale con <code>dir</code></td></tr>
+    <tr><td>A</td><td>Archivo</td><td>Ha cambiado desde la última copia de seguridad</td></tr>
+  </table></div>
+
+  <h2 id="poner-y-quitar">Poner y quitar</h2>
+  <p>Con <code>+</code> se pone y con <code>-</code> se quita. Sin ninguno de los dos, enseña los que hay:</p>
+  <pre class="salida"><code>C:\TALLER\FACTURAS&gt;attrib +r enero.txt
+
+C:\TALLER\FACTURAS&gt;attrib +h febrero.txt
+
+C:\TALLER\FACTURAS&gt;attrib +r +h marzo.txt
+
+C:\TALLER\FACTURAS&gt;attrib
+A                    C:\TALLER\FACTURAS\enero.bak
+A    R               C:\TALLER\FACTURAS\enero.txt
+A   H                C:\TALLER\FACTURAS\febrero.txt
+A   HR               C:\TALLER\FACTURAS\marzo.txt
+A                    C:\TALLER\FACTURAS\total.dat</code></pre>
+  <p>Un fichero nuevo tiene ya la A, porque todavía no se ha copiado a ningún sitio.</p>
+  <figure class="captura"><img src="/guia-cmd/img/propiedades.webp" width="405" height="509" alt="Propiedades de marzo.txt en Windows, con las casillas Solo lectura y Oculto marcadas" loading="lazy"><figcaption>Las propiedades de <code>marzo.txt</code> después de <code>attrib +r +h</code>.</figcaption></figure>
+
+  <h2 id="que-pasa-con-cada-uno">Qué pasa con cada uno</h2>
+  <pre class="salida"><code>C:\TALLER\FACTURAS&gt;del enero.txt
+C:\TALLER\FACTURAS\enero.txt
+Acceso denegado.
+
+C:\TALLER\FACTURAS&gt;dir /b
+enero.bak
+enero.txt
+total.dat
+
+C:\TALLER\FACTURAS&gt;del febrero.txt
+No se pudo encontrar C:\TALLER\FACTURAS\febrero.txt
+
+C:\TALLER\FACTURAS&gt;type febrero.txt
+Febrero: 385 euros
+
+C:\TALLER\FACTURAS&gt;dir /b /a:h
+febrero.txt
+marzo.txt</code></pre>
+  <p>El oculto sigue ahí. <code>type</code> lo abre si sabes cómo se llama, pero <code>del</code> dice que no lo encuentra. Para borrarlo sin quitarle el atributo está <code>del /a:h febrero.txt</code>, y para uno de solo lectura, <code>del /f enero.txt</code>.</p>
+
+  <h2 id="el-archivo-oculto-no-se-restablece">«El archivo oculto no se restablece»</h2>
+  <pre class="salida"><code>C:\TALLER\FACTURAS&gt;attrib +r febrero.txt
+El archivo oculto no se restablece: C:\TALLER\FACTURAS\febrero.txt
+
+C:\TALLER\FACTURAS&gt;attrib +r -h febrero.txt</code></pre>
+  <p>Si un fichero está oculto, <code>attrib</code> no le cambia nada más. Hay que quitarle la <code>H</code> en la misma orden. Con los del sistema pasa lo mismo y el mensaje es «El archivo del sistema no se restablece». Si lo quieres oculto y de solo lectura, pon los dos a la vez: <code>attrib +r +h</code>.</p>
+
+  <h2 id="carpetas-y-subcarpetas">Carpetas y subcarpetas</h2>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Qué cambia</th></tr>
+    <tr><td><code>attrib +h CLIENTES</code></td><td>Oculta la carpeta. Lo de dentro sigue igual</td></tr>
+    <tr><td><code>attrib +r *.txt /s</code></td><td>Los <code>.txt</code> de esta carpeta y de todas las de dentro</td></tr>
+    <tr><td><code>attrib -h *.* /s /d</code></td><td>Lo mismo, y con <code>/d</code> también las carpetas</td></tr>
+    <tr><td><code>attrib -r -h -s *.* /s /d</code></td><td>Quita los tres a la vez. Sirve para volver a ver todo lo que hay en un pendrive</td></tr>
+  </table></div>
+  <p>Esto no es seguridad. Cualquiera que abra la carpeta puede quitar los atributos, y los ocultos salen en el Explorador en cuanto se marca «Elementos ocultos». Para que otro usuario no pueda entrar están los permisos, como los de la <a href="/guia-active-directory/redirigir-carpetas-gpo/">guía de Active Directory</a>.</p>
+  <p>En Linux no hay atributos. Un archivo está oculto si su nombre empieza por un punto, y el de solo lectura se hace con los <a href="/guia-linux/permisos/">permisos</a>.</p>
+
+  <h2 id="ejercicio">Ejercicio</h2>
+  <section class="ejercicio" id="ej-proteger">
+    <h3>Ejercicio 5.1 · Proteger las facturas</h3>
+    <p>Estás en <code>C:\TALLER</code>. Escribe las órdenes para:</p>
+    <ol>
+      <li>Que no se pueda cambiar ningún fichero de <code>FACTURAS</code>.</li>
+      <li>Ocultar <code>total.dat</code>, que ya es de solo lectura.</li>
+      <li>Ver solo los ocultos de esa carpeta.</li>
+      <li>Ver los que no son de solo lectura.</li>
+      <li>Dejarlo todo como estaba.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="cmd"><code>attrib +r FACTURAS\*.*
+attrib +h FACTURAS\total.dat
+dir FACTURAS /a:h /b
+dir FACTURAS /a:-r-d /b
+attrib -r -h FACTURAS\*.*</code></pre>
+        <p>El 2 no da error, porque <code>attrib</code> solo se queja con los ocultos y los del sistema. En el 4 no sale ninguno: todos son de solo lectura. El <code>-d</code> es para que no salgan las carpetas.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-cmd/copiar-mover-y-borrar/"><small>← Anterior</small>Copiar, mover y borrar</a>
+    <a class="siguiente" href="/guia-cmd/buscar-y-ordenar/"><small>Siguiente →</small>Buscar y ordenar</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Comandos de CMD con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

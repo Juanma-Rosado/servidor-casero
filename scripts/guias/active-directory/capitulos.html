@@ -58,7 +58,7 @@
 
 <!-- Capítulo 1: del servidor recién instalado al dominio -->
 <article data-ruta="promocionar-servidor" data-nombre="Promocionar el servidor"
-  data-titulo="Promocionar Windows Server 2025 a controlador de dominio"
+  data-titulo="Instalar Active Directory y promocionar Windows Server 2025"
   data-descripcion="Cómo instalar Active Directory en Windows Server 2025: IP fija, rol AD DS, crear el bosque y comprobar SYSVOL, NETLOGON y el DNS. También con PowerShell.">
   <p class="antetitulo">Capítulo 1</p>
   <h1>Promocionar Windows Server 2025 a controlador de dominio</h1>
@@ -148,8 +148,8 @@ JRT.local        Primary</code></pre>
 
 <!-- Capítulo 2: usuarios, CSV, grupos y permisos -->
 <article data-ruta="usuarios-con-powershell" data-nombre="Usuarios y grupos con PowerShell"
-  data-titulo="Crear usuarios en Active Directory con PowerShell y CSV"
-  data-descripcion="Crea usuarios en Active Directory con New-ADUser, de uno en uno o desde un CSV, mételos en grupos y dales permisos. Con los errores que salen y su motivo.">
+  data-titulo="Crear usuarios masivos en Active Directory con PowerShell"
+  data-descripcion="Crea usuarios en Active Directory con New-ADUser, de uno en uno o importando un CSV, mételos en grupos y dales permisos. Con los errores más comunes.">
   <p class="antetitulo">Capítulo 2</p>
   <h1>Crear usuarios en Active Directory con PowerShell y CSV</h1>
   <p class="entradilla">Para un usuario suelto vale el ratón. Para una clase entera, haces una hoja de cálculo, la guardas como CSV y PowerShell los crea todos de una vez.</p>
@@ -180,7 +180,7 @@ New-ADUser -Name "Eduardo Peláez" `
     <tr><td><code>-Enabled</code></td><td>Si no lo pones, la cuenta se crea deshabilitada</td></tr>
   </table></div>
   <div class="aviso cuidado"><strong>«La contraseña no cumple los requisitos»</strong>
-    <p>Por defecto pide tres de estos cuatro tipos: mayúsculas, minúsculas, números y símbolos. Tampoco puede llevar el nombre del usuario. Ojo, porque aunque salga el error la cuenta se queda creada, pero deshabilitada y sin contraseña. Si repites el comando dice <b>La cuenta especificada ya existe</b>. Se arregla así:</p>
+    <p>Por defecto pide 7 caracteres como mínimo y tres de estos cuatro tipos: mayúsculas, minúsculas, números y símbolos. Tampoco puede llevar el nombre del usuario. Ojo, porque aunque salga el error la cuenta se queda creada, pero deshabilitada y sin contraseña. Si repites el comando dice <b>La cuenta especificada ya existe</b>. Se arregla así:</p>
     <pre data-lenguaje="powershell"><code>Set-ADAccountPassword -Identity eduardo -Reset -NewPassword (Read-Host "Nueva" -AsSecureString)
 Enable-ADAccount -Identity eduardo</code></pre>
   </div>
@@ -191,7 +191,8 @@ Enable-ADAccount -Identity eduardo</code></pre>
 Lucía;Martín;lucia;Alumnado
 Íñigo;Núñez;inigo;Alumnado
 Carmen;Ortega;carmen;Alumnado</code></pre>
-  <p>Este script los recorre y crea el que falte. Si lo ejecutas dos veces no pasa nada, porque se salta los que ya están:</p>
+  <p>Este script los recorre y crea el que falte. Si lo ejecutas dos veces no pasa nada, porque se salta los que ya están. Mira solo una cosa: si se para porque la contraseña no cumple los requisitos, el primer usuario se queda creado a medias y la segunda vez se lo salta. A ese arréglalo con los dos comandos de arriba.</p>
+  <p>Guárdalo en el servidor como <code>crear-usuarios.ps1</code>. En el Bloc de notas, al guardar, elige la codificación <b>UTF-8 con BOM</b>, porque si no la ñ sale mal. Después, desde su carpeta, ejecuta <code>.\crear-usuarios.ps1</code>:</p>
   <!--email_off--><pre data-lenguaje="powershell"><code># Crea en el dominio los usuarios de un CSV separado por punto y coma
 $rutaCsv = "C:\usuarios.csv"
 $claveInicial = Read-Host "Contraseña inicial para todos" -AsSecureString
@@ -251,7 +252,7 @@ Remove-ADUser -Identity eduardo</code></pre>
     <li>En un grupo <b>global</b> se mete a personas: Directiva, Contabilidad, Técnicos.</li>
     <li>A un grupo <b>local de dominio</b> se le da permiso sobre algo: una impresora, una carpeta.</li>
   </ul>
-  <p>El global se mete dentro del local. Así, cuando entra alguien nuevo en Contabilidad, lo añades a un solo grupo y ya puede entrar en todas las carpetas que le tocan.</p>
+  <p>El global se mete dentro del local. Así, cuando entra alguien nuevo en Contabilidad, lo añades a un solo grupo y ya puede entrar en todas las carpetas que le tocan. Si tenía la sesión abierta, tiene que cerrarla y volver a entrar, porque Windows mira los grupos al iniciar sesión.</p>
   <pre data-lenguaje="powershell"><code># Las personas
 New-ADGroup -Name "Contabilidad" -GroupScope Global -GroupCategory Security
 Add-ADGroupMember -Identity "Contabilidad" -Members "lucia", "carmen"
@@ -279,7 +280,7 @@ Lucía Martín</code></pre>
   data-descripcion="Cómo unir Windows 11 a un dominio: poner el servidor como DNS, meter el equipo y entrar con un usuario. Y qué hacer si no encuentra el controlador.">
   <p class="antetitulo">Capítulo 3</p>
   <h1>Unir Windows 11 a un dominio</h1>
-  <p class="entradilla">Con el DNS bien puesto son dos minutos. Sin él sale que no se puede contactar con el controlador de dominio, y ahí se atasca casi todo el mundo.</p>
+  <p class="entradilla">Con el DNS bien puesto son dos minutos. Sin él sale que no se puede contactar con el controlador de dominio, y ahí se atasca casi todo el mundo. Si no tienes clara la IP o la máscara, míralo en <a href="/guia-subredes/">la guía de subredes</a>.</p>
 
   <h2>Qué hace falta</h2>
   <ul>
@@ -327,7 +328,7 @@ Address:  192.168.50.10</code></pre>
   <h2>Si algo falla</h2>
   <h3>No se puede poner en contacto con un controlador de dominio (0x0000232B)</h3>
   <figure class="captura"><img src="/guia-active-directory/img/error-dns.webp" width="610" height="457" alt="Error de Windows 11 al unirse al dominio: no se puede poner en contacto con un controlador de dominio, con el código 0x0000232B en los detalles" loading="lazy"><figcaption>En <b>Detalles</b> está el motivo: «El nombre DNS no existe».</figcaption></figure>
-  <p>Es el DNS. Mira cuál tiene puesto el equipo con <code>ipconfig /all</code>. Si no es el servidor, vuelve al paso 1. Si lo es, comprueba el <code>ping</code>: las dos máquinas tienen que estar en la misma red de VirtualBox.</p>
+  <p>Es el DNS. Mira cuál tiene puesto el equipo con <a href="/guia-cmd/comandos-de-red/"><code>ipconfig /all</code></a>. Si no es el servidor, vuelve al paso 1. Si lo es, comprueba el <code>ping</code>: las dos máquinas tienen que estar en la misma red de VirtualBox.</p>
   <h3>La relación de confianza ha fallado</h3>
   <p>El equipo también tiene su contraseña en el dominio, y se cambia sola cada cierto tiempo. Si restauras una instantánea antigua, la del equipo y la del servidor dejan de coincidir. Entra con la cuenta local y arréglalo sin sacarlo del dominio:</p>
   <pre data-lenguaje="powershell"><code>Test-ComputerSecureChannel -Repair -Credential "JRT\Administrador"</code></pre>
@@ -427,7 +428,7 @@ Set-GPRegistryValue -Name "Perfiles móviles" -Key "HKLM\Software\Microsoft\Wind
   <p>Haz otro <code>gpupdate /force</code> en el cliente. Tarda cerca de un minuto en entrar, pero el escritorio sale solo.</p>
 
   <h2>Lo malo de los perfiles móviles</h2>
-  <p>Todo lo que haya en el escritorio y en documentos se copia entero al entrar y al salir. Si alguien guarda ahí un vídeo de 4 GB, tardará cada vez. Para eso está la redirección de carpetas del <a href="/guia-active-directory/redirigir-carpetas-gpo/">capítulo siguiente</a>, que deja los ficheros en el servidor sin copiarlos.</p>
+  <p>Lo que haya en el escritorio y en documentos viaja por la red. Si alguien guarda ahí un vídeo de 4 GB, hay que subirlo entero al cerrar la sesión y bajarlo en cada equipo donde entre por primera vez. Para eso está la redirección de carpetas del <a href="/guia-active-directory/redirigir-carpetas-gpo/">capítulo siguiente</a>, que deja los ficheros en el servidor sin copiarlos.</p>
 </article>
 
 <!-- Capítulo 5: una directiva que lleva el escritorio al servidor -->

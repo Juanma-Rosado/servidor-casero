@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejercicios de listas y cadenas en Python resueltos</title>
+<meta name="description" content="Ejercicios de listas y cadenas en Python con la solución: el mayor y el menor sin max, quitar repetidos, contar vocales, palíndromos y el método de la burbuja.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-python/listas-y-cadenas/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Ejercicios de listas y cadenas en Python resueltos">
+<meta property="og:description" content="Ejercicios de listas y cadenas en Python con la solución: el mayor y el menor sin max, quitar repetidos, contar vocales, palíndromos y el método de la burbuja.">
+<meta property="og:url" content="https://juanmarosado.com/guia-python/listas-y-cadenas/">
+<meta property="og:image" content="https://juanmarosado.com/guia-python/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: ejercicios de Python resueltos, de fácil a difícil">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Ejercicios de listas y cadenas en Python resueltos",
+      "description": "Ejercicios de listas y cadenas en Python con la solución: el mayor y el menor sin max, quitar repetidos, contar vocales, palíndromos y el método de la burbuja.",
+      "image": "https://juanmarosado.com/guia-python/img/og.png",
+      "url": "https://juanmarosado.com/guia-python/listas-y-cadenas/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-python/listas-y-cadenas/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ejercicios de Python",
+          "item": "https://juanmarosado.com/guia-python/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Listas y cadenas",
+          "item": "https://juanmarosado.com/guia-python/listas-y-cadenas/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-python/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Listas y cadenas</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Ejercicios de Python</p>
+    <p class="lateral__subtitulo">Resueltos y explicados</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-python/"><span class="numero">00</span><span>Lista de ejercicios</span></a></li>
+      <li><a href="/guia-python/variables-e-input/"><span class="numero">01</span><span>Variables e input</span></a></li>
+      <li><a href="/guia-python/condicionales/"><span class="numero">02</span><span>Condicionales</span></a></li>
+      <li><a href="/guia-python/bucle-for/"><span class="numero">03</span><span>Bucle for</span></a></li>
+      <li><a href="/guia-python/bucle-while/"><span class="numero">04</span><span>Bucle while</span></a></li>
+      <li><a href="/guia-python/piramide-de-asteriscos/"><span class="numero">05</span><span>Figuras con asteriscos</span></a></li>
+      <li><a href="/guia-python/funciones/"><span class="numero">06</span><span>Funciones</span></a></li>
+      <li><a href="/guia-python/listas-y-cadenas/" aria-current="page"><span class="numero">07</span><span>Listas y cadenas</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#lo-que-se-puede-hacer-con-una-lista">Lo que se puede hacer con una lista</a></li>
+          <li><a href="#copiar-una-lista">Copiar una lista</a></li>
+          <li><a href="#los-textos-no-se-pueden-cambiar">Los textos no se pueden cambiar</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-aprobados">7.1 · Aprobados y suspensos</a></li>
+          <li><a href="#ej-mayor-y-menor">7.2 · El mayor y el menor</a></li>
+          <li><a href="#ej-sin-repetidos">7.3 · Quitar los repetidos</a></li>
+          <li><a href="#ej-vocales">7.4 · Contar las vocales</a></li>
+          <li><a href="#ej-palindromo">7.5 · El palíndromo</a></li>
+          <li><a href="#ej-burbuja">7.6 · Ordenar con la burbuja</a></li>
+        </ol></li>
+      <li><a href="/guia-python/slicing/"><span class="numero">08</span><span>Slicing</span></a></li>
+      <li><a href="/guia-python/diccionarios/"><span class="numero">09</span><span>Diccionarios</span></a></li>
+      <li><a href="/guia-python/excepciones/"><span class="numero">10</span><span>Excepciones</span></a></li>
+      <li><a href="/guia-python/clases-y-objetos/"><span class="numero">11</span><span>Clases y objetos</span></a></li>
+      <li><a href="/guia-python/errores/"><span class="numero">12</span><span>Errores de Python</span></a></li>
+      <li><a href="/guia-python/como-los-de-examen/"><span class="numero">13</span><span>Como los de examen</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-python/">Ejercicios de Python</a> › Listas y cadenas</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 7</p>
+  <h1>Listas y cadenas</h1>
+  <p class="entradilla">Una lista guarda varios datos en una sola variable. Un texto se recorre igual que una lista, letra a letra.</p>
+
+  <h2 id="lo-que-se-puede-hacer-con-una-lista">Lo que se puede hacer con una lista</h2>
+  <p>Con <code>notas = [7, 4, 9]</code>:</p>
+  <div class="tabla"><table>
+    <tr><th>Código</th><th>Resultado</th><th>Qué hace</th></tr>
+    <tr><td><code>notas[0]</code></td><td><code>7</code></td><td>El primero. Se empieza a contar en 0</td></tr>
+    <tr><td><code>notas[-1]</code></td><td><code>9</code></td><td>El último</td></tr>
+    <tr><td><code>len(notas)</code></td><td><code>3</code></td><td>Cuántos hay</td></tr>
+    <tr><td><code>9 in notas</code></td><td><code>True</code></td><td>Si está o no</td></tr>
+    <tr><td><code>sum(notas)</code></td><td><code>20</code></td><td>La suma</td></tr>
+    <tr><td><code>sorted(notas)</code></td><td><code>[4, 7, 9]</code></td><td>Una lista nueva, ordenada</td></tr>
+  </table></div>
+  <p>Y para cambiarla:</p>
+  <pre data-lenguaje="python"><code>notas = [7, 4, 9]
+notas.append(5)
+notas[1] = 6
+notas.remove(9)
+print(notas)</code></pre>
+  <pre class="salida"><code>[7, 6, 5]</code></pre>
+  <p><code>append</code> añade al final y <code>remove</code> quita el primero que encuentre con ese valor. Con <code>pop()</code> se quita el último.</p>
+
+  <h2 id="copiar-una-lista">Copiar una lista</h2>
+  <pre data-lenguaje="python"><code>notas = [7, 4, 9]
+copia = notas
+copia.append(10)
+print(notas)</code></pre>
+  <pre class="salida"><code>[7, 4, 9, 10]</code></pre>
+  <p>Al cambiar la copia ha cambiado también la primera. Con <code>=</code> no se copia nada: las dos variables son la misma lista. Para copiarla de verdad está <code>notas.copy()</code>.</p>
+
+  <h2 id="los-textos-no-se-pueden-cambiar">Los textos no se pueden cambiar</h2>
+  <p>Con un texto se puede usar <code>texto[0]</code>, <code>len(texto)</code> o <code>in</code>, pero <code>texto[0] = "B"</code> da error. Hay que hacer uno nuevo. Estos métodos devuelven otro texto y dejan el primero como estaba. Con <code>frase = "Hola, Ana"</code>:</p>
+  <div class="tabla"><table>
+    <tr><th>Código</th><th>Resultado</th><th>Qué hace</th></tr>
+    <tr><td><code>frase.lower()</code></td><td><code>'hola, ana'</code></td><td>A minúsculas</td></tr>
+    <tr><td><code>frase.replace("a", "o")</code></td><td><code>'Holo, Ano'</code></td><td>Cambia unas letras por otras</td></tr>
+    <tr><td><code>frase.split()</code></td><td><code>['Hola,', 'Ana']</code></td><td>Lo parte por los espacios</td></tr>
+    <tr><td><code>"-".join(["a", "b", "c"])</code></td><td><code>'a-b-c'</code></td><td>Une una lista en un texto</td></tr>
+  </table></div>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-aprobados">
+    <h3>Ejercicio 7.1 · Aprobados y suspensos</h3>
+    <p>Con la lista de notas <code>[4.5, 7, 9.2, 3, 5]</code>, haz otras dos, una con las aprobadas y otra con las suspensas. Di cuántas hay en cada una.</p>
+    <pre class="salida"><code>3 aprobados: [7, 9.2, 5]
+2 suspensos: [4.5, 3]</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>aprobados.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>notas = [4.5, 7, 9.2, 3, 5]
+aprobados = []
+suspensos = []
+
+for nota in notas:
+    if nota &gt;= 5:
+        aprobados.append(nota)
+    else:
+        suspensos.append(nota)
+
+print(f"{len(aprobados)} aprobados: {aprobados}")
+print(f"{len(suspensos)} suspensos: {suspensos}")</code></pre>
+        <p>Se empieza con las dos listas vacías y se va añadiendo. No hace falta un contador, porque <code>len</code> ya dice cuántas hay.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-mayor-y-menor">
+    <h3>Ejercicio 7.2 · El mayor y el menor</h3>
+    <p>Haz una función que reciba una lista y devuelva el número más grande y el más pequeño, sin usar <code>max</code> ni <code>min</code>. Pruébala con <code>[7, 12, 3, 9]</code>.</p>
+    <pre class="salida"><code>Mayor: 12. Menor: 3</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>mayor_y_menor.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>def mayor_y_menor(numeros):
+    mayor = numeros[0]
+    menor = numeros[0]
+    for numero in numeros:
+        if numero &gt; mayor:
+            mayor = numero
+        if numero &lt; menor:
+            menor = numero
+    return mayor, menor
+
+
+mayor, menor = mayor_y_menor([7, 12, 3, 9])
+print(f"Mayor: {mayor}. Menor: {menor}")</code></pre>
+        <div class="tabla"><table class="traza">
+    <tr><th>Vuelta</th><th>numero</th><th>mayor</th><th>menor</th></tr>
+    <tr><td>1</td><td>7</td><td>7</td><td>7</td></tr>
+    <tr><td>2</td><td>12</td><td>12</td><td>7</td></tr>
+    <tr><td>3</td><td>3</td><td>12</td><td>3</td></tr>
+    <tr><td>4</td><td>9</td><td>12</td><td>3</td></tr>
+  </table></div>
+        <p>Las dos variables empiezan con el primero de la lista. Si <code>menor</code> empezara en 0, con esta lista diría que el menor es 0, que ni siquiera está.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-sin-repetidos">
+    <h3>Ejercicio 7.3 · Quitar los repetidos</h3>
+    <p>Haz una función que reciba una lista y devuelva otra con los mismos elementos, pero sin repetir y en el mismo orden. Pruébala con <code>[3, 5, 3, 8, 5, 5, 1]</code>.</p>
+    <pre class="salida"><code>[3, 5, 8, 1]</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>sin_repetidos.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>def sin_repetidos(lista):
+    nueva = []
+    for elemento in lista:
+        if elemento not in nueva:
+            nueva.append(elemento)
+    return nueva
+
+
+print(sin_repetidos([3, 5, 3, 8, 5, 5, 1]))</code></pre>
+        <p>También se podría ir borrando de la misma lista mientras se recorre, pero no lo hagas: al quitar uno, los demás se mueven un sitio y el bucle se salta el siguiente.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-vocales">
+    <h3>Ejercicio 7.4 · Contar las vocales</h3>
+    <p>Pide un texto y di cuántas vocales tiene. Cuentan también las mayúsculas y las que llevan tilde.</p>
+    <pre class="salida"><code>Texto: <kbd>Málaga en invierno</kbd>
+Tiene 8 vocales</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>vocales.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>texto = input("Texto: ")
+vocales = 0
+
+for letra in texto.lower():
+    if letra in "aeiouáéíóúü":
+        vocales += 1
+
+print(f"Tiene {vocales} vocales")</code></pre>
+        <p><code>in</code> mira si la letra está dentro de otro texto. Es mucho más corto que comparar con cada vocal.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-palindromo">
+    <h3>Ejercicio 7.5 · El palíndromo</h3>
+    <p>Un palíndromo se lee igual del derecho que del revés. Pide una frase y di si lo es, sin tener en cuenta los espacios, los signos ni las tildes.</p>
+    <pre class="salida"><code>Frase: <kbd>Dábale arroz a la zorra el abad</kbd>
+Se lee igual del derecho que del revés</code></pre>
+    <pre class="salida"><code>Frase: <kbd>Mañana es martes</kbd>
+No es un palíndromo</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>palindromo.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>def quitar_tildes(texto):
+    con_tilde = "áéíóúü"
+    sin_tilde = "aeiouu"
+    for i in range(len(con_tilde)):
+        texto = texto.replace(con_tilde[i], sin_tilde[i])
+    return texto
+
+
+def es_palindromo(texto):
+    limpio = ""
+    for letra in quitar_tildes(texto.lower()):
+        # Fuera los espacios y los signos
+        if letra.isalpha():
+            limpio += letra
+    return limpio == limpio[::-1]
+
+
+texto = input("Frase: ")
+
+if es_palindromo(texto):
+    print("Se lee igual del derecho que del revés")
+else:
+    print("No es un palíndromo")</code></pre>
+        <p>Sin la función de las tildes, la primera frase no salía. La <code>á</code> del principio y la <code>a</code> del final son letras distintas para Python. <code>limpio[::-1]</code> es el texto del revés, y se explica en <a href="/guia-python/slicing/">slicing</a>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-burbuja">
+    <h3>Ejercicio 7.6 · Ordenar con la burbuja</h3>
+    <p>Ordena una lista de menor a mayor sin <code>sort</code> ni <code>sorted</code>. Compara cada número con el que tiene al lado y cámbialos de sitio si están al revés. Al acabar, vuelve a empezar. Pruébalo con <code>[5, 2, 8, 1]</code>.</p>
+    <pre class="salida"><code>[1, 2, 5, 8]</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>burbuja.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>def ordenar(lista):
+    ultima = len(lista) - 1
+    for pasada in range(ultima):
+        for i in range(ultima - pasada):
+            if lista[i] &gt; lista[i + 1]:
+                # Se cambian de sitio
+                lista[i], lista[i + 1] = lista[i + 1], lista[i]
+
+
+numeros = [5, 2, 8, 1]
+ordenar(numeros)
+print(numeros)</code></pre>
+        <p>Así queda la lista después de cada pasada:</p>
+        <div class="tabla"><table class="traza">
+    <tr><th>Vuelta</th><th>lista</th></tr>
+    <tr><td>1</td><td>[1, 2, 5, 8]</td></tr>
+    <tr><td>2</td><td>[1, 2, 5, 8]</td></tr>
+    <tr><td>3</td><td>[1, 2, 5, 8]</td></tr>
+  </table></div>
+        <p>En la primera pasada el más grande llega al final y ya no hay que volver a mirarlo. Por eso en cada pasada se compara uno menos.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-python/funciones/"><small>← Anterior</small>Funciones</a>
+    <a class="siguiente" href="/guia-python/slicing/"><small>Siguiente →</small>Slicing</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Ejercicios de Python resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

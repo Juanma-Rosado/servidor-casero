@@ -1,0 +1,11 @@
+{
+  "carpeta": "guia-linux",
+  "nombre": "Comandos de Linux con ejercicios resueltos",
+  "nombreCorto": "Comandos de Linux",
+  "subtitulo": "Con ejercicios y calculadora de permisos",
+  "publicada": "2026-12-25",
+  "revisada": "2026-12-25",
+  "imagen": "/guia-linux/img/og.png",
+  "textoImagen": "Guía: comandos de Linux con ejercicios resueltos y calculadora de permisos",
+  "estilos": "/guia-linux/css/propio.css?v=20261225"
+}

@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Errores de Python: qué significa cada mensaje</title>
+<meta name="description" content="IndentationError, NameError, TypeError, ValueError, IndexError… Qué significa cada error de Python, un programa que lo provoca y cómo se arregla.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-python/errores/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Errores de Python: qué significa cada mensaje">
+<meta property="og:description" content="IndentationError, NameError, TypeError, ValueError, IndexError… Qué significa cada error de Python, un programa que lo provoca y cómo se arregla.">
+<meta property="og:url" content="https://juanmarosado.com/guia-python/errores/">
+<meta property="og:image" content="https://juanmarosado.com/guia-python/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: ejercicios de Python resueltos, de fácil a difícil">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Errores de Python: qué significa cada mensaje",
+      "description": "IndentationError, NameError, TypeError, ValueError, IndexError… Qué significa cada error de Python, un programa que lo provoca y cómo se arregla.",
+      "image": "https://juanmarosado.com/guia-python/img/og.png",
+      "url": "https://juanmarosado.com/guia-python/errores/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-python/errores/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ejercicios de Python",
+          "item": "https://juanmarosado.com/guia-python/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Errores de Python",
+          "item": "https://juanmarosado.com/guia-python/errores/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-python/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Errores de Python</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Ejercicios de Python</p>
+    <p class="lateral__subtitulo">Resueltos y explicados</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-python/"><span class="numero">00</span><span>Lista de ejercicios</span></a></li>
+      <li><a href="/guia-python/variables-e-input/"><span class="numero">01</span><span>Variables e input</span></a></li>
+      <li><a href="/guia-python/condicionales/"><span class="numero">02</span><span>Condicionales</span></a></li>
+      <li><a href="/guia-python/bucle-for/"><span class="numero">03</span><span>Bucle for</span></a></li>
+      <li><a href="/guia-python/bucle-while/"><span class="numero">04</span><span>Bucle while</span></a></li>
+      <li><a href="/guia-python/piramide-de-asteriscos/"><span class="numero">05</span><span>Figuras con asteriscos</span></a></li>
+      <li><a href="/guia-python/funciones/"><span class="numero">06</span><span>Funciones</span></a></li>
+      <li><a href="/guia-python/listas-y-cadenas/"><span class="numero">07</span><span>Listas y cadenas</span></a></li>
+      <li><a href="/guia-python/slicing/"><span class="numero">08</span><span>Slicing</span></a></li>
+      <li><a href="/guia-python/diccionarios/"><span class="numero">09</span><span>Diccionarios</span></a></li>
+      <li><a href="/guia-python/excepciones/"><span class="numero">10</span><span>Excepciones</span></a></li>
+      <li><a href="/guia-python/clases-y-objetos/"><span class="numero">11</span><span>Clases y objetos</span></a></li>
+      <li><a href="/guia-python/errores/" aria-current="page"><span class="numero">12</span><span>Errores de Python</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#como-se-lee-un-error">Cómo se lee un error</a></li>
+          <li><a href="#los-que-salen-antes-de-empezar">Los que salen antes de empezar</a></li>
+          <li><a href="#los-que-salen-por-el-camino">Los que salen por el camino</a></li>
+          <li><a href="#el-programa-no-da-error-pero-sale-mal">El programa no da error, pero sale mal</a></li>
+        </ol></li>
+      <li><a href="/guia-python/como-los-de-examen/"><span class="numero">13</span><span>Como los de examen</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-python/">Ejercicios de Python</a> › Errores de Python</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 12</p>
+  <h1>Errores de Python y cómo se arreglan</h1>
+  <p class="entradilla">Los mensajes salen en inglés y asustan un poco, pero dicen la línea y el motivo. Se leen empezando por abajo.</p>
+
+  <h2 id="como-se-lee-un-error">Cómo se lee un error</h2>
+  <pre data-lenguaje="python"><code>nombre = "Ana"
+edad = 19
+print("Hola, " + nombre + ". Tienes " + edad)</code></pre>
+  <pre class="salida"><code>Traceback (most recent call last):
+  File "programa.py", line 3, in &lt;module&gt;
+    print("Hola, " + nombre + ". Tienes " + edad)
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+TypeError: can only concatenate str (not "int") to str</code></pre>
+  <ul>
+    <li>La última línea dice qué ha pasado: <code>TypeError</code> es el tipo, y detrás va la explicación.</li>
+    <li>Más arriba están el fichero y el número de línea.</li>
+    <li>Las rayitas y los acentos marcan la parte que falla.</li>
+  </ul>
+  <p>Este sale por juntar un texto y un número con <code>+</code>. Se arregla con <code>str(edad)</code> o, mejor, con una f-string: <code>f"Hola, {nombre}. Tienes {edad}"</code>.</p>
+
+  <h2 id="los-que-salen-antes-de-empezar">Los que salen antes de empezar</h2>
+  <p>Con estos no se ejecuta ni la primera línea, porque Python no entiende lo que está escrito.</p>
+
+  <h3>SyntaxError: expected ':'</h3>
+  <pre data-lenguaje="python"><code>edad = 19
+if edad &gt;= 18
+    print("Mayor de edad")</code></pre>
+  <pre class="salida"><code>  File "programa.py", line 2
+    if edad &gt;= 18
+                 ^
+SyntaxError: expected ':'</code></pre>
+  <p>Faltan los dos puntos al final del <code>if</code>. Pasa lo mismo con <code>elif</code>, <code>else</code>, <code>for</code>, <code>while</code>, <code>def</code> y <code>class</code>.</p>
+
+  <h3>SyntaxError: '(' was never closed</h3>
+  <pre data-lenguaje="python"><code>print("Hola"
+print("Adiós")</code></pre>
+  <pre class="salida"><code>  File "programa.py", line 1
+    print("Hola"
+         ^
+SyntaxError: '(' was never closed</code></pre>
+  <p>Hay un paréntesis abierto que no se ha cerrado. Si marca una línea que está bien, mira la de antes.</p>
+
+  <h3>IndentationError: expected an indented block</h3>
+  <pre data-lenguaje="python"><code>edad = 19
+if edad &gt;= 18:
+print("Mayor de edad")</code></pre>
+  <pre class="salida"><code>  File "programa.py", line 3
+    print("Mayor de edad")
+    ^^^^^
+IndentationError: expected an indented block after 'if' statement on line 2</code></pre>
+  <p>Lo de dentro del <code>if</code> tiene que llevar cuatro espacios delante. Si dice <code>unindent does not match any outer indentation level</code>, hay una línea con más o menos espacios que las demás.</p>
+
+  <h2 id="los-que-salen-por-el-camino">Los que salen por el camino</h2>
+
+  <h3>NameError: name '…' is not defined</h3>
+  <pre data-lenguaje="python"><code>contador = 0
+print(Contador)</code></pre>
+  <pre class="salida"><code>Traceback (most recent call last):
+  File "programa.py", line 2, in &lt;module&gt;
+    print(Contador)
+          ^^^^^^^^
+NameError: name 'Contador' is not defined. Did you mean: 'contador'?</code></pre>
+  <p>Esa variable no existe con ese nombre. Las mayúsculas cuentan. También sale si se usa antes de darle un valor o si a un texto le faltan las comillas.</p>
+
+  <h3>ValueError: invalid literal for int() with base 10</h3>
+  <pre data-lenguaje="python"><code>precio = int(input("Precio: "))</code></pre>
+  <pre class="salida"><code>Precio: <kbd>4,5</kbd>
+Traceback (most recent call last):
+  File "programa.py", line 1, in &lt;module&gt;
+    precio = int(input("Precio: "))
+ValueError: invalid literal for int() with base 10: '4,5'</code></pre>
+  <p>Lo que se ha escrito no es un número entero. Para decimales hay que usar <code>float</code>, y con punto en vez de coma. Para que no se pare el programa está <a href="/guia-python/excepciones/#ej-pedir-entero">try y except</a>.</p>
+
+  <h3>TypeError: 'str' object cannot be interpreted as an integer</h3>
+  <pre data-lenguaje="python"><code>veces = input("¿Cuántas veces? ")
+for i in range(veces):
+    print("Hola")</code></pre>
+  <pre class="salida"><code>¿Cuántas veces? <kbd>5</kbd>
+Traceback (most recent call last):
+  File "programa.py", line 2, in &lt;module&gt;
+    for i in range(veces):
+             ~~~~~^^^^^^^
+TypeError: 'str' object cannot be interpreted as an integer</code></pre>
+  <p><code>input</code> da un texto y <code>range</code> quiere un número. Falta el <code>int()</code>.</p>
+
+  <h3>IndexError: list index out of range</h3>
+  <pre data-lenguaje="python"><code>notas = [7, 4, 9]
+print(notas[3])</code></pre>
+  <pre class="salida"><code>Traceback (most recent call last):
+  File "programa.py", line 2, in &lt;module&gt;
+    print(notas[3])
+          ~~~~~^^^
+IndexError: list index out of range</code></pre>
+  <p>La lista tiene tres elementos, pero están en las posiciones 0, 1 y 2. El último siempre es <code>len(notas) - 1</code>, o <code>notas[-1]</code>.</p>
+
+  <h3>KeyError</h3>
+  <pre data-lenguaje="python"><code>precios = {"pan": 1.2}
+print(precios["leche"])</code></pre>
+  <pre class="salida"><code>Traceback (most recent call last):
+  File "programa.py", line 2, in &lt;module&gt;
+    print(precios["leche"])
+          ~~~~~~~^^^^^^^^^
+KeyError: 'leche'</code></pre>
+  <p>Esa clave no está en el diccionario. Se arregla con <a href="/guia-python/diccionarios/#cuando-la-clave-no-esta"><code>in</code> o <code>get</code></a>.</p>
+
+  <h3>ZeroDivisionError: division by zero</h3>
+  <pre data-lenguaje="python"><code>notas = []
+print(sum(notas) / len(notas))</code></pre>
+  <pre class="salida"><code>Traceback (most recent call last):
+  File "programa.py", line 2, in &lt;module&gt;
+    print(sum(notas) / len(notas))
+          ~~~~~~~~~~~^~~~~~~~~~~~
+ZeroDivisionError: division by zero</code></pre>
+  <p>Se está dividiendo entre 0. Casi siempre es una media de una lista vacía. Se comprueba antes con un <code>if</code>.</p>
+
+  <h3>AttributeError: … object has no attribute</h3>
+  <pre data-lenguaje="python"><code>notas = [7, 4]
+notas.add(9)</code></pre>
+  <pre class="salida"><code>Traceback (most recent call last):
+  File "programa.py", line 2, in &lt;module&gt;
+    notas.add(9)
+    ^^^^^^^^^
+AttributeError: 'list' object has no attribute 'add'</code></pre>
+  <p>Ese tipo de dato no sabe hacer eso. En las listas es <code>append</code>. La versión 3.15 añade una pista al final del mensaje. Con una clase tuya, suele ser que falta <code>self.</code> delante del dato en <code>__init__</code>.</p>
+
+  <h3>TypeError: missing 1 required positional argument</h3>
+  <pre data-lenguaje="python"><code>def area(ancho, alto):
+    return ancho * alto
+
+
+print(area(3))</code></pre>
+  <pre class="salida"><code>Traceback (most recent call last):
+  File "programa.py", line 5, in &lt;module&gt;
+    print(area(3))
+          ~~~~^^^
+TypeError: area() missing 1 required positional argument: 'alto'</code></pre>
+  <p>A la función le falta un dato, y dice cuál.</p>
+
+  <h3>UnboundLocalError</h3>
+  <p>Sale al cambiar dentro de una función una variable de fuera. Está explicado en <a href="/guia-python/funciones/#las-variables-de-dentro-y-las-de-fuera">funciones</a>.</p>
+
+  <h2 id="el-programa-no-da-error-pero-sale-mal">El programa no da error, pero sale mal</h2>
+  <div class="tabla"><table>
+    <tr><th>Lo que pasa</th><th>Suele ser</th></tr>
+    <tr><td>5 más 3 da 53</td><td>Falta el <code>int()</code> en el <a href="/guia-python/variables-e-input/">input</a></td></tr>
+    <tr><td>Sale <code>None</code></td><td>La función hace <code>print</code> y no <a href="/guia-python/funciones/#print-no-es-return">return</a></td></tr>
+    <tr><td>Falta la última vuelta</td><td>El final de <a href="/guia-python/bucle-for/#los-numeros-de-range">range</a> no entra</td></tr>
+    <tr><td>El programa no acaba nunca</td><td>La condición del <a href="/guia-python/bucle-while/#for-o-while">while</a> no cambia</td></tr>
+    <tr><td>Entra siempre en el <code>if</code></td><td><a href="/guia-python/condicionales/#las-condiciones"><code>== "s" or "S"</code></a></td></tr>
+    <tr><td>Cambias una lista y cambia otra</td><td>Son <a href="/guia-python/listas-y-cadenas/#copiar-una-lista">la misma</a></td></tr>
+  </table></div>
+  <p>Para encontrar un fallo así, pon un <code>print</code> con las variables dentro del bucle y compáralo con la tabla que has hecho en papel.</p>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-python/clases-y-objetos/"><small>← Anterior</small>Clases y objetos</a>
+    <a class="siguiente" href="/guia-python/como-los-de-examen/"><small>Siguiente →</small>Como los de examen</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Ejercicios de Python resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

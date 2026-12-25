@@ -18,32 +18,76 @@
   </url>
   <url>
     <loc>https://juanmarosado.com/servidor/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <!-- Guías: este trozo lo escribe scripts/guias/montar.py -->
   <url>
     <loc>https://juanmarosado.com/guia-active-directory/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-active-directory/promocionar-servidor/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-active-directory/usuarios-con-powershell/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-active-directory/unir-windows-11/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-active-directory/perfiles-moviles/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-active-directory/redirigir-carpetas-gpo/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-cmd/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-cmd/rutas/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-cmd/dir/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-cmd/comodines/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-cmd/copiar-mover-y-borrar/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-cmd/attrib/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-cmd/buscar-y-ordenar/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-cmd/path-y-sistema/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-cmd/comandos-de-red/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-cmd/errores/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-cmd/ejercicios-resueltos/</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-diagrama-de-clases/</loc>
@@ -83,143 +127,279 @@
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-dual-w11-mint/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-dual-w11-mint/virtualbox/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-dual-w11-mint/guest-additions-secure-boot/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-entidad-relacion/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-entidad-relacion/cardinalidad/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-entidad-relacion/relacion-ternaria/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-entidad-relacion/entidad-debil/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-entidad-relacion/modelo-extendido/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-entidad-relacion/pasar-a-tablas/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-entidad-relacion/normalizacion/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-entidad-relacion/ejercicios-resueltos/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-git/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-git/deshacer-commit/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-git/failed-to-push-some-refs/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-git/resolver-conflictos/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-git/gitignore/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-html/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-html/estructura-basica/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-html/etiquetas-de-bloque/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-html/etiquetas-de-linea/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-html/tablas/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-html/formularios/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-html/validar-formularios/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-html/iframe-embed-object/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-java/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-java/primer-programa/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-java/variables-y-operadores/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-java/clases-y-objetos/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-java/condicionales/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-java/bucles/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-java/excepciones/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-java/crear-clases/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-java/herencia/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-java/plan-de-pruebas/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-java/junit/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-linux/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-linux/rutas-y-ls/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-linux/copiar-mover-y-borrar/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-linux/ver-ficheros/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-linux/grep-sort-y-cut/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-linux/find/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-linux/usuarios-y-grupos/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-linux/permisos/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-linux/errores/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-linux/ejercicios-resueltos/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-planificacion-de-procesos/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-planificacion-de-procesos/fifo/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-planificacion-de-procesos/round-robin/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-planificacion-de-procesos/prioridades/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-planificacion-de-procesos/srt/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-planificacion-de-procesos/comparacion/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-planificacion-de-procesos/interbloqueo/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-planificacion-de-procesos/procesos-en-linux/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-planificacion-de-procesos/ejercicios-resueltos/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-planificacion-de-procesos/simulador/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-python/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-python/variables-e-input/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-python/condicionales/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-python/bucle-for/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-python/bucle-while/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-python/piramide-de-asteriscos/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-python/funciones/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-python/listas-y-cadenas/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-python/slicing/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-python/diccionarios/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-python/excepciones/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-python/clases-y-objetos/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-python/errores/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-python/como-los-de-examen/</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-subredes/</loc>
@@ -267,35 +447,51 @@
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-ubuntu-server/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-ubuntu-server/ip-fija-netplan/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-ubuntu-server/webmin/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-ubuntu-server/apache/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-ubuntu-server/hosts-virtuales/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-ubuntu-server/ftp-proftpd/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-ubuntu-server/dhcp/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-ubuntu-server/wordpress/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-ubuntu-server/cron-y-anacron/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-ubuntu-server/anadir-un-disco/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-ubuntu-server/cuotas-de-disco/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-ubuntu-server/copias-con-tar-y-cron/</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/servidor/wordpress-demasiadas-redirecciones/</loc>
@@ -304,13 +500,13 @@
   <!-- Fin de las guías -->
   <url>
     <loc>https://juanmarosado.com/sobre-mi.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://juanmarosado.com/sobre-mi.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://juanmarosado.com/en/about.html"/>
   </url>
   <url>
     <loc>https://juanmarosado.com/contacto.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://juanmarosado.com/contacto.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://juanmarosado.com/en/contact.html"/>
   </url>
@@ -328,13 +524,13 @@
   </url>
   <url>
     <loc>https://juanmarosado.com/en/about.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://juanmarosado.com/sobre-mi.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://juanmarosado.com/en/about.html"/>
   </url>
   <url>
     <loc>https://juanmarosado.com/en/contact.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://juanmarosado.com/contacto.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://juanmarosado.com/en/contact.html"/>
   </url>

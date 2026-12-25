@@ -39,7 +39,7 @@
       "mainEntityOfPage": "https://juanmarosado.com/guia-html/iframe-embed-object/",
       "inLanguage": "es",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "author": {
         "@type": "Person",
         "@id": "https://juanmarosado.com/#persona",
@@ -79,7 +79,7 @@
 <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
 <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/comun/css/fonts.css">
-<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
 <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body>
@@ -142,11 +142,11 @@
     <tr><th>Atributo</th><th>Para qué</th></tr>
     <tr><td><code>title</code></td><td>Qué contiene, para los lectores de pantalla.</td></tr>
     <tr><td><code>loading="lazy"</code></td><td>No lo carga hasta que el usuario baja hasta él.</td></tr>
-    <tr><td><code>allow</code></td><td>Los permisos que tiene, como la pantalla completa.</td></tr>
+    <tr><td><code>allow</code></td><td>Los permisos que tiene, como la pantalla completa. Para eso también vale <code>allowfullscreen</code>, que es la forma antigua y la que uso en el ejercicio 7.1.</td></tr>
     <tr><td><code>srcdoc</code></td><td>En lugar de una dirección, el HTML que tiene que enseñar, escrito ahí mismo.</td></tr>
     <tr><td><code>sandbox</code></td><td>Lo encierra. Sin valor no puede ejecutar JavaScript, ni enviar formularios, ni tocar la página que lo contiene. Con <code>sandbox="allow-scripts"</code> se le devuelve solo eso.</td></tr>
   </table></div>
-  <p>Los resultados de esta guía son iframes con <code>sandbox="allow-scripts allow-forms"</code>. El ejemplo puede ejecutar su JavaScript y validar sus formularios, pero no puede tocar la guía.</p>
+  <p>Los resultados de esta guía son iframes, y casi todos llevan <code>sandbox="allow-scripts allow-forms"</code>. El ejemplo puede ejecutar su JavaScript y validar sus formularios, pero no puede tocar la guía. Los tres primeros de este capítulo no lo llevan, porque ahí dentro no se verían ni los PDF ni el vídeo.</p>
 
   <h2 id="por-que-una-web-no-carga-en-un-iframe">Por qué una web no carga en un iframe</h2>
   <p>Si pones <code>src="https://www.google.com"</code>, en el hueco sale que Google «ha rechazado la conexión». No es un fallo tuyo. Esa web manda una cabecera, <code>X-Frame-Options</code> o <code>Content-Security-Policy</code>, que prohíbe meterla dentro de otra. Lo hacen para que nadie ponga su página debajo de botones falsos y te haga pulsar donde no quieres.</p>
@@ -155,7 +155,7 @@
   <h2 id="pdf-embed-y-object">PDF: embed y object</h2>
   <p>Los dos enseñan un archivo dentro de la página y llevan su tipo en <code>type</code>. La diferencia está en qué pasa si el navegador no sabe enseñarlo:</p>
   <pre data-lenguaje="html"><code>&lt;!-- embed no se cierra: si no puede enseñar el PDF, deja el hueco --&gt;
-&lt;embed src="manual.pdf" type="application/pdf" width="100%" height="600"&gt;
+&lt;embed src="manual.pdf" type="application/pdf" style="width: 100%;" height="600"&gt;
 
 &lt;!-- object sí se cierra, y lo de dentro solo sale si el PDF no se puede ver --&gt;
 &lt;object data="manual.pdf" type="application/pdf" width="800" height="500"&gt;
@@ -199,6 +199,7 @@
   &lt;/body&gt;
 &lt;/html&gt;</code></pre>
     </details>
+    <p class="nota">Si abres tu archivo con doble clic, en el vídeo sale «Error 153». No es un fallo tuyo: YouTube pide saber desde qué web se está viendo, y un archivo de tu ordenador no tiene dirección web. En una página publicada sí se ve.</p>
   </section>
 
   <section class="ejercicio" id="ej-embed">
@@ -298,12 +299,12 @@
       </a>
       <span><i>Aprender HTML desde cero</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. El código de las soluciones lo puedes copiar y usar como quieras.</span>
     </p>
-    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
-    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
   </div>
   </div></main>
 </div>
-<script src="/js/main.js?v=20261126d"></script>
-<script src="/comun/js/guia.js?v=20261224"></script>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
 </body>
 </html>

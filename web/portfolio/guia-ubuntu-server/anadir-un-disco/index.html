@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Añadir un disco en Ubuntu Server: fdisk, mkfs y fstab</title>
+<meta name="description" content="Cómo añadir un disco en Ubuntu Server: crear particiones con fdisk, formatear, montar y dejarlo en fstab. Y qué hacer si el servidor ya no arranca.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-ubuntu-server/anadir-un-disco/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Añadir un disco en Ubuntu Server: fdisk, mkfs y fstab">
+<meta property="og:description" content="Cómo añadir un disco en Ubuntu Server: crear particiones con fdisk, formatear, montar y dejarlo en fstab. Y qué hacer si el servidor ya no arranca.">
+<meta property="og:url" content="https://juanmarosado.com/guia-ubuntu-server/anadir-un-disco/">
+<meta property="og:image" content="https://juanmarosado.com/guia-ubuntu-server/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: montar un servidor con Ubuntu Server en VirtualBox">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Añadir un disco en Ubuntu Server: fdisk, mkfs y fstab",
+      "description": "Cómo añadir un disco en Ubuntu Server: crear particiones con fdisk, formatear, montar y dejarlo en fstab. Y qué hacer si el servidor ya no arranca.",
+      "image": "https://juanmarosado.com/guia-ubuntu-server/img/og.png",
+      "url": "https://juanmarosado.com/guia-ubuntu-server/anadir-un-disco/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-ubuntu-server/anadir-un-disco/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ubuntu Server",
+          "item": "https://juanmarosado.com/guia-ubuntu-server/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Añadir un disco",
+          "item": "https://juanmarosado.com/guia-ubuntu-server/anadir-un-disco/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Añadir un disco</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Ubuntu Server</p>
+    <p class="lateral__subtitulo">Ubuntu Server 26.04 LTS</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-ubuntu-server/"><span class="numero">00</span><span>Instalar Ubuntu Server</span></a></li>
+      <li><a href="/guia-ubuntu-server/ip-fija-netplan/"><span class="numero">01</span><span>IP fija con Netplan</span></a></li>
+      <li><a href="/guia-ubuntu-server/webmin/"><span class="numero">02</span><span>Instalar Webmin</span></a></li>
+      <li><a href="/guia-ubuntu-server/apache/"><span class="numero">03</span><span>Servidor web Apache</span></a></li>
+      <li><a href="/guia-ubuntu-server/hosts-virtuales/"><span class="numero">04</span><span>Hosts virtuales en Apache</span></a></li>
+      <li><a href="/guia-ubuntu-server/ftp-proftpd/"><span class="numero">05</span><span>Servidor FTP con ProFTPD</span></a></li>
+      <li><a href="/guia-ubuntu-server/dhcp/"><span class="numero">06</span><span>Servidor DHCP</span></a></li>
+      <li><a href="/guia-ubuntu-server/wordpress/"><span class="numero">07</span><span>Pasar WordPress de XAMPP al servidor</span></a></li>
+      <li><a href="/guia-ubuntu-server/cron-y-anacron/"><span class="numero">08</span><span>Cron y anacron</span></a></li>
+      <li><a href="/guia-ubuntu-server/anadir-un-disco/" aria-current="page"><span class="numero">09</span><span>Añadir un disco</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#1-conectar-el-disco">1. Conectar el disco</a></li>
+          <li><a href="#2-hacer-las-particiones-con-fdisk">2. Hacer las particiones con fdisk</a></li>
+          <li><a href="#3-dar-formato">3. Dar formato</a></li>
+          <li><a href="#4-montar-las-particiones">4. Montar las particiones</a></li>
+          <li><a href="#5-que-se-pueda-escribir">5. Que se pueda escribir</a></li>
+          <li><a href="#6-que-se-monte-solo-al-arrancar-fstab">6. Que se monte solo al arrancar: fstab</a></li>
+          <li><a href="#si-te-equivocas-en-fstab-no-arranca">Si te equivocas en fstab, no arranca</a></li>
+          <li><a href="#errores-que-te-pueden-salir">Errores que te pueden salir</a></li>
+          <li><a href="#ejercicio">Ejercicio</a></li>
+          <li><a href="#ej-disco-tres-particiones">9.1 · Un disco de 20 GB para una oficina</a></li>
+        </ol></li>
+      <li><a href="/guia-ubuntu-server/cuotas-de-disco/"><span class="numero">10</span><span>Cuotas de disco</span></a></li>
+      <li><a href="/guia-ubuntu-server/copias-con-tar-y-cron/"><span class="numero">11</span><span>Copias con tar y cron</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-ubuntu-server/">Ubuntu Server</a> › Añadir un disco</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 9</p>
+  <h1>Añadir un disco: particiones, formato y montaje</h1>
+  <p class="entradilla">En Windows conectas un disco y aparece una letra. En un servidor con Linux tienes que hacer las particiones, darles formato y elegir en qué carpeta se ven. En clase lo hice con un disco de 10 GB repartido en dos particiones.</p>
+
+  <h2 id="1-conectar-el-disco">1. Conectar el disco</h2>
+  <p>Apaga la máquina con <code>sudo poweroff</code>. En VirtualBox abre <b>Configuración → Almacenamiento</b>, selecciona el controlador SATA y añádele un disco duro nuevo de 10 GB. Enciéndela y mira cómo se llama:</p>
+  <pre data-lenguaje="bash"><code>lsblk</code></pre>
+  <pre class="salida"><code>NAME                      MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+sda                         8:0    0   40G  0 disk
+├─sda1                      8:1    0    1M  0 part
+├─sda2                      8:2    0    2G  0 part /boot
+└─sda3                      8:3    0   38G  0 part
+  └─ubuntu--vg-ubuntu--lv 252:0    0   19G  0 lvm  /
+sdb                         8:16   0   10G  0 disk
+sr0                        11:0    1 1024M  1 rom</code></pre>
+  <p>He quitado las líneas <code>loop</code>, que son de los programas instalados con <code>snap</code>. El primer disco es <code>sda</code>, el segundo <code>sdb</code>, y el número de detrás es la partición. El nuevo es <code>sdb</code>: mide 10 GB y no tiene ninguna.</p>
+
+  <h2 id="2-hacer-las-particiones-con-fdisk">2. Hacer las particiones con fdisk</h2>
+  <div class="aviso cuidado"><strong>Mira dos veces el nombre del disco</strong>
+    <p>Si te equivocas de letra, te cargas otro disco. Compara el tamaño con el que sale en <code>lsblk</code>.</p>
+  </div>
+  <pre data-lenguaje="bash"><code>sudo fdisk /dev/sdb</code></pre>
+  <p>fdisk pregunta y tú contestas con letras. Para una partición de 6 GB y otra con el resto:</p>
+  <pre class="salida"><code>Command (m for help): n
+Partition type
+   p   primary (0 primary, 0 extended, 4 free)
+   e   extended (container for logical partitions)
+Select (default p): p
+Partition number (1-4, default 1): 1
+First sector (2048-20971519, default 2048):
+Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-20971519, default 20971519): +6G
+
+Created a new partition 1 of type 'Linux' and of size 6 GiB.
+
+Command (m for help): n
+Partition type
+   p   primary (1 primary, 0 extended, 3 free)
+   e   extended (container for logical partitions)
+Select (default p): p
+Partition number (2-4, default 2): 2
+First sector (12584960-20971519, default 12584960):
+Last sector, +/-sectors or +/-size{K,M,G,T,P} (12584960-20971519, default 20971519):
+
+Created a new partition 2 of type 'Linux' and of size 4 GiB.
+
+Command (m for help): p
+Device     Boot    Start      End  Sectors Size Id Type
+/dev/sdb1           2048 12584959 12582912   6G 83 Linux
+/dev/sdb2       12584960 20971519  8386560   4G 83 Linux
+
+Command (m for help): w
+The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.</code></pre>
+  <div class="tabla"><table>
+    <tr><th>Escribes</th><th>Qué hace</th></tr>
+    <tr><td><code>n</code></td><td>Crea una partición</td></tr>
+    <tr><td><code>p</code></td><td>Al preguntar el tipo, primaria. En el menú, enseña cómo va quedando</td></tr>
+    <tr><td>Enter</td><td>Acepta lo que propone. En el último sector es «hasta el final del disco»</td></tr>
+    <tr><td><code>+6G</code></td><td>El tamaño, en vez del último sector</td></tr>
+    <tr><td><code>d</code></td><td>Borra una partición</td></tr>
+    <tr><td><code>w</code></td><td>Guarda los cambios y sale</td></tr>
+    <tr><td><code>q</code></td><td>Sale sin guardar nada</td></tr>
+  </table></div>
+  <p>Hasta que no escribes <code>w</code>, el disco sigue como estaba.</p>
+  <p>fdisk cuenta en sectores de 512 bytes. Los 6 GB son 6 × 1024 × 1024 × 1024 = 6.442.450.944 bytes. Entre 512 salen 12.582.912 sectores, que son los de la tabla. Con <code>+6G</code> la cuenta la hace él.</p>
+  <p>La tabla de particiones que crea es MBR, que aquí se llama <code>dos</code>. Admite cuatro primarias y discos de hasta 2 TB. Para uno más grande escribe <code>g</code> antes de la primera <code>n</code>, y será GPT.</p>
+
+  <h2 id="3-dar-formato">3. Dar formato</h2>
+  <p>Una partición recién hecha no se puede usar todavía. Le falta el sistema de archivos, que en Linux suele ser ext4:</p>
+  <pre data-lenguaje="bash"><code>sudo mkfs.ext4 /dev/sdb1
+sudo mkfs.ext4 /dev/sdb2</code></pre>
+  <pre class="salida"><code>mke2fs 1.47.2 (1-Jan-2025)
+Creating filesystem with 1572864 4k blocks and 393216 inodes
+…
+Writing superblocks and filesystem accounting information: done</code></pre>
+  <p>Los <b>inodos</b> son los archivos y carpetas que caben. Ese número hace falta en el <a href="/guia-ubuntu-server/cuotas-de-disco/">capítulo de las cuotas</a>.</p>
+
+  <h2 id="4-montar-las-particiones">4. Montar las particiones</h2>
+  <p>Montar es elegir en qué carpeta se ve la partición. La carpeta tiene que existir:</p>
+  <pre data-lenguaje="bash"><code>sudo mkdir /datos /libros
+sudo mount /dev/sdb1 /datos
+sudo mount /dev/sdb2 /libros
+df -h /datos /libros</code></pre>
+  <pre class="salida"><code>Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdb1       5,9G  1,6M  5,6G   1% /datos
+/dev/sdb2       3,9G  1,1M  3,7G   1% /libros</code></pre>
+  <p>Todo lo que guardes en <code>/datos</code> va ya al disco nuevo. Si la carpeta tenía algo antes, deja de verse mientras la partición está montada, pero no se borra: al desmontarla vuelve a salir. Se desmonta con <code>sudo umount /datos</code>, sin la primera <code>n</code>.</p>
+
+  <h2 id="5-que-se-pueda-escribir">5. Que se pueda escribir</h2>
+  <p>La partición nueva es de <code>root</code>, así que tu usuario no puede crear nada:</p>
+  <pre class="salida"><code>juanma@servidor:~$ touch /datos/prueba.txt
+touch: no se puede tocar '/datos/prueba.txt': Permission denied</code></pre>
+  <p>En mi práctica pedían todos los permisos para todos los usuarios:</p>
+  <pre data-lenguaje="bash"><code>sudo chmod 777 /datos</code></pre>
+  <p>Hazlo con la partición montada. Los permisos se guardan en ella, y si la desmontas ves otra vez los de la carpeta.</p>
+  <p>Con <a href="/guia-linux/permisos/">777</a> cualquiera puede borrar los archivos de otro. Lo comprobé con dos usuarios: <code>luis</code> borró sin problema uno de <code>ana</code>. Con <code>1777</code>, que es lo que tiene <code>/tmp</code>, cada uno solo borra los suyos:</p>
+  <pre class="salida"><code>juanma@servidor:~$ sudo chmod 1777 /datos
+juanma@servidor:~$ ls -ld /datos
+drwxrwxrwt 3 root root 4096 Dec 25 14:54 /datos
+juanma@servidor:~$ sudo -u luis rm -f /datos/de-ana.txt
+rm: cannot remove '/datos/de-ana.txt': Operation not permitted</code></pre>
+
+  <h2 id="6-que-se-monte-solo-al-arrancar-fstab">6. Que se monte solo al arrancar: fstab</h2>
+  <p>Lo que montas a mano se pierde al reiniciar. Para que se quede, va en el archivo <code>/etc/fstab</code>. Primero busca el UUID de cada partición, que es su matrícula:</p>
+  <pre data-lenguaje="bash"><code>sudo blkid /dev/sdb1 /dev/sdb2</code></pre>
+  <pre class="salida"><code>/dev/sdb1: UUID="3f1c2b7e-5a64-4d0e-9b21-7c8d90ab12ef" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="820b2cfa-01"
+/dev/sdb2: UUID="a94d06c1-72be-4f3a-8e57-1b6f20cd35a8" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="820b2cfa-02"</code></pre>
+  <p>También valdría <code>/dev/sdb1</code>, pero esa letra puede cambiar si conectas otro disco. El UUID no cambia. Guarda una copia del archivo y añade una línea para cada partición, con los tuyos:</p>
+  <pre data-lenguaje="bash"><code>sudo cp /etc/fstab /etc/fstab.copia
+sudo nano /etc/fstab</code></pre>
+  <pre data-lenguaje="fstab"><code>UUID=3f1c2b7e-5a64-4d0e-9b21-7c8d90ab12ef /datos ext4 defaults 0 2
+UUID=a94d06c1-72be-4f3a-8e57-1b6f20cd35a8 /libros ext4 defaults 0 2</code></pre>
+  <div class="tabla"><table>
+    <tr><th>Parte</th><th>Qué es</th></tr>
+    <tr><td><code>UUID=…</code></td><td>La partición</td></tr>
+    <tr><td><code>/datos</code></td><td>La carpeta donde se monta</td></tr>
+    <tr><td><code>ext4</code></td><td>El sistema de archivos</td></tr>
+    <tr><td><code>defaults</code></td><td>Las opciones. Si pones varias, van con comas y sin espacios</td></tr>
+    <tr><td><code>0</code></td><td>Para un programa de copias antiguo, <code>dump</code>. Siempre 0</td></tr>
+    <tr><td><code>2</code></td><td>Orden en el que se revisan al arrancar. El 1 es para la raíz, el 2 para las demás y con 0 no se revisa</td></tr>
+  </table></div>
+  <p>Antes de reiniciar, compruébalo. Un fallo aquí puede dejar el servidor sin arrancar:</p>
+  <pre data-lenguaje="bash"><code>sudo systemctl daemon-reload
+sudo findmnt --verify
+sudo mount -a</code></pre>
+  <p><code>findmnt --verify</code> revisa el archivo entero. Con un UUID que no existe sale una línea con <code>[E]</code>:</p>
+  <pre class="salida"><code>/libros
+   [E] unreachable on boot required source: UUID=11111111-2222-3333-4444-555555555555
+
+0 parse errors, 1 error, 1 warning</code></pre>
+  <p>El aviso <code>[W]</code> de <code>/swap.img</code> sale siempre y no pasa nada. <code>mount -a</code> monta todo lo que hay en el archivo y todavía no está montado. Si no contesta nada, ya puedes reiniciar.</p>
+
+  <h2 id="si-te-equivocas-en-fstab-no-arranca">Si te equivocas en fstab, no arranca</h2>
+  <p>Lo provoqué a propósito con un UUID inventado. El servidor espera al disco un minuto y medio:</p>
+  <pre class="salida"><code>[ ***  ] Job dev-disk-by\x2duuid-11111111…device/start running (16s / 1min 30s)</code></pre>
+  <p>Después se rinde y entra en modo de emergencia. Por SSH no se puede entrar, hay que ir a la ventana de VirtualBox:</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/emergencia.webp" width="780" height="160" alt="Consola de Ubuntu Server en modo de emergencia: pide pulsar Enter para el mantenimiento o Control-D para continuar" loading="lazy"><figcaption>El disco del sistema está bien. Solo falta el que dice fstab.</figcaption></figure>
+  <ol class="pasos">
+    <li><strong>Pulsa Enter</strong>
+      <p>Entras como administrador, sin contraseña.</p>
+    </li>
+    <li><strong>Arregla el archivo</strong>
+      <p>Ábrelo con <code>nano /etc/fstab</code> y corrige la línea, o ponle una <code>#</code> delante para que no la lea.</p>
+    </li>
+    <li><strong>Escribe <code>exit</code></strong>
+      <p>Vuelve a leer el archivo y sigue arrancando. Con <code>systemctl reboot</code> a mí se me quedó colgado, y tuve que reiniciar la máquina desde VirtualBox.</p>
+    </li>
+  </ol>
+  <p>Si el servidor puede funcionar sin ese disco, añade <code>nofail</code>. Lo probé con el mismo UUID inventado: arranca normal y solo deja <code>/libros</code> sin montar.</p>
+  <pre data-lenguaje="fstab"><code>UUID=a94d06c1-72be-4f3a-8e57-1b6f20cd35a8 /libros ext4 defaults,nofail 0 2</code></pre>
+
+  <h2 id="errores-que-te-pueden-salir">Errores que te pueden salir</h2>
+  <div class="tabla"><table>
+    <tr><th>Mensaje</th><th>Qué pasa</th></tr>
+    <tr><td><code>wrong fs type, bad option, bad superblock on /dev/sdb1</code></td><td>La partición no tiene formato. Es el paso 3</td></tr>
+    <tr><td><code>mount point does not exist</code></td><td>Falta crear la carpeta con <code>mkdir</code></td></tr>
+    <tr><td><code>can't find in /etc/fstab</code></td><td>Has escrito solo la carpeta y no está en <code>fstab</code></td></tr>
+    <tr><td><code>can't find UUID=…</code></td><td>Ese UUID no es de ningún disco conectado. Compáralo con el de <code>blkid</code></td></tr>
+    <tr><td><code>/dev/sdb1 already mounted on /datos</code></td><td>Ya estaba montada</td></tr>
+    <tr><td><code>umount: /datos: target is busy</code></td><td>Alguien la está usando, y muchas veces eres tú, que estás dentro. Sal con <code>cd</code>. <code>sudo fuser -vm /datos</code> dice qué programas son</td></tr>
+  </table></div>
+
+  <h2 id="ejercicio">Ejercicio</h2>
+  <section class="ejercicio" id="ej-disco-tres-particiones">
+    <h3>Ejercicio 9.1 · Un disco de 20 GB para una oficina</h3>
+    <p>Hay que repartirlo en tres particiones: 8 GB para <code>/facturas</code>, 5 GB para <code>/fotos</code> y el resto para <code>/copias</code>. El disco es <code>/dev/sdc</code>. El servidor tiene que arrancar aunque un día se rompa. ¿Qué escribes en fdisk y qué líneas pones en <code>fstab</code>?</p>
+    <details class="solucion"><summary>Ver mi solución</summary><div class="respuesta">
+      <p>En <code>sudo fdisk /dev/sdc</code>, con Enter donde no pongo nada:</p>
+      <div class="tabla"><table>
+        <tr><th>Partición</th><th>Orden</th><th>Tipo</th><th>Número</th><th>Primer sector</th><th>Último sector</th></tr>
+        <tr><td>1</td><td><code>n</code></td><td><code>p</code></td><td>Enter</td><td>Enter</td><td><code>+8G</code></td></tr>
+        <tr><td>2</td><td><code>n</code></td><td><code>p</code></td><td>Enter</td><td>Enter</td><td><code>+5G</code></td></tr>
+        <tr><td>3</td><td><code>n</code></td><td><code>p</code></td><td>Enter</td><td>Enter</td><td>Enter</td></tr>
+      </table></div>
+      <p>Al final, <code>w</code>. Después les doy formato y creo las carpetas:</p>
+      <pre data-lenguaje="bash"><code>sudo mkfs.ext4 /dev/sdc1
+sudo mkfs.ext4 /dev/sdc2
+sudo mkfs.ext4 /dev/sdc3
+sudo mkdir /facturas /fotos /copias</code></pre>
+      <p>Y en <code>fstab</code>, con el UUID que salga en <code>blkid</code> para cada una:</p>
+      <pre data-lenguaje="fstab"><code>UUID=el-de-sdc1 /facturas ext4 defaults,nofail 0 2
+UUID=el-de-sdc2 /fotos ext4 defaults,nofail 0 2
+UUID=el-de-sdc3 /copias ext4 defaults,nofail 0 2</code></pre>
+    </div></details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-ubuntu-server/cron-y-anacron/"><small>← Anterior</small>Cron y anacron</a>
+    <a class="siguiente" href="/guia-ubuntu-server/cuotas-de-disco/"><small>Siguiente →</small>Cuotas de disco</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Ubuntu Server en VirtualBox</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

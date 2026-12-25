@@ -15,7 +15,7 @@ void main() {
   // Pedimos el precio por litro de agua
   double precioLitroAgua = Double.parseDouble(IO.readln("Introduce el precio por litro de agua: "));
 
-  // Calculamos el volumen de la piscina (l3)
+  // Calculamos el volumen de la piscina (m3)
   double volumen = largo * ancho * altura;
 
   // Calculamos los litros de la piscina

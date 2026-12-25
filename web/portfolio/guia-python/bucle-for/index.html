@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejercicios de bucle for en Python resueltos</title>
+<meta name="description" content="Seis ejercicios del bucle for en Python con su solución: sumas, tablas de multiplicar, múltiplos, factorial, números perfectos y medias. Y cómo funciona range.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-python/bucle-for/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Ejercicios de bucle for en Python resueltos">
+<meta property="og:description" content="Seis ejercicios del bucle for en Python con su solución: sumas, tablas de multiplicar, múltiplos, factorial, números perfectos y medias. Y cómo funciona range.">
+<meta property="og:url" content="https://juanmarosado.com/guia-python/bucle-for/">
+<meta property="og:image" content="https://juanmarosado.com/guia-python/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: ejercicios de Python resueltos, de fácil a difícil">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Ejercicios de bucle for en Python resueltos",
+      "description": "Seis ejercicios del bucle for en Python con su solución: sumas, tablas de multiplicar, múltiplos, factorial, números perfectos y medias. Y cómo funciona range.",
+      "image": "https://juanmarosado.com/guia-python/img/og.png",
+      "url": "https://juanmarosado.com/guia-python/bucle-for/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-python/bucle-for/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ejercicios de Python",
+          "item": "https://juanmarosado.com/guia-python/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Bucle for",
+          "item": "https://juanmarosado.com/guia-python/bucle-for/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-python/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Bucle for</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Ejercicios de Python</p>
+    <p class="lateral__subtitulo">Resueltos y explicados</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-python/"><span class="numero">00</span><span>Lista de ejercicios</span></a></li>
+      <li><a href="/guia-python/variables-e-input/"><span class="numero">01</span><span>Variables e input</span></a></li>
+      <li><a href="/guia-python/condicionales/"><span class="numero">02</span><span>Condicionales</span></a></li>
+      <li><a href="/guia-python/bucle-for/" aria-current="page"><span class="numero">03</span><span>Bucle for</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#los-numeros-de-range">Los números de range</a></li>
+          <li><a href="#contar-y-sumar">Contar y sumar</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-suma">3.1 · Sumar del 1 al que digas</a></li>
+          <li><a href="#ej-tabla">3.2 · La tabla de multiplicar</a></li>
+          <li><a href="#ej-multiplos">3.3 · Los múltiplos, separados por comas</a></li>
+          <li><a href="#ej-factorial">3.4 · El factorial</a></li>
+          <li><a href="#ej-perfecto">3.5 · El número perfecto</a></li>
+          <li><a href="#ej-media">3.6 · La media de las notas</a></li>
+        </ol></li>
+      <li><a href="/guia-python/bucle-while/"><span class="numero">04</span><span>Bucle while</span></a></li>
+      <li><a href="/guia-python/piramide-de-asteriscos/"><span class="numero">05</span><span>Figuras con asteriscos</span></a></li>
+      <li><a href="/guia-python/funciones/"><span class="numero">06</span><span>Funciones</span></a></li>
+      <li><a href="/guia-python/listas-y-cadenas/"><span class="numero">07</span><span>Listas y cadenas</span></a></li>
+      <li><a href="/guia-python/slicing/"><span class="numero">08</span><span>Slicing</span></a></li>
+      <li><a href="/guia-python/diccionarios/"><span class="numero">09</span><span>Diccionarios</span></a></li>
+      <li><a href="/guia-python/excepciones/"><span class="numero">10</span><span>Excepciones</span></a></li>
+      <li><a href="/guia-python/clases-y-objetos/"><span class="numero">11</span><span>Clases y objetos</span></a></li>
+      <li><a href="/guia-python/errores/"><span class="numero">12</span><span>Errores de Python</span></a></li>
+      <li><a href="/guia-python/como-los-de-examen/"><span class="numero">13</span><span>Como los de examen</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-python/">Ejercicios de Python</a> › Bucle for</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 3</p>
+  <h1>El bucle for y range</h1>
+  <p class="entradilla">El <code>for</code> repite algo un número de veces que ya se sabe. En cada vuelta, la variable vale una cosa distinta.</p>
+
+  <h2 id="los-numeros-de-range">Los números de range</h2>
+  <div class="tabla"><table>
+    <tr><th>range</th><th>Números</th><th>Se lee</th></tr>
+    <tr><td><code>list(range(5))</code></td><td><code>[0, 1, 2, 3, 4]</code></td><td>Cinco números, empezando en 0</td></tr>
+    <tr><td><code>list(range(1, 6))</code></td><td><code>[1, 2, 3, 4, 5]</code></td><td>Del 1 al 5</td></tr>
+    <tr><td><code>list(range(0, 10, 3))</code></td><td><code>[0, 3, 6, 9]</code></td><td>De 3 en 3</td></tr>
+    <tr><td><code>list(range(5, 0, -1))</code></td><td><code>[5, 4, 3, 2, 1]</code></td><td>Cuenta atrás</td></tr>
+    <tr><td><code>list(range(5, 1))</code></td><td><code>[]</code></td><td>Ninguno: el bucle no entra</td></tr>
+  </table></div>
+  <div class="aviso error"><strong>El último número no entra</strong><p>Para contar del 1 al 10 hay que poner <code>range(1, 11)</code>. Si tu bucle se queda a falta de una vuelta, casi siempre es esto.</p></div>
+  <p>También se puede recorrer un texto letra a letra o una lista. No hace falta <code>range</code>:</p>
+  <pre data-lenguaje="python"><code>for letra in "SMR":
+    print(letra)</code></pre>
+  <pre class="salida"><code>S
+M
+R</code></pre>
+
+  <h2 id="contar-y-sumar">Contar y sumar</h2>
+  <p>En casi todos hay una variable que se prepara antes del bucle y va cambiando dentro. Si es para sumar empieza en 0, y si es para multiplicar, en 1.</p>
+
+  <p class="nota">En Java hay tres: <a href="/guia-java/bucles/">for, while y do-while</a>.</p>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-suma">
+    <h3>Ejercicio 3.1 · Sumar del 1 al que digas</h3>
+    <p>Pide un número y suma todos los que hay desde el 1 hasta él.</p>
+    <pre class="salida"><code>Sumar hasta: <kbd>5</kbd>
+La suma es 15</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>suma_hasta.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>numero = int(input("Sumar hasta: "))
+suma = 0
+
+for i in range(1, numero + 1):
+    suma += i
+
+print(f"La suma es {suma}")</code></pre>
+        <p>Así va cambiando con el 5:</p>
+        <div class="tabla"><table class="traza">
+    <tr><th>Vuelta</th><th>i</th><th>suma</th></tr>
+    <tr><td>1</td><td>1</td><td>1</td></tr>
+    <tr><td>2</td><td>2</td><td>3</td></tr>
+    <tr><td>3</td><td>3</td><td>6</td></tr>
+    <tr><td>4</td><td>4</td><td>10</td></tr>
+    <tr><td>5</td><td>5</td><td>15</td></tr>
+  </table></div>
+        <p><code>suma += i</code> es lo mismo que <code>suma = suma + i</code>. Si pones <code>suma = 0</code> dentro del bucle, se borra en cada vuelta y al final queda solo el último número.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-tabla">
+    <h3>Ejercicio 3.2 · La tabla de multiplicar</h3>
+    <p>Pide un número y escribe su tabla del 1 al 10, con los resultados en columna.</p>
+    <pre class="salida"><code>Tabla del: <kbd>7</kbd>
+7 x  1 =   7
+7 x  2 =  14
+7 x  3 =  21
+7 x  4 =  28
+7 x  5 =  35
+7 x  6 =  42
+7 x  7 =  49
+7 x  8 =  56
+7 x  9 =  63
+7 x 10 =  70</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>tabla.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>numero = int(input("Tabla del: "))
+
+for i in range(1, 11):
+    print(f"{numero} x {i:2} = {numero * i:3}")</code></pre>
+        <p>El <code>:2</code> y el <code>:3</code> son los huecos que ocupa cada número. Sin ellos, la línea del 10 saldría corrida.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-multiplos">
+    <h3>Ejercicio 3.3 · Los múltiplos, separados por comas</h3>
+    <p>Pide un número y un límite. Escribe en una sola línea los múltiplos del número hasta ese límite, separados por comas y sin que sobre ninguna al final.</p>
+    <pre class="salida"><code>Múltiplos de: <kbd>4</kbd>
+Hasta: <kbd>30</kbd>
+4, 8, 12, 16, 20, 24, 28</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>multiplos.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>numero = int(input("Múltiplos de: "))
+limite = int(input("Hasta: "))
+
+for i in range(numero, limite + 1, numero):
+    # La coma va delante de todos menos del primero
+    if i &gt; numero:
+        print(", ", end="")
+    print(i, end="")
+
+print()</code></pre>
+        <p><code>range</code> ya va de 4 en 4, así que no hace falta ningún <code>if</code> para saber si es múltiplo. Con <code>end=""</code>, <code>print</code> no salta de línea.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-factorial">
+    <h3>Ejercicio 3.4 · El factorial</h3>
+    <p>El factorial de 5 es 1 × 2 × 3 × 4 × 5. Pide un número y calcula el suyo.</p>
+    <pre class="salida"><code>Factorial de: <kbd>5</kbd>
+5! = 120</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>factorial.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>numero = int(input("Factorial de: "))
+factorial = 1
+
+for i in range(2, numero + 1):
+    factorial *= i
+
+print(f"{numero}! = {factorial}")</code></pre>
+        <div class="tabla"><table class="traza">
+    <tr><th>Vuelta</th><th>i</th><th>factorial</th></tr>
+    <tr><td>1</td><td>2</td><td>2</td></tr>
+    <tr><td>2</td><td>3</td><td>6</td></tr>
+    <tr><td>3</td><td>4</td><td>24</td></tr>
+    <tr><td>4</td><td>5</td><td>120</td></tr>
+  </table></div>
+        <p>El factorial de 0 es 1, y aquí sale bien sin hacer nada: el bucle no entra y se queda el 1 del principio.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-perfecto">
+    <h3>Ejercicio 3.5 · El número perfecto</h3>
+    <p>Un número es perfecto si la suma de sus divisores, sin contarlo a él, es él mismo. El 6 lo es: 1 + 2 + 3. Pide un número y di si es perfecto.</p>
+    <pre class="salida"><code>Número: <kbd>28</kbd>
+28 es perfecto</code></pre>
+    <pre class="salida"><code>Número: <kbd>12</kbd>
+12 no es perfecto: sus divisores suman 16</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>perfecto.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>numero = int(input("Número: "))
+suma = 0
+
+# Ningún divisor pasa de la mitad, sin contar el propio número
+for i in range(1, numero // 2 + 1):
+    if numero % i == 0:
+        suma += i
+
+if numero &gt; 0 and suma == numero:
+    print(f"{numero} es perfecto")
+else:
+    print(f"{numero} no es perfecto: sus divisores suman {suma}")</code></pre>
+        <p>Los divisores se buscan probando todos los números. Con llegar a la mitad basta, porque ninguno más grande puede dividirlo. Por debajo de 1000 solo hay tres: 6, 28 y 496.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-media">
+    <h3>Ejercicio 3.6 · La media de las notas</h3>
+    <p>Pregunta cuántas notas hay, pídelas una a una y calcula la media.</p>
+    <pre class="salida"><code>¿Cuántas notas? <kbd>3</kbd>
+Nota 1: <kbd>7</kbd>
+Nota 2: <kbd>4.5</kbd>
+Nota 3: <kbd>9</kbd>
+La media es 6.83</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>media.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>cuantas = int(input("¿Cuántas notas? "))
+suma = 0
+
+for i in range(1, cuantas + 1):
+    nota = float(input(f"Nota {i}: "))
+    suma += nota
+
+if cuantas &gt; 0:
+    print(f"La media es {suma / cuantas:.2f}")
+else:
+    print("Sin notas no hay media")</code></pre>
+        <p>El <code>if</code> del final es por si alguien contesta 0. Sin él, el programa se para con un <code>ZeroDivisionError</code>.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-python/condicionales/"><small>← Anterior</small>Condicionales</a>
+    <a class="siguiente" href="/guia-python/bucle-while/"><small>Siguiente →</small>Bucle while</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Ejercicios de Python resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

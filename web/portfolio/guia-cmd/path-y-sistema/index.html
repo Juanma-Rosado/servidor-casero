@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PATH, prompt, set, subst y format en CMD</title>
+<meta name="description" content="Qué es el PATH de Windows, qué pasa si se borra y cómo se arregla. También cambiar el prompt, crear una unidad con subst, comparar con fc y formatear.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-cmd/path-y-sistema/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="PATH, prompt, set, subst y format en CMD">
+<meta property="og:description" content="Qué es el PATH de Windows, qué pasa si se borra y cómo se arregla. También cambiar el prompt, crear una unidad con subst, comparar con fc y formatear.">
+<meta property="og:url" content="https://juanmarosado.com/guia-cmd/path-y-sistema/">
+<meta property="og:image" content="https://juanmarosado.com/guia-cmd/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: comandos de CMD con ejercicios resueltos y un probador de comodines">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "PATH, prompt, set, subst y format en CMD",
+      "description": "Qué es el PATH de Windows, qué pasa si se borra y cómo se arregla. También cambiar el prompt, crear una unidad con subst, comparar con fc y formatear.",
+      "image": "https://juanmarosado.com/guia-cmd/img/og.png",
+      "url": "https://juanmarosado.com/guia-cmd/path-y-sistema/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-cmd/path-y-sistema/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Comandos de CMD",
+          "item": "https://juanmarosado.com/guia-cmd/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "PATH y sistema",
+          "item": "https://juanmarosado.com/guia-cmd/path-y-sistema/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-cmd/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">PATH y sistema</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Comandos de CMD</p>
+    <p class="lateral__subtitulo">Con ejercicios y probador de comodines</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-cmd/"><span class="numero">00</span><span>Qué es y lista</span></a></li>
+      <li><a href="/guia-cmd/rutas/"><span class="numero">01</span><span>Rutas y carpetas</span></a></li>
+      <li><a href="/guia-cmd/dir/"><span class="numero">02</span><span>dir</span></a></li>
+      <li><a href="/guia-cmd/comodines/"><span class="numero">03</span><span>Comodines * y ?</span></a></li>
+      <li><a href="/guia-cmd/copiar-mover-y-borrar/"><span class="numero">04</span><span>Copiar, mover y borrar</span></a></li>
+      <li><a href="/guia-cmd/attrib/"><span class="numero">05</span><span>attrib</span></a></li>
+      <li><a href="/guia-cmd/buscar-y-ordenar/"><span class="numero">06</span><span>Buscar y ordenar</span></a></li>
+      <li><a href="/guia-cmd/path-y-sistema/" aria-current="page"><span class="numero">07</span><span>PATH y sistema</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#que-es-el-path">Qué es el PATH</a></li>
+          <li><a href="#que-pasa-si-se-borra">Qué pasa si se borra</a></li>
+          <li><a href="#anadir-una-carpeta">Añadir una carpeta</a></li>
+          <li><a href="#las-demas-variables-set">Las demás variables: set</a></li>
+          <li><a href="#cambiar-el-prompt">Cambiar el prompt</a></li>
+          <li><a href="#una-carpeta-con-letra-de-unidad-subst">Una carpeta con letra de unidad: subst</a></li>
+          <li><a href="#comparar-dos-ficheros-con-fc">Comparar dos ficheros con fc</a></li>
+          <li><a href="#fecha-hora-y-version">Fecha, hora y versión</a></li>
+          <li><a href="#discos-label-format-y-chkdsk">Discos: label, format y chkdsk</a></li>
+          <li><a href="#ejercicio">Ejercicio</a></li>
+          <li><a href="#ej-sin-path">7.1 · Sin PATH</a></li>
+        </ol></li>
+      <li><a href="/guia-cmd/comandos-de-red/"><span class="numero">08</span><span>Comandos de red</span></a></li>
+      <li><a href="/guia-cmd/errores/"><span class="numero">09</span><span>Errores</span></a></li>
+      <li><a href="/guia-cmd/ejercicios-resueltos/"><span class="numero">10</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-cmd/">Comandos de CMD</a> › PATH y sistema</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 7</p>
+  <h1>El PATH y los comandos del sistema</h1>
+  <p class="entradilla">Estos se usan menos, pero en mi examen cayó el PATH: qué es, cómo se borra y cómo se arregla.</p>
+
+  <h2 id="que-es-el-path">Qué es el PATH</h2>
+  <p>Hay dos clases de comandos. <code>dir</code>, <code>cd</code>, <code>copy</code>, <code>del</code> o <code>type</code> los lleva dentro el propio CMD. Otros, como <code>tree</code>, <code>find</code>, <code>sort</code> o <code>xcopy</code>, son programas que están en <code>C:\Windows\System32</code>.</p>
+  <p>Cuando escribes el nombre de un programa, Windows lo busca en la carpeta en la que estás y después en las del PATH, por orden. Es una lista de carpetas separadas por punto y coma, y se ve con <code>path</code>.</p>
+
+  <h2 id="que-pasa-si-se-borra">Qué pasa si se borra</h2>
+  <pre class="salida"><code>C:\TALLER&gt;path ;
+
+C:\TALLER&gt;path
+PATH=(null)
+
+C:\TALLER&gt;tree
+"tree" no se reconoce como un comando interno o externo,
+programa o archivo por lotes ejecutable.
+
+C:\TALLER&gt;dir /b
+CLIENTES
+DRIVERS
+equipos.txt
+FACTURAS</code></pre>
+  <p><code>tree</code> sigue en el disco, pero ya no lo encuentra. <code>dir</code> funciona porque es del CMD. Y un programa se puede abrir igual escribiendo la ruta entera: <code>C:\Windows\System32\tree.com</code>.</p>
+  <p>Para arreglarlo se cierra la ventana y se abre otra. <code>path</code> solo cambia el de esa ventana, no el de Windows.</p>
+
+  <h2 id="anadir-una-carpeta">Añadir una carpeta</h2>
+  <pre data-lenguaje="cmd"><code>path %path%;C:\TALLER</code></pre>
+  <p><code>%path%</code> es lo que ya había. Si lo olvidas y escribes <code>path C:\TALLER</code>, te quedas solo con esa carpeta. En el PATH van carpetas, no ficheros.</p>
+  <p>Para que se quede guardado hay que cambiarlo en Windows: busca «variables de entorno» en el menú Inicio.</p>
+
+  <h2 id="las-demas-variables-set">Las demás variables: set</h2>
+  <pre class="salida"><code>C:\TALLER&gt;set sitio=Taller
+
+C:\TALLER&gt;find "%sitio%" &lt; equipos.txt
+PC05      Taller    Linux     16
+PC06      Taller    windows   4
+
+C:\TALLER&gt;set sitio=</code></pre>
+  <p>Sin nada detrás, <code>set</code> enseña todas las variables. Con un nombre y un valor crea una, y para usarla se escribe entre porcentajes. Si no pones nada detrás del igual, la borra.</p>
+
+  <h2 id="cambiar-el-prompt">Cambiar el prompt</h2>
+  <div class="tabla"><table>
+    <tr><th>Código</th><th>Qué pone</th></tr>
+    <tr><td><code>$p</code></td><td>La carpeta en la que estás</td></tr>
+    <tr><td><code>$g</code></td><td>El signo &gt;</td></tr>
+    <tr><td><code>$q</code></td><td>El signo =</td></tr>
+    <tr><td><code>$d</code> y <code>$t</code></td><td>La fecha y la hora</td></tr>
+    <tr><td><code>$v</code></td><td>La versión de Windows</td></tr>
+    <tr><td><code>$_</code></td><td>Un salto de línea</td></tr>
+  </table></div>
+  <pre class="salida"><code>C:\TALLER&gt;prompt Dime$g
+Dime&gt;prompt $d$g
+25/12/2026&gt;prompt $p$g
+C:\TALLER&gt;</code></pre>
+  <p>El normal es <code>$p$g</code>. Con <code>prompt</code> sin nada vuelve a él.</p>
+
+  <h2 id="una-carpeta-con-letra-de-unidad-subst">Una carpeta con letra de unidad: subst</h2>
+  <pre class="salida"><code>C:\TALLER&gt;subst T: C:\TALLER\DRIVERS
+
+C:\TALLER&gt;dir T:\ /b
+RED
+VIDEO
+
+C:\TALLER&gt;subst T: /d</code></pre>
+  <p>Hasta que la quitas con <code>/d</code>, <code>T:</code> sale en el Explorador como si fuera otro disco. Al cerrar la sesión de Windows también desaparece.</p>
+
+  <h2 id="comparar-dos-ficheros-con-fc">Comparar dos ficheros con fc</h2>
+  <pre class="salida"><code>C:\TALLER&gt;fc FACTURAS\enero.txt FACTURAS\enero.bak
+Comparando archivos FACTURAS\enero.txt y FACTURAS\ENERO.BAK
+***** FACTURAS\enero.txt
+Enero: 420 euros
+***** FACTURAS\ENERO.BAK
+Enero: 400 euros
+*****</code></pre>
+  <p>Enseña las líneas que cambian en cada uno. Si son iguales, contesta «FC: no se han encontrado diferencias».</p>
+
+  <h2 id="fecha-hora-y-version">Fecha, hora y versión</h2>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Qué hace</th></tr>
+    <tr><td><code>date /t</code> y <code>time /t</code></td><td>Enseñan la fecha y la hora</td></tr>
+    <tr><td><code>date</code> y <code>time</code></td><td>Además dejan cambiarlas. Con Intro se quedan igual</td></tr>
+    <tr><td><code>ver</code></td><td>La versión de Windows</td></tr>
+    <tr><td><code>vol</code></td><td>El nombre y el número de serie del disco</td></tr>
+  </table></div>
+
+  <h2 id="discos-label-format-y-chkdsk">Discos: label, format y chkdsk</h2>
+  <p>Necesitan el CMD abierto como administrador. Los ejemplos son para un pendrive que está en <code>E:</code>.</p>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Qué hace</th></tr>
+    <tr><td><code>label E: COPIAS</code></td><td>Le pone de nombre COPIAS</td></tr>
+    <tr><td><code>format E: /fs:exfat /q /v:COPIAS</code></td><td>Lo formatea en rápido, con ese sistema de archivos y ese nombre</td></tr>
+    <tr><td><code>chkdsk E:</code></td><td>Busca errores y no cambia nada</td></tr>
+    <tr><td><code>chkdsk E: /f</code></td><td>Los busca y los arregla</td></tr>
+  </table></div>
+  <div class="aviso cuidado"><strong>format lo borra todo</strong><p>Comprueba la letra antes con <code>vol E:</code> o en el Explorador. En los apuntes salen <code>/s</code> y <code>/u</code>, que eran de MS-DOS: en Windows 11 <code>/s</code> es otra cosa y <code>/u</code> ya no está.</p></div>
+
+  <h2 id="ejercicio">Ejercicio</h2>
+  <section class="ejercicio" id="ej-sin-path">
+    <h3>Ejercicio 7.1 · Sin PATH</h3>
+    <p>Alguien ha escrito <code>path ;</code> en una ventana de CMD. Di cuáles de estas órdenes siguen funcionando en ella: <code>cd ..</code>, <code>sort equipos.txt</code>, <code>type equipos.txt</code>, <code>attrib</code>, <code>copy equipos.txt e.txt</code> y <code>ren e.txt f.txt</code>. ¿Y en otra ventana que ya estaba abierta?</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>Funcionan <code>cd</code>, <code>type</code>, <code>copy</code> y <code>ren</code>, que son del CMD. <code>sort</code> y <code>attrib</code> no, porque son programas de <code>System32</code>. Se puede comprobar con <code>where sort</code>, antes de borrar el PATH: si contesta una ruta, es un programa.</p>
+        <p>En la otra ventana funciona todo. Cada una tiene su propio PATH.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-cmd/buscar-y-ordenar/"><small>← Anterior</small>Buscar y ordenar</a>
+    <a class="siguiente" href="/guia-cmd/comandos-de-red/"><small>Siguiente →</small>Comandos de red</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Comandos de CMD con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

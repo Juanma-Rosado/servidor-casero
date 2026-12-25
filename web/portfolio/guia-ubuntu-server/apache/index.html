@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Configurar Apache en Ubuntu Server: carpeta, puerto, 404 y contraseña</title>
-<meta name="description" content="Cómo cambiar en Apache la carpeta de la web, la página de inicio, el puerto y el error 404, bloquear una IP y poner contraseña. Con el error 403 AH01630 explicado.">
+<title>Configurar Apache en Ubuntu Server: carpeta, puerto y 403</title>
+<meta name="description" content="Cómo cambiar en Apache la carpeta de la web, el puerto y la página del error 404, bloquear una IP y poner contraseña. Y por qué sale el 403 AH01630.">
 <!-- Google puede enseñar las capturas en grande -->
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://juanmarosado.com/guia-ubuntu-server/apache/">
@@ -17,8 +17,8 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Juanma Rosado">
-<meta property="og:title" content="Configurar Apache en Ubuntu Server: carpeta, puerto, 404 y contraseña">
-<meta property="og:description" content="Cómo cambiar en Apache la carpeta de la web, la página de inicio, el puerto y el error 404, bloquear una IP y poner contraseña. Con el error 403 AH01630 explicado.">
+<meta property="og:title" content="Configurar Apache en Ubuntu Server: carpeta, puerto y 403">
+<meta property="og:description" content="Cómo cambiar en Apache la carpeta de la web, el puerto y la página del error 404, bloquear una IP y poner contraseña. Y por qué sale el 403 AH01630.">
 <meta property="og:url" content="https://juanmarosado.com/guia-ubuntu-server/apache/">
 <meta property="og:image" content="https://juanmarosado.com/guia-ubuntu-server/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -32,14 +32,14 @@
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "Configurar Apache en Ubuntu Server: carpeta, puerto, 404 y contraseña",
-      "description": "Cómo cambiar en Apache la carpeta de la web, la página de inicio, el puerto y el error 404, bloquear una IP y poner contraseña. Con el error 403 AH01630 explicado.",
+      "headline": "Configurar Apache en Ubuntu Server: carpeta, puerto y 403",
+      "description": "Cómo cambiar en Apache la carpeta de la web, el puerto y la página del error 404, bloquear una IP y poner contraseña. Y por qué sale el 403 AH01630.",
       "image": "https://juanmarosado.com/guia-ubuntu-server/img/og.png",
       "url": "https://juanmarosado.com/guia-ubuntu-server/apache/",
       "mainEntityOfPage": "https://juanmarosado.com/guia-ubuntu-server/apache/",
       "inLanguage": "es",
       "datePublished": "2026-12-24",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "author": {
         "@type": "Person",
         "@id": "https://juanmarosado.com/#persona",
@@ -79,7 +79,7 @@
 <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
 <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/comun/css/fonts.css">
-<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
 <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body>
@@ -113,6 +113,10 @@
       <li><a href="/guia-ubuntu-server/ftp-proftpd/"><span class="numero">05</span><span>Servidor FTP con ProFTPD</span></a></li>
       <li><a href="/guia-ubuntu-server/dhcp/"><span class="numero">06</span><span>Servidor DHCP</span></a></li>
       <li><a href="/guia-ubuntu-server/wordpress/"><span class="numero">07</span><span>Pasar WordPress de XAMPP al servidor</span></a></li>
+      <li><a href="/guia-ubuntu-server/cron-y-anacron/"><span class="numero">08</span><span>Cron y anacron</span></a></li>
+      <li><a href="/guia-ubuntu-server/anadir-un-disco/"><span class="numero">09</span><span>Añadir un disco</span></a></li>
+      <li><a href="/guia-ubuntu-server/cuotas-de-disco/"><span class="numero">10</span><span>Cuotas de disco</span></a></li>
+      <li><a href="/guia-ubuntu-server/copias-con-tar-y-cron/"><span class="numero">11</span><span>Copias con tar y cron</span></a></li>
     </ol>
   </aside>
 
@@ -180,6 +184,7 @@ DirectoryIndex principal.html</code></pre>
   <pre data-lenguaje="apache"><code>&lt;VirtualHost *:800&gt;</code></pre>
   <p>Esta vez reinicia con <code>sudo systemctl restart apache2</code>. Para entrar hay que poner el puerto: <code>http://192.168.50.20:800</code>.</p>
   <p>Si cambias solo <code>ports.conf</code>, Apache arranca, pero enseña la página de bienvenida en vez de la tuya. Ninguna web está puesta en el 800 y usa la carpeta por defecto.</p>
+  <p>Cuando lo hayas probado, deja otra vez el 80 en los dos sitios y reinicia. Lo que viene después en la guía usa el 80.</p>
   <h3>Address already in use: could not bind to address</h3>
   <pre class="salida"><code>(98)Address already in use: AH00072: make_sock: could not bind to address 0.0.0.0:22
 no listening sockets available, shutting down</code></pre>
@@ -187,13 +192,13 @@ no listening sockets available, shutting down</code></pre>
 
   <h2 id="5-personalizar-el-error-404">5. Personalizar el error 404</h2>
   <p>Al final de <code>apache2.conf</code> se puede poner una de estas tres líneas:</p>
-  <pre data-lenguaje="apache"><code># Un texto
-ErrorDocument 404 "Esta página no existe"
+  <pre data-lenguaje="apache"><code># Un texto, sin tildes
+ErrorDocument 404 "No encuentro lo que buscas"
 # Una página tuya
 ErrorDocument 404 /error404.html
 # Otra web
 ErrorDocument 404 https://juanmarosado.com/</code></pre>
-  <p>La segunda es la mejor. La ruta empieza en la carpeta de la web, no en el disco: <code>/error404.html</code> es <code>/www/web/error404.html</code>. Si pones la ruta completa del disco, no la encuentra y sale esto:</p>
+  <p>En la primera no pongas tildes: Apache manda ese texto con otra codificación y saldrían mal. La segunda es la mejor. La ruta empieza en la carpeta de la web, no en el disco: <code>/error404.html</code> es <code>/www/web/error404.html</code>. Si pones la ruta completa del disco, no la encuentra y sale esto:</p>
   <pre class="salida"><code>Additionally, a 404 Not Found error was encountered while trying to use an ErrorDocument to handle the request.</code></pre>
   <p>Con la tercera, el navegador recibe un <code>302</code> en lugar de un <code>404</code>. Google no se entera de que la página ya no existe.</p>
 
@@ -281,12 +286,12 @@ sudo systemctl reload apache2</code></pre>
       </a>
       <span><i>Ubuntu Server en VirtualBox</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
     </p>
-    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
-    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
   </div>
   </div></main>
 </div>
-<script src="/js/main.js?v=20261126d"></script>
-<script src="/comun/js/guia.js?v=20261224"></script>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
 </body>
 </html>

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comodines * y ? en CMD, con un probador online</title>
+<meta name="description" content="Qué significan el asterisco y la interrogación en CMD, las tres trampas que tienen y un probador para ver qué ficheros salen con cada patrón. Con ejercicios.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-cmd/comodines/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Comodines * y ? en CMD, con un probador online">
+<meta property="og:description" content="Qué significan el asterisco y la interrogación en CMD, las tres trampas que tienen y un probador para ver qué ficheros salen con cada patrón. Con ejercicios.">
+<meta property="og:url" content="https://juanmarosado.com/guia-cmd/comodines/">
+<meta property="og:image" content="https://juanmarosado.com/guia-cmd/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: comandos de CMD con ejercicios resueltos y un probador de comodines">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Comodines * y ? en CMD, con un probador online",
+      "description": "Qué significan el asterisco y la interrogación en CMD, las tres trampas que tienen y un probador para ver qué ficheros salen con cada patrón. Con ejercicios.",
+      "image": "https://juanmarosado.com/guia-cmd/img/og.png",
+      "url": "https://juanmarosado.com/guia-cmd/comodines/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-cmd/comodines/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Comandos de CMD",
+          "item": "https://juanmarosado.com/guia-cmd/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Comodines * y ?",
+          "item": "https://juanmarosado.com/guia-cmd/comodines/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-cmd/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Comodines * y ?</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Comandos de CMD</p>
+    <p class="lateral__subtitulo">Con ejercicios y probador de comodines</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-cmd/"><span class="numero">00</span><span>Qué es y lista</span></a></li>
+      <li><a href="/guia-cmd/rutas/"><span class="numero">01</span><span>Rutas y carpetas</span></a></li>
+      <li><a href="/guia-cmd/dir/"><span class="numero">02</span><span>dir</span></a></li>
+      <li><a href="/guia-cmd/comodines/" aria-current="page"><span class="numero">03</span><span>Comodines * y ?</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#como-funcionan">Cómo funcionan</a></li>
+          <li><a href="#las-tres-trampas">Las tres trampas</a></li>
+          <li><a href="#como-se-traduce-un-enunciado">Cómo se traduce un enunciado</a></li>
+          <li><a href="#probador-de-comodines">Probador de comodines</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-que-patron">3.1 · Escribe el patrón</a></li>
+          <li><a href="#ej-que-sale">3.2 · ¿Qué sale?</a></li>
+        </ol></li>
+      <li><a href="/guia-cmd/copiar-mover-y-borrar/"><span class="numero">04</span><span>Copiar, mover y borrar</span></a></li>
+      <li><a href="/guia-cmd/attrib/"><span class="numero">05</span><span>attrib</span></a></li>
+      <li><a href="/guia-cmd/buscar-y-ordenar/"><span class="numero">06</span><span>Buscar y ordenar</span></a></li>
+      <li><a href="/guia-cmd/path-y-sistema/"><span class="numero">07</span><span>PATH y sistema</span></a></li>
+      <li><a href="/guia-cmd/comandos-de-red/"><span class="numero">08</span><span>Comandos de red</span></a></li>
+      <li><a href="/guia-cmd/errores/"><span class="numero">09</span><span>Errores</span></a></li>
+      <li><a href="/guia-cmd/ejercicios-resueltos/"><span class="numero">10</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-cmd/">Comandos de CMD</a> › Comodines * y ?</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 3</p>
+  <h1>Los comodines * y ?</h1>
+  <p class="entradilla">Sirven para elegir varios ficheros con una sola orden. El asterisco vale por cualquier cosa y la interrogación, por una letra. Funcionan en <code>dir</code>, <code>copy</code>, <code>move</code>, <code>ren</code>, <code>del</code> y <code>attrib</code>.</p>
+
+  <h2 id="como-funcionan">Cómo funcionan</h2>
+  <ul>
+    <li><code>*</code> vale por las letras que haga falta, y también por ninguna.</li>
+    <li><code>?</code> vale por una letra cualquiera, y solo una.</li>
+  </ul>
+  <p>Con los ficheros de <code>DRIVERS\RED</code>:</p>
+  <div class="tabla"><table>
+    <tr><th>Patrón</th><th>Qué pide</th><th>Salen</th></tr>
+    <tr><td><code>*.inf</code></td><td>Que la extensión sea inf</td><td><code>e1000.inf</code>, <code>rtl8139.inf</code>, <code>rtl8168.inf</code></td></tr>
+    <tr><td><code>r*</code></td><td>Que empiece por r</td><td><code>rtl8139.inf</code>, <code>rtl8139.sys</code>, <code>rtl8168.inf</code>, <code>rtl8168.sys</code></td></tr>
+    <tr><td><code>*8.*</code></td><td>Que el nombre termine en 8</td><td><code>rtl8168.inf</code>, <code>rtl8168.sys</code></td></tr>
+    <tr><td><code>*39*</code></td><td>Que tenga 39 en algún sitio</td><td><code>rtl8139.inf</code>, <code>rtl8139.sys</code></td></tr>
+    <tr><td><code>?1*</code></td><td>Que la segunda letra sea un 1</td><td><code>e1000.inf</code>, <code>e1000.sys</code></td></tr>
+    <tr><td><code>rtl81?8.sys</code></td><td>Que solo cambie una letra</td><td><code>rtl8168.sys</code></td></tr>
+    <tr><td><code>???????.sys</code></td><td>Siete letras y extensión sys</td><td><code>e1000.sys</code>, <code>rtl8139.sys</code>, <code>rtl8168.sys</code></td></tr>
+  </table></div>
+  <p>La última fila tiene truco, y es la primera de las trampas.</p>
+
+  <h2 id="las-tres-trampas">Las tres trampas</h2>
+  <h3>? al final también vale por nada</h3>
+  <p><code>???????.sys</code> parece que pide siete letras justas, pero sale <code>e1000.sys</code>, que tiene cinco. Al final del nombre, o justo antes del punto, la interrogación puede quedarse sin letra. Significa «siete letras como mucho».</p>
+  <h3>*.htm también saca los .html</h3>
+  <pre data-lenguaje="cmd"><code>dir *.htm /b</code></pre>
+  <pre class="salida"><code>leeme.html</code></pre>
+  <p>Windows puede guardar de cada fichero dos nombres: el suyo y otro corto de los tiempos de MS-DOS, con ocho letras y tres de extensión. <code>dir</code> mira los dos. Los cortos se ven con <code>dir /x</code>, y aquí el de <code>leeme.html</code> es <code>LEEME~1.HTM</code>. Pasa con cualquier patrón que tenga tres letras de extensión, así que cuidado con <code>del *.htm</code>.</p>
+  <p>Depende del disco. En los que se han formateado hace poco no suele haber nombres cortos.</p>
+  <h3>*.* son todos</h3>
+  <p>Aunque lleve un punto, <code>*.*</code> saca también los ficheros sin extensión y las carpetas. Es lo mismo que <code>*</code>. Para ver solo lo que no tiene extensión se pone <code>*.</code>, con el punto al final.</p>
+
+  <h2 id="como-se-traduce-un-enunciado">Cómo se traduce un enunciado</h2>
+  <div class="tabla"><table class="patrones">
+    <tr><th>Lo que piden</th><th>Patrón</th></tr>
+    <tr><td>Que empiece por d</td><td><code>d*</code></td></tr>
+    <tr><td>Que el nombre termine en s</td><td><code>*s.*</code></td></tr>
+    <tr><td>Que contenga win</td><td><code>*win*</code></td></tr>
+    <tr><td>Que empiece por v y la tercera letra sea una i</td><td><code>v?i*</code></td></tr>
+    <tr><td>Que la segunda sea una o y tenga una e a partir de la cuarta</td><td><code>?o?*e*</code></td></tr>
+    <tr><td>Que la extensión contenga una l</td><td><code>*.*l*</code></td></tr>
+    <tr><td>Que la extensión empiece por d y tenga tres letras o menos</td><td><code>*.d??</code></td></tr>
+  </table></div>
+  <p>Cuenta las posiciones con interrogaciones. Si piden algo en la tercera letra, delante van dos <code>?</code>. Si piden «a partir de la cuarta», delante van tres posiciones y después un <code>*</code>.</p>
+
+  <h2 id="probador-de-comodines">Probador de comodines</h2>
+  <p>Escribe un patrón y mira qué ficheros salen. La lista se puede cambiar.</p>
+  <noscript><div class="aviso cuidado"><strong>Hace falta JavaScript</strong><p>Sin él solo se ve el resultado del ejemplo.</p></div></noscript>
+  <form class="calculadora probador" id="probador">
+    <p><label for="pro-patron">Patrón</label><input id="pro-patron" name="patron" value="?1*" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false"></p>
+    <p><label for="pro-nombres">Ficheros, uno por línea</label><textarea id="pro-nombres" name="nombres" rows="8" autocapitalize="none" spellcheck="false">e1000.inf
+e1000.sys
+leeme.html
+leeme.txt
+rtl8139.inf
+rtl8139.sys
+rtl8168.inf
+rtl8168.sys</textarea></p>
+    <p class="calculadora__error" role="alert" hidden></p>
+  </form>
+  <div id="probador-resultado">
+    <p id="pro-resumen" role="status">Salen 2 de 8.</p>
+    <div class="tabla"><table id="pro-tabla"><tr><th>Fichero</th><th>¿Sale?</th></tr><tr class="sale"><td>e1000.inf</td><td>Sí</td></tr><tr class="sale"><td>e1000.sys</td><td>Sí</td></tr><tr><td>leeme.html</td><td>No</td></tr><tr><td>leeme.txt</td><td>No</td></tr><tr><td>rtl8139.inf</td><td>No</td></tr><tr><td>rtl8139.sys</td><td>No</td></tr><tr><td>rtl8168.inf</td><td>No</td></tr><tr><td>rtl8168.sys</td><td>No</td></tr></table></div>
+  </div>
+  <p class="nota">Mira solo el nombre completo. Con un patrón como <code>*.htm</code>, en tu disco pueden salir además los <code>.html</code>. Lo que escribes no se manda a ningún sitio.</p>
+  <script src="/guia-cmd/js/comodines.js?v=20261225" defer></script>
+  <p>En Linux no son iguales: <code>*.*</code> solo saca los que llevan un punto en el nombre. Lo tienes en la <a href="/guia-linux/rutas-y-ls/">guía de Linux</a>.</p>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-que-patron">
+    <h3>Ejercicio 3.1 · Escribe el patrón</h3>
+    <p>En una carpeta están <code>router1.cfg</code>, <code>router2.cfg</code>, <code>router10.cfg</code>, <code>switch1.cfg</code>, <code>switch1.old</code>, <code>red.txt</code> y <code>redes.docx</code>. Escribe un patrón para sacar:</p>
+    <ol>
+      <li>Los de los routers.</li>
+      <li>Los que llevan un 1 al final del nombre.</li>
+      <li><code>router1.cfg</code> y <code>router2.cfg</code>, pero no <code>router10.cfg</code>.</li>
+      <li>Los que tienen una <code>d</code> en la extensión.</li>
+      <li>Los que tienen una <code>e</code> en la segunda letra.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <div class="tabla"><table>
+          <tr><th></th><th>Patrón</th><th>Salen</th></tr>
+          <tr><td>1</td><td><code>router*</code></td><td><code>router1.cfg</code>, <code>router2.cfg</code>, <code>router10.cfg</code></td></tr>
+          <tr><td>2</td><td><code>*1.*</code></td><td><code>router1.cfg</code>, <code>switch1.cfg</code>, <code>switch1.old</code></td></tr>
+          <tr><td>3</td><td><code>router?.cfg</code></td><td><code>router1.cfg</code>, <code>router2.cfg</code></td></tr>
+          <tr><td>4</td><td><code>*.*d*</code></td><td><code>switch1.old</code>, <code>redes.docx</code></td></tr>
+          <tr><td>5</td><td><code>?e*</code></td><td><code>red.txt</code>, <code>redes.docx</code></td></tr>
+        </table></div>
+        <p>En el 1 también vale <code>ro*</code>. Hay más de una solución: lo que importa es que no salga ninguno de más.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-que-sale">
+    <h3>Ejercicio 3.2 · ¿Qué sale?</h3>
+    <p>En la misma carpeta, di qué ficheros salen con <code>*.???</code>, <code>red*</code>, <code>*e*.*g</code> y <code>??????</code>.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <div class="tabla"><table>
+          <tr><th></th><th>Patrón</th><th>Salen</th></tr>
+          <tr><td>1</td><td><code>*.???</code></td><td><code>router1.cfg</code>, <code>router2.cfg</code>, <code>router10.cfg</code>, <code>switch1.cfg</code>, <code>switch1.old</code>, <code>red.txt</code></td></tr>
+          <tr><td>2</td><td><code>red*</code></td><td><code>red.txt</code>, <code>redes.docx</code></td></tr>
+          <tr><td>3</td><td><code>*e*.*g</code></td><td><code>router1.cfg</code>, <code>router2.cfg</code>, <code>router10.cfg</code></td></tr>
+          <tr><td>4</td><td><code>??????</code></td><td>Ninguno</td></tr>
+        </table></div>
+        <p>Con el primero no sale <code>redes.docx</code>, que tiene cuatro letras de extensión. En un disco con nombres cortos sí saldría, por la segunda trampa.</p>
+        <p>Con el último no sale ninguno. No lleva punto, así que pide un nombre de seis letras o menos y sin extensión.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-cmd/dir/"><small>← Anterior</small>dir</a>
+    <a class="siguiente" href="/guia-cmd/copiar-mover-y-borrar/"><small>Siguiente →</small>Copiar, mover y borrar</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Comandos de CMD con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

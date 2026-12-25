@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comandos de CMD: lista con ejemplos y ejercicios</title>
+<meta name="description" content="Los comandos de CMD (MS-DOS) que dimos en clase: dir, cd, copy, xcopy, attrib, find, ping… Con lo que contesta cada uno, 19 ejercicios resueltos y los errores.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-cmd/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Comandos de CMD: lista con ejemplos y ejercicios">
+<meta property="og:description" content="Los comandos de CMD (MS-DOS) que dimos en clase: dir, cd, copy, xcopy, attrib, find, ping… Con lo que contesta cada uno, 19 ejercicios resueltos y los errores.">
+<meta property="og:url" content="https://juanmarosado.com/guia-cmd/">
+<meta property="og:image" content="https://juanmarosado.com/guia-cmd/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: comandos de CMD con ejercicios resueltos y un probador de comodines">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Comandos de CMD: lista con ejemplos y ejercicios",
+      "description": "Los comandos de CMD (MS-DOS) que dimos en clase: dir, cd, copy, xcopy, attrib, find, ping… Con lo que contesta cada uno, 19 ejercicios resueltos y los errores.",
+      "image": "https://juanmarosado.com/guia-cmd/img/og.png",
+      "url": "https://juanmarosado.com/guia-cmd/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-cmd/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Comandos de CMD",
+          "item": "https://juanmarosado.com/guia-cmd/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-cmd/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Qué es y lista</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Comandos de CMD</p>
+    <p class="lateral__subtitulo">Con ejercicios y probador de comodines</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-cmd/" aria-current="page"><span class="numero">00</span><span>Qué es y lista</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#abrir-el-cmd">Abrir el CMD</a></li>
+          <li><a href="#la-carpeta-de-practicas">La carpeta de prácticas</a></li>
+          <li><a href="#lista-de-comandos">Lista de comandos</a></li>
+          <li><a href="#capitulos">Capítulos</a></li>
+          <li><a href="#fuentes">Fuentes</a></li>
+        </ol></li>
+      <li><a href="/guia-cmd/rutas/"><span class="numero">01</span><span>Rutas y carpetas</span></a></li>
+      <li><a href="/guia-cmd/dir/"><span class="numero">02</span><span>dir</span></a></li>
+      <li><a href="/guia-cmd/comodines/"><span class="numero">03</span><span>Comodines * y ?</span></a></li>
+      <li><a href="/guia-cmd/copiar-mover-y-borrar/"><span class="numero">04</span><span>Copiar, mover y borrar</span></a></li>
+      <li><a href="/guia-cmd/attrib/"><span class="numero">05</span><span>attrib</span></a></li>
+      <li><a href="/guia-cmd/buscar-y-ordenar/"><span class="numero">06</span><span>Buscar y ordenar</span></a></li>
+      <li><a href="/guia-cmd/path-y-sistema/"><span class="numero">07</span><span>PATH y sistema</span></a></li>
+      <li><a href="/guia-cmd/comandos-de-red/"><span class="numero">08</span><span>Comandos de red</span></a></li>
+      <li><a href="/guia-cmd/errores/"><span class="numero">09</span><span>Errores</span></a></li>
+      <li><a href="/guia-cmd/ejercicios-resueltos/"><span class="numero">10</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › Comandos de CMD</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Sistemas Operativos Monopuesto · 1.º SMR</p>
+  <h1>Comandos de CMD con ejercicios resueltos</h1>
+  <p class="entradilla">El CMD es la ventana negra de Windows donde se escriben los comandos. En clase le llamábamos MS-DOS, porque casi todos vienen de allí. Aquí están los que dimos, con lo que contesta cada uno en Windows 11.</p>
+  <ul class="ficha">
+    <li><b>Comandos:</b> 36</li>
+    <li><b>Ejercicios:</b> 19 resueltos</li>
+    <li><b>Probado en:</b> Windows 11</li>
+    <li><b>Última revisión:</b> 25 de diciembre de 2026</li>
+  </ul>
+
+  <h2 id="abrir-el-cmd">Abrir el CMD</h2>
+  <p>Pulsa <kbd>Windows</kbd> + <kbd>R</kbd>, escribe <code>cmd</code> y pulsa Intro. También sale en el menú Inicio como «Símbolo del sistema».</p>
+  <figure class="captura"><img src="/guia-cmd/img/cmd.webp" width="846" height="453" alt="Ventana del CMD en Windows 11. En la carpeta TALLER se han escrito dir /b, cd, type y find, y debajo de cada uno sale lo que contesta" loading="lazy"><figcaption>Así se ve en Windows 11. El prompt cambia al entrar en otra carpeta.</figcaption></figure>
+  <p>Lo que hay al principio de la línea es el prompt, y dice en qué carpeta estás. En <code>C:\TALLER&gt;</code> estás en la carpeta <code>TALLER</code> de la unidad <code>C:</code>.</p>
+  <ul>
+    <li>Da igual escribir en mayúsculas o en minúsculas: <code>DIR</code> y <code>dir</code> son lo mismo.</li>
+    <li>Con la flecha hacia arriba vuelve la orden anterior. Con el tabulador se completan los nombres.</li>
+    <li><kbd>Ctrl</kbd> + <kbd>C</kbd> corta una orden que no termina y <code>cls</code> borra la pantalla.</li>
+    <li>La ayuda de cada comando sale con <code>/?</code> detrás, por ejemplo <code>dir /?</code>. Con <code>help dir</code> sale lo mismo.</li>
+  </ul>
+  <p>Los comandos que cambian un disco, como <code>format</code> o <code>chkdsk</code>, necesitan permisos. Para esos abre el CMD con el botón derecho y «Ejecutar como administrador».</p>
+
+  <h2 id="la-carpeta-de-practicas">La carpeta de prácticas</h2>
+  <p>Todos los ejemplos son con esta carpeta, la de un taller de ordenadores:</p>
+  <pre class="salida"><code>C:\TALLER
+│   equipos.txt
+├───CLIENTES
+│   ├───2025
+│   └───2026
+├───DRIVERS
+│   ├───RED
+│   │       e1000.inf
+│   │       e1000.sys
+│   │       leeme.html
+│   │       leeme.txt
+│   │       rtl8139.inf
+│   │       rtl8139.sys
+│   │       rtl8168.inf
+│   │       rtl8168.sys
+│   └───VIDEO
+└───FACTURAS
+        enero.bak
+        enero.txt
+        febrero.txt
+        marzo.txt
+        total.dat</code></pre>
+  <p>Para hacerla en tu PC, copia esto y pégalo en el CMD:</p>
+  <pre data-lenguaje="cmd"><code>md C:\TALLER\CLIENTES\2025 C:\TALLER\CLIENTES\2026
+md C:\TALLER\DRIVERS\RED C:\TALLER\DRIVERS\VIDEO C:\TALLER\FACTURAS
+cd /d C:\TALLER\DRIVERS\RED
+type nul &gt; e1000.inf
+type nul &gt; e1000.sys
+type nul &gt; leeme.html
+type nul &gt; leeme.txt
+type nul &gt; rtl8139.inf
+type nul &gt; rtl8139.sys
+type nul &gt; rtl8168.inf
+type nul &gt; rtl8168.sys
+cd /d C:\TALLER\FACTURAS
+type nul &gt; enero.bak
+type nul &gt; enero.txt
+type nul &gt; febrero.txt
+type nul &gt; marzo.txt
+type nul &gt; total.dat
+cd ..
+notepad equipos.txt</code></pre>
+  <p><code>type nul &gt;</code> crea un fichero vacío. La última línea abre el Bloc de notas. Pega esta tabla y guárdala. Cada columna empieza en su sitio, en las posiciones 1, 11, 21 y 31:</p>
+  <pre data-lenguaje="equipos.txt"><code>PC01      Aula1     Windows   16
+PC02      Aula1     Linux     8
+PC03      Aula2     Windows   8
+PC04      Aula2     Windows   32
+PC05      Taller    Linux     16
+PC06      Taller    windows   4
+PC07      Aula1     Windows   8</code></pre>
+  <div class="aviso cuidado"><strong>No practiques con tus documentos</strong><p>Lo que borras con <code>del</code> o con <code>rd</code> no pasa por la Papelera, así que después no se puede restaurar.</p></div>
+
+  <h2 id="lista-de-comandos">Lista de comandos</h2>
+  <div class="tabla"><table>
+    <tr><th>Comando</th><th>Para qué</th><th>Capítulo</th></tr>
+    <tr><td><code>cd</code></td><td>Cambiar de carpeta</td><td rowspan="4"><a href="/guia-cmd/rutas/">Rutas y carpetas</a></td></tr>
+    <tr><td><code>md</code></td><td>Crear carpetas</td></tr>
+    <tr><td><code>rd</code></td><td>Borrar carpetas</td></tr>
+    <tr><td><code>tree</code></td><td>Ver el árbol de carpetas</td></tr>
+    <tr><td><code>dir</code></td><td>Ver lo que hay en una carpeta</td><td><a href="/guia-cmd/dir/">dir</a> y <a href="/guia-cmd/comodines/">comodines</a></td></tr>
+    <tr><td><code>copy</code></td><td>Copiar ficheros o unir varios en uno</td><td rowspan="5"><a href="/guia-cmd/copiar-mover-y-borrar/">Copiar, mover y borrar</a></td></tr>
+    <tr><td><code>xcopy</code></td><td>Copiar carpetas con todo lo que tienen dentro</td></tr>
+    <tr><td><code>move</code></td><td>Mover ficheros y carpetas</td></tr>
+    <tr><td><code>ren</code></td><td>Cambiar el nombre</td></tr>
+    <tr><td><code>del</code></td><td>Borrar ficheros</td></tr>
+    <tr><td><code>attrib</code></td><td>Ocultar o proteger ficheros</td><td><a href="/guia-cmd/attrib/">attrib</a></td></tr>
+    <tr><td><code>type</code></td><td>Ver el contenido de un fichero</td><td rowspan="4"><a href="/guia-cmd/buscar-y-ordenar/">Buscar y ordenar</a></td></tr>
+    <tr><td><code>more</code></td><td>Parar en cada pantalla</td></tr>
+    <tr><td><code>find</code></td><td>Buscar las líneas que tienen un texto</td></tr>
+    <tr><td><code>sort</code></td><td>Ordenar líneas</td></tr>
+    <tr><td><code>ver</code> y <code>vol</code></td><td>La versión de Windows y el nombre del disco</td><td rowspan="8"><a href="/guia-cmd/path-y-sistema/">PATH y sistema</a></td></tr>
+    <tr><td><code>date</code> y <code>time</code></td><td>La fecha y la hora</td></tr>
+    <tr><td><code>prompt</code></td><td>Cambiar el prompt</td></tr>
+    <tr><td><code>path</code> y <code>set</code></td><td>Dónde busca Windows los programas, y las demás variables</td></tr>
+    <tr><td><code>subst</code></td><td>Ponerle una letra de unidad a una carpeta</td></tr>
+    <tr><td><code>fc</code></td><td>Comparar dos ficheros</td></tr>
+    <tr><td><code>format</code> y <code>label</code></td><td>Formatear un disco y ponerle nombre</td></tr>
+    <tr><td><code>chkdsk</code></td><td>Buscar errores en un disco</td></tr>
+    <tr><td><code>ipconfig</code></td><td>La IP, la máscara y el router de tu equipo</td><td rowspan="6"><a href="/guia-cmd/comandos-de-red/">Comandos de red</a></td></tr>
+    <tr><td><code>ping</code></td><td>Si llegas a otro equipo</td></tr>
+    <tr><td><code>nslookup</code></td><td>La IP de una web</td></tr>
+    <tr><td><code>tracert</code></td><td>Los routers por los que pasas</td></tr>
+    <tr><td><code>netstat</code></td><td>Las conexiones y los puertos abiertos</td></tr>
+    <tr><td><code>arp</code></td><td>Las MAC de tu red</td></tr>
+    <tr><td><code>cls</code>, <code>help</code> y <code>chcp</code></td><td>Borrar la pantalla, la ayuda y las tildes</td><td>Esta página y <a href="/guia-cmd/buscar-y-ordenar/">Buscar y ordenar</a></td></tr>
+  </table></div>
+  <p>En los apuntes salen además <code>diskcopy</code>, <code>diskcomp</code> y las opciones de <code>format</code> para disquetes de arranque. Son de cuando había disquetera y aquí no los he puesto.</p>
+
+  <h2 id="capitulos">Capítulos</h2>
+  <div class="tabla"><table>
+    <tr><th>Capítulo</th><th>Qué explica</th></tr>
+    <tr><td><a href="/guia-cmd/rutas/">1. Rutas y carpetas</a></td><td>Absolutas y relativas, con <code>cd</code>, <code>md</code>, <code>rd</code> y <code>tree</code></td></tr>
+    <tr><td><a href="/guia-cmd/dir/">2. dir</a></td><td>Ordenar por tamaño, ver los ocultos o buscar en las subcarpetas</td></tr>
+    <tr><td><a href="/guia-cmd/comodines/">3. Comodines * y ?</a></td><td>Con un probador para ver qué ficheros salen</td></tr>
+    <tr><td><a href="/guia-cmd/copiar-mover-y-borrar/">4. Copiar, mover y borrar</a></td><td><code>copy</code>, <code>xcopy</code>, <code>move</code>, <code>ren</code> y <code>del</code></td></tr>
+    <tr><td><a href="/guia-cmd/attrib/">5. attrib</a></td><td>Solo lectura, oculto, sistema y archivo</td></tr>
+    <tr><td><a href="/guia-cmd/buscar-y-ordenar/">6. Buscar y ordenar</a></td><td><code>find</code> y <code>sort</code>, y qué hacen &gt;, &gt;&gt;, &lt; y |</td></tr>
+    <tr><td><a href="/guia-cmd/path-y-sistema/">7. PATH y sistema</a></td><td>Qué pasa si se borra el PATH, <code>prompt</code>, <code>subst</code> y <code>format</code></td></tr>
+    <tr><td><a href="/guia-cmd/comandos-de-red/">8. Comandos de red</a></td><td><code>ping</code>, <code>ipconfig</code>, <code>tracert</code> y cómo saber qué falla sin Internet</td></tr>
+    <tr><td><a href="/guia-cmd/errores/">9. Errores</a></td><td>Qué significa cada mensaje y cómo se arregla</td></tr>
+    <tr><td><a href="/guia-cmd/ejercicios-resueltos/">10. Ejercicios resueltos</a></td><td>Siete más largos, y uno es como los de examen</td></tr>
+  </table></div>
+
+  <h2 id="fuentes">Fuentes</h2>
+  <ul>
+    <li>Lo que di en Sistemas Operativos Monopuesto, 1.º de SMR, IES Belén (Málaga). La carpeta del taller y los enunciados son míos.</li>
+    <li><a href="https://learn.microsoft.com/es-es/windows-server/administration/windows-commands/windows-commands" target="_blank" rel="noopener">Los comandos de Windows en la documentación de Microsoft</a>, de la A a la Z.</li>
+  </ul>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <span></span>
+    <a class="siguiente" href="/guia-cmd/rutas/"><small>Siguiente →</small>Rutas y carpetas</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Comandos de CMD con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

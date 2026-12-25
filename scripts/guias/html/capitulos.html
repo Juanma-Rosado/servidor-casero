@@ -53,7 +53,7 @@
     <li>Material de clase: Lenguajes de Marcas y Sistemas de Gestión de Información, tema 2, 1.º DAW, IES Belén (Málaga).</li>
     <li><a href="https://developer.mozilla.org/es/docs/Web/HTML" target="_blank" rel="noopener">Documentación de HTML de MDN</a>, la referencia que más he usado para mirar cada etiqueta y sus atributos.</li>
     <li><a href="https://html.spec.whatwg.org/multipage/" target="_blank" rel="noopener">El estándar de HTML</a>, que dice qué puede ir dentro de qué.</li>
-    <li><a href="https://validator.w3.org/" target="_blank" rel="noopener">El validador del W3C</a>, para comprobar los ejercicios.</li>
+    <li><a href="https://validator.w3.org/" target="_blank" rel="noopener">El validador del W3C</a>, para comprobar los ejercicios. En diciembre de 2026 está cerrado por un problema de seguridad.</li>
   </ul>
 </article>
 
@@ -63,7 +63,7 @@
   data-descripcion="La plantilla básica de HTML5 para copiar, qué hace cada línea del head y del body, cómo abrirla en el navegador y los fallos más comunes al empezar.">
   <p class="antetitulo">Capítulo 1 · Tema 2</p>
   <h1>Estructura básica de una página HTML</h1>
-  <p class="entradilla">Todas las páginas empiezan igual. Esta es la plantilla de la que salen los ejercicios de la guía, y debajo está lo que hace cada línea.</p>
+  <p class="entradilla">Todas las páginas empiezan igual. Esta es la plantilla, y debajo está lo que hace cada línea.</p>
 
   <pre data-lenguaje="html"><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="es"&gt;
@@ -87,7 +87,7 @@
     <tr><td><code>&lt;head&gt;</code></td><td>Datos de la página que no se ven.</td></tr>
     <tr><td><code>&lt;meta charset="UTF-8"&gt;</code></td><td>La codificación del texto. Sin ella, las tildes y la ñ pueden salir rotas.</td></tr>
     <tr><td><code>&lt;meta name="viewport" …&gt;</code></td><td>Para el móvil. Sin ella, el móvil enseña la página en pequeño, como si fuera la pantalla de un ordenador, y hay que ampliar para leer.</td></tr>
-    <tr><td><code>&lt;title&gt;</code></td><td>El texto de la pestaña. Es también el título que sale en Google.</td></tr>
+    <tr><td><code>&lt;title&gt;</code></td><td>El texto de la pestaña. Suele ser también el título que sale en Google.</td></tr>
     <tr><td><code>&lt;body&gt;</code></td><td>Todo lo que se ve en la página.</td></tr>
   </table></div>
   <p>Lo que hay entre <code>&lt;!--</code> y <code>--&gt;</code> es un comentario. El navegador no lo enseña, pero cualquiera puede leerlo en el código, así que ahí no se escribe nada privado.</p>
@@ -146,12 +146,12 @@
   <div class="tabla"><table>
     <tr><th>Lo que pasa</th><th>Por qué</th></tr>
     <tr><td>En vez de la página se ve el código</td><td>El archivo se ha guardado como <code>index.html.txt</code>. En el Bloc de notas, al guardar, elige <b>Todos los archivos</b>.</td></tr>
-    <tr><td>Sale <code>canciÃ³n</code> en vez de «canción»</td><td>Falta el <code>&lt;meta charset="UTF-8"&gt;</code> o el archivo se guardó con otra codificación.</td></tr>
+    <tr><td>Sale <code>canciÃ³n</code> en vez de «canción»</td><td>Falta el <code>&lt;meta charset="UTF-8"&gt;</code>. Si lo que sale es un rombo con una interrogación, es al revés: el <code>meta</code> está, pero el archivo no se guardó en UTF-8.</td></tr>
     <tr><td>Los cambios no se ven</td><td>No has guardado, o el navegador tiene abierto otro archivo. Mira la dirección de arriba.</td></tr>
     <tr><td>Desde un punto todo sale en negrita o como enlace</td><td>Hay una etiqueta sin cerrar ahí.</td></tr>
   </table></div>
   <div class="aviso cuidado"><strong>El navegador perdona los errores, pero no los arregla bien</strong>
-    <p>Si te olvidas de cerrar una etiqueta, la página se ve casi igual, porque el navegador intenta adivinar lo que querías. A veces acierta y a veces no. Para salir de dudas, pasa tu archivo por el <a href="https://validator.w3.org/#validate_by_upload" target="_blank" rel="noopener">validador del W3C</a>, que te dice cada error y en qué línea está.</p>
+    <p>Si te olvidas de cerrar una etiqueta, la página se ve casi igual, porque el navegador intenta adivinar lo que querías. A veces acierta y a veces no. Para salir de dudas, pasa tu archivo por el <a href="https://validator.w3.org/#validate_by_upload" target="_blank" rel="noopener">validador del W3C</a>, que te dice cada error y en qué línea está. A finales de diciembre de 2026 está cerrado por un ataque que sufrió el W3C. Si te sale un aviso en vez del validador, prueba otro día.</p>
   </div>
 </article>
 
@@ -262,11 +262,12 @@
     <h3>Ejercicio 2.5 · Rellenar el contenido</h3>
     <p>Sigue con la web del ejercicio anterior. Dentro del contenido principal, añade una sección de últimas publicaciones con dos artículos, cada uno con su título y su texto. Fuera de la sección, pon una barra lateral para anuncios o avisos.</p>
     {{EJEMPLO:bloque-publicaciones:690}}
+    <p class="nota">Cada artículo lleva un <code>&lt;h2&gt;</code> porque así lo pedía el ejercicio de clase. Con un <code>&lt;h3&gt;</code> también está bien, y sigue mejor la regla de los niveles, porque la sección ya tiene su <code>&lt;h2&gt;</code>.</p>
   </section>
 
   <section class="ejercicio" id="ej-testimonios">
     <h3>Ejercicio 2.6 · Testimonios</h3>
-    <p>Haz una sección de opiniones de clientes con una cita destacada y una foto con su pie, que diga quién es.</p>
+    <p>Haz una sección de opiniones de clientes con una cita destacada y una foto con su pie.</p>
     {{EJEMPLO:bloque-testimonios:440}}
   </section>
 </article>
@@ -343,6 +344,7 @@
     <h3>Ejercicio 3.3 · Fórmulas, avisos y rebajas</h3>
     <p>Escribe la fórmula del agua y el cuadrado de un número, una frase con una parte resaltada, una nota legal en letra pequeña y un producto rebajado de 50 € a 40 €, con el precio viejo tachado.</p>
     {{EJEMPLO:linea-formulas:235}}
+    <p class="nota">El precio viejo también puede ir con <code>&lt;s&gt;</code>, que es para lo que ya no vale. En clase lo pedían con <code>&lt;del&gt;</code> e <code>&lt;ins&gt;</code>.</p>
   </section>
 
   <section class="ejercicio" id="ej-anidar">
@@ -435,7 +437,7 @@ th, td {
   padding: 6px 12px;
   border: 1px solid #888;
 }</code></pre>
-  <p>Los ejercicios de abajo están sin CSS, como los hice en clase. Por eso se ven los datos colocados pero sin rayas.</p>
+  <p>Los ejercicios de abajo están como los hice en clase, sin CSS para los bordes. Por eso se ven los datos colocados pero sin rayas.</p>
 
   <h2>colspan: juntar columnas</h2>
   <p><code>colspan="3"</code> hace que una celda ocupe tres columnas. En esa fila hay que escribir solo esa celda, porque ya ocupa las tres:</p>
@@ -518,7 +520,7 @@ th, td {
 
   <section class="ejercicio" id="ej-horario">
     <h3>Ejercicio 4.4 · Horario de clase</h3>
-    <p>Haz el horario de lunes a miércoles. Una asignatura tiene que durar dos horas seguidas en una sola celda, el recreo tiene que ocupar toda la fila y las columnas de los días tienen que medir lo mismo.</p>
+    <p>Haz el horario de lunes a miércoles. Una asignatura tiene que durar dos horas seguidas en una sola celda, el recreo tiene que ocupar los tres días y las columnas de los días tienen que medir lo mismo.</p>
     {{EJEMPLO:tabla-horario:235}}
   </section>
 
@@ -557,7 +559,7 @@ th, td {
   &lt;button type="submit"&gt;Enviar&lt;/button&gt;
 &lt;/form&gt;</code></pre>
   {{VISTA:teoria-formulario:170}}
-  <p>Ábrelo en otra pestaña, rellénalo y envíalo. En la dirección aparece algo como <code>?nombre=Juanma&amp;curso=1&amp;avisos=si</code>. Eso es lo que recibe el servidor: el <code>name</code> de cada campo y su valor. Si no marcas la casilla, <code>avisos</code> no se envía.</p>
+  <p>Copia el código en un archivo tuyo, ábrelo, rellénalo y envíalo. El de arriba no envía nada, porque en esta web los ejemplos lo tienen bloqueado. En la dirección aparece algo como <code>?nombre=Juanma&amp;curso=1&amp;avisos=si</code>. Eso es lo que recibe el servidor: el <code>name</code> de cada campo y su valor. Si no marcas la casilla, <code>avisos</code> no se envía.</p>
 
   <h2>name, id y for</h2>
   <p>Se parecen y se confunden mucho. <code>name</code> es el nombre con el que llega el dato al servidor, y sin él no se envía. <code>id</code> es el nombre del campo dentro de la página, y no se puede repetir. <code>for</code> va en el <code>&lt;label&gt;</code> y lleva el mismo valor que el <code>id</code>, para unir el texto con su campo.</p>
@@ -569,7 +571,7 @@ th, td {
   <div class="tabla"><table>
     <tr><th><code>type</code></th><th>Qué pide</th></tr>
     <tr><td><code>text</code>, <code>password</code></td><td>Texto, o texto oculto con puntos</td></tr>
-    <tr><td><code>email</code>, <code>url</code>, <code>tel</code>, <code>search</code></td><td>Texto con esa forma. En el móvil cambian el teclado: el de <code>tel</code> es el de marcar</td></tr>
+    <tr><td><code>email</code>, <code>url</code>, <code>tel</code>, <code>search</code></td><td>Un correo, una dirección web, un teléfono o una búsqueda. El navegador solo comprueba la forma de los dos primeros. En el móvil cambian el teclado: el de <code>tel</code> es el de marcar</td></tr>
     <tr><td><code>number</code>, <code>range</code></td><td>Un número escrito, o elegido con una barra deslizante</td></tr>
     <tr><td><code>date</code>, <code>time</code></td><td>Una fecha o una hora, con su selector</td></tr>
     <tr><td><code>radio</code></td><td>Una sola opción de varias</td></tr>
@@ -692,7 +694,7 @@ th, td {
   <h2>Los atributos que validan</h2>
   <div class="tabla"><table>
     <tr><th>Atributo</th><th>Qué comprueba</th></tr>
-    <tr><td><code>required</code></td><td>Que el campo no esté vacío. En un grupo de <code>radio</code>, que se haya elegido uno</td></tr>
+    <tr><td><code>required</code></td><td>Que el campo no esté vacío. En un grupo de <code>radio</code>, que se haya elegido uno. En <code>range</code> y <code>color</code> no se pone, porque siempre tienen un valor</td></tr>
     <tr><td><code>type="email"</code>, <code>type="url"</code></td><td>Que tenga forma de correo o de dirección web</td></tr>
     <tr><td><code>min</code>, <code>max</code></td><td>El valor más pequeño y el más grande, en números, fechas y horas</td></tr>
     <tr><td><code>step</code></td><td>De cuánto en cuánto se puede elegir. En una hora va en segundos: <code>step="900"</code> son 15 minutos</td></tr>
@@ -742,7 +744,7 @@ th, td {
     <tr><td>El campo vacío pasa aunque tenga <code>pattern</code></td><td>El patrón solo se mira si hay algo escrito. Añade <code>required</code>.</td></tr>
     <tr><td><code>maxlength</code> no hace nada en un <code>number</code></td><td>Es para textos. En los números se usa <code>max</code>.</td></tr>
     <tr><td>No valida nada</td><td>El <code>&lt;form&gt;</code> tiene <code>novalidate</code>, o el botón no es de tipo <code>submit</code>.</td></tr>
-    <tr><td>No deja escribir 1,5 en un <code>number</code></td><td>Por defecto solo admite enteros. Con <code>step="0.1"</code> o <code>step="any"</code> admite decimales.</td></tr>
+    <tr><td>No deja enviar 1,5 en un <code>number</code></td><td>Por defecto solo admite enteros. Con <code>step="0.1"</code> o <code>step="any"</code> admite decimales.</td></tr>
   </table></div>
   <div class="aviso cuidado"><strong>La validación del navegador no protege el servidor</strong>
     <p>Sirve para avisar al usuario sin esperar, pero cualquiera puede quitar un <code>required</code> con <kbd>F12</kbd> o mandar los datos sin pasar por el formulario. El servidor tiene que volver a comprobarlo todo. En <a href="/proyectos.html#reserfy">Reserfy</a> lo hace un plugin en PHP.</p>
@@ -825,11 +827,11 @@ th, td {
     <tr><th>Atributo</th><th>Para qué</th></tr>
     <tr><td><code>title</code></td><td>Qué contiene, para los lectores de pantalla.</td></tr>
     <tr><td><code>loading="lazy"</code></td><td>No lo carga hasta que el usuario baja hasta él.</td></tr>
-    <tr><td><code>allow</code></td><td>Los permisos que tiene, como la pantalla completa.</td></tr>
+    <tr><td><code>allow</code></td><td>Los permisos que tiene, como la pantalla completa. Para eso también vale <code>allowfullscreen</code>, que es la forma antigua y la que uso en el ejercicio 7.1.</td></tr>
     <tr><td><code>srcdoc</code></td><td>En lugar de una dirección, el HTML que tiene que enseñar, escrito ahí mismo.</td></tr>
     <tr><td><code>sandbox</code></td><td>Lo encierra. Sin valor no puede ejecutar JavaScript, ni enviar formularios, ni tocar la página que lo contiene. Con <code>sandbox="allow-scripts"</code> se le devuelve solo eso.</td></tr>
   </table></div>
-  <p>Los resultados de esta guía son iframes con <code>sandbox="allow-scripts allow-forms"</code>. El ejemplo puede ejecutar su JavaScript y validar sus formularios, pero no puede tocar la guía.</p>
+  <p>Los resultados de esta guía son iframes, y casi todos llevan <code>sandbox="allow-scripts allow-forms"</code>. El ejemplo puede ejecutar su JavaScript y validar sus formularios, pero no puede tocar la guía. Los tres primeros de este capítulo no lo llevan, porque ahí dentro no se verían ni los PDF ni el vídeo.</p>
 
   <h2>Por qué una web no carga en un iframe</h2>
   <p>Si pones <code>src="https://www.google.com"</code>, en el hueco sale que Google «ha rechazado la conexión». No es un fallo tuyo. Esa web manda una cabecera, <code>X-Frame-Options</code> o <code>Content-Security-Policy</code>, que prohíbe meterla dentro de otra. Lo hacen para que nadie ponga su página debajo de botones falsos y te haga pulsar donde no quieres.</p>
@@ -838,7 +840,7 @@ th, td {
   <h2>PDF: embed y object</h2>
   <p>Los dos enseñan un archivo dentro de la página y llevan su tipo en <code>type</code>. La diferencia está en qué pasa si el navegador no sabe enseñarlo:</p>
   <pre data-lenguaje="html"><code>&lt;!-- embed no se cierra: si no puede enseñar el PDF, deja el hueco --&gt;
-&lt;embed src="manual.pdf" type="application/pdf" width="100%" height="600"&gt;
+&lt;embed src="manual.pdf" type="application/pdf" style="width: 100%;" height="600"&gt;
 
 &lt;!-- object sí se cierra, y lo de dentro solo sale si el PDF no se puede ver --&gt;
 &lt;object data="manual.pdf" type="application/pdf" width="800" height="500"&gt;
@@ -860,6 +862,7 @@ th, td {
     <h3>Ejercicio 7.1 · Mapa, vídeo y HTML suelto</h3>
     <p>Pon tres iframes: un mapa de OpenStreetMap o Google Maps a todo el ancho y 450 píxeles de alto; un vídeo de YouTube que se pueda ver a pantalla completa, con los permisos que necesita el reproductor y que no cargue hasta que se llegue a él; y un tercero que, sin dirección, enseñe un título y un párrafo escritos en el propio atributo, encerrado de forma que solo pueda ejecutar JavaScript.</p>
     {{EJEMPLO:incrustado-iframe:1000:sin-sandbox}}
+    <p class="nota">Si abres tu archivo con doble clic, en el vídeo sale «Error 153». No es un fallo tuyo: YouTube pide saber desde qué web se está viendo, y un archivo de tu ordenador no tiene dirección web. En una página publicada sí se ve.</p>
   </section>
 
   <section class="ejercicio" id="ej-embed">

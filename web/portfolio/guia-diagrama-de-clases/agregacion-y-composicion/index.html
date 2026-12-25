@@ -79,7 +79,7 @@
 <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
 <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/comun/css/fonts.css">
-<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
 <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body>
@@ -124,11 +124,11 @@
 
   <h2 id="agregacion-rombo-blanco">Agregación: rombo blanco</h2>
   <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/agregacion.svg" width="471" height="74" alt="Agregación: una Clinica tiene uno o varios Veterinarios, con un rombo blanco en Clinica"></figure>
-  <p>Una clínica tiene veterinarios. Si la clínica cierra, los veterinarios siguen existiendo y se pueden ir a otra. El rombo va pegado al todo, que es la clínica.</p>
+  <p>Una clínica tiene veterinarios. Si la clínica cierra, los veterinarios siguen existiendo y se pueden ir a otra. El rombo va pegado al todo, que es la clínica. Para practicar, tienes <a href="/guia-diagrama-de-clases/ejercicios-resueltos/">6 ejercicios resueltos de diagramas de clases</a>.</p>
 
   <h2 id="composicion-rombo-negro">Composición: rombo negro</h2>
   <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/composicion.svg" width="480" height="74" alt="Composición: una Factura tiene una o varias LineaFactura, con un rombo negro en Factura" loading="lazy"></figure>
-  <p>Una factura tiene líneas. Cada línea es de una sola factura y, si borras la factura, sus líneas ya no sirven para nada. Al lado del todo siempre va un <code>1</code>.</p>
+  <p>Una factura tiene líneas. Cada línea es de una sola factura y, si borras la factura, sus líneas ya no sirven para nada. Al lado del todo va un <code>1</code>. UML también deja poner <code>0..1</code>, si la parte puede estar un tiempo suelta, pero nunca más de uno.</p>
 
   <h2 id="las-diferencias">Las diferencias</h2>
   <div class="tabla"><table>
@@ -220,12 +220,12 @@ private List&lt;LineaFactura&gt; lineas = new ArrayList&lt;LineaFactura&gt;();</
       </a>
       <span><i>Diagrama de clases UML con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
     </p>
-    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 25 de diciembre de 2026.</p>
-    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
   </div>
   </div></main>
 </div>
-<script src="/js/main.js?v=20261126d"></script>
-<script src="/comun/js/guia.js?v=20261224"></script>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 void main() {
-  // Creamos la constante de la equivalencia entre celcius y kelvin
+  // Creamos la constante de la equivalencia entre Celsius y kelvin
   final double KELVIN_BASE = 273.15;
 
   // Imprimimos el enunciado
@@ -15,5 +15,5 @@ void main() {
   int kelvin = (int) (celsius + KELVIN_BASE);
 
   // Imprimimos los resultados
-  IO.println("La temperatura " + celsius + " en grados Celsius equivale a " + fahrenheit + " grados Fahrenheit y " + kelvin + " grados Kelvin");
+  IO.println("La temperatura " + celsius + " en grados Celsius equivale a " + fahrenheit + " grados Fahrenheit y " + kelvin + " kelvin");
 }

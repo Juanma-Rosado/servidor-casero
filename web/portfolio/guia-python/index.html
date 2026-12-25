@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejercicios de Python resueltos para principiantes</title>
+<meta name="description" content="52 ejercicios de Python resueltos, de fácil a difícil: if, for, while, funciones, listas, diccionarios y clases. Con lo que sale al ejecutar cada uno.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-python/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Ejercicios de Python resueltos para principiantes">
+<meta property="og:description" content="52 ejercicios de Python resueltos, de fácil a difícil: if, for, while, funciones, listas, diccionarios y clases. Con lo que sale al ejecutar cada uno.">
+<meta property="og:url" content="https://juanmarosado.com/guia-python/">
+<meta property="og:image" content="https://juanmarosado.com/guia-python/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: ejercicios de Python resueltos, de fácil a difícil">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Ejercicios de Python resueltos para principiantes",
+      "description": "52 ejercicios de Python resueltos, de fácil a difícil: if, for, while, funciones, listas, diccionarios y clases. Con lo que sale al ejecutar cada uno.",
+      "image": "https://juanmarosado.com/guia-python/img/og.png",
+      "url": "https://juanmarosado.com/guia-python/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-python/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ejercicios de Python",
+          "item": "https://juanmarosado.com/guia-python/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-python/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Lista de ejercicios</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Ejercicios de Python</p>
+    <p class="lateral__subtitulo">Resueltos y explicados</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-python/" aria-current="page"><span class="numero">00</span><span>Lista de ejercicios</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#como-usar-la-guia">Cómo usar la guía</a></li>
+          <li><a href="#preparar-python">Preparar Python</a></li>
+          <li><a href="#todos-los-ejercicios">Todos los ejercicios</a></li>
+          <li><a href="#fuentes">Fuentes</a></li>
+        </ol></li>
+      <li><a href="/guia-python/variables-e-input/"><span class="numero">01</span><span>Variables e input</span></a></li>
+      <li><a href="/guia-python/condicionales/"><span class="numero">02</span><span>Condicionales</span></a></li>
+      <li><a href="/guia-python/bucle-for/"><span class="numero">03</span><span>Bucle for</span></a></li>
+      <li><a href="/guia-python/bucle-while/"><span class="numero">04</span><span>Bucle while</span></a></li>
+      <li><a href="/guia-python/piramide-de-asteriscos/"><span class="numero">05</span><span>Figuras con asteriscos</span></a></li>
+      <li><a href="/guia-python/funciones/"><span class="numero">06</span><span>Funciones</span></a></li>
+      <li><a href="/guia-python/listas-y-cadenas/"><span class="numero">07</span><span>Listas y cadenas</span></a></li>
+      <li><a href="/guia-python/slicing/"><span class="numero">08</span><span>Slicing</span></a></li>
+      <li><a href="/guia-python/diccionarios/"><span class="numero">09</span><span>Diccionarios</span></a></li>
+      <li><a href="/guia-python/excepciones/"><span class="numero">10</span><span>Excepciones</span></a></li>
+      <li><a href="/guia-python/clases-y-objetos/"><span class="numero">11</span><span>Clases y objetos</span></a></li>
+      <li><a href="/guia-python/errores/"><span class="numero">12</span><span>Errores de Python</span></a></li>
+      <li><a href="/guia-python/como-los-de-examen/"><span class="numero">13</span><span>Como los de examen</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › Ejercicios de Python</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Iniciación a la programación · 2.º SMR</p>
+  <h1>Ejercicios de Python resueltos</h1>
+  <p class="entradilla">En 2.º de SMR di Python desde cero. Aquí hay ejercicios como los que hacíamos, de más fácil a más difícil. Cada uno lleva mi solución y lo que sale al ejecutarla.</p>
+  <ul class="ficha">
+    <li><b>Ejercicios:</b> 52 resueltos</li>
+    <li><b>Python:</b> 3.14 y 3.15</li>
+    <li><b>Última revisión:</b> 25 de diciembre de 2026</li>
+  </ul>
+
+  <h2 id="como-usar-la-guia">Cómo usar la guía</h2>
+  <ol>
+    <li>Lee el enunciado y mira el ejemplo. Lo que está en rojo es lo que se teclea.</li>
+    <li>Intenta hacerlo antes de abrir la solución.</li>
+    <li>Si el tuyo hace lo mismo y es distinto, también está bien.</li>
+  </ol>
+  <p>Muchos bucles llevan una tabla con lo que vale cada variable en cada vuelta. Cuando un bucle no te salga, hazla en papel. Es la forma más rápida de ver dónde está el fallo.</p>
+
+  <h2 id="preparar-python">Preparar Python</h2>
+  <p>Python se descarga de <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org</a>. Para Windows hay dos opciones:</p>
+  <ul>
+    <li>El botón principal baja el Python install manager. Después de instalarlo, abre el <a href="/guia-cmd/">CMD</a> y escribe <code>python</code>. La primera vez descarga la última versión.</li>
+    <li>El instalador de siempre, que en la página se llama «standalone installer». Marca la casilla «Add python.exe to PATH», o el CMD no encontrará <code>python</code>. Qué es el <a href="/guia-cmd/path-y-sistema/">PATH</a> lo cuento en la guía de CMD.</li>
+  </ul>
+  <p>En clase usábamos Visual Studio Code, pero para empezar vale cualquier editor. Guarda el programa en un fichero que acabe en <code>.py</code> y ejecútalo desde el CMD:</p>
+  <pre data-lenguaje="cmd"><code>python --version
+python hola.py</code></pre>
+  <p>En Linux el comando es <code>python3</code>.</p>
+
+  <h2 id="todos-los-ejercicios">Todos los ejercicios</h2>
+  <div class="tabla"><table class="lista-ejercicios">
+    <tr><th>Tema</th><th>Ejercicios</th></tr>
+    <tr><td><a href="/guia-python/variables-e-input/">1. Variables e input</a></td><td><a href="/guia-python/variables-e-input/#ej-minutos">1.1 De minutos a horas</a><br><a href="/guia-python/variables-e-input/#ej-cuenta">1.2 La cuenta del bar</a><br><a href="/guia-python/variables-e-input/#ej-iva">1.3 El IVA</a><br><a href="/guia-python/variables-e-input/#ej-billetes">1.4 El cajero</a></td></tr>
+    <tr><td><a href="/guia-python/condicionales/">2. Condicionales</a></td><td><a href="/guia-python/condicionales/#ej-nota">2.1 La nota con palabras</a><br><a href="/guia-python/condicionales/#ej-cine">2.2 La entrada del cine</a><br><a href="/guia-python/condicionales/#ej-mayor-de-tres">2.3 El mayor de tres</a><br><a href="/guia-python/condicionales/#ej-bisiesto">2.4 El año bisiesto</a><br><a href="/guia-python/condicionales/#ej-calculadora">2.5 La calculadora</a></td></tr>
+    <tr><td><a href="/guia-python/bucle-for/">3. Bucle for</a></td><td><a href="/guia-python/bucle-for/#ej-suma">3.1 Sumar del 1 al que digas</a><br><a href="/guia-python/bucle-for/#ej-tabla">3.2 La tabla de multiplicar</a><br><a href="/guia-python/bucle-for/#ej-multiplos">3.3 Los múltiplos, separados por comas</a><br><a href="/guia-python/bucle-for/#ej-factorial">3.4 El factorial</a><br><a href="/guia-python/bucle-for/#ej-perfecto">3.5 El número perfecto</a><br><a href="/guia-python/bucle-for/#ej-media">3.6 La media de las notas</a></td></tr>
+    <tr><td><a href="/guia-python/bucle-while/">4. Bucle while</a></td><td><a href="/guia-python/bucle-while/#ej-ahorro">4.1 ¿Cuántos meses tardo?</a><br><a href="/guia-python/bucle-while/#ej-del-1-al-10">4.2 Un número del 1 al 10</a><br><a href="/guia-python/bucle-while/#ej-pin">4.3 El PIN del móvil</a><br><a href="/guia-python/bucle-while/#ej-ticket">4.4 El tique de la compra</a><br><a href="/guia-python/bucle-while/#ej-al-reves">4.5 Un número del revés</a><br><a href="/guia-python/bucle-while/#ej-adivina">4.6 Adivina el número</a></td></tr>
+    <tr><td><a href="/guia-python/piramide-de-asteriscos/">5. Figuras con asteriscos</a></td><td><a href="/guia-python/piramide-de-asteriscos/#ej-rombo">5.1 El rombo</a><br><a href="/guia-python/piramide-de-asteriscos/#ej-cuadrado-hueco">5.2 El cuadrado hueco</a><br><a href="/guia-python/piramide-de-asteriscos/#ej-arbol">5.3 El árbol de Navidad</a></td></tr>
+    <tr><td><a href="/guia-python/funciones/">6. Funciones</a></td><td><a href="/guia-python/funciones/#ej-descuento">6.1 El precio con descuento</a><br><a href="/guia-python/funciones/#ej-primos">6.2 Los números primos</a><br><a href="/guia-python/funciones/#ej-temperaturas">6.3 Celsius y Fahrenheit</a><br><a href="/guia-python/funciones/#ej-menu">6.4 Un menú para los ahorros</a></td></tr>
+    <tr><td><a href="/guia-python/listas-y-cadenas/">7. Listas y cadenas</a></td><td><a href="/guia-python/listas-y-cadenas/#ej-aprobados">7.1 Aprobados y suspensos</a><br><a href="/guia-python/listas-y-cadenas/#ej-mayor-y-menor">7.2 El mayor y el menor</a><br><a href="/guia-python/listas-y-cadenas/#ej-sin-repetidos">7.3 Quitar los repetidos</a><br><a href="/guia-python/listas-y-cadenas/#ej-vocales">7.4 Contar las vocales</a><br><a href="/guia-python/listas-y-cadenas/#ej-palindromo">7.5 El palíndromo</a><br><a href="/guia-python/listas-y-cadenas/#ej-burbuja">7.6 Ordenar con la burbuja</a></td></tr>
+    <tr><td><a href="/guia-python/slicing/">8. Slicing</a></td><td><a href="/guia-python/slicing/#ej-que-sale">8.1 ¿Qué sale?</a><br><a href="/guia-python/slicing/#ej-telefono">8.2 Tapar un teléfono</a><br><a href="/guia-python/slicing/#ej-iniciales">8.3 Las iniciales</a></td></tr>
+    <tr><td><a href="/guia-python/diccionarios/">9. Diccionarios</a></td><td><a href="/guia-python/diccionarios/#ej-contar-palabras">9.1 Contar las palabras</a><br><a href="/guia-python/diccionarios/#ej-compra">9.2 La lista de la compra</a><br><a href="/guia-python/diccionarios/#ej-mejor-nota">9.3 La nota más alta</a><br><a href="/guia-python/diccionarios/#ej-agenda">9.4 Una agenda con menú</a></td></tr>
+    <tr><td><a href="/guia-python/excepciones/">10. Excepciones</a></td><td><a href="/guia-python/excepciones/#ej-dividir">10.1 Dividir sin que se pare</a><br><a href="/guia-python/excepciones/#ej-pedir-entero">10.2 Pedir un número hasta que esté bien</a><br><a href="/guia-python/excepciones/#ej-poner-nota">10.3 Una nota que no puede ser</a></td></tr>
+    <tr><td><a href="/guia-python/clases-y-objetos/">11. Clases y objetos</a></td><td><a href="/guia-python/clases-y-objetos/#ej-rectangulo">11.1 El rectángulo</a><br><a href="/guia-python/clases-y-objetos/#ej-hucha">11.2 La hucha</a><br><a href="/guia-python/clases-y-objetos/#ej-canciones">11.3 Una lista de canciones</a><br><a href="/guia-python/clases-y-objetos/#ej-entradas">11.4 La entrada joven</a></td></tr>
+    <tr><td><a href="/guia-python/como-los-de-examen/">13. Como los de examen</a></td><td><a href="/guia-python/como-los-de-examen/#ej-contrasena">13.1 Comprobar una contraseña</a><br><a href="/guia-python/como-los-de-examen/#ej-cesar">13.2 El cifrado César</a><br><a href="/guia-python/como-los-de-examen/#ej-notas-clase">13.3 Las notas de la clase</a><br><a href="/guia-python/como-los-de-examen/#ej-maquina">13.4 La máquina de bebidas</a></td></tr>
+  </table></div>
+  <p>Además hay una página con el <a href="/guia-python/slicing/">slicing</a>, que tiene un visor para probarlo, y otra con los <a href="/guia-python/errores/">errores de Python</a> y lo que significan.</p>
+
+  <h2 id="fuentes">Fuentes</h2>
+  <ul>
+    <li>Lo que di en Iniciación a la programación, 2.º de SMR, IES Belén (Málaga). Los enunciados y las soluciones son míos.</li>
+    <li><a href="https://docs.python.org/es/3/tutorial/" target="_blank" rel="noopener">El tutorial de Python</a>, en español.</li>
+    <li><a href="https://docs.python.org/3/using/windows.html" target="_blank" rel="noopener">Cómo se instala en Windows</a>, en la documentación oficial.</li>
+  </ul>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <span></span>
+    <a class="siguiente" href="/guia-python/variables-e-input/"><small>Siguiente →</small>Variables e input</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Ejercicios de Python resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

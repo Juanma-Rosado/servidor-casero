@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clases, objetos y String en Java (3 ejercicios)</title>
-<meta name="description" content="Qué son las clases y los objetos en Java, por qué == falla con los String, qué es null y los métodos de texto con ejemplos, más 3 ejercicios resueltos.">
+<title>Comparar String en Java: == o equals, y sus métodos</title>
+<meta name="description" content="Por qué == falla con los String en Java y cuándo usar equals, qué es null, los métodos de texto con ejemplos y qué son las clases y los objetos.">
 <!-- Google puede enseñar las capturas en grande -->
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://juanmarosado.com/guia-java/clases-y-objetos/">
@@ -17,8 +17,8 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Juanma Rosado">
-<meta property="og:title" content="Clases, objetos y String en Java (3 ejercicios)">
-<meta property="og:description" content="Qué son las clases y los objetos en Java, por qué == falla con los String, qué es null y los métodos de texto con ejemplos, más 3 ejercicios resueltos.">
+<meta property="og:title" content="Comparar String en Java: == o equals, y sus métodos">
+<meta property="og:description" content="Por qué == falla con los String en Java y cuándo usar equals, qué es null, los métodos de texto con ejemplos y qué son las clases y los objetos.">
 <meta property="og:url" content="https://juanmarosado.com/guia-java/clases-y-objetos/">
 <meta property="og:image" content="https://juanmarosado.com/guia-java/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -32,14 +32,14 @@
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "Clases, objetos y String en Java (3 ejercicios)",
-      "description": "Qué son las clases y los objetos en Java, por qué == falla con los String, qué es null y los métodos de texto con ejemplos, más 3 ejercicios resueltos.",
+      "headline": "Comparar String en Java: == o equals, y sus métodos",
+      "description": "Por qué == falla con los String en Java y cuándo usar equals, qué es null, los métodos de texto con ejemplos y qué son las clases y los objetos.",
       "image": "https://juanmarosado.com/guia-java/img/og.png",
       "url": "https://juanmarosado.com/guia-java/clases-y-objetos/",
       "mainEntityOfPage": "https://juanmarosado.com/guia-java/clases-y-objetos/",
       "inLanguage": "es",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "author": {
         "@type": "Person",
         "@id": "https://juanmarosado.com/#persona",
@@ -79,7 +79,7 @@
 <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
 <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/comun/css/fonts.css">
-<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
 <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body>
@@ -135,7 +135,7 @@
   <p>Los datos que guarda un objeto son su estado (los atributos) y lo que sabe hacer es su comportamiento (los métodos). Para usarlo no hace falta saber cómo está hecho por dentro, solo qué métodos tiene.</p>
 
   <h2 id="crear-objetos-con-new">Crear objetos con new</h2>
-  <pre data-lenguaje="java"><code>// Las clases que no están en java.lang hay que importarlas
+  <pre data-lenguaje="java"><code>// Point no viene importada: hay que decir en qué paquete está
 import java.awt.Point;
 
 void main() {
@@ -252,6 +252,7 @@ void main() {
   IO.println("Ha salido un " + dado);
 }</code></pre>
   <pre class="salida"><code>Ha salido un 5</code></pre>
+  <p>Con la forma corta, Java 25 ya importa por su cuenta <code>Random</code>, <code>Scanner</code> y todo lo de <code>java.util</code>, así que este programa funciona también sin el <code>import</code>. Lo pongo porque dentro de un <code>public class</code> sí hace falta.</p>
 
   <h2 id="ejercicios">Ejercicios</h2>
 
@@ -305,7 +306,7 @@ void main() {
   IO.println("punto3 = (" + punto3.x + ", " + punto3.y + ")");
 }</code></pre>
     </details>
-    <p class="nota">Adaptada: en clase lo hice con una clase <code>Persona</code> que nos dio el profesor.</p>
+    <p class="nota">Adaptado: en clase lo hice con una clase <code>Persona</code> que nos dio el profesor.</p>
   </section>
 
   <section class="ejercicio" id="ej-navaja">
@@ -451,7 +452,7 @@ void main() {
   // Imprimimos la cabecera
   IO.println("MANIPULACIÓN DE CÍRCULOS");
 
-  // Solicitamos el limite minimo y maximo
+  // Solicitamos el límite mínimo y máximo
   double limiteMin = Double.parseDouble(IO.readln("Introduzca el límite mínimo del radio: "));
   double limiteMax = Double.parseDouble(IO.readln("Introduzca el límite máximo del radio (mayor que el anterior): "));
 
@@ -460,7 +461,7 @@ void main() {
   double radio = aleatorio.nextDouble(limiteMin, limiteMax);
   IO.println("La longitud del radio obtenida al azar es de: " + radio);
 
-  // Calculamos el area y el perimetro con la constante PI de la clase Math
+  // Calculamos el área y el perímetro con la constante PI de la clase Math
   double area = Math.PI * Math.pow(radio, 2);
   double perimetro = 2 * Math.PI * radio;
   IO.println("El área del círculo vale " + area + " y el perímetro vale " + perimetro);
@@ -468,17 +469,17 @@ void main() {
   // Solicitamos un valor real de escala
   double escala = Double.parseDouble(IO.readln("Introduzca el factor por el que quiere ampliar (mayor que 1) o reducir (menor que 1) el círculo: "));
 
-  // Escalamos el circulo y volvemos a calcular
+  // Escalamos el círculo y volvemos a calcular
   double radioEscalado = radio * escala;
   double areaEscalado = Math.PI * Math.pow(radioEscalado, 2);
   double perimetroEscalado = 2 * Math.PI * radioEscalado;
   IO.println("Después del escalado, el área del círculo vale " + areaEscalado + " y el perímetro " + perimetroEscalado);
 
-  // Sumamos el area y el perimetro e imprimimos
+  // Sumamos el área y el perímetro e imprimimos
   IO.println("La suma de área y perímetro es " + (areaEscalado + perimetroEscalado));
 }</code></pre>
     </details>
-    <p class="nota">Adaptada: en el examen del tema el círculo era un objeto de una librería de clase; aquí hago yo las cuentas con <code>Math</code>.</p>
+    <p class="nota">Adaptado: en el examen del tema el círculo era un objeto de una librería de clase; aquí hago yo las cuentas con <code>Math</code>.</p>
   </section>
 </article>
   <nav class="paginador" aria-label="Capítulo anterior y siguiente">
@@ -499,12 +500,12 @@ void main() {
       </a>
       <span><i>Aprender Java desde cero</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. El código de las soluciones lo puedes copiar y usar como quieras.</span>
     </p>
-    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
-    <p>Otras guías: <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
   </div>
   </div></main>
 </div>
-<script src="/js/main.js?v=20261126d"></script>
-<script src="/comun/js/guia.js?v=20261224"></script>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
 </body>
 </html>

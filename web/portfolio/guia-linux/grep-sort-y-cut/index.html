@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grep, sort, cut y tuberías en Linux con ejercicios</title>
+<meta name="description" content="Sacar datos de un fichero en Linux: buscar líneas con grep, ordenar por una columna con sort -t y -k, separar campos con cut y unirlo todo con tuberías.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-linux/grep-sort-y-cut/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="grep, sort, cut y tuberías en Linux con ejercicios">
+<meta property="og:description" content="Sacar datos de un fichero en Linux: buscar líneas con grep, ordenar por una columna con sort -t y -k, separar campos con cut y unirlo todo con tuberías.">
+<meta property="og:url" content="https://juanmarosado.com/guia-linux/grep-sort-y-cut/">
+<meta property="og:image" content="https://juanmarosado.com/guia-linux/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: comandos de Linux con ejercicios resueltos y calculadora de permisos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "grep, sort, cut y tuberías en Linux con ejercicios",
+      "description": "Sacar datos de un fichero en Linux: buscar líneas con grep, ordenar por una columna con sort -t y -k, separar campos con cut y unirlo todo con tuberías.",
+      "image": "https://juanmarosado.com/guia-linux/img/og.png",
+      "url": "https://juanmarosado.com/guia-linux/grep-sort-y-cut/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-linux/grep-sort-y-cut/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Comandos de Linux",
+          "item": "https://juanmarosado.com/guia-linux/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "grep, sort y cut",
+          "item": "https://juanmarosado.com/guia-linux/grep-sort-y-cut/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-linux/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">grep, sort y cut</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Comandos de Linux</p>
+    <p class="lateral__subtitulo">Con ejercicios y calculadora de permisos</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-linux/"><span class="numero">00</span><span>Qué es y lista</span></a></li>
+      <li><a href="/guia-linux/rutas-y-ls/"><span class="numero">01</span><span>Rutas, ls y comodines</span></a></li>
+      <li><a href="/guia-linux/copiar-mover-y-borrar/"><span class="numero">02</span><span>Copiar, mover y borrar</span></a></li>
+      <li><a href="/guia-linux/ver-ficheros/"><span class="numero">03</span><span>Ver ficheros</span></a></li>
+      <li><a href="/guia-linux/grep-sort-y-cut/" aria-current="page"><span class="numero">04</span><span>grep, sort y cut</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#grep-las-lineas-que-tienen-un-texto">grep: las líneas que tienen un texto</a></li>
+          <li><a href="#sort-ordenar-por-una-columna">sort: ordenar por una columna</a></li>
+          <li><a href="#cut-y-paste-sacar-columnas-y-juntarlas">cut y paste: sacar columnas y juntarlas</a></li>
+          <li><a href="#sed-cambiar-un-texto-por-otro">sed: cambiar un texto por otro</a></li>
+          <li><a href="#la-tuberia">La tubería |</a></li>
+          <li><a href="#ejercicio">Ejercicio</a></li>
+          <li><a href="#ej-bicis">4.1 · La lista de bicis</a></li>
+        </ol></li>
+      <li><a href="/guia-linux/find/"><span class="numero">05</span><span>find</span></a></li>
+      <li><a href="/guia-linux/usuarios-y-grupos/"><span class="numero">06</span><span>Usuarios y grupos</span></a></li>
+      <li><a href="/guia-linux/permisos/"><span class="numero">07</span><span>Permisos y chmod</span></a></li>
+      <li><a href="/guia-linux/errores/"><span class="numero">08</span><span>Errores</span></a></li>
+      <li><a href="/guia-linux/ejercicios-resueltos/"><span class="numero">09</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-linux/">Comandos de Linux</a> › grep, sort y cut</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 4</p>
+  <h1>grep, sort, cut y tuberías</h1>
+  <p class="entradilla">Con estos comandos se saca de un fichero justo lo que hace falta, sin abrirlo. El ejemplo es <code>bicis.txt</code>, con el código, el tipo, el color y el precio separados por dos puntos.</p>
+  <pre data-lenguaje="bash"><code>cat bicis.txt</code></pre>
+  <pre class="salida"><code>B01:Montaña:Azul:620
+B02:Paseo:Roja:310
+B03:Montaña:Negra:1150
+B04:Carretera:Blanca:1890
+B05:Infantil:Roja:95
+B06:paseo:Azul:450
+B07:Carretera:Negra:2300</code></pre>
+
+  <h2 id="grep-las-lineas-que-tienen-un-texto">grep: las líneas que tienen un texto</h2>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ grep Roja bicis.txt
+B02:Paseo:Roja:310
+B05:Infantil:Roja:95
+juanma@servidor:~/tienda$ grep paseo bicis.txt
+B06:paseo:Azul:450
+juanma@servidor:~/tienda$ grep -i paseo bicis.txt
+B02:Paseo:Roja:310
+B06:paseo:Azul:450</code></pre>
+  <p>Hay dos bicis de paseo, pero la segunda orden solo saca una. La otra está escrita con mayúscula, y sin <code>-i</code> no la encuentra.</p>
+  <div class="tabla"><table>
+    <tr><th>Opción</th><th>Qué hace</th></tr>
+    <tr><td><code>-i</code></td><td>Le dan igual las mayúsculas</td></tr>
+    <tr><td><code>-v</code></td><td>Al revés: las líneas que no lo tienen</td></tr>
+    <tr><td><code>-n</code></td><td>Pone delante el número de cada línea</td></tr>
+    <tr><td><code>-c</code></td><td>Solo dice cuántas son</td></tr>
+  </table></div>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ grep -c Montaña bicis.txt
+2
+juanma@servidor:~/tienda$ grep -v -n Montaña bicis.txt
+2:B02:Paseo:Roja:310
+4:B04:Carretera:Blanca:1890
+5:B05:Infantil:Roja:95
+6:B06:paseo:Azul:450
+7:B07:Carretera:Negra:2300</code></pre>
+  <p>Si el texto lleva espacios va entre comillas: <code>grep "cubiertas de" .notas</code>. Si no encuentra nada, no contesta nada.</p>
+  <div class="aviso error"><strong>grep Roja se queda parado</strong><p>Falta el fichero, así que espera a que escribas tú las líneas. Se sale con <kbd>Ctrl</kbd> + <kbd>C</kbd>. Lo mismo pasa con <code>cat</code>, <code>sort</code> o <code>wc</code> sin nada detrás.</p></div>
+
+  <h2 id="sort-ordenar-por-una-columna">sort: ordenar por una columna</h2>
+  <div class="tabla"><table>
+    <tr><th>Opción</th><th>Qué hace</th></tr>
+    <tr><td><code>-t:</code></td><td>Las columnas están separadas por dos puntos. Si no se pone, por espacios</td></tr>
+    <tr><td><code>-k4</code></td><td>Ordena por la cuarta columna</td></tr>
+    <tr><td><code>-n</code></td><td>Compara números y no letras</td></tr>
+    <tr><td><code>-r</code></td><td>Al revés</td></tr>
+    <tr><td><code>-o lista.txt</code></td><td>Lo guarda en ese fichero, que puede ser el mismo</td></tr>
+  </table></div>
+  <p>Por el precio, sin <code>-n</code> y con <code>-n</code>:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ sort -t: -k4 bicis.txt
+B03:Montaña:Negra:1150
+B04:Carretera:Blanca:1890
+B07:Carretera:Negra:2300
+B02:Paseo:Roja:310
+B06:paseo:Azul:450
+B01:Montaña:Azul:620
+B05:Infantil:Roja:95
+juanma@servidor:~/tienda$ sort -t: -k4 -n bicis.txt
+B05:Infantil:Roja:95
+B02:Paseo:Roja:310
+B06:paseo:Azul:450
+B01:Montaña:Azul:620
+B03:Montaña:Negra:1150
+B04:Carretera:Blanca:1890
+B07:Carretera:Negra:2300</code></pre>
+  <p>La primera está mal: pone la de 95 euros la última. Compara letra a letra, y el 9 va después del 1. Con <code>-n</code> sale bien.</p>
+  <div class="aviso error"><strong>sort bicis.txt &gt; bicis.txt lo deja vacío</strong><p>La terminal prepara primero el fichero del final, y para eso lo vacía. Cuando <code>sort</code> va a leerlo ya no hay nada. Guárdalo con otro nombre, o usa <code class="largo">sort -o bicis.txt bicis.txt</code>.</p></div>
+
+  <h2 id="cut-y-paste-sacar-columnas-y-juntarlas">cut y paste: sacar columnas y juntarlas</h2>
+  <p>En <code>cut</code> el separador va con <code>-d</code> y la columna con <code>-f</code>:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ cut -d: -f1,4 bicis.txt
+B01:620
+B02:310
+B03:1150
+B04:1890
+B05:95
+B06:450
+B07:2300
+juanma@servidor:~/tienda$ cut -d: -f1 bicis.txt &gt; codigos.txt
+juanma@servidor:~/tienda$ cut -d: -f3 bicis.txt &gt; colores.txt
+juanma@servidor:~/tienda$ paste -d: codigos.txt colores.txt
+B01:Azul
+B02:Roja
+B03:Negra
+B04:Blanca
+B05:Roja
+B06:Azul
+B07:Negra</code></pre>
+  <p>Si no pones <code>-d</code> busca tabuladores. Como en <code>bicis.txt</code> no hay ninguno, saca las líneas enteras. <code>paste</code> une dos ficheros línea a línea, y también usa un tabulador si no le dices otra cosa.</p>
+  <div class="aviso error"><strong>cut no se lleva bien con varios espacios</strong><p>Para sacar el tamaño de <code>ls -l</code> no vale <code>cut -d' ' -f5</code>: en algunas líneas no sale nada. Entre el grupo y el tamaño puede haber varios espacios, y para <code>cut</code> cada uno separa una columna. <code>sort</code> no tiene ese problema: <code>ls -l | sort -k5 -n</code> ordena bien por el tamaño.</p></div>
+
+  <h2 id="sed-cambiar-un-texto-por-otro">sed: cambiar un texto por otro</h2>
+  <pre data-lenguaje="bash"><code>sed 's/paseo/Paseo/' bicis.txt &gt; limpio.txt
+grep Paseo limpio.txt</code></pre>
+  <pre class="salida"><code>B02:Paseo:Roja:310
+B06:Paseo:Azul:450</code></pre>
+  <p>Entre la primera y la segunda barra va lo viejo, y entre la segunda y la tercera, lo nuevo. Cambia solo la primera vez que sale en cada línea. Para que cambie todas hay que poner una <code>g</code> al final: <code>sed 's/:/ /g' bicis.txt</code>.</p>
+  <p><code>sed</code> no toca el fichero, solo enseña cómo quedaría. Por eso hay que guardarlo con <code>&gt;</code> en otro.</p>
+
+  <h2 id="la-tuberia">La tubería |</h2>
+  <p>Lo que saca la primera orden entra en la segunda, sin guardarlo en ningún sitio. Se escribe con <kbd>Alt Gr</kbd> + <kbd>1</kbd>. Las bicis negras, de la más barata a la más cara:</p>
+  <pre data-lenguaje="bash"><code>grep Negra bicis.txt | sort -t: -k4 -n</code></pre>
+  <pre class="salida"><code>B03:Montaña:Negra:1150
+B07:Carretera:Negra:2300</code></pre>
+  <p>Se pueden poner las que hagan falta. El código y el precio de la más cara de todas:</p>
+  <pre data-lenguaje="bash"><code>sort -t: -k4 -n bicis.txt | tail -n 1 | cut -d: -f1,4</code></pre>
+  <pre class="salida"><code>B07:2300</code></pre>
+  <p>Si una tubería larga no sale, prueba solo la primera orden, mira lo que da y ve añadiendo las demás de una en una.</p>
+  <p>También sirve para parar en cada pantalla, con <code>ls -l /etc | more</code>, y para contar, con <code>ls /usr/bin | wc -l</code>.</p>
+
+  <h2 id="ejercicio">Ejercicio</h2>
+  <section class="ejercicio" id="ej-bicis">
+    <h3>Ejercicio 4.1 · La lista de bicis</h3>
+    <p>Con <code>bicis.txt</code>, escribe una sola línea para cada cosa:</p>
+    <ol>
+      <li>Ver las bicis de carretera.</li>
+      <li>Saber cuántas son negras.</li>
+      <li>Ver las que no son azules, con su número de línea.</li>
+      <li>Verlas todas, de la más cara a la más barata.</li>
+      <li>Ver solo el código y el color.</li>
+      <li>Ver las dos más baratas.</li>
+      <li>Ver solo la tercera línea del fichero.</li>
+      <li>Guardar en <code>paseo.txt</code> las de paseo, estén escritas como estén, ordenadas por el precio.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="bash"><code>grep Carretera bicis.txt
+grep -c Negra bicis.txt
+grep -v -n Azul bicis.txt
+sort -t: -k4 -n -r bicis.txt
+cut -d: -f1,3 bicis.txt
+sort -t: -k4 -n bicis.txt | head -n 2
+head -n 3 bicis.txt | tail -n 1
+grep -i paseo bicis.txt | sort -t: -k4 -n &gt; paseo.txt</code></pre>
+        <p>En el 6 el orden importa. Si primero coges dos líneas con <code>head</code> y después las ordenas, salen las dos primeras del fichero y no las más baratas. El 7 coge las tres primeras y se queda con la última de esas tres.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-linux/ver-ficheros/"><small>← Anterior</small>Ver ficheros</a>
+    <a class="siguiente" href="/guia-linux/find/"><small>Siguiente →</small>find</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Comandos de Linux con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

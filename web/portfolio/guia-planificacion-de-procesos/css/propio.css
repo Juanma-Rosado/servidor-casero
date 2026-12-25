@@ -1,0 +1,131 @@
+/* propio.css: estilos que solo usa la guía de planificación de procesos.
+   El resto está en /comun/css/guia.css, compartido con las demás guías. */
+
+/* Las tablas y los dibujos de las soluciones, separados del borde de la caja */
+.respuesta > .tabla,
+.respuesta > .diagrama,
+.respuesta > pre {
+  margin: 12px 0;
+}
+
+/* La fila de las medias, al final de las cuentas */
+.cuentas tr:last-child td {
+  font-weight: 600;
+  border-top: 2px solid var(--linea-fuerte);
+}
+
+/* 1. LOS PROCESOS DEL SIMULADOR */
+.simulador__procesos {
+  grid-column: 1 / -1;
+}
+
+.simulador__procesos table {
+  margin: 0;
+}
+
+.simulador__procesos td {
+  padding: 5px 6px;
+  vertical-align: middle;
+}
+
+.simulador__procesos td:first-child {
+  width: 5em;
+  padding-left: 12px;
+  font-weight: 600;
+}
+
+.simulador__procesos input {
+  min-width: 58px;
+}
+
+.calculadora .simulador__quitar {
+  padding: 6px 10px;
+  font-size: .82rem;
+  font-weight: 400;
+}
+
+/* 2. LA CUADRÍCULA */
+.cuadricula {
+  width: auto;
+  margin: 0;
+  font: .8rem var(--mono);
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.cuadricula th,
+.cuadricula td {
+  min-width: 26px;
+  height: 26px;
+  padding: 0;
+  text-align: center;
+  vertical-align: middle;
+  background: none;
+  border: 0;
+  border-right: 1px solid var(--linea);
+  border-bottom: 1px solid var(--linea);
+}
+
+/* Los números van en las líneas: la mitad se sale por la izquierda de su columna */
+.cuadricula tr:first-child th {
+  position: relative;
+  left: -13px;
+  font-weight: 400;
+  color: var(--suave);
+  border-right-color: transparent;
+}
+
+.cuadricula tr:first-child td {
+  border-right-color: transparent;
+}
+
+.cuadricula tr > :first-child {
+  min-width: 48px;
+}
+
+.cuadricula .en-cpu {
+  font-weight: 600;
+  color: var(--caja);
+  background: var(--acento);
+}
+
+.cuadricula .espera {
+  color: var(--suave);
+  background: var(--acento-suave);
+}
+
+/* La secuencia de la CPU, separada de los procesos */
+.cuadricula .fila-cpu > * {
+  height: 34px;
+  font-weight: 600;
+  border-top: 6px solid transparent;
+}
+
+/* 3. MÓVIL: las cinco columnas de los procesos caben sin tener que desplazarse */
+@media (max-width: 560px) {
+  .simulador__procesos th,
+  .simulador__procesos td {
+    padding: 5px 4px;
+  }
+
+  .simulador__procesos th {
+    font-size: .6rem;
+    letter-spacing: 0;
+  }
+
+  .simulador__procesos th:first-child,
+  .simulador__procesos td:first-child {
+    width: auto;
+    padding-left: 8px;
+  }
+
+  .calculadora .simulador__procesos input {
+    min-width: 44px;
+    padding: 8px 6px;
+  }
+
+  .calculadora .simulador__quitar {
+    padding: 6px;
+    font-size: .75rem;
+  }
+}

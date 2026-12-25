@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procesos en Linux: ps, top, jobs y kill</title>
+<meta name="description" content="Ver los procesos de Linux y su estado con ps y top, pararlos, mandarlos a segundo plano con bg y terminarlos con kill. Con la salida de cada comando.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-planificacion-de-procesos/procesos-en-linux/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Procesos en Linux: ps, top, jobs y kill">
+<meta property="og:description" content="Ver los procesos de Linux y su estado con ps y top, pararlos, mandarlos a segundo plano con bg y terminarlos con kill. Con la salida de cada comando.">
+<meta property="og:url" content="https://juanmarosado.com/guia-planificacion-de-procesos/procesos-en-linux/">
+<meta property="og:image" content="https://juanmarosado.com/guia-planificacion-de-procesos/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: planificación de procesos paso a paso, con simulador y ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Procesos en Linux: ps, top, jobs y kill",
+      "description": "Ver los procesos de Linux y su estado con ps y top, pararlos, mandarlos a segundo plano con bg y terminarlos con kill. Con la salida de cada comando.",
+      "image": "https://juanmarosado.com/guia-planificacion-de-procesos/img/og.png",
+      "url": "https://juanmarosado.com/guia-planificacion-de-procesos/procesos-en-linux/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-planificacion-de-procesos/procesos-en-linux/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Planificación de procesos",
+          "item": "https://juanmarosado.com/guia-planificacion-de-procesos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Procesos en Linux",
+          "item": "https://juanmarosado.com/guia-planificacion-de-procesos/procesos-en-linux/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-planificacion-de-procesos/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Procesos en Linux</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Planificación de procesos</p>
+    <p class="lateral__subtitulo">Con simulador y ejercicios</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-planificacion-de-procesos/"><span class="numero">00</span><span>Qué es y cómo se hace</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/fifo/"><span class="numero">01</span><span>FIFO</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/round-robin/"><span class="numero">02</span><span>Round Robin</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/prioridades/"><span class="numero">03</span><span>Prioridades</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/srt/"><span class="numero">04</span><span>SRT</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/comparacion/"><span class="numero">05</span><span>Comparación</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/interbloqueo/"><span class="numero">06</span><span>Interbloqueo</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/procesos-en-linux/" aria-current="page"><span class="numero">07</span><span>Procesos en Linux</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#parar-un-proceso-y-mandarlo-a-segundo-plano">Parar un proceso y mandarlo a segundo plano</a></li>
+          <li><a href="#en-que-estado-esta-cada-proceso">En qué estado está cada proceso</a></li>
+          <li><a href="#como-se-reparten-la-cpu-tres-procesos">Cómo se reparten la CPU tres procesos</a></li>
+          <li><a href="#a-la-vez-o-en-fila">A la vez o en fila</a></li>
+          <li><a href="#terminar-un-proceso">Terminar un proceso</a></li>
+          <li><a href="#quien-ha-creado-a-quien">Quién ha creado a quién</a></li>
+          <li><a href="#chuleta">Chuleta</a></li>
+        </ol></li>
+      <li><a href="/guia-planificacion-de-procesos/ejercicios-resueltos/"><span class="numero">08</span><span>Ejercicios resueltos</span></a></li>
+      <li><a href="/guia-planificacion-de-procesos/simulador/"><span class="numero">09</span><span>Simulador</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-planificacion-de-procesos/">Planificación de procesos</a> › Procesos en Linux</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 7</p>
+  <h1>Ver, parar y terminar procesos en Linux</h1>
+  <p class="entradilla">Lo de los capítulos anteriores se puede ver en cualquier Linux. El comando <code>yes</code> escribe una «y» detrás de otra sin parar, y si se manda a <code>/dev/null</code> solo gasta CPU. Viene muy bien para probar.</p>
+  <p>Lo he hecho en el Ubuntu Server de <a href="/guia-ubuntu-server/">esta otra guía</a>, que es una máquina virtual con un solo núcleo. Si no has usado nunca la terminal, empieza por los <a href="/guia-linux/">comandos de Linux</a>. Los mensajes salen en inglés. En otro equipo pueden salir en español.</p>
+
+  <h2 id="parar-un-proceso-y-mandarlo-a-segundo-plano">Parar un proceso y mandarlo a segundo plano</h2>
+  <pre data-lenguaje="bash"><code>yes &gt; /dev/null</code></pre>
+  <p>La consola se queda ocupada. Con <kbd>Ctrl</kbd> + <kbd>Z</kbd> el proceso se para, pero no termina:</p>
+  <pre class="salida"><code>^Z
+[1]+  Stopped                    yes &gt; /dev/null</code></pre>
+  <p>El 1 entre corchetes es el número de tarea de esta consola. Con <code>bg</code> sigue en segundo plano y la consola queda libre:</p>
+  <pre data-lenguaje="bash"><code>bg %1
+jobs</code></pre>
+  <pre class="salida"><code>[1]+ yes &gt; /dev/null &amp;
+[1]+  Running                    yes &gt; /dev/null &amp;</code></pre>
+  <p>Para lanzarlo en segundo plano desde el principio se le pone <code>&amp;</code> al final. Y con <code>fg %1</code> vuelve a primer plano.</p>
+
+  <h2 id="en-que-estado-esta-cada-proceso">En qué estado está cada proceso</h2>
+  <pre data-lenguaje="bash"><code>ps -o pid,ppid,stat,pcpu,cmd</code></pre>
+  <p>Si lo lanzas con el <code>yes</code> parado, antes del <code>bg</code>, contesta esto:</p>
+  <pre class="salida"><code>    PID    PPID STAT %CPU CMD
+   1629    1628 Ss    0.0 bash
+   1655    1629 T    26.5 yes
+   1697    1629 R+   66.6 ps -o pid,ppid,stat,pcpu,cmd</code></pre>
+  <p>PID es el número del proceso y PPID, el del proceso que lo ha creado. Los dos últimos los ha creado <code>bash</code>, y por eso su PPID es 1629. La primera letra de STAT es el estado:</p>
+  <div class="tabla"><table>
+    <tr><th>Letra</th><th>Qué significa en Linux</th><th>En la teoría</th></tr>
+    <tr><td>R</td><td>En la CPU o esperando su turno</td><td>En ejecución o preparado</td></tr>
+    <tr><td>S</td><td>Dormido, esperando algo</td><td>Bloqueado</td></tr>
+    <tr><td>D</td><td>Esperando al disco. No se le puede interrumpir</td><td>Bloqueado</td></tr>
+    <tr><td>T</td><td>Parado, por ejemplo con Ctrl + Z</td><td>Ninguno de los tres</td></tr>
+    <tr><td>Z</td><td>Zombi: ha terminado, pero su padre todavía no lo ha recogido</td><td>Ninguno de los tres</td></tr>
+  </table></div>
+  <p>Linux no separa los dos primeros estados de la teoría: preparado y en ejecución salen con la misma R.</p>
+
+  <h2 id="como-se-reparten-la-cpu-tres-procesos">Cómo se reparten la CPU tres procesos</h2>
+  <p>Con tres <code>yes</code> a la vez y un solo núcleo, a cada uno le toca un tercio:</p>
+  <pre data-lenguaje="bash"><code>yes &gt; /dev/null &amp;
+yes &gt; /dev/null &amp;
+yes &gt; /dev/null &amp;
+top</code></pre>
+  <pre class="salida"><code>    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+   2041 juanma    20   0   18812   8604   6260 R  33,1   0,5   0:02.10 yes
+   2042 juanma    20   0   18812   8616   6276 R  33,1   0,5   0:02.10 yes
+   2043 juanma    20   0   18812   8740   6396 R  32,9   0,5   0:02.09 yes</code></pre>
+  <p>Van turnándose, como en <a href="/guia-planificacion-de-procesos/round-robin/">Round Robin</a>, pero tan rápido que parece que se ejecutan a la vez. Si tu equipo tiene varios núcleos, cada <code>yes</code> se va a uno distinto y salen todos cerca del 100 %. Se sale de <code>top</code> con <kbd>Q</kbd>.</p>
+
+  <h2 id="a-la-vez-o-en-fila">A la vez o en fila</h2>
+  <p>Con <code>yes</code> no se ve cuándo acaba cada uno, porque no acaba. Para eso he usado una tarea que tarda 1,4 segundos ella sola. La he lanzado tres veces a la vez y después las tres en fila:</p>
+  <div class="tabla"><table>
+    <tr><th></th><th>Acaba A</th><th>Acaba B</th><th>Acaba C</th><th>Media</th></tr>
+    <tr><td>Las tres a la vez</td><td>4,4 s</td><td>4,4 s</td><td>4,4 s</td><td>4,4 s</td></tr>
+    <tr><td>En fila, una detrás de otra</td><td>1,5 s</td><td>3,0 s</td><td>4,5 s</td><td>3,0 s</td></tr>
+  </table></div>
+  <p>Es lo mismo que sale en los ejercicios. Repartiendo la CPU, como en Round Robin, avanzan todas y acaban todas tarde. En fila, como en FIFO, la media es mejor, pero la última no empieza hasta que terminan las otras dos.</p>
+  <pre data-lenguaje="bash"><code># La tarea: calcular el SHA-256 de 1200 MB de ceros
+time head -c 1200M /dev/zero | sha256sum</code></pre>
+
+  <h2 id="terminar-un-proceso">Terminar un proceso</h2>
+  <pre data-lenguaje="bash"><code># Por su número de tarea
+kill %1
+
+# Por su PID
+kill 1797
+
+# Todos los que se llaman así
+killall yes</code></pre>
+  <p>Con <code>kill</code> el sistema le pide que termine, y al proceso le da tiempo a cerrar sus cosas. Si no hace caso, <code>kill -9</code> lo corta sin preguntar. Es mejor probar primero sin el 9.</p>
+  <pre class="salida"><code>$ jobs
+[1]-  Terminated                 yes &gt; /dev/null
+[3]+  Running                    yes &gt; /dev/null &amp;</code></pre>
+
+  <h2 id="quien-ha-creado-a-quien">Quién ha creado a quién</h2>
+  <pre data-lenguaje="bash"><code>pstree -p $$</code></pre>
+  <pre class="salida"><code>bash(1629)─┬─pstree(1856)
+           └─yes(1797)</code></pre>
+  <p><code>$$</code> es el PID de la consola en la que estás. Sin nada detrás, <code>pstree</code> enseña el árbol del sistema entero, que empieza en <code>systemd</code>, el proceso 1.</p>
+
+  <h2 id="chuleta">Chuleta</h2>
+  <div class="tabla"><table>
+    <tr><th>Comando</th><th>Para qué</th></tr>
+    <tr><td><code>ps aux</code></td><td>Todos los procesos del sistema</td></tr>
+    <tr><td><code>top</code></td><td>Lo mismo, actualizándose. Con <kbd>S</kbd> se cambia cada cuántos segundos</td></tr>
+    <tr><td><code>jobs</code></td><td>Las tareas de esta consola</td></tr>
+    <tr><td><code>bg %1</code></td><td>Que la tarea 1 siga en segundo plano</td></tr>
+    <tr><td><code>fg %1</code></td><td>Que la tarea 1 vuelva a primer plano</td></tr>
+    <tr><td><code>kill PID</code></td><td>Pedirle a un proceso que termine</td></tr>
+    <tr><td><code>pstree -p</code></td><td>El árbol de procesos, con sus PID</td></tr>
+  </table></div>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-planificacion-de-procesos/interbloqueo/"><small>← Anterior</small>Interbloqueo</a>
+    <a class="siguiente" href="/guia-planificacion-de-procesos/ejercicios-resueltos/"><small>Siguiente →</small>Ejercicios resueltos</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Planificación de procesos paso a paso</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

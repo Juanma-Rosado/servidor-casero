@@ -14,10 +14,10 @@ void main() {
   double precioCombustible = Double.parseDouble(IO.readln("Introduzca el precio del combustible por litro (euros): "));
 
   // Pedimos el consumo del vehiculo en litros por cada 100 km
-  double consumoVehiculo = Double.parseDouble(IO.readln("Introduzca el consumo del vehiculo (litros por cada 100 km): "));
+  double consumoVehiculo = Double.parseDouble(IO.readln("Introduzca el consumo del vehículo (litros por cada 100 km): "));
 
   // Pedimos la velocidad media del vehiculo en km/h
-  int velocidadMedia = Integer.parseInt(IO.readln("Introduzca la velocidad media del vehiculo (km/h): "));
+  int velocidadMedia = Integer.parseInt(IO.readln("Introduzca la velocidad media del vehículo (km/h): "));
 
   // Pedimos el número de pasajeros del vehículo, incluyendo al conductor
   int numeroPasajeros = Integer.parseInt(IO.readln("Introduzca el número de pasajeros del vehículo, incluyendo al conductor: "));

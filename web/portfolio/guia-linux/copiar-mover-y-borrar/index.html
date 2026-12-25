@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cp, mv, rm, mkdir y ln en Linux con ejemplos</title>
+<meta name="description" content="Crear, copiar, mover y borrar en Linux con mkdir, touch, cp, mv y rm, y la diferencia entre un enlace duro y uno simbólico con ln. Con ejercicios resueltos.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-linux/copiar-mover-y-borrar/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="cp, mv, rm, mkdir y ln en Linux con ejemplos">
+<meta property="og:description" content="Crear, copiar, mover y borrar en Linux con mkdir, touch, cp, mv y rm, y la diferencia entre un enlace duro y uno simbólico con ln. Con ejercicios resueltos.">
+<meta property="og:url" content="https://juanmarosado.com/guia-linux/copiar-mover-y-borrar/">
+<meta property="og:image" content="https://juanmarosado.com/guia-linux/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: comandos de Linux con ejercicios resueltos y calculadora de permisos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "cp, mv, rm, mkdir y ln en Linux con ejemplos",
+      "description": "Crear, copiar, mover y borrar en Linux con mkdir, touch, cp, mv y rm, y la diferencia entre un enlace duro y uno simbólico con ln. Con ejercicios resueltos.",
+      "image": "https://juanmarosado.com/guia-linux/img/og.png",
+      "url": "https://juanmarosado.com/guia-linux/copiar-mover-y-borrar/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-linux/copiar-mover-y-borrar/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Comandos de Linux",
+          "item": "https://juanmarosado.com/guia-linux/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Copiar, mover y borrar",
+          "item": "https://juanmarosado.com/guia-linux/copiar-mover-y-borrar/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-linux/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Copiar, mover y borrar</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Comandos de Linux</p>
+    <p class="lateral__subtitulo">Con ejercicios y calculadora de permisos</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-linux/"><span class="numero">00</span><span>Qué es y lista</span></a></li>
+      <li><a href="/guia-linux/rutas-y-ls/"><span class="numero">01</span><span>Rutas, ls y comodines</span></a></li>
+      <li><a href="/guia-linux/copiar-mover-y-borrar/" aria-current="page"><span class="numero">02</span><span>Copiar, mover y borrar</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#crear-mkdir-y-touch">Crear: mkdir y touch</a></li>
+          <li><a href="#copiar-con-cp">Copiar con cp</a></li>
+          <li><a href="#mover-y-cambiar-el-nombre-con-mv">Mover y cambiar el nombre con mv</a></li>
+          <li><a href="#borrar-con-rm-y-rmdir">Borrar con rm y rmdir</a></li>
+          <li><a href="#enlaces-con-ln">Enlaces con ln</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-copia">2.1 · Una copia de la tienda</a></li>
+          <li><a href="#ej-enlaces">2.2 · ¿Qué enseña cada uno?</a></li>
+        </ol></li>
+      <li><a href="/guia-linux/ver-ficheros/"><span class="numero">03</span><span>Ver ficheros</span></a></li>
+      <li><a href="/guia-linux/grep-sort-y-cut/"><span class="numero">04</span><span>grep, sort y cut</span></a></li>
+      <li><a href="/guia-linux/find/"><span class="numero">05</span><span>find</span></a></li>
+      <li><a href="/guia-linux/usuarios-y-grupos/"><span class="numero">06</span><span>Usuarios y grupos</span></a></li>
+      <li><a href="/guia-linux/permisos/"><span class="numero">07</span><span>Permisos y chmod</span></a></li>
+      <li><a href="/guia-linux/errores/"><span class="numero">08</span><span>Errores</span></a></li>
+      <li><a href="/guia-linux/ejercicios-resueltos/"><span class="numero">09</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-linux/">Comandos de Linux</a> › Copiar, mover y borrar</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 2</p>
+  <h1>Crear, copiar, mover y borrar</h1>
+  <p class="entradilla">Si una de estas órdenes sale bien, Linux no contesta nada. Cuando sale un mensaje es que algo ha fallado.</p>
+
+  <h2 id="crear-mkdir-y-touch">Crear: mkdir y touch</h2>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ mkdir averias
+juanma@servidor:~/tienda$ mkdir averias/ruedas averias/frenos
+juanma@servidor:~/tienda$ touch averias/ruedas/b02.txt
+juanma@servidor:~/tienda$ ls -R averias
+averias:
+frenos  ruedas
+
+averias/frenos:
+
+averias/ruedas:
+b02.txt</code></pre>
+  <p><code>mkdir</code> crea carpetas, y se pueden pedir varias de una vez. <code>touch</code> crea un fichero vacío. Si el fichero ya existe no lo vacía: solo le cambia la fecha por la de ahora.</p>
+  <p>Para crear <code>averias/2026/enero</code> tiene que existir antes <code>averias/2026</code>. Con <code class="largo">mkdir -p averias/2026/enero</code> las crea todas de una vez.</p>
+  <div class="aviso error"><strong>mkdir mis notas crea dos carpetas</strong><p>El espacio separa un nombre de otro, así que salen <code>mis</code> y <code>notas</code>. Si el nombre lleva espacios, va entre comillas: <code>mkdir "mis notas"</code>.</p></div>
+
+  <h2 id="copiar-con-cp">Copiar con cp</h2>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ cp bicis.txt copia.txt
+juanma@servidor:~/tienda$ cp bicis.txt facturas
+juanma@servidor:~/tienda$ cp facturas/*.txt proveedores/2026
+juanma@servidor:~/tienda$ ls proveedores/2026
+bicis.txt  enero.txt  febrero.txt  marzo.txt</code></pre>
+  <p>Si el destino es una carpeta que ya existe, los mete dentro. Si no, la copia se llama así. Si ya había un fichero con ese nombre, lo machaca sin avisar. Con <code>cp -i</code> pregunta antes.</p>
+  <p>Una carpeta no se copia si no pones <code>-r</code>:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ cp fotos album
+cp: -r not specified; omitting directory 'fotos'
+juanma@servidor:~/tienda$ cp -r fotos album
+juanma@servidor:~/tienda$ ls album
+Logo.png  b01.jpg  b02.jpg  b03.jpg  b10.jpg  b10.png  escaparate.jpg</code></pre>
+  <div class="aviso error"><strong>Al repetir cp -r, la copia se mete dentro</strong><p>La primera vez, <code>album</code> no existía y fue el nombre de la copia. La segunda ya existía, así que <code>cp</code> metió dentro otra carpeta <code>fotos</code>.</p></div>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ cp -r fotos album
+juanma@servidor:~/tienda$ ls album
+Logo.png  b01.jpg  b02.jpg  b03.jpg  b10.jpg  b10.png  escaparate.jpg  fotos</code></pre>
+
+  <h2 id="mover-y-cambiar-el-nombre-con-mv">Mover y cambiar el nombre con mv</h2>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ mv copia.txt vieja.txt
+juanma@servidor:~/tienda$ mv vieja.txt facturas
+juanma@servidor:~/tienda$ mv facturas/vieja.txt .
+juanma@servidor:~/tienda$ mv album proveedores
+juanma@servidor:~/tienda$ ls proveedores
+2025  2026  album</code></pre>
+  <p>La primera le cambia el nombre, porque <code>vieja.txt</code> no existía. La segunda lo mueve a <code>facturas</code>, que es una carpeta. La tercera lo trae de vuelta: el punto es la carpeta en la que estás. Para mover una carpeta entera no hace falta <code>-r</code>.</p>
+  <p>Para cambiar muchos nombres de golpe dimos <code>rename</code>. En Ubuntu se instala con <code>sudo apt install rename</code>:</p>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Qué hace</th></tr>
+    <tr><td><code class="largo">rename 's/\.txt/\.csv/' *.txt</code></td><td>Cambia la extensión de todos los <code>.txt</code> por <code>.csv</code></td></tr>
+    <tr><td><code>rename 'y/A-Z/a-z/' *</code></td><td>Pone todos los nombres en minúsculas</td></tr>
+  </table></div>
+
+  <h2 id="borrar-con-rm-y-rmdir">Borrar con rm y rmdir</h2>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Qué borra</th></tr>
+    <tr><td><code>rmdir vacia</code></td><td>Una carpeta, solo si está vacía</td></tr>
+    <tr><td><code>rm vieja.txt</code></td><td>Ese fichero, sin preguntar</td></tr>
+    <tr><td><code>rm -i vieja.txt</code></td><td>Lo mismo, pero pregunta. Se contesta con una s</td></tr>
+    <tr><td><code>rm *.txt</code></td><td>Todos los <code>.txt</code> de la carpeta</td></tr>
+    <tr><td><code>rm -r album</code></td><td>Una carpeta con todo lo que tiene dentro</td></tr>
+    <tr><td><code>rm -f vieja.txt</code></td><td>No pregunta nunca, y si no existe no da error</td></tr>
+  </table></div>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ rmdir proveedores
+rmdir: falló al eliminar 'proveedores': Directory not empty
+juanma@servidor:~/tienda$ rm proveedores/album
+rm: cannot remove 'proveedores/album': Is a directory
+juanma@servidor:~/tienda$ rm -r proveedores/album
+juanma@servidor:~/tienda$ rm -i vieja.txt
+rm: remove regular file 'vieja.txt'? s</code></pre>
+  <div class="aviso cuidado"><strong>Un espacio de más borra la carpeta entera</strong><p><code>rm -r copia*</code> borra lo que empieza por <code>copia</code>. <code>rm -r copia *</code> borra <code>copia</code> y después todo lo demás. Antes de borrar con un comodín, prueba el mismo patrón con <code>ls</code>.</p></div>
+
+  <h2 id="enlaces-con-ln">Enlaces con ln</h2>
+  <p>Hay dos clases. El enlace duro es otro nombre para el mismo fichero. El simbólico es un acceso directo: guarda dónde está el otro.</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ ln bicis.txt duro.txt
+juanma@servidor:~/tienda$ ln -s bicis.txt simbolico.txt
+juanma@servidor:~/tienda$ ls -li *.txt
+12162 -rw-rw-r-- 2 juanma juanma 156 Dec 14 10:15 bicis.txt
+12162 -rw-rw-r-- 2 juanma juanma 156 Dec 14 10:15 duro.txt
+12261 lrwxrwxrwx 1 juanma juanma   9 Dec 25 14:32 simbolico.txt -&gt; bicis.txt</code></pre>
+  <p>El primer número es el inodo, que identifica al fichero dentro del disco. <code>bicis.txt</code> y <code>duro.txt</code> tienen el mismo, porque son el mismo fichero. El 2 que hay después de los permisos dice cuántos nombres tiene. <code>simbolico.txt</code> tiene otro inodo, empieza por <code>l</code> y señala al original con una flecha.</p>
+  <p>La diferencia se ve al borrar el original:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ rm bicis.txt
+juanma@servidor:~/tienda$ head -n 1 duro.txt
+B01:Montaña:Azul:620
+juanma@servidor:~/tienda$ cat simbolico.txt
+cat: simbolico.txt: No such file or directory</code></pre>
+  <p>El duro sigue teniendo el contenido, porque un fichero no se borra del disco hasta que se borra su último nombre. El simbólico se queda señalando a un nombre que ya no existe.</p>
+  <div class="tabla"><table>
+    <tr><th></th><th>Duro, <code>ln</code></th><th>Simbólico, <code>ln -s</code></th></tr>
+    <tr><td>Inodo</td><td>El mismo</td><td>Otro</td></tr>
+    <tr><td>Si se borra el original</td><td>Sigue funcionando</td><td>Se rompe</td></tr>
+    <tr><td>A una carpeta</td><td>No se puede</td><td>Sí</td></tr>
+    <tr><td>A otro disco</td><td>No se puede</td><td>Sí</td></tr>
+  </table></div>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-copia">
+    <h3>Ejercicio 2.1 · Una copia de la tienda</h3>
+    <p>Estás en <code>~/tienda</code>. Haz esto sin cambiar de carpeta:</p>
+    <ol>
+      <li>Crea <code>copia</code>, con las carpetas <code>facturas</code> y <code>fotos</code> dentro.</li>
+      <li>Copia en <code>copia/fotos</code> solo los <code>.png</code>.</li>
+      <li>Copia la factura de marzo en <code>copia/facturas</code> con el nombre <code>ultima.txt</code>.</li>
+      <li>Cámbiale el nombre a <code>copia</code> por <code>copia-marzo</code>.</li>
+      <li>Mueve la carpeta <code>copia-marzo/fotos</code> a <code>proveedores/2026</code>.</li>
+      <li>Borra <code>copia-marzo</code> con todo lo que tiene.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="bash"><code>mkdir copia copia/facturas copia/fotos
+cp fotos/*.png copia/fotos
+cp facturas/marzo.txt copia/facturas/ultima.txt
+mv copia copia-marzo
+mv copia-marzo/fotos proveedores/2026
+rm -r copia-marzo
+ls -R proveedores</code></pre>
+        <p>En el 1 las carpetas van en ese orden: <code>copia</code> tiene que existir cuando se crean las otras dos. La última línea es para comprobar que los <code>.png</code> han llegado a <code>2026/fotos</code>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-enlaces">
+    <h3>Ejercicio 2.2 · ¿Qué enseña cada uno?</h3>
+    <p>Di qué sale con las dos últimas órdenes antes de probarlo.</p>
+    <pre data-lenguaje="bash"><code>echo uno &gt; a.txt
+ln a.txt b.txt
+ln -s a.txt c.txt
+rm a.txt
+echo dos &gt; a.txt
+cat b.txt
+cat c.txt</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p><code>b.txt</code> enseña <code>uno</code> y <code>c.txt</code> enseña <code>dos</code>.</p>
+        <p>El enlace duro sigue unido al fichero viejo, que ahora solo tiene ese nombre. El simbólico busca lo que se llame <code>a.txt</code>, y encuentra el nuevo.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-linux/rutas-y-ls/"><small>← Anterior</small>Rutas, ls y comodines</a>
+    <a class="siguiente" href="/guia-linux/ver-ficheros/"><small>Siguiente →</small>Ver ficheros</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Comandos de Linux con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

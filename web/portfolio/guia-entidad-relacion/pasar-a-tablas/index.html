@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pasar del modelo entidad-relación al relacional, regla a regla</title>
-<meta name="description" content="Las reglas para convertir un diagrama entidad-relación en tablas: 1:1, 1:N, N:M, ternarias, reflexivas, entidades débiles y jerarquías, con un ejemplo de cada una.">
+<title>Pasar de entidad-relación a modelo relacional, con ejemplos</title>
+<meta name="description" content="Las reglas para pasar un diagrama entidad-relación a tablas: 1:1, 1:N, N:M, ternarias, reflexivas, entidades débiles y jerarquías, con ejemplos.">
 <!-- Google puede enseñar las capturas en grande -->
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://juanmarosado.com/guia-entidad-relacion/pasar-a-tablas/">
@@ -17,8 +17,8 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Juanma Rosado">
-<meta property="og:title" content="Pasar del modelo entidad-relación al relacional, regla a regla">
-<meta property="og:description" content="Las reglas para convertir un diagrama entidad-relación en tablas: 1:1, 1:N, N:M, ternarias, reflexivas, entidades débiles y jerarquías, con un ejemplo de cada una.">
+<meta property="og:title" content="Pasar de entidad-relación a modelo relacional, con ejemplos">
+<meta property="og:description" content="Las reglas para pasar un diagrama entidad-relación a tablas: 1:1, 1:N, N:M, ternarias, reflexivas, entidades débiles y jerarquías, con ejemplos.">
 <meta property="og:url" content="https://juanmarosado.com/guia-entidad-relacion/pasar-a-tablas/">
 <meta property="og:image" content="https://juanmarosado.com/guia-entidad-relacion/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -32,14 +32,14 @@
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "Pasar del modelo entidad-relación al relacional, regla a regla",
-      "description": "Las reglas para convertir un diagrama entidad-relación en tablas: 1:1, 1:N, N:M, ternarias, reflexivas, entidades débiles y jerarquías, con un ejemplo de cada una.",
+      "headline": "Pasar de entidad-relación a modelo relacional, con ejemplos",
+      "description": "Las reglas para pasar un diagrama entidad-relación a tablas: 1:1, 1:N, N:M, ternarias, reflexivas, entidades débiles y jerarquías, con ejemplos.",
       "image": "https://juanmarosado.com/guia-entidad-relacion/img/og.png",
       "url": "https://juanmarosado.com/guia-entidad-relacion/pasar-a-tablas/",
       "mainEntityOfPage": "https://juanmarosado.com/guia-entidad-relacion/pasar-a-tablas/",
       "inLanguage": "es",
       "datePublished": "2026-12-24",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "author": {
         "@type": "Person",
         "@id": "https://juanmarosado.com/#persona",
@@ -79,7 +79,7 @@
 <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
 <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/comun/css/fonts.css">
-<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
 <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body>
@@ -210,7 +210,7 @@ SOBREMESA (<u>num_serie</u>, marca, tamaño_caja)</code></pre>
   <pre data-lenguaje="modelo relacional"><code>EQUIPO (<u>num_serie</u>, marca, tipo)
 PORTÁTIL (<b><u>num_serie</u></b>, batería)
 SOBREMESA (<b><u>num_serie</u></b>, tamaño_caja)</code></pre>
-  <p>Con la opción 2, si la jerarquía es solapada, un equipo podría ser de dos tipos. Entonces <code>tipo</code> entra también en la clave primaria y los datos comunes se repiten.</p>
+  <p>Con la opción 2, si la jerarquía es solapada, un equipo podría ser de dos tipos. Entonces <code>tipo</code> entra también en la clave primaria y los datos comunes se repiten: la tabla deja de estar en <a href="/guia-entidad-relacion/normalizacion/#segunda-forma-normal-2fn">2FN</a>. Para una jerarquía solapada va mejor la opción 3.</p>
 
   <h2 id="cuando-la-fecha-tiene-varios-valores">Cuando la fecha tiene varios valores</h2>
   <p>Un libro se puede prestar muchas veces al mismo socio. Si la clave de <code>PRÉSTAMO</code> fuera solo socio y ejemplar, no podría llevárselo dos veces. Hay que meter la fecha en la clave, pero sin que sobre nada:</p>
@@ -250,12 +250,12 @@ SOBREMESA (<b><u>num_serie</u></b>, tamaño_caja)</code></pre>
       </a>
       <span><i>Modelo entidad-relación con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
     </p>
-    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
-    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
   </div>
   </div></main>
 </div>
-<script src="/js/main.js?v=20261126d"></script>
-<script src="/comun/js/guia.js?v=20261224"></script>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
 </body>
 </html>

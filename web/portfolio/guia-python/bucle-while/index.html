@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejercicios de bucle while en Python resueltos</title>
+<meta name="description" content="Ejercicios del bucle while en Python con la solución: validar un dato, un PIN con tres intentos, sumar hasta un 0, dar la vuelta a un número y adivinarlo.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-python/bucle-while/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Ejercicios de bucle while en Python resueltos">
+<meta property="og:description" content="Ejercicios del bucle while en Python con la solución: validar un dato, un PIN con tres intentos, sumar hasta un 0, dar la vuelta a un número y adivinarlo.">
+<meta property="og:url" content="https://juanmarosado.com/guia-python/bucle-while/">
+<meta property="og:image" content="https://juanmarosado.com/guia-python/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: ejercicios de Python resueltos, de fácil a difícil">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Ejercicios de bucle while en Python resueltos",
+      "description": "Ejercicios del bucle while en Python con la solución: validar un dato, un PIN con tres intentos, sumar hasta un 0, dar la vuelta a un número y adivinarlo.",
+      "image": "https://juanmarosado.com/guia-python/img/og.png",
+      "url": "https://juanmarosado.com/guia-python/bucle-while/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-python/bucle-while/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ejercicios de Python",
+          "item": "https://juanmarosado.com/guia-python/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Bucle while",
+          "item": "https://juanmarosado.com/guia-python/bucle-while/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-python/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Bucle while</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Ejercicios de Python</p>
+    <p class="lateral__subtitulo">Resueltos y explicados</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-python/"><span class="numero">00</span><span>Lista de ejercicios</span></a></li>
+      <li><a href="/guia-python/variables-e-input/"><span class="numero">01</span><span>Variables e input</span></a></li>
+      <li><a href="/guia-python/condicionales/"><span class="numero">02</span><span>Condicionales</span></a></li>
+      <li><a href="/guia-python/bucle-for/"><span class="numero">03</span><span>Bucle for</span></a></li>
+      <li><a href="/guia-python/bucle-while/" aria-current="page"><span class="numero">04</span><span>Bucle while</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#for-o-while">for o while</a></li>
+          <li><a href="#pedir-antes-y-al-final">Pedir antes y al final</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-ahorro">4.1 · ¿Cuántos meses tardo?</a></li>
+          <li><a href="#ej-del-1-al-10">4.2 · Un número del 1 al 10</a></li>
+          <li><a href="#ej-pin">4.3 · El PIN del móvil</a></li>
+          <li><a href="#ej-ticket">4.4 · El tique de la compra</a></li>
+          <li><a href="#ej-al-reves">4.5 · Un número del revés</a></li>
+          <li><a href="#ej-adivina">4.6 · Adivina el número</a></li>
+        </ol></li>
+      <li><a href="/guia-python/piramide-de-asteriscos/"><span class="numero">05</span><span>Figuras con asteriscos</span></a></li>
+      <li><a href="/guia-python/funciones/"><span class="numero">06</span><span>Funciones</span></a></li>
+      <li><a href="/guia-python/listas-y-cadenas/"><span class="numero">07</span><span>Listas y cadenas</span></a></li>
+      <li><a href="/guia-python/slicing/"><span class="numero">08</span><span>Slicing</span></a></li>
+      <li><a href="/guia-python/diccionarios/"><span class="numero">09</span><span>Diccionarios</span></a></li>
+      <li><a href="/guia-python/excepciones/"><span class="numero">10</span><span>Excepciones</span></a></li>
+      <li><a href="/guia-python/clases-y-objetos/"><span class="numero">11</span><span>Clases y objetos</span></a></li>
+      <li><a href="/guia-python/errores/"><span class="numero">12</span><span>Errores de Python</span></a></li>
+      <li><a href="/guia-python/como-los-de-examen/"><span class="numero">13</span><span>Como los de examen</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-python/">Ejercicios de Python</a> › Bucle while</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 4</p>
+  <h1>El bucle while</h1>
+  <p class="entradilla">Repite mientras se cumple una condición. Sirve cuando no se sabe cuántas vueltas va a dar, por ejemplo hasta que alguien escriba bien un dato.</p>
+
+  <h2 id="for-o-while">for o while</h2>
+  <div class="tabla"><table>
+    <tr><th></th><th>for</th><th>while</th></tr>
+    <tr><td>Cuándo</td><td>Se sabe cuántas veces</td><td>Depende de lo que pase</td></tr>
+    <tr><td>La variable</td><td>Cambia sola</td><td>Hay que cambiarla dentro</td></tr>
+    <tr><td>Ejemplo</td><td>Las 12 mensualidades</td><td>Pedir la contraseña hasta que sea buena</td></tr>
+  </table></div>
+  <p>Este cuenta hasta 3 con los dos pasos que el <code>for</code> hace solo, empezar y sumar:</p>
+  <pre data-lenguaje="python"><code>i = 1
+while i &lt;= 3:
+    print(i)
+    i += 1</code></pre>
+  <pre class="salida"><code>1
+2
+3</code></pre>
+  <div class="aviso error"><strong>El programa no termina nunca</strong><p>Si se te olvida el <code>i += 1</code>, la condición se cumple siempre y sale un 1 detrás de otro. Se corta con <kbd>Ctrl</kbd> + <kbd>C</kbd>. Dentro del bucle tiene que haber algo que haga que la condición deje de cumplirse.</p></div>
+
+  <h2 id="pedir-antes-y-al-final">Pedir antes y al final</h2>
+  <p>Para leer datos hasta que llegue uno que dice basta, se pide el primero antes del bucle y los demás en la última línea de dentro. Así el que sirve para parar no se cuenta. El ejercicio 4.4 está hecho de esa forma.</p>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-ahorro">
+    <h3>Ejercicio 4.1 · ¿Cuántos meses tardo?</h3>
+    <p>Quieres comprarte algo y ahorras lo mismo todos los meses. Pide el precio y lo que ahorras, y di en cuántos meses lo tienes y cuánto te sobra.</p>
+    <pre class="salida"><code>¿Cuánto cuesta? <kbd>250</kbd>
+¿Cuánto ahorras al mes? <kbd>40</kbd>
+Lo tienes en 7 meses y te sobran 30.00 €</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>ahorro.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>precio = float(input("¿Cuánto cuesta? "))
+ahorro_mensual = float(input("¿Cuánto ahorras al mes? "))
+
+ahorrado = 0
+meses = 0
+
+while ahorrado &lt; precio:
+    ahorrado += ahorro_mensual
+    meses += 1
+
+print(f"Lo tienes en {meses} meses y te sobran {ahorrado - precio:.2f} €")</code></pre>
+        <div class="tabla"><table class="traza">
+    <tr><th>Vuelta</th><th>meses</th><th>ahorrado</th></tr>
+    <tr><td>1</td><td>1</td><td>40.0</td></tr>
+    <tr><td>2</td><td>2</td><td>80.0</td></tr>
+    <tr><td>3</td><td>3</td><td>120.0</td></tr>
+    <tr><td>4</td><td>4</td><td>160.0</td></tr>
+    <tr><td>5</td><td>5</td><td>200.0</td></tr>
+    <tr><td>6</td><td>6</td><td>240.0</td></tr>
+    <tr><td>7</td><td>7</td><td>280.0</td></tr>
+  </table></div>
+        <p>Con 240 € todavía falta, así que da otra vuelta. Si alguien dice que ahorra 0 € al mes, el bucle no termina nunca. Habría que comprobarlo antes.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-del-1-al-10">
+    <h3>Ejercicio 4.2 · Un número del 1 al 10</h3>
+    <p>Pide un número del 1 al 10. Si no lo es, avisa y vuelve a pedirlo todas las veces que haga falta.</p>
+    <pre class="salida"><code>Número del 1 al 10: <kbd>0</kbd>
+Ese no vale
+Número del 1 al 10: <kbd>25</kbd>
+Ese no vale
+Número del 1 al 10: <kbd>7</kbd>
+Has elegido el 7</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>del_1_al_10.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>numero = int(input("Número del 1 al 10: "))
+
+while numero &lt; 1 or numero &gt; 10:
+    print("Ese no vale")
+    numero = int(input("Número del 1 al 10: "))
+
+print(f"Has elegido el {numero}")</code></pre>
+        <p>La condición del <code>while</code> es la de que esté mal. Va con <code>or</code>, porque un número no puede ser menor que 1 y mayor que 10 a la vez. Con <code>and</code> no entraría nunca.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-pin">
+    <h3>Ejercicio 4.3 · El PIN del móvil</h3>
+    <p>El programa tiene guardado un PIN y da tres intentos. Después de cada fallo dice cuántos quedan. Al final di si el móvil se ha desbloqueado o se ha bloqueado.</p>
+    <pre class="salida"><code>PIN: <kbd>1111</kbd>
+No es ese. Intentos que quedan: 2
+PIN: <kbd>1234</kbd>
+No es ese. Intentos que quedan: 1
+PIN: <kbd>4826</kbd>
+Móvil desbloqueado</code></pre>
+    <pre class="salida"><code>PIN: <kbd>1111</kbd>
+No es ese. Intentos que quedan: 2
+PIN: <kbd>1234</kbd>
+No es ese. Intentos que quedan: 1
+PIN: <kbd>9999</kbd>
+No es ese. Intentos que quedan: 0
+Móvil bloqueado</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>pin.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>PIN = "4826"
+MAX_INTENTOS = 3
+
+intentos = 0
+acertado = False
+
+while intentos &lt; MAX_INTENTOS and not acertado:
+    intentos += 1
+    if input("PIN: ") == PIN:
+        acertado = True
+    else:
+        print(f"No es ese. Intentos que quedan: {MAX_INTENTOS - intentos}")
+
+if acertado:
+    print("Móvil desbloqueado")
+else:
+    print("Móvil bloqueado")</code></pre>
+        <p>El bucle puede acabar por dos motivos, y por eso hay dos condiciones. La variable <code>acertado</code> dice al final cuál de los dos ha sido. El PIN es un texto y no un número. Con <code>int</code>, el PIN 0042 se quedaría en 42.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-ticket">
+    <h3>Ejercicio 4.4 · El tique de la compra</h3>
+    <p>Ve pidiendo precios hasta que se escriba un 0. Di cuántos artículos hay, el total y lo que cuesta el más caro.</p>
+    <pre class="salida"><code>Precio (0 para acabar): <kbd>1.2</kbd>
+Precio (0 para acabar): <kbd>5.75</kbd>
+Precio (0 para acabar): <kbd>3</kbd>
+Precio (0 para acabar): <kbd>0</kbd>
+3 artículos: 9.95 €
+El más caro cuesta 5.75 €</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>ticket.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>total = 0
+articulos = 0
+mas_caro = 0
+
+precio = float(input("Precio (0 para acabar): "))
+while precio != 0:
+    total += precio
+    articulos += 1
+    if precio &gt; mas_caro:
+        mas_caro = precio
+    precio = float(input("Precio (0 para acabar): "))
+
+print(f"{articulos} artículos: {total:.2f} €")
+print(f"El más caro cuesta {mas_caro:.2f} €")</code></pre>
+        <p>El 0 no entra en el bucle, así que no cuenta como artículo.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-al-reves">
+    <h3>Ejercicio 4.5 · Un número del revés</h3>
+    <p>Pide un número y dale la vuelta sin pasarlo a texto. Con 5283 tiene que salir 3825.</p>
+    <pre class="salida"><code>Número: <kbd>5283</kbd>
+Al revés es 3825</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>al_reves.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>numero = int(input("Número: "))
+al_reves = 0
+
+while numero &gt; 0:
+    cifra = numero % 10
+    al_reves = al_reves * 10 + cifra
+    numero = numero // 10
+
+print(f"Al revés es {al_reves}")</code></pre>
+        <p><code>% 10</code> saca la última cifra y <code>// 10</code> la quita:</p>
+        <div class="tabla"><table class="traza">
+    <tr><th>Vuelta</th><th>cifra</th><th>al_reves</th><th>numero</th></tr>
+    <tr><td>1</td><td>3</td><td>3</td><td>528</td></tr>
+    <tr><td>2</td><td>8</td><td>38</td><td>52</td></tr>
+    <tr><td>3</td><td>2</td><td>382</td><td>5</td></tr>
+    <tr><td>4</td><td>5</td><td>3825</td><td>0</td></tr>
+  </table></div>
+        <p>Multiplicar por 10 es dejar un hueco a la derecha para la cifra que viene.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-adivina">
+    <h3>Ejercicio 4.6 · Adivina el número</h3>
+    <p>El programa piensa un número del 1 al 100. Pide números hasta que se acierte, y en cada fallo di si el bueno es más grande o más pequeño. Al final di cuántos intentos han hecho falta.</p>
+    <pre class="salida"><code>Número: <kbd>50</kbd>
+Es más grande
+Número: <kbd>75</kbd>
+Es más grande
+Número: <kbd>88</kbd>
+Es más pequeño
+Número: <kbd>81</kbd>
+Es más grande
+Número: <kbd>84</kbd>
+Has acertado en 5 intentos</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>adivina.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>import random
+
+secreto = random.randint(1, 100)
+numero = 0
+intentos = 0
+
+while numero != secreto:
+    numero = int(input("Número: "))
+    intentos += 1
+    if numero &lt; secreto:
+        print("Es más grande")
+    elif numero &gt; secreto:
+        print("Es más pequeño")
+
+print(f"Has acertado en {intentos} intentos")</code></pre>
+        <p><code>numero</code> empieza en 0 porque el <code>while</code> lo mira antes de que se pida el primero, y 0 no puede salir en el sorteo. Si pruebas siempre por la mitad de lo que queda, aciertas como mucho en 7 intentos.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-python/bucle-for/"><small>← Anterior</small>Bucle for</a>
+    <a class="siguiente" href="/guia-python/piramide-de-asteriscos/"><small>Siguiente →</small>Figuras con asteriscos</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Ejercicios de Python resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

@@ -54,13 +54,13 @@
   <h2>Fuentes</h2>
   <ul>
     <li>Material de clase: Programación, temas 1 a 4, 1.º DAW, IES Belén (Málaga).</li>
-    <li>Documentación oficial: <a href="https://docs.oracle.com/en/java/javase/25/docs/api/" target="_blank" rel="noopener">API de Java 25</a> <a href="https://openjdk.org/jeps/512" target="_blank" rel="noopener">JEP 512</a>, que explica la forma corta con <code>void main()</code>, y la <a href="https://docs.junit.org/current/user-guide/" target="_blank" rel="noopener">guía de JUnit</a>.</li>
+    <li>Documentación oficial: <a href="https://docs.oracle.com/en/java/javase/25/docs/api/" target="_blank" rel="noopener">API de Java 25</a>, <a href="https://openjdk.org/jeps/512" target="_blank" rel="noopener">JEP 512</a>, que explica la forma corta con <code>void main()</code>, y la <a href="https://docs.junit.org/current/user-guide/" target="_blank" rel="noopener">guía de JUnit</a>.</li>
   </ul>
 </article>
 
 <!-- Capítulo 1: instalar Java y el primer programa -->
 <article data-ruta="primer-programa" data-nombre="El primer programa" data-antes="preparar"
-  data-titulo="Primer programa en Java 25: void main() sin public static"
+  data-titulo="Hola mundo en Java 25: void main() sin public static"
   data-descripcion="Instala Java 25 y ejecuta tu primer programa con void main() e IO.println. Qué ha pasado con public static void main y qué error sale con Java 17 o 21.">
   <p class="antetitulo">Capítulo 1 · Tema 1</p>
   <h1>El primer programa en Java 25</h1>
@@ -159,7 +159,7 @@ Hola, Juanma</code></pre>
     <h3>Ejercicio 1.1 · Hola mundo</h3>
     <p>Escribe un programa que salude y se despida en dos líneas. Añade un comentario de varias líneas que diga qué hace y otro de una sola línea.</p>
     <pre class="salida"><code>Hola Mundo!
-Adios Mundo!</code></pre>
+Adiós Mundo!</code></pre>
     {{CODIGO:HolaMundo}}
   </section>
 </article>
@@ -272,7 +272,7 @@ IO.println(17 % 5);</code></pre>
     <tr><td>Texto</td><td>Decimal</td><td><code>Double.parseDouble("1.78")</code></td><td>1.78</td></tr>
     <tr><td>Entero</td><td>Decimal</td><td><code>(double) 17 / 5</code></td><td>3.4</td></tr>
     <tr><td>Decimal</td><td>Entero, cortando</td><td><code>(int) 70.7</code></td><td>70</td></tr>
-    <tr><td>Decimal</td><td>Entero, redondeando</td><td><code>Math.round(70.7)</code></td><td>71</td></tr>
+    <tr><td>Decimal</td><td>Entero, redondeando</td><td><code>(int) Math.round(70.7)</code></td><td>71</td></tr>
     <tr><td>Número</td><td>Texto</td><td><code>String.valueOf(19)</code></td><td>"19"</td></tr>
   </table></div>
   <p>De un tipo pequeño a uno grande Java convierte solo, porque un <code>int</code> cabe en un <code>double</code>. Al revés hay que pedirlo poniendo el tipo entre paréntesis. A eso se le llama hacer un <i>cast</i>, y pierde lo que no cabe.</p>
@@ -317,9 +317,9 @@ El módulo de 17 y 5 es 2</code></pre>
   <section class="ejercicio" id="ej-inversion">
     <h3>Ejercicio 2.2 · Reparto de una inversión</h3>
     <p>Tres personas ponen dinero en un negocio. Pide lo que ha puesto cada una y enseña qué porcentaje del total le corresponde a cada una.</p>
-    <pre class="salida"><code>¿Cuanto ha invertido la persona1?: <kbd>1000</kbd>
-¿Cuanto ha invertido la persona2?: <kbd>2500</kbd>
-¿Cuanto ha invertido la persona3?: <kbd>1500</kbd>
+    <pre class="salida"><code>¿Cuánto ha invertido la persona1?: <kbd>1000</kbd>
+¿Cuánto ha invertido la persona2?: <kbd>2500</kbd>
+¿Cuánto ha invertido la persona3?: <kbd>1500</kbd>
 El porcentaje de inversión de cada persona es:
 Persona 1: 20.0%
 Persona 2: 50.0%
@@ -342,16 +342,16 @@ Tu piscina tiene un total de 48000.0L, y llenarla costará 96.0€</code></pre>
     <h3>Ejercicio 2.4 · ¿No tiene dos cifras?</h3>
     <p>Pide un número entero y enseña <code>true</code> si <b>no</b> tiene exactamente dos cifras y <code>false</code> si las tiene. Sin <code>if</code>: solo con operadores de comparación y lógicos.</p>
     <pre class="salida"><code>Introduce un número entero: <kbd>150</kbd>
-¿No tiene 2 digitos?: true</code></pre>
+¿No tiene 2 dígitos?: true</code></pre>
     {{CODIGO:NoDosDigitos}}
   </section>
 
   <section class="ejercicio" id="ej-temperaturas">
     <h3>Ejercicio 2.5 · Grados Celsius a Fahrenheit y Kelvin</h3>
-    <p>Pide una temperatura en grados Celsius y enseña cuánto es en Fahrenheit (<code>C × 9/5 + 32</code>) y en Kelvin (<code>C + 273,15</code>), los dos sin decimales. Guarda el 273,15 en una constante.</p>
+    <p>Pide una temperatura en grados Celsius y enseña cuánto es en Fahrenheit (<code>C × 9/5 + 32</code>) y en kelvin (<code>C + 273,15</code>), los dos sin decimales: córtalos, no redondees. Guarda el 273,15 en una constante.</p>
     <pre class="salida"><code>CONVERSIÓN DE TEMPERATURAS
 Introduzca una temperatura en grados Celsius: <kbd>21.5</kbd>
-La temperatura 21.5 en grados Celsius equivale a 70 grados Fahrenheit y 294 grados Kelvin</code></pre>
+La temperatura 21.5 en grados Celsius equivale a 70 grados Fahrenheit y 294 kelvin</code></pre>
     {{CODIGO:ConversionTemperaturas}}
   </section>
 
@@ -369,8 +369,8 @@ La temperatura 21.5 en grados Celsius equivale a 70 grados Fahrenheit y 294 grad
 
 Introduzca la distancia total del viaje (km): <kbd>520</kbd>
 Introduzca el precio del combustible por litro (euros): <kbd>1.55</kbd>
-Introduzca el consumo del vehiculo (litros por cada 100 km): <kbd>6.5</kbd>
-Introduzca la velocidad media del vehiculo (km/h): <kbd>100</kbd>
+Introduzca el consumo del vehículo (litros por cada 100 km): <kbd>6.5</kbd>
+Introduzca la velocidad media del vehículo (km/h): <kbd>100</kbd>
 Introduzca el número de pasajeros del vehículo, incluyendo al conductor: <kbd>3</kbd>
 ==================================================
 RESULTADOS
@@ -391,8 +391,8 @@ FIN DEL PROGRAMA</code></pre>
 
 <!-- Capítulo 3: usar objetos -->
 <article data-ruta="clases-y-objetos" data-nombre="Clases y objetos" data-antes="objetos"
-  data-titulo="Clases, objetos y String en Java (3 ejercicios)"
-  data-descripcion="Qué son las clases y los objetos en Java, por qué == falla con los String, qué es null y los métodos de texto con ejemplos, más 3 ejercicios resueltos.">
+  data-titulo="Comparar String en Java: == o equals, y sus métodos"
+  data-descripcion="Por qué == falla con los String en Java y cuándo usar equals, qué es null, los métodos de texto con ejemplos y qué son las clases y los objetos.">
   <p class="antetitulo">Capítulo 3 · Tema 2</p>
   <h1>Clases, objetos y String en Java</h1>
   <p class="entradilla">Java está pensado para trabajar con objetos: cosas que guardan datos y saben hacer tareas con ellos. Antes de crear los nuestros, toca aprender a usar los que ya vienen hechos.</p>
@@ -402,7 +402,7 @@ FIN DEL PROGRAMA</code></pre>
   <p>Los datos que guarda un objeto son su estado (los atributos) y lo que sabe hacer es su comportamiento (los métodos). Para usarlo no hace falta saber cómo está hecho por dentro, solo qué métodos tiene.</p>
 
   <h2>Crear objetos con new</h2>
-  <pre data-lenguaje="java"><code>// Las clases que no están en java.lang hay que importarlas
+  <pre data-lenguaje="java"><code>// Point no viene importada: hay que decir en qué paquete está
 import java.awt.Point;
 
 void main() {
@@ -519,6 +519,7 @@ void main() {
   IO.println("Ha salido un " + dado);
 }</code></pre>
   <pre class="salida"><code>Ha salido un 5</code></pre>
+  <p>Con la forma corta, Java 25 ya importa por su cuenta <code>Random</code>, <code>Scanner</code> y todo lo de <code>java.util</code>, así que este programa funciona también sin el <code>import</code>. Lo pongo porque dentro de un <code>public class</code> sí hace falta.</p>
 
   <h2>Ejercicios</h2>
 
@@ -537,7 +538,7 @@ punto3 = (10, 3)
 punto1 sigue existiendo: (10, 3)
 Exception in thread "main" java.lang.NullPointerException: Cannot read field "x" because "&lt;local3&gt;" is null</code></pre>
     {{CODIGO:ReferenciasApp}}
-    <p class="nota">Adaptada: en clase lo hice con una clase <code>Persona</code> que nos dio el profesor.</p>
+    <p class="nota">Adaptado: en clase lo hice con una clase <code>Persona</code> que nos dio el profesor.</p>
   </section>
 
   <section class="ejercicio" id="ej-navaja">
@@ -592,7 +593,7 @@ Introduzca el factor por el que quiere ampliar (mayor que 1) o reducir (menor qu
 Después del escalado, el área del círculo vale 131.58508105516643 y el perímetro 40.663827855475105
 La suma de área y perímetro es 172.24890891064155</code></pre>
     {{CODIGO:CirculoAleatorioApp}}
-    <p class="nota">Adaptada: en el examen del tema el círculo era un objeto de una librería de clase; aquí hago yo las cuentas con <code>Math</code>.</p>
+    <p class="nota">Adaptado: en el examen del tema el círculo era un objeto de una librería de clase; aquí hago yo las cuentas con <code>Math</code>.</p>
   </section>
 </article>
 
@@ -639,7 +640,7 @@ boolean laborable = !finDeSemana;</code></pre>
   <p>Con más de dos opciones se lee fatal. Ahí, mejor un <code>if</code>.</p>
 
   <h2>switch</h2>
-  <p>Cuando hay que comparar una variable con muchos valores concretos, se lee mejor que una fila de <code>else if</code>. Funciona con enteros, caracteres y <code>String</code>. <code>default</code> recoge cualquier otro valor.</p>
+  <p>Cuando hay que comparar una variable con muchos valores concretos, se lee mejor que una fila de <code>else if</code>. Funciona con <code>int</code>, <code>char</code> y <code>String</code>, pero no con <code>long</code> ni con <code>double</code>. <code>default</code> recoge cualquier otro valor.</p>
   <pre data-lenguaje="java"><code>int opcion = 2;
 switch (opcion) {
   case 1:
@@ -693,6 +694,8 @@ IO.println("Pagas " + precio + " €");</code></pre>
     <tr><td>Un valor justo del límite no entra en ningún rango</td><td>Hay un hueco entre dos condiciones. Me pasó en el ejercicio 4.4.</td></tr>
   </table></div>
 
+  <p class="nota">En Python se hace parecido: <a href="/guia-python/condicionales/">if, elif y else</a>.</p>
+
   <h2>Ejercicios</h2>
 
   <section class="ejercicio" id="ej-bisiesto">
@@ -713,20 +716,24 @@ Introduce el valor del coeficiente b: <kbd>-3</kbd>
 Introduce el valor del coeficiente c: <kbd>2</kbd>
 La ecuación tiene 2 soluciones: 2.0 y 1.0</code></pre>
     {{CODIGO:EcuacionesSegundoGradoApp}}
+    <div class="aviso error"><strong>Con a = 0 falla</strong>
+      <p>Sin <code>x²</code> ya no es de segundo grado. El programa divide entre <code>2 * a</code>, que es 0, y dice que las soluciones son <code>NaN</code> y <code>-Infinity</code>. Se arregla con un <code>if</code> delante que mire si <code>a</code> es 0.</p>
+    </div>
   </section>
 
   <section class="ejercicio" id="ej-meses">
     <h3>Ejercicio 4.3 · El nombre del mes</h3>
     <p>Pide un número del 1 al 12 y enseña el nombre del mes con un <code>switch</code>. Si el número no es válido, avisa. Truco: guarda el nombre en una variable y escribe el mensaje una sola vez, al final.</p>
     <pre class="salida"><code>NOMBRES DE MES
-Introduce un número entero del 1 al 12 y te diré que mes ocupa esa posición: <kbd>10</kbd>
+Introduce un número entero del 1 al 12 y te diré qué mes ocupa esa posición: <kbd>10</kbd>
 El mes con posición 10 tiene el nombre "Octubre"</code></pre>
     {{CODIGO:NombreMesesMejoradaApp}}
   </section>
 
   <section class="ejercicio" id="ej-imc">
     <h3>Ejercicio 4.4 · Índice de masa corporal</h3>
-    <p>Pide el peso en kilos y la altura en metros y calcula el IMC (<code>peso / altura²</code>). Según el valor, enseña su clasificación: menos de 16, ingreso por infrapeso; de 16 a 17, infrapeso; de 17 a 18, bajo peso; de 18 a 25, normal; de 25 a 30, obesidad de grado I; de 30 a 35, grado II; de 35 a 40, grado III, y más de 40, grado IV.</p>
+    <p>Pide el peso en kilos y la altura en metros y calcula el IMC (<code>peso / altura²</code>). Según el valor, enseña su clasificación: menos de 16, ingreso por infrapeso; de 16 a 17, infrapeso; de 17 a 18, bajo peso; de 18 a 25, normal; de 25 a 30, sobrepeso (obesidad de grado I); de 30 a 35, grado II; de 35 a 40, grado III, y más de 40, grado IV. El primer número de cada tramo entra y el último no: con 25 justos ya es grado I. Solo el 40 se queda en el grado III.</p>
+    <p class="nota">Es la tabla que nos dieron en clase. La OMS usa otros nombres: a partir de 25 es sobrepeso y a partir de 30, obesidad.</p>
     <pre class="salida"><code>PROGRAMA DE CÁLCULO DE ÍNDICE DE MASA CORPORAL
 Introduce tu peso (en kg): <kbd>52</kbd>
 Introduce tu altura (en metros): <kbd>1.75</kbd>
@@ -849,7 +856,7 @@ while (numero &gt; 0) {
   <p>El depurador de Eclipse hace esa misma tabla por ti. Está en el <a href="/guia-java/excepciones/#depurar-con-eclipse">capítulo 6</a>.</p>
 
   <h2>break y continue</h2>
-  <p><code>break</code> sale del bucle en el momento y <code>continue</code> salta a la vuelta siguiente. Casi siempre se puede escribir una condición mejor, y el código se entiende más sin ellos. En mis soluciones no los uso.</p>
+  <p><code>break</code> sale del bucle en el momento y <code>continue</code> salta a la vuelta siguiente. Casi siempre se puede escribir una condición mejor, y el código se entiende más sin ellos. En mis soluciones no los uso para eso. El <code>break</code> que sale en la calculadora del ejercicio 5.7 es el del <code>switch</code>: termina el <code>switch</code>, y el bucle sigue.</p>
 
   <h2>Errores típicos</h2>
   <div class="tabla"><table>
@@ -859,6 +866,8 @@ while (numero &gt; 0) {
     <tr><td>El bloque se hace una sola vez</td><td>Hay un punto y coma detrás del paréntesis: <code>for (…);</code>. El bucle da sus vueltas sin hacer nada y el bloque va aparte.</td></tr>
     <tr><td>Un bucle con decimales no acaba</td><td>Sumando 0.1 diez veces sale 0.9999999999999999, no 1. Con decimales no compares con <code>!=</code>, usa <code>&lt;</code>.</td></tr>
   </table></div>
+
+  <p class="nota">En Python solo hay dos: <a href="/guia-python/bucle-for/">for</a> y <a href="/guia-python/bucle-while/">while</a>.</p>
 
   <h2>Ejercicios</h2>
 
@@ -919,7 +928,7 @@ La media de todos los números vale: 4.625</code></pre>
   <section class="ejercicio" id="ej-factores">
     <h3>Ejercicio 5.5 · Factores primos</h3>
     <p>Pide un número mayor que 1 y descomponlo en factores primos. Prueba a dividir desde 2 en adelante y, mientras un número divida, apúntalo y divide.</p>
-    <pre class="salida"><code>CALCULO DE FACTORES PRIMOS
+    <pre class="salida"><code>CÁLCULO DE FACTORES PRIMOS
 Introduce un número entero mayor que 1 para descomponerlo en factores primos: <kbd>60</kbd>
 2 es un factor primo
 2 es un factor primo
@@ -930,7 +939,7 @@ Introduce un número entero mayor que 1 para descomponerlo en factores primos: <
 
   <section class="ejercicio" id="ej-triangulo">
     <h3>Ejercicio 5.6 · Triángulo de números</h3>
-    <p>Pide una altura (repite si no es mayor que cero) y dibuja un triángulo donde cada fila sube hasta su número y vuelve a bajar. Hacen falta bucles dentro de otro bucle.</p>
+    <p>Pide una altura (repite si no es mayor que cero) y dibuja un triángulo donde cada fila sube hasta su número y vuelve a bajar. Hacen falta bucles dentro de otro bucle. Con asteriscos lo tengo hecho en <a href="/guia-python/piramide-de-asteriscos/">la pirámide de asteriscos en Python</a>.</p>
     <pre class="salida"><code>TRIÁNGULO DE NÚMEROS
 Introduce la altura del triángulo (entero mayor que cero): <kbd>0</kbd>
 Error. La altura tiene que ser mayor que cero.
@@ -948,11 +957,14 @@ Introduce la altura del triángulo (entero mayor que cero): <kbd>4</kbd>
     <pre class="salida"><code>CALCULADORA POR MENU AVANZADA
 Introduzca un número entero: <kbd>17</kbd>
 Introduzca otro número entero: <kbd>5</kbd>
-Introduzca la operación a realizar (s=suma, r=resta, p=producto, d=division, m=resto de la división): <kbd>d</kbd>
+Introduzca la operación a realizar (s=suma, r=resta, p=producto, d=división, m=resto de la división): <kbd>d</kbd>
 El cociente de la división de 17 entre 5 vale 3
 ¿Quiere continuar realizando operaciones (c) o terminar (t): <kbd>t</kbd>
 Terminando programa</code></pre>
     {{CODIGO:CalculadoraMenuAvanzadoApp}}
+    <div class="aviso error"><strong>Le falta una comprobación</strong>
+      <p>Si el segundo número es 0 y eliges <code>d</code> o <code>m</code>, se para con <code>ArithmeticException</code>. Pon un <code>if</code> en esos dos casos que avise en vez de dividir.</p>
+    </div>
   </section>
 
   <section class="ejercicio" id="ej-adivina">
@@ -1076,6 +1088,8 @@ Esto sale siempre</code></pre>
   <h2>Probar con más de un dato</h2>
   <p>Que funcione una vez no demuestra que esté bien. Antes de dar un programa por terminado, prueba los límites, los negativos, el texto donde va un número y la entrada vacía. En el capítulo 9 está cómo hacer un <a href="/guia-java/plan-de-pruebas/">plan de pruebas</a> completo.</p>
 
+  <p class="nota">En Python se hace parecido: <a href="/guia-python/excepciones/">try y except</a>.</p>
+
   <h2>Ejercicios</h2>
 
   <section class="ejercicio" id="ej-numero-seguro">
@@ -1197,7 +1211,7 @@ botella.contenido = 9000;</code></pre>
 public Botella() {
   this(500);
 }</code></pre>
-  <p>Así, <code>new Botella()</code> hace una de 500 ml y no repites el código del otro. El <code>this(...)</code> va en la primera línea.</p>
+  <p>Así, <code>new Botella()</code> hace una de 500 ml y no repites el código del otro. El <code>this(...)</code> se pone en la primera línea. Hasta Java 24 era obligatorio. Desde Java 25 puedes escribir antes algo que no use el objeto, como comprobar un parámetro.</p>
   <div class="aviso cuidado"><strong>El constructor vacío desaparece</strong>
     <p>Si no escribes ningún constructor, Java pone uno sin parámetros. En cuanto escribes el tuyo, ese ya no está, y <code>new Botella()</code> deja de compilar hasta que lo añadas tú.</p>
   </div>
@@ -1381,9 +1395,23 @@ public String describir() {
   <p>No lo confundas con la sobrecarga. Sobrecargar es tener dos métodos con el mismo nombre y distintos parámetros. Aquí el nombre y los parámetros son iguales, y el de la subclase sustituye al otro.</p>
 
   <h2>Usar la subclase donde se pide la superclase</h2>
+  <p>El sobremesa se hace igual que el portátil, con su propio atributo:</p>
+  <pre data-lenguaje="java"><code>public class Sobremesa extends Equipo {
+
+  private final boolean conMonitor;
+
+  public Sobremesa(String numeroSerie, String marca, boolean conMonitor) {
+    super(numeroSerie, marca);
+    this.conMonitor = conMonitor;
+  }
+
+  public boolean isConMonitor() {
+    return conMonitor;
+  }
+}</code></pre>
   <p>Este método pide un <code>Equipo</code>, y le puedes pasar un portátil o un sobremesa:</p>
   <pre data-lenguaje="java"><code>void main() {
-  Equipo portatil = new Portatil("P-01", "Lenovo", 9, 1.4);
+  Equipo portatil = new Portatil("P-01", "Lenovo", 9);
   Equipo sobremesa = new Sobremesa("S-01", "HP", true);
   imprimirEtiqueta(portatil);
   imprimirEtiqueta(sobremesa);
@@ -1656,7 +1684,7 @@ void reproducir(Reproducible pista) {
 └── test
     └── botella
         └── BotellaTest.java</code></pre>
-  <p>Al estar en el mismo paquete, el test ve la clase sin importarla.</p>
+  <p>Al estar en el mismo paquete, el test ve la clase sin importarla. Si copias <code>Botella.java</code> y su excepción del capítulo 7, añade a cada una <code>package botella;</code> en la primera línea.</p>
 
   <h2>Añadir JUnit al proyecto en Eclipse</h2>
   <ol class="pasos">

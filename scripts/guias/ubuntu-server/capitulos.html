@@ -2,11 +2,11 @@
 
 <!-- Página principal: qué se monta e instalar el sistema -->
 <article data-ruta="" data-nombre="Instalar Ubuntu Server"
-  data-titulo="Instalar Ubuntu Server en VirtualBox y entrar por SSH"
+  data-titulo="Instalar Ubuntu Server 26.04 en VirtualBox y entrar por SSH"
   data-descripcion="Cómo instalar Ubuntu Server 26.04 en VirtualBox paso a paso, qué elegir en cada pantalla y cómo entrar por SSH desde Windows. Con capturas.">
-  <p class="antetitulo">Servicios en Red · 2.º SMR</p>
+  <p class="antetitulo">Servicios en Red y Sistemas Operativos en Red · 2.º SMR</p>
   <h1>Instalar Ubuntu Server en VirtualBox y entrar por SSH</h1>
-  <p class="entradilla">En 2.º de SMR monté un servidor con Ubuntu y le fui poniendo servicios: una web con Apache, un FTP, un DHCP y un WordPress. Aquí están esas prácticas en orden, repetidas con Ubuntu Server 26.04 para que los comandos y las capturas sean de la versión de ahora.</p>
+  <p class="entradilla">En 2.º de SMR monté un servidor con Ubuntu y le fui poniendo servicios: una web con Apache, un FTP, un DHCP y un WordPress. También programé tareas, añadí un disco y puse cuotas a los usuarios. Las copias de seguridad son como las que hago ahora en mi servidor. Aquí están esas prácticas en orden, repetidas con Ubuntu Server 26.04 para que los comandos y las capturas sean de la versión de ahora.</p>
   <ul class="ficha">
     <li><b>Servidor:</b> Ubuntu Server 26.04 LTS</li>
     <li><b>Desde dónde lo manejo:</b> Windows 11, con PowerShell y el navegador</li>
@@ -74,7 +74,7 @@
 enp0s3           UP             192.168.50.6/24 metric 100</code></pre>
 
   <h2>Entrar por SSH desde Windows</h2>
-  <p>Con SSH abres la consola del servidor en una ventana de tu ordenador. Puedes copiar y pegar comandos, que en la ventana de VirtualBox no se puede. Windows ya trae el programa. Abre PowerShell y escribe tu usuario y la IP del servidor:</p>
+  <p>Con SSH abres la consola del servidor en una ventana de tu ordenador. Puedes copiar y pegar comandos, que en la ventana de VirtualBox no se puede. Windows ya trae el programa. Abre PowerShell y escribe tu usuario y la IP que te ha salido. La mía aquí ya es la fija del capítulo 1:</p>
   <pre data-lenguaje="powershell"><code>ssh <!--email_off-->juanma@192.168.50.20<!--/email_off--></code></pre>
   <p>La primera vez pregunta si te fías de ese servidor. Hay que escribir <code>yes</code> entero.</p>
   <figure class="captura"><img src="/guia-ubuntu-server/img/ssh-powershell.webp" width="1000" height="641" alt="PowerShell de Windows conectado por SSH al servidor, con la bienvenida de Ubuntu 26.04" loading="lazy"><figcaption>Dentro del servidor, desde el PowerShell de Windows. La contraseña no se ve mientras la escribes.</figcaption></figure>
@@ -102,20 +102,25 @@ sudo apt upgrade</code></pre>
     <tr><td><a href="/guia-ubuntu-server/ftp-proftpd/">5. FTP con ProFTPD</a></td><td>Usuarios enjaulados, anónimo y límites</td></tr>
     <tr><td><a href="/guia-ubuntu-server/dhcp/">6. DHCP</a></td><td>Repartir direcciones y dar Internet a una red interna</td></tr>
     <tr><td><a href="/guia-ubuntu-server/wordpress/">7. WordPress</a></td><td>Pasar una web de XAMPP al servidor</td></tr>
+    <tr><td><a href="/guia-ubuntu-server/cron-y-anacron/">8. Cron y anacron</a></td><td>Tareas programadas, con un probador de crontab y ejercicios</td></tr>
+    <tr><td><a href="/guia-ubuntu-server/anadir-un-disco/">9. Añadir un disco</a></td><td>Particiones, formato y montaje, y qué hacer si ya no arranca</td></tr>
+    <tr><td><a href="/guia-ubuntu-server/cuotas-de-disco/">10. Cuotas de disco</a></td><td>Que un usuario no llene el disco de todos</td></tr>
+    <tr><td><a href="/guia-ubuntu-server/copias-con-tar-y-cron/">11. Copias con tar y cron</a></td><td>Un script que copia cada noche, borra las viejas y apunta si falla</td></tr>
   </table></div>
-  <p>El 1 es el que necesitan todos los demás. Los otros los puedes hacer en el orden que quieras, menos el 4 y el 7, que parten de Apache.</p>
+  <p>El 1 es el que necesitan todos los demás. Los otros los puedes hacer en el orden que quieras, menos el 4 y el 7, que parten de Apache, y el 10 y el 11, que usan un disco como el del 9.</p>
 
   <h2>Fuentes</h2>
   <ul>
-    <li>Mis prácticas de Servicios en Red, 2.º de SMR, IES Belén (Málaga).</li>
+    <li>Mis prácticas de Servicios en Red y de Sistemas Operativos en Red, 2.º de SMR, IES Belén (Málaga).</li>
     <li><a href="https://documentation.ubuntu.com/server/" target="_blank" rel="noopener">Documentación de Ubuntu Server</a>.</li>
     <li><a href="https://netplan.readthedocs.io/" target="_blank" rel="noopener">Documentación de Netplan</a>, <a href="https://httpd.apache.org/docs/2.4/" target="_blank" rel="noopener">de Apache</a> y <a href="http://www.proftpd.org/docs/" target="_blank" rel="noopener">de ProFTPD</a>.</li>
+    <li>Los manuales que trae el propio servidor: <code>man 5 crontab</code>, <code>man anacron</code>, <code>man fstab</code> y <code>man setquota</code>.</li>
   </ul>
 </article>
 
 <!-- Capítulo 1: IP fija con Netplan -->
 <article data-ruta="ip-fija-netplan" data-nombre="IP fija con Netplan"
-  data-titulo="Poner una IP fija en Ubuntu Server con Netplan"
+  data-titulo="Poner una IP fija en Ubuntu Server 26.04 con Netplan"
   data-descripcion="Cómo configurar una IP estática en Ubuntu Server 26.04 con Netplan: el archivo YAML explicado línea a línea, netplan try y qué hacer si la red queda DOWN.">
   <p class="antetitulo">Capítulo 1</p>
   <h1>Poner una IP fija en Ubuntu Server con Netplan</h1>
@@ -168,7 +173,7 @@ sudo nano /etc/netplan/00-installer-config.yaml</code></pre>
 sudo netplan try</code></pre>
   <p><code>netplan try</code> pone la configuración nueva y espera dos minutos. Si no pulsas Enter, vuelve a la de antes. Por SSH te salva: si te equivocas de IP y se corta, a los dos minutos puedes volver a entrar.</p>
   <figure class="captura"><img src="/guia-ubuntu-server/img/netplan-try.webp" width="800" height="212" alt="Consola con netplan try, la configuración aceptada y la tarjeta enp0s3 con la IP 192.168.50.20" loading="lazy"><figcaption>Al pulsar Enter se queda con la configuración nueva.</figcaption></figure>
-  <p>Si estás delante de la consola, en vez de <code>try</code> puedes usar <code>sudo netplan apply</code>, que es lo que hicimos en clase. Si estabas por SSH, entra otra vez con la IP nueva.</p>
+  <p>Hazlo en la consola de VirtualBox. Por SSH, al cambiar la IP la ventana se queda colgada, no puedes pulsar Enter y a los dos minutos vuelve la IP de antes. Si solo puedes entrar por SSH, revisa bien el archivo, usa <code>sudo netplan apply</code>, que es lo que hicimos en clase, y entra otra vez con la IP nueva.</p>
 
   <h2>4. Comprueba</h2>
   <pre data-lenguaje="bash"><code>ip -br a
@@ -203,7 +208,7 @@ ping -c 2 ubuntu.com</code></pre>
 
 <!-- Capítulo 2: Instalar Webmin -->
 <article data-ruta="webmin" data-nombre="Instalar Webmin"
-  data-titulo="Instalar Webmin en Ubuntu Server 26.04 y entrar desde el navegador"
+  data-titulo="Instalar Webmin en Ubuntu Server 26.04 paso a paso"
   data-descripcion="Cómo instalar Webmin en Ubuntu Server con el paquete .deb, arreglar el error de dependencias, entrar por el puerto 10000 y qué hacer si no encuentra MySQL.">
   <p class="antetitulo">Capítulo 2</p>
   <h1>Instalar Webmin en Ubuntu Server</h1>
@@ -265,8 +270,8 @@ sudo dpkg -i webmin_2.680_all.deb</code></pre>
 
 <!-- Capítulo 3: Servidor web Apache -->
 <article data-ruta="apache" data-nombre="Servidor web Apache"
-  data-titulo="Configurar Apache en Ubuntu Server: carpeta, puerto, 404 y contraseña"
-  data-descripcion="Cómo cambiar en Apache la carpeta de la web, la página de inicio, el puerto y el error 404, bloquear una IP y poner contraseña. Con el error 403 AH01630 explicado.">
+  data-titulo="Configurar Apache en Ubuntu Server: carpeta, puerto y 403"
+  data-descripcion="Cómo cambiar en Apache la carpeta de la web, el puerto y la página del error 404, bloquear una IP y poner contraseña. Y por qué sale el 403 AH01630.">
   <p class="antetitulo">Capítulo 3</p>
   <h1>Configurar Apache en Ubuntu Server</h1>
   <p class="entradilla">Apache es el programa que entrega las páginas cuando alguien entra en tu web. En esta práctica lo instalo y cambio lo que se suele pedir: dónde está la web, en qué puerto, qué sale cuando una página no existe y quién puede entrar.</p>
@@ -328,6 +333,7 @@ DirectoryIndex principal.html</code></pre>
   <pre data-lenguaje="apache"><code>&lt;VirtualHost *:800&gt;</code></pre>
   <p>Esta vez reinicia con <code>sudo systemctl restart apache2</code>. Para entrar hay que poner el puerto: <code>http://192.168.50.20:800</code>.</p>
   <p>Si cambias solo <code>ports.conf</code>, Apache arranca, pero enseña la página de bienvenida en vez de la tuya. Ninguna web está puesta en el 800 y usa la carpeta por defecto.</p>
+  <p>Cuando lo hayas probado, deja otra vez el 80 en los dos sitios y reinicia. Lo que viene después en la guía usa el 80.</p>
   <h3>Address already in use: could not bind to address</h3>
   <pre class="salida"><code>(98)Address already in use: AH00072: make_sock: could not bind to address 0.0.0.0:22
 no listening sockets available, shutting down</code></pre>
@@ -335,13 +341,13 @@ no listening sockets available, shutting down</code></pre>
 
   <h2>5. Personalizar el error 404</h2>
   <p>Al final de <code>apache2.conf</code> se puede poner una de estas tres líneas:</p>
-  <pre data-lenguaje="apache"><code># Un texto
-ErrorDocument 404 "Esta página no existe"
+  <pre data-lenguaje="apache"><code># Un texto, sin tildes
+ErrorDocument 404 "No encuentro lo que buscas"
 # Una página tuya
 ErrorDocument 404 /error404.html
 # Otra web
 ErrorDocument 404 https://juanmarosado.com/</code></pre>
-  <p>La segunda es la mejor. La ruta empieza en la carpeta de la web, no en el disco: <code>/error404.html</code> es <code>/www/web/error404.html</code>. Si pones la ruta completa del disco, no la encuentra y sale esto:</p>
+  <p>En la primera no pongas tildes: Apache manda ese texto con otra codificación y saldrían mal. La segunda es la mejor. La ruta empieza en la carpeta de la web, no en el disco: <code>/error404.html</code> es <code>/www/web/error404.html</code>. Si pones la ruta completa del disco, no la encuentra y sale esto:</p>
   <pre class="salida"><code>Additionally, a 404 Not Found error was encountered while trying to use an ErrorDocument to handle the request.</code></pre>
   <p>Con la tercera, el navegador recibe un <code>302</code> en lugar de un <code>404</code>. Google no se entera de que la página ya no existe.</p>
 
@@ -492,7 +498,7 @@ sudo systemctl reload apache2</code></pre>
 
 <!-- Capítulo 5: Servidor FTP con ProFTPD -->
 <article data-ruta="ftp-proftpd" data-nombre="Servidor FTP con ProFTPD"
-  data-titulo="Servidor FTP con ProFTPD en Ubuntu: usuarios enjaulados y límites"
+  data-titulo="Servidor FTP con ProFTPD en Ubuntu Server 26.04"
   data-descripcion="Cómo montar un FTP con ProFTPD en Ubuntu Server 26.04: DefaultRoot, usuario anónimo, límites, puerto y qué hacer con los errores 530 y 550 Permission denied.">
   <p class="antetitulo">Capítulo 5</p>
   <h1>Servidor FTP con ProFTPD en Ubuntu Server</h1>
@@ -619,8 +625,8 @@ Thu Dec 24 19:00:17 2026 0 www.principal.com 0 /srv/ftp/clase/grande.iso b _ o r
 
 <!-- Capítulo 6: Servidor DHCP -->
 <article data-ruta="dhcp" data-nombre="Servidor DHCP"
-  data-titulo="Servidor DHCP en Ubuntu Server con isc-dhcp-server y salida a Internet"
-  data-descripcion="Cómo montar un servidor DHCP en Ubuntu Server con dos tarjetas de red, reservar una IP por MAC y dar Internet a la red interna con iptables. Probado en VirtualBox.">
+  data-titulo="Configurar un servidor DHCP en Ubuntu Server y VirtualBox"
+  data-descripcion="Cómo montar un servidor DHCP con isc-dhcp-server en Ubuntu Server: dos tarjetas de red, una IP reservada por MAC e Internet para la red interna.">
   <p class="antetitulo">Capítulo 6</p>
   <h1>Servidor DHCP en Ubuntu Server</h1>
   <p class="entradilla">Un DHCP reparte la configuración de red a los ordenadores que se conectan: IP, máscara, puerta de enlace y DNS. En esta práctica el servidor tiene dos tarjetas de red, una hacia Internet y otra hacia una red interna, y hace de router para los demás.</p>
@@ -750,7 +756,7 @@ sudo iptables -t nat -A POSTROUTING -s 10.0.0.0/8 -o enp0s3 -j MASQUERADE</code>
 
 <!-- Capítulo 7: Pasar WordPress de XAMPP al servidor -->
 <article data-ruta="wordpress" data-nombre="Pasar WordPress de XAMPP al servidor"
-  data-titulo="Migrar WordPress de XAMPP a Ubuntu Server a mano, paso a paso"
+  data-titulo="Migrar WordPress de XAMPP a un servidor Ubuntu a mano"
   data-descripcion="Cómo pasar una web de WordPress hecha en XAMPP a un servidor Ubuntu con Apache, MySQL y phpMyAdmin: archivos, base de datos, wp-config.php y siteurl.">
   <p class="antetitulo">Capítulo 7</p>
   <h1>Pasar un WordPress de XAMPP a Ubuntu Server</h1>
@@ -813,6 +819,7 @@ sudo chown -R www-data:www-data /www/wordpress</code></pre>
     ErrorLog ${APACHE_LOG_DIR}/error.log
     CustomLog ${APACHE_LOG_DIR}/access.log combined
 &lt;/VirtualHost&gt;</code></pre>
+  <p>Si hiciste el <a href="/guia-ubuntu-server/hosts-virtuales/">capítulo 4</a>, desactiva también esas dos webs con <code>sudo a2dissite principal prueba</code>. Si no, al entrar con la IP sale la web principal en vez de WordPress.</p>
   <pre data-lenguaje="bash"><code>sudo a2dissite 000-default
 sudo a2ensite wordpress
 sudo a2enmod rewrite
@@ -842,8 +849,9 @@ define( 'DB_HOST', 'localhost' );</code></pre>
 
   <h2>6. Cambiar la dirección de la web</h2>
   <p>La portada ya carga, pero los enlaces no funcionan y al entrar en <code>/wp-admin</code> te manda a <code>http://localhost/wordpress</code>. Esa dirección es la de XAMPP y está guardada en la base de datos.</p>
-  <p>En phpMyAdmin, abre la tabla <code>wp_options</code>. Las filas <code>siteurl</code> y <code>home</code> están al principio. Haz doble clic en el valor, escribe la dirección nueva sin barra al final y pulsa Enter. Hay que cambiar <b>las dos</b>.</p>
+  <p>En phpMyAdmin, abre la tabla <code>wp_options</code>. Las filas <code>siteurl</code> y <code>home</code> están al principio. Haz doble clic en el valor, escribe la dirección nueva sin barra al final y pulsa Enter. Hay que cambiar <b>las dos</b>. Si después la web se queda dando vueltas, mira <a href="/servidor/wordpress-demasiadas-redirecciones/">cómo arreglar el error de demasiadas redirecciones</a>.</p>
   <figure class="captura"><img src="/guia-ubuntu-server/img/phpmyadmin-siteurl.webp" width="858" height="165" alt="Tabla wp_options de phpMyAdmin con la opción siteurl cambiada a la IP del servidor" loading="lazy"><figcaption>Doble clic en el valor, escribes la dirección nueva y Enter.</figcaption></figure>
+  <p>Falta una cosa. Entra en <code>/wp-admin</code>, ve a <b>Ajustes → Enlaces permanentes</b> y pulsa <b>Guardar cambios</b> sin tocar nada. Así WordPress rehace el archivo <code>.htaccess</code>, que venía de XAMPP con la carpeta <code>/wordpress/</code>. Si te lo saltas, la portada se ve, pero las entradas dan error 500.</p>
   <p>Recarga la web y ya está en el servidor.</p>
   <figure class="captura"><img src="/guia-ubuntu-server/img/wordpress.webp" width="1000" height="362" alt="La web de WordPress abierta desde el servidor nuevo" loading="lazy"><figcaption>La web, ya servida desde Ubuntu.</figcaption></figure>
   <p>Si en alguna entrada no se ven las imágenes, es porque dentro del texto sigue la dirección antigua. Edita la entrada y vuelve a poner la imagen.</p>
@@ -856,4 +864,701 @@ define( 'DB_HOST', 'localhost' );</code></pre>
     <tr><td><b>All-in-One WP Migration</b></td><td>Exportas a un solo archivo y lo importas desde otro WordPress</td><td>Es el más fácil, pero la versión gratuita limita el tamaño. Mi web pasaba de 40 MB y no me dejó importarla</td></tr>
   </table></div>
   <p>Hacerlo a mano cuesta más la primera vez, pero no tiene límite y te enteras de dónde está cada cosa.</p>
+</article>
+
+<!-- Capítulo 8: tareas programadas. El probador lo lleva js/crontab.js, comparado con el cron de verdad -->
+<article data-ruta="cron-y-anacron" data-nombre="Cron y anacron"
+  data-titulo="Tareas programadas en Ubuntu Server con cron y anacron"
+  data-descripcion="Cómo programar tareas con crontab: los cinco campos, ejemplos, por qué una tarea no se ejecuta y cuándo usar anacron. Con un probador y ejercicios.">
+  <p class="antetitulo">Capítulo 8</p>
+  <h1>Tareas programadas con cron y anacron</h1>
+  <p class="entradilla">Cron ejecuta una orden a la hora que le digas, aunque no haya nadie delante. En <a href="/servidor/">mi servidor</a> hace las copias de seguridad de madrugada. Anacron es para los equipos que no están siempre encendidos.</p>
+
+  <h2>Tu primera tarea</h2>
+  <pre data-lenguaje="bash"><code>crontab -e</code></pre>
+  <p>La primera vez pregunta qué editor quieres. El 1 es <code>nano</code>, y para elegirlo basta con pulsar Enter:</p>
+  <pre class="salida"><code>Select an editor.  To change later, run select-editor again.
+  1. /bin/nano        &lt;---- easiest
+  2. /usr/bin/vim.basic
+  3. /usr/bin/vim.tiny
+  4. /bin/ed
+
+Choose 1-4 [1]:</code></pre>
+  <p>Se abre tu lista de tareas. Las líneas que empiezan por <code>#</code> son comentarios. Escribe esta al final, guarda y sal:</p>
+  <pre data-lenguaje="crontab"><code>* * * * * date &gt;&gt; /home/juanma/horas.txt</code></pre>
+  <pre class="salida"><code>crontab: installing new crontab</code></pre>
+  <p>Cada minuto apunta la hora en ese archivo. Espera un poco y míralo:</p>
+  <pre data-lenguaje="bash"><code>cat ~/horas.txt</code></pre>
+  <pre class="salida"><code>vie 25 dic 2026 15:18:01 CET
+vie 25 dic 2026 15:19:01 CET</code></pre>
+
+  <h2>Los cinco campos</h2>
+  <p>Delante de la orden van cinco campos separados por espacios:</p>
+  <div class="tabla"><table>
+    <tr><th>Campo</th><th>Valores</th></tr>
+    <tr><td>Minuto</td><td>De 0 a 59</td></tr>
+    <tr><td>Hora</td><td>De 0 a 23</td></tr>
+    <tr><td>Día del mes</td><td>De 1 a 31</td></tr>
+    <tr><td>Mes</td><td>De 1 a 12</td></tr>
+    <tr><td>Día de la semana</td><td>De 0 a 7. El 1 es lunes, y el domingo vale 0 o 7</td></tr>
+  </table></div>
+  <p>En cada uno puedes poner un número o combinarlo con estos signos:</p>
+  <div class="tabla"><table>
+    <tr><th>Signo</th><th>Qué es</th><th>Ejemplo</th></tr>
+    <tr><td><code>*</code></td><td>Cualquiera</td><td><code>*</code> en la hora son todas las horas</td></tr>
+    <tr><td><code>,</code></td><td>Una lista, sin espacios</td><td><code>8,14,20</code> en la hora</td></tr>
+    <tr><td><code>-</code></td><td>Desde uno hasta otro, los dos incluidos</td><td><code>1-5</code> en la semana es de lunes a viernes</td></tr>
+    <tr><td><code>/</code></td><td>Cada cuánto. Va detrás de <code>*</code> o de un rango</td><td><code>*/10</code> en los minutos es cada 10</td></tr>
+  </table></div>
+
+  <h2>Probador de crontab</h2>
+  <p>Escribe una línea, con la orden o sin ella. Te dice qué significa cada campo y las próximas veces que se ejecuta, según la hora de tu equipo.</p>
+  <form class="calculadora" id="crontab">
+    <p><label for="cr-linea">Línea de crontab</label><input id="cr-linea" name="linea" value="0 9 * * 1-6" autocomplete="off" autocapitalize="none" spellcheck="false"></p>
+    <p class="calculadora__error" role="alert" hidden></p>
+  </form>
+  <div id="crontab-resultado">
+    <div class="tabla" id="cr-campos"><table>
+      <thead><tr><th>Campo</th><th>Has puesto</th><th>Qué significa</th></tr></thead>
+      <tbody>
+        <tr><td>Minuto</td><td><code>0</code></td><td>0</td></tr>
+        <tr><td>Hora</td><td><code>9</code></td><td>9</td></tr>
+        <tr><td>Día del mes</td><td><code>*</code></td><td>todos los días</td></tr>
+        <tr><td>Mes</td><td><code>*</code></td><td>todos los meses</td></tr>
+        <tr><td>Día de la semana</td><td><code>1-6</code></td><td>de lunes a sábado</td></tr>
+      </tbody>
+    </table></div>
+    <div class="aviso cuidado" id="cr-avisos" hidden></div>
+    <p id="cr-frase" role="status">Se ejecuta de lunes a sábado a las 9:00.</p>
+    <ul id="cr-veces"></ul>
+  </div>
+  <p class="nota">Lo he comparado con el cron de Ubuntu 26.04: puse las mismas líneas en la máquina virtual y fui cambiando el reloj para ver cuáles se ejecutaban.</p>
+  <script src="/guia-ubuntu-server/js/crontab.js?v=20261225" defer></script>
+
+  <h2>Ejemplos de crontab</h2>
+  <div class="tabla"><table>
+    <tr><th>Línea</th><th>Cuándo se ejecuta</th></tr>
+    <tr><td><code>*/5 * * * *</code></td><td>Cada 5 minutos</td></tr>
+    <tr><td><code>0 * * * *</code></td><td>Cada hora, en punto</td></tr>
+    <tr><td><code>30 8 * * 1-5</code></td><td>De lunes a viernes a las 8:30</td></tr>
+    <tr><td><code>0 8,14,20 * * *</code></td><td>Todos los días a las 8:00, a las 14:00 y a las 20:00</td></tr>
+    <tr><td><code>0 3 * * 7</code></td><td>Los domingos a las 3:00</td></tr>
+    <tr><td><code>0 0 1 * *</code></td><td>El día 1 de cada mes a las 0:00</td></tr>
+    <tr><td><code>0 22-23,0-6 * * *</code></td><td>Cada hora, desde las diez de la noche hasta las seis de la mañana</td></tr>
+    <tr><td><code>@reboot</code></td><td>Cada vez que arranca el equipo</td></tr>
+    <tr><td><code>@daily</code></td><td>Todos los días a las 0:00. Es lo mismo que <code>0 0 * * *</code></td></tr>
+  </table></div>
+
+  <h2>Las tareas de mi práctica</h2>
+  <p>Cada usuario tiene su lista. Estas eran del administrador, así que se ponen con <code>sudo crontab -e</code>:</p>
+  <pre data-lenguaje="crontab"><code>0 9 * * 1-6 /usr/local/bin/listar.sh
+59 23 * * * /sbin/shutdown -h now
+@reboot date &gt;&gt; /reinicios.txt</code></pre>
+  <p>La primera ejecuta un script de lunes a sábado a las 9:00. La segunda apaga el equipo todos los días a las 23:59. La tercera apunta la hora de cada arranque.</p>
+  <p>El script guarda lo que hay en la carpeta raíz y apunta cuándo se ha ejecutado:</p>
+  <pre data-lenguaje="bash"><code>#!/bin/bash
+ls -l / &gt; /tmp/listado.txt
+echo "Ejecutado el $(date)" &gt;&gt; /var/log/listar.log</code></pre>
+  <p>Hay que darle permiso de ejecución:</p>
+  <pre data-lenguaje="bash"><code>sudo chmod +x /usr/local/bin/listar.sh</code></pre>
+  <p>Me pedían también cuántas veces se había ejecutado. Como cada vez añade una línea al registro, basta con contarlas:</p>
+  <pre data-lenguaje="bash"><code>wc -l /var/log/listar.log</code></pre>
+
+  <h2>Ver y borrar tareas</h2>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Qué hace</th></tr>
+    <tr><td><code>crontab -l</code></td><td>Enseña tus tareas</td></tr>
+    <tr><td><code>crontab -e</code></td><td>Las edita. Para quitar una, borra su línea</td></tr>
+    <tr><td><code>crontab -i -r</code></td><td>Las borra todas, y pregunta antes</td></tr>
+    <tr><td><code>sudo crontab -u ana -l</code></td><td>Enseña las de <code>ana</code></td></tr>
+    <tr><td><code>sudo crontab -u ana -r</code></td><td>Borra las de <code>ana</code></td></tr>
+    <tr><td><code>sudo ls /var/spool/cron/crontabs</code></td><td>Qué usuarios tienen tareas</td></tr>
+  </table></div>
+  <div class="aviso cuidado"><strong>crontab -r no pregunta</strong>
+    <p>Borra la lista entera en el momento, y la <code>r</code> está al lado de la <code>e</code> en el teclado. Guarda una copia con <code>crontab -l &gt; tareas.txt</code>. Para recuperarla, <code>crontab tareas.txt</code>.</p>
+  </div>
+  <p>Las del sistema están en <code>/etc/crontab</code> y en los archivos de <code>/etc/cron.d</code>. Ahí la línea lleva un campo más: el usuario, delante de la orden.</p>
+  <pre data-lenguaje="crontab"><code>17 * * * * root cd / &amp;&amp; run-parts --report /etc/cron.hourly</code></pre>
+  <p>Esta viene ya puesta. Cada hora ejecuta los scripts que haya en <code>/etc/cron.hourly</code>. También hay carpetas <code>cron.daily</code>, <code>cron.weekly</code> y <code>cron.monthly</code>.</p>
+
+  <h2>Quién puede usar cron</h2>
+  <p>Se decide con dos archivos que al principio no existen. Dentro va un usuario en cada línea.</p>
+  <ul>
+    <li><code>/etc/cron.allow</code>: si existe, solo pueden los que estén dentro.</li>
+    <li><code>/etc/cron.deny</code>: pueden todos menos los que estén dentro. Si existe el otro, este no se mira.</li>
+  </ul>
+  <p>El administrador puede siempre. A los demás les sale esto:</p>
+  <pre class="salida"><code>You (juanma) are not allowed to use this program (crontab)
+See crontab(1) for more information</code></pre>
+  <p>Si ese usuario ya tenía tareas, <b>siguen funcionando</b>. Lo probé poniendo mi usuario en <code>cron.deny</code>, y al minuto siguiente mis tareas se ejecutaron igual. Para pararlas hay que borrarlas con <code>sudo crontab -u juanma -r</code>.</p>
+
+  <h2>Por qué no se ejecuta una tarea</h2>
+  <p>Lo primero es saber si cron la ha lanzado:</p>
+  <pre data-lenguaje="bash"><code>sudo journalctl -u cron -n 20</code></pre>
+  <pre class="salida"><code>dic 25 14:55:01 servidor CRON[2501]: (juanma) CMD (/usr/local/bin/listar.sh)
+dic 25 14:55:01 servidor CRON[2481]: (CRON) info (No MTA installed, discarding output)</code></pre>
+  <p>Si sale tu orden con <code>CMD</code>, cron ha hecho su parte y lo que falla es la orden. Lo que contesta, errores incluidos, cron lo manda por correo al usuario. El servidor no tiene ningún programa de correo, y por eso pone que tira la salida. Guárdala tú en un archivo:</p>
+  <pre data-lenguaje="crontab"><code>* * * * * /home/juanma/copia.sh &gt;&gt; /tmp/copia.log 2&gt;&amp;1</code></pre>
+  <p>Con <code>&gt;&gt;</code> la salida se va añadiendo al archivo, y <code>2&gt;&amp;1</code> manda los errores al mismo sitio. Al minuto ya puedes leer qué pasa:</p>
+  <div class="tabla"><table>
+    <tr><th>Qué sale o qué pasa</th><th>Por qué</th></tr>
+    <tr><td><code>/bin/sh: 1: /home/juanma/copia.sh: Permission denied</code></td><td>Al script le falta <code>chmod +x</code></td></tr>
+    <tr><td><code>/bin/sh: 1: copia: not found</code></td><td>No encuentra el programa. Escribe la ruta entera</td></tr>
+    <tr><td>La orden lleva un <code>%</code> y no hace nada</td><td>Cron corta la línea en el <code>%</code>. Se escribe <code>\%</code>, como en <code>date +\%F</code></td></tr>
+    <tr><td>El rango está al revés: <code>22-6</code> o <code>fri-sun</code></td><td>Lo acepta sin avisar, pero no se ejecuta nunca. Se escribe <code>22-23,0-6</code> y <code>5-7</code></td></tr>
+    <tr><td>Se ejecuta más días de la cuenta</td><td>Has puesto el día del mes y el de la semana, y con que se cumpla uno ya vale. <code>0 0 13 * 5</code> es el día 13 y también todos los viernes</td></tr>
+    <tr><td>Se ejecuta a otra hora</td><td>Cron usa la hora del servidor. Mírala con <code>timedatectl</code></td></tr>
+  </table></div>
+  <p>Cron usa <code>sh</code>, no <code>bash</code>. Si tu orden necesita <code>bash</code>, métela en un script que empiece por <code>#!/bin/bash</code>.</p>
+
+  <h3>El fallo que tuve en mi servidor</h3>
+  <p>El volcado de la base de datos estuvo semanas sin hacerse. A mano funcionaba. Desde cron no encontraba el programa <code>qm</code>, y yo no lo sabía porque mandaba los errores a <code>/dev/null</code>, que es tirarlos. Mi servidor es Proxmox, que va sobre Debian, y ahí cron solo busca en <code>/usr/bin</code> y <code>/bin</code>. En Ubuntu 26.04 busca en las mismas carpetas que tú, así que no me habría pasado.</p>
+  <p>Para que dé igual dónde esté, pon esta línea al principio de la lista:</p>
+  <pre data-lenguaje="crontab"><code>PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin</code></pre>
+
+  <h3>Errores al guardar</h3>
+  <p>Si un campo está mal, no guarda nada y te deja volver a editar:</p>
+  <pre class="salida"><code>"/tmp/crontab.8j6zqy/crontab":23: bad minute
+errors in crontab file, can't install.
+Do you want to retry the same edit? (y/n)</code></pre>
+  <p>El número es la línea, y <code>bad minute</code> dice qué campo es. Si pone <code>bad day-of-week</code> y no has tocado los días, seguramente te falte un campo: cron está leyendo la orden como si fuera el día de la semana.</p>
+
+  <h2>Anacron: cuando el equipo se apaga</h2>
+  <p>Cron no recupera nada. Si a las 9:00 el equipo estaba apagado, la tarea de ese día se pierde. Anacron cuenta días en vez de horas: al arrancar mira si ya toca y, si toca, la hace.</p>
+  <pre data-lenguaje="bash"><code>sudo apt install anacron
+sudo mkdir /copias
+sudo nano /etc/anacrontab</code></pre>
+  <p>Cada línea tiene cuatro partes: cada cuántos días, cuántos minutos espera, un nombre y la orden. Esta es la de mi práctica, una copia diaria de la carpeta de un usuario:</p>
+  <pre data-lenguaje="anacrontab"><code>1 2 Copiausuario cp -a /home/juanma /copias</code></pre>
+  <p>En clase usé <code>cp -r</code>, pero así todo lo copiado pasa a ser de <code>root</code>. Con <code>-a</code> cada archivo conserva su dueño.</p>
+  <p>Comprueba que la has escrito bien. Si no contesta nada, está bien:</p>
+  <pre data-lenguaje="bash"><code>sudo anacron -T</code></pre>
+  <p>Al reiniciar espera los dos minutos y la hace. Se ve en el registro, con <code>sudo journalctl -u anacron -b</code>:</p>
+  <pre class="salida"><code>dic 25 14:56:28 servidor anacron[1023]: Will run job `Copiausuario' in 2 min.
+dic 25 14:58:28 servidor anacron[1023]: Job `Copiausuario' started
+dic 25 14:58:28 servidor anacron[1023]: Job `Copiausuario' terminated</code></pre>
+  <p>Después apunta la fecha en un archivo que se llama como la tarea. Así sabe que la de hoy ya está hecha:</p>
+  <pre class="salida"><code>juanma@servidor:~$ sudo cat /var/spool/anacron/Copiausuario
+20261225</code></pre>
+  <p>Para probarla sin reiniciar, <code>-f</code> la hace aunque no toque, <code>-n</code> quita la espera y <code>-d</code> lo cuenta por pantalla:</p>
+  <pre data-lenguaje="bash"><code>sudo anacron -d -f -n Copiausuario</code></pre>
+  <p>En Ubuntu anacron se despierta además cada hora, sobre las y media, de 7:30 a 23:30. Si dejas el equipo encendido de un día para otro, la hace entonces.</p>
+  <div class="aviso cuidado"><strong>Primero los días y después los minutos</strong>
+    <p>En otra práctica puse <code>10 1 procesos /procesos.sh</code> pensando que esperaba 10 minutos. Es al revés: esa tarea se hace cada 10 días, un minuto después de arrancar.</p>
+  </div>
+  <div class="tabla"><table>
+    <tr><th></th><th>Cron</th><th>Anacron</th></tr>
+    <tr><td>Cuándo se ejecuta</td><td>A una hora exacta</td><td>Cada cierto número de días</td></tr>
+    <tr><td>Lo más seguido</td><td>Cada minuto</td><td>Cada día</td></tr>
+    <tr><td>Si estaba apagado</td><td>Se la salta</td><td>La hace al arrancar</td></tr>
+    <tr><td>Dónde encaja</td><td>En un servidor</td><td>En un portátil o en un equipo de oficina</td></tr>
+  </table></div>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-escribe-la-linea">
+    <h3>Ejercicio 8.1 · Escribe la línea</h3>
+    <ol>
+      <li>Cada 15 minutos.</li>
+      <li>Los lunes y los miércoles a las 19:45.</li>
+      <li>De lunes a viernes, cada dos horas, desde las 8:00 hasta las 20:00.</li>
+      <li>El 1 de enero y el 1 de julio a las 0:00.</li>
+    </ol>
+    <details class="solucion"><summary>Ver mi solución</summary><div class="respuesta">
+      <pre data-lenguaje="crontab"><code>*/15 * * * *
+45 19 * * 1,3
+0 8-20/2 * * 1-5
+0 0 1 1,7 *</code></pre>
+    </div></details>
+  </section>
+  <section class="ejercicio" id="ej-que-hace">
+    <h3>Ejercicio 8.2 · ¿Cuándo se ejecuta?</h3>
+    <pre data-lenguaje="crontab"><code>0 */6 * * *
+30 23 * * 0
+0 0 1,15 * 5
+*/10 9-13 * * 1-5</code></pre>
+    <details class="solucion"><summary>Ver mi solución</summary><div class="respuesta">
+      <ol>
+        <li>Todos los días a las 0:00, 6:00, 12:00 y 18:00.</li>
+        <li>Los domingos a las 23:30.</li>
+        <li>Los días 1 y 15 de cada mes y, además, todos los viernes.</li>
+        <li>De lunes a viernes cada 10 minutos, desde las 9:00 hasta las 13:50. El 13 incluye la hora entera.</li>
+      </ol>
+    </div></details>
+  </section>
+  <section class="ejercicio" id="ej-encuentra-el-fallo">
+    <h3>Ejercicio 8.3 · Encuentra el fallo</h3>
+    <p>Ninguna de estas hace lo que se quería. ¿Por qué?</p>
+    <ol>
+      <li>Una vez al día, a las 3 de la mañana: <code>* 3 * * * /copia.sh</code></li>
+      <li>Cada hora durante la noche: <code>0 22-6 * * * /copia.sh</code></li>
+      <li>Una copia con la fecha en el nombre: <code>0 2 * * * tar -czf /copias/$(date +%F).tgz /home/ana</code></li>
+      <li>Cada hora y media: <code>*/90 * * * * /copia.sh</code></li>
+    </ol>
+    <details class="solucion"><summary>Ver mi solución</summary><div class="respuesta">
+      <ol>
+        <li>Con <code>*</code> en el minuto se ejecuta 60 veces, desde las 3:00 hasta las 3:59. Es <code>0 3 * * *</code>.</li>
+        <li>El rango está al revés y no se ejecuta nunca. Es <code>0 22-23,0-6 * * *</code>.</li>
+        <li>Al <code>%</code> le falta la barra: <code>$(date +\%F)</code>.</li>
+        <li>Los minutos acaban en 59, así que solo se ejecuta en el 0 de cada hora. Hacen falta dos líneas: <code>0 0-21/3 * * *</code> para las 0:00, 3:00, 6:00… y <code>30 1-22/3 * * *</code> para la 1:30, 4:30, 7:30…</li>
+      </ol>
+    </div></details>
+  </section>
+  <section class="ejercicio" id="ej-anacron">
+    <h3>Ejercicio 8.4 · Con anacron</h3>
+    <p>Un portátil tiene que guardar cada semana una copia de <code>/etc</code> en <code>/copias</code>, cinco minutos después de encenderlo. ¿Qué línea pones y en qué archivo?</p>
+    <details class="solucion"><summary>Ver mi solución</summary><div class="respuesta">
+      <p>En <code>/etc/anacrontab</code>:</p>
+      <pre data-lenguaje="anacrontab"><code>7 5 Copiaetc cp -a /etc /copias</code></pre>
+      <p>Si el día que toca no lo enciendes, la hace la próxima vez que arranque.</p>
+    </div></details>
+  </section>
+</article>
+
+<!-- Capítulo 9: un disco nuevo, desde fdisk hasta fstab. Los UUID que salen están inventados -->
+<article data-ruta="anadir-un-disco" data-nombre="Añadir un disco"
+  data-titulo="Añadir un disco en Ubuntu Server: fdisk, mkfs y fstab"
+  data-descripcion="Cómo añadir un disco en Ubuntu Server: crear particiones con fdisk, formatear, montar y dejarlo en fstab. Y qué hacer si el servidor ya no arranca.">
+  <p class="antetitulo">Capítulo 9</p>
+  <h1>Añadir un disco: particiones, formato y montaje</h1>
+  <p class="entradilla">En Windows conectas un disco y aparece una letra. En un servidor con Linux tienes que hacer las particiones, darles formato y elegir en qué carpeta se ven. En clase lo hice con un disco de 10 GB repartido en dos particiones.</p>
+
+  <h2>1. Conectar el disco</h2>
+  <p>Apaga la máquina con <code>sudo poweroff</code>. En VirtualBox abre <b>Configuración → Almacenamiento</b>, selecciona el controlador SATA y añádele un disco duro nuevo de 10 GB. Enciéndela y mira cómo se llama:</p>
+  <pre data-lenguaje="bash"><code>lsblk</code></pre>
+  <pre class="salida"><code>NAME                      MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+sda                         8:0    0   40G  0 disk
+├─sda1                      8:1    0    1M  0 part
+├─sda2                      8:2    0    2G  0 part /boot
+└─sda3                      8:3    0   38G  0 part
+  └─ubuntu--vg-ubuntu--lv 252:0    0   19G  0 lvm  /
+sdb                         8:16   0   10G  0 disk
+sr0                        11:0    1 1024M  1 rom</code></pre>
+  <p>He quitado las líneas <code>loop</code>, que son de los programas instalados con <code>snap</code>. El primer disco es <code>sda</code>, el segundo <code>sdb</code>, y el número de detrás es la partición. El nuevo es <code>sdb</code>: mide 10 GB y no tiene ninguna.</p>
+
+  <h2>2. Hacer las particiones con fdisk</h2>
+  <div class="aviso cuidado"><strong>Mira dos veces el nombre del disco</strong>
+    <p>Si te equivocas de letra, te cargas otro disco. Compara el tamaño con el que sale en <code>lsblk</code>.</p>
+  </div>
+  <pre data-lenguaje="bash"><code>sudo fdisk /dev/sdb</code></pre>
+  <p>fdisk pregunta y tú contestas con letras. Para una partición de 6 GB y otra con el resto:</p>
+  <pre class="salida"><code>Command (m for help): n
+Partition type
+   p   primary (0 primary, 0 extended, 4 free)
+   e   extended (container for logical partitions)
+Select (default p): p
+Partition number (1-4, default 1): 1
+First sector (2048-20971519, default 2048):
+Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-20971519, default 20971519): +6G
+
+Created a new partition 1 of type 'Linux' and of size 6 GiB.
+
+Command (m for help): n
+Partition type
+   p   primary (1 primary, 0 extended, 3 free)
+   e   extended (container for logical partitions)
+Select (default p): p
+Partition number (2-4, default 2): 2
+First sector (12584960-20971519, default 12584960):
+Last sector, +/-sectors or +/-size{K,M,G,T,P} (12584960-20971519, default 20971519):
+
+Created a new partition 2 of type 'Linux' and of size 4 GiB.
+
+Command (m for help): p
+Device     Boot    Start      End  Sectors Size Id Type
+/dev/sdb1           2048 12584959 12582912   6G 83 Linux
+/dev/sdb2       12584960 20971519  8386560   4G 83 Linux
+
+Command (m for help): w
+The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.</code></pre>
+  <div class="tabla"><table>
+    <tr><th>Escribes</th><th>Qué hace</th></tr>
+    <tr><td><code>n</code></td><td>Crea una partición</td></tr>
+    <tr><td><code>p</code></td><td>Al preguntar el tipo, primaria. En el menú, enseña cómo va quedando</td></tr>
+    <tr><td>Enter</td><td>Acepta lo que propone. En el último sector es «hasta el final del disco»</td></tr>
+    <tr><td><code>+6G</code></td><td>El tamaño, en vez del último sector</td></tr>
+    <tr><td><code>d</code></td><td>Borra una partición</td></tr>
+    <tr><td><code>w</code></td><td>Guarda los cambios y sale</td></tr>
+    <tr><td><code>q</code></td><td>Sale sin guardar nada</td></tr>
+  </table></div>
+  <p>Hasta que no escribes <code>w</code>, el disco sigue como estaba.</p>
+  <p>fdisk cuenta en sectores de 512 bytes. Los 6 GB son 6 × 1024 × 1024 × 1024 = 6.442.450.944 bytes. Entre 512 salen 12.582.912 sectores, que son los de la tabla. Con <code>+6G</code> la cuenta la hace él.</p>
+  <p>La tabla de particiones que crea es MBR, que aquí se llama <code>dos</code>. Admite cuatro primarias y discos de hasta 2 TB. Para uno más grande escribe <code>g</code> antes de la primera <code>n</code>, y será GPT.</p>
+
+  <h2>3. Dar formato</h2>
+  <p>Una partición recién hecha no se puede usar todavía. Le falta el sistema de archivos, que en Linux suele ser ext4:</p>
+  <pre data-lenguaje="bash"><code>sudo mkfs.ext4 /dev/sdb1
+sudo mkfs.ext4 /dev/sdb2</code></pre>
+  <pre class="salida"><code>mke2fs 1.47.2 (1-Jan-2025)
+Creating filesystem with 1572864 4k blocks and 393216 inodes
+…
+Writing superblocks and filesystem accounting information: done</code></pre>
+  <p>Los <b>inodos</b> son los archivos y carpetas que caben. Ese número hace falta en el <a href="/guia-ubuntu-server/cuotas-de-disco/">capítulo de las cuotas</a>.</p>
+
+  <h2>4. Montar las particiones</h2>
+  <p>Montar es elegir en qué carpeta se ve la partición. La carpeta tiene que existir:</p>
+  <pre data-lenguaje="bash"><code>sudo mkdir /datos /libros
+sudo mount /dev/sdb1 /datos
+sudo mount /dev/sdb2 /libros
+df -h /datos /libros</code></pre>
+  <pre class="salida"><code>Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdb1       5,9G  1,6M  5,6G   1% /datos
+/dev/sdb2       3,9G  1,1M  3,7G   1% /libros</code></pre>
+  <p>Todo lo que guardes en <code>/datos</code> va ya al disco nuevo. Si la carpeta tenía algo antes, deja de verse mientras la partición está montada, pero no se borra: al desmontarla vuelve a salir. Se desmonta con <code>sudo umount /datos</code>, sin la primera <code>n</code>.</p>
+
+  <h2>5. Que se pueda escribir</h2>
+  <p>La partición nueva es de <code>root</code>, así que tu usuario no puede crear nada:</p>
+  <pre class="salida"><code>juanma@servidor:~$ touch /datos/prueba.txt
+touch: no se puede tocar '/datos/prueba.txt': Permission denied</code></pre>
+  <p>En mi práctica pedían todos los permisos para todos los usuarios:</p>
+  <pre data-lenguaje="bash"><code>sudo chmod 777 /datos</code></pre>
+  <p>Hazlo con la partición montada. Los permisos se guardan en ella, y si la desmontas ves otra vez los de la carpeta.</p>
+  <p>Con <a href="/guia-linux/permisos/">777</a> cualquiera puede borrar los archivos de otro. Lo comprobé con dos usuarios: <code>luis</code> borró sin problema uno de <code>ana</code>. Con <code>1777</code>, que es lo que tiene <code>/tmp</code>, cada uno solo borra los suyos:</p>
+  <pre class="salida"><code>juanma@servidor:~$ sudo chmod 1777 /datos
+juanma@servidor:~$ ls -ld /datos
+drwxrwxrwt 3 root root 4096 Dec 25 14:54 /datos
+juanma@servidor:~$ sudo -u luis rm -f /datos/de-ana.txt
+rm: cannot remove '/datos/de-ana.txt': Operation not permitted</code></pre>
+
+  <h2>6. Que se monte solo al arrancar: fstab</h2>
+  <p>Lo que montas a mano se pierde al reiniciar. Para que se quede, va en el archivo <code>/etc/fstab</code>. Primero busca el UUID de cada partición, que es su matrícula:</p>
+  <pre data-lenguaje="bash"><code>sudo blkid /dev/sdb1 /dev/sdb2</code></pre>
+  <pre class="salida"><code>/dev/sdb1: UUID="3f1c2b7e-5a64-4d0e-9b21-7c8d90ab12ef" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="820b2cfa-01"
+/dev/sdb2: UUID="a94d06c1-72be-4f3a-8e57-1b6f20cd35a8" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="820b2cfa-02"</code></pre>
+  <p>También valdría <code>/dev/sdb1</code>, pero esa letra puede cambiar si conectas otro disco. El UUID no cambia. Guarda una copia del archivo y añade una línea para cada partición, con los tuyos:</p>
+  <pre data-lenguaje="bash"><code>sudo cp /etc/fstab /etc/fstab.copia
+sudo nano /etc/fstab</code></pre>
+  <pre data-lenguaje="fstab"><code>UUID=3f1c2b7e-5a64-4d0e-9b21-7c8d90ab12ef /datos ext4 defaults 0 2
+UUID=a94d06c1-72be-4f3a-8e57-1b6f20cd35a8 /libros ext4 defaults 0 2</code></pre>
+  <div class="tabla"><table>
+    <tr><th>Parte</th><th>Qué es</th></tr>
+    <tr><td><code>UUID=…</code></td><td>La partición</td></tr>
+    <tr><td><code>/datos</code></td><td>La carpeta donde se monta</td></tr>
+    <tr><td><code>ext4</code></td><td>El sistema de archivos</td></tr>
+    <tr><td><code>defaults</code></td><td>Las opciones. Si pones varias, van con comas y sin espacios</td></tr>
+    <tr><td><code>0</code></td><td>Para un programa de copias antiguo, <code>dump</code>. Siempre 0</td></tr>
+    <tr><td><code>2</code></td><td>Orden en el que se revisan al arrancar. El 1 es para la raíz, el 2 para las demás y con 0 no se revisa</td></tr>
+  </table></div>
+  <p>Antes de reiniciar, compruébalo. Un fallo aquí puede dejar el servidor sin arrancar:</p>
+  <pre data-lenguaje="bash"><code>sudo systemctl daemon-reload
+sudo findmnt --verify
+sudo mount -a</code></pre>
+  <p><code>findmnt --verify</code> revisa el archivo entero. Con un UUID que no existe sale una línea con <code>[E]</code>:</p>
+  <pre class="salida"><code>/libros
+   [E] unreachable on boot required source: UUID=11111111-2222-3333-4444-555555555555
+
+0 parse errors, 1 error, 1 warning</code></pre>
+  <p>El aviso <code>[W]</code> de <code>/swap.img</code> sale siempre y no pasa nada. <code>mount -a</code> monta todo lo que hay en el archivo y todavía no está montado. Si no contesta nada, ya puedes reiniciar.</p>
+
+  <h2>Si te equivocas en fstab, no arranca</h2>
+  <p>Lo provoqué a propósito con un UUID inventado. El servidor espera al disco un minuto y medio:</p>
+  <pre class="salida"><code>[ ***  ] Job dev-disk-by\x2duuid-11111111…device/start running (16s / 1min 30s)</code></pre>
+  <p>Después se rinde y entra en modo de emergencia. Por SSH no se puede entrar, hay que ir a la ventana de VirtualBox:</p>
+  <figure class="captura"><img src="/guia-ubuntu-server/img/emergencia.webp" width="780" height="160" alt="Consola de Ubuntu Server en modo de emergencia: pide pulsar Enter para el mantenimiento o Control-D para continuar" loading="lazy"><figcaption>El disco del sistema está bien. Solo falta el que dice fstab.</figcaption></figure>
+  <ol class="pasos">
+    <li><strong>Pulsa Enter</strong>
+      <p>Entras como administrador, sin contraseña.</p>
+    </li>
+    <li><strong>Arregla el archivo</strong>
+      <p>Ábrelo con <code>nano /etc/fstab</code> y corrige la línea, o ponle una <code>#</code> delante para que no la lea.</p>
+    </li>
+    <li><strong>Escribe <code>exit</code></strong>
+      <p>Vuelve a leer el archivo y sigue arrancando. Con <code>systemctl reboot</code> a mí se me quedó colgado, y tuve que reiniciar la máquina desde VirtualBox.</p>
+    </li>
+  </ol>
+  <p>Si el servidor puede funcionar sin ese disco, añade <code>nofail</code>. Lo probé con el mismo UUID inventado: arranca normal y solo deja <code>/libros</code> sin montar.</p>
+  <pre data-lenguaje="fstab"><code>UUID=a94d06c1-72be-4f3a-8e57-1b6f20cd35a8 /libros ext4 defaults,nofail 0 2</code></pre>
+
+  <h2>Errores que te pueden salir</h2>
+  <div class="tabla"><table>
+    <tr><th>Mensaje</th><th>Qué pasa</th></tr>
+    <tr><td><code>wrong fs type, bad option, bad superblock on /dev/sdb1</code></td><td>La partición no tiene formato. Es el paso 3</td></tr>
+    <tr><td><code>mount point does not exist</code></td><td>Falta crear la carpeta con <code>mkdir</code></td></tr>
+    <tr><td><code>can't find in /etc/fstab</code></td><td>Has escrito solo la carpeta y no está en <code>fstab</code></td></tr>
+    <tr><td><code>can't find UUID=…</code></td><td>Ese UUID no es de ningún disco conectado. Compáralo con el de <code>blkid</code></td></tr>
+    <tr><td><code>/dev/sdb1 already mounted on /datos</code></td><td>Ya estaba montada</td></tr>
+    <tr><td><code>umount: /datos: target is busy</code></td><td>Alguien la está usando, y muchas veces eres tú, que estás dentro. Sal con <code>cd</code>. <code>sudo fuser -vm /datos</code> dice qué programas son</td></tr>
+  </table></div>
+
+  <h2>Ejercicio</h2>
+  <section class="ejercicio" id="ej-disco-tres-particiones">
+    <h3>Ejercicio 9.1 · Un disco de 20 GB para una oficina</h3>
+    <p>Hay que repartirlo en tres particiones: 8 GB para <code>/facturas</code>, 5 GB para <code>/fotos</code> y el resto para <code>/copias</code>. El disco es <code>/dev/sdc</code>. El servidor tiene que arrancar aunque un día se rompa. ¿Qué escribes en fdisk y qué líneas pones en <code>fstab</code>?</p>
+    <details class="solucion"><summary>Ver mi solución</summary><div class="respuesta">
+      <p>En <code>sudo fdisk /dev/sdc</code>, con Enter donde no pongo nada:</p>
+      <div class="tabla"><table>
+        <tr><th>Partición</th><th>Orden</th><th>Tipo</th><th>Número</th><th>Primer sector</th><th>Último sector</th></tr>
+        <tr><td>1</td><td><code>n</code></td><td><code>p</code></td><td>Enter</td><td>Enter</td><td><code>+8G</code></td></tr>
+        <tr><td>2</td><td><code>n</code></td><td><code>p</code></td><td>Enter</td><td>Enter</td><td><code>+5G</code></td></tr>
+        <tr><td>3</td><td><code>n</code></td><td><code>p</code></td><td>Enter</td><td>Enter</td><td>Enter</td></tr>
+      </table></div>
+      <p>Al final, <code>w</code>. Después les doy formato y creo las carpetas:</p>
+      <pre data-lenguaje="bash"><code>sudo mkfs.ext4 /dev/sdc1
+sudo mkfs.ext4 /dev/sdc2
+sudo mkfs.ext4 /dev/sdc3
+sudo mkdir /facturas /fotos /copias</code></pre>
+      <p>Y en <code>fstab</code>, con el UUID que salga en <code>blkid</code> para cada una:</p>
+      <pre data-lenguaje="fstab"><code>UUID=el-de-sdc1 /facturas ext4 defaults,nofail 0 2
+UUID=el-de-sdc2 /fotos ext4 defaults,nofail 0 2
+UUID=el-de-sdc3 /copias ext4 defaults,nofail 0 2</code></pre>
+    </div></details>
+  </section>
+</article>
+
+<!-- Capítulo 10: cuotas de disco. Usa la partición /datos del capítulo 9 -->
+<article data-ruta="cuotas-de-disco" data-nombre="Cuotas de disco"
+  data-titulo="Cuotas de disco en Ubuntu Server por usuario y grupo"
+  data-descripcion="Cómo poner cuotas de disco en Ubuntu Server: activarlas en fstab, limitar por espacio o por número de archivos con edquota, ver el informe y sus avisos.">
+  <p class="antetitulo">Capítulo 10</p>
+  <h1>Cuotas de disco por usuario y por grupo</h1>
+  <p class="entradilla">Una cuota es lo máximo que puede ocupar cada usuario en una partición, para que uno solo no llene el disco de todos. Uso la partición <code>/datos</code> del <a href="/guia-ubuntu-server/anadir-un-disco/">capítulo anterior</a> y dos usuarios, <code>ana</code> y <code>luis</code>.</p>
+
+  <h2>Qué se puede limitar</h2>
+  <p>El espacio, contado en bloques de 1 KB, o el número de archivos y carpetas, que aquí se llaman <b>inodos</b>. Para cada cosa hay dos límites:</p>
+  <div class="tabla"><table>
+    <tr><th>Nombre</th><th>Qué es</th></tr>
+    <tr><td>Límite blando (<i>soft</i>)</td><td>Se puede pasar, pero solo durante unos días</td></tr>
+    <tr><td>Periodo de gracia (<i>grace</i>)</td><td>Esos días. Si no se cambia, son 7</td></tr>
+    <tr><td>Límite duro (<i>hard</i>)</td><td>No se puede pasar nunca</td></tr>
+  </table></div>
+  <p>Cuando se acaba el periodo de gracia, el límite blando pasa a ser como el duro: hasta que no borres, no puedes guardar nada más. Un 0 en cualquiera de los dos significa que no hay límite.</p>
+
+  <h2>1. Comprobar e instalar</h2>
+  <p>El sistema tiene que admitir cuotas. En Ubuntu Server las admite:</p>
+  <pre class="salida"><code>juanma@servidor:~$ grep -E 'CONFIG_QUOTA(CTL|_TREE)?=' /boot/config-$(uname -r)
+CONFIG_QUOTA=y
+CONFIG_QUOTA_TREE=m
+CONFIG_QUOTACTL=y</code></pre>
+  <p>La <code>y</code> es que va incluido y la <code>m</code>, que se carga cuando hace falta. Falta el programa para manejarlas:</p>
+  <pre data-lenguaje="bash"><code>sudo apt install quota</code></pre>
+
+  <h2>2. Activarlas en la partición</h2>
+  <p>En <code>/etc/fstab</code>, añade <code>usrquota</code> para los usuarios y <code>grpquota</code> para los grupos:</p>
+  <pre data-lenguaje="fstab"><code>UUID=3f1c2b7e-5a64-4d0e-9b21-7c8d90ab12ef /datos ext4 defaults,usrquota,grpquota 0 2</code></pre>
+  <p>No hace falta reiniciar. Se vuelve a montar con las opciones nuevas:</p>
+  <pre data-lenguaje="bash"><code>sudo systemctl daemon-reload
+sudo mount -o remount /datos
+findmnt -o TARGET,OPTIONS /datos</code></pre>
+  <pre class="salida"><code>TARGET OPTIONS
+/datos rw,relatime,quota,usrquota,grpquota</code></pre>
+  <p>Ahora hay que contar lo que tiene ya cada uno y encenderlas:</p>
+  <pre data-lenguaje="bash"><code>sudo quotacheck -cug /datos
+sudo quotaon -v /datos</code></pre>
+  <pre class="salida"><code>/dev/sdb1 [/datos]: group quotas turned on
+/dev/sdb1 [/datos]: user quotas turned on</code></pre>
+  <p>La <code>c</code> crea los archivos donde se apunta todo, <code>u</code> es de usuarios y <code>g</code>, de grupos. Los archivos son <code>aquota.user</code> y <code>aquota.group</code>, y están en la propia partición. Al reiniciar se encienden solas.</p>
+  <p>Vas a ver dos avisos más. No impiden que funcione, y los explico <a href="/guia-ubuntu-server/cuotas-de-disco/#los-avisos-que-salen">más abajo</a>.</p>
+
+  <h2>3. Limitar el número de archivos</h2>
+  <p>En mi práctica pedían que un usuario no pudiera tener más de 1000. Se abre su cuota con el editor:</p>
+  <pre data-lenguaje="bash"><code>sudo edquota -u ana</code></pre>
+  <pre class="salida"><code>Disk quotas for user ana (uid 1005):
+  Filesystem                   blocks       soft       hard     inodes     soft     hard
+  /dev/sdb1                         0          0          0          1        0        0</code></pre>
+  <p>Las tres primeras columnas son del espacio y las tres últimas, de los archivos. <code>blocks</code> e <code>inodes</code> es lo que tiene ahora, y no se tocan. Cambia los dos últimos ceros por 800 y 1000, y guarda.</p>
+  <p>Sin abrir el editor, los cuatro números van seguidos en una línea:</p>
+  <pre data-lenguaje="bash"><code>sudo setquota -u ana 0 0 800 1000 /datos</code></pre>
+  <p>Para comprobarlo, <code>ana</code> intenta crear 1100 archivos:</p>
+  <pre data-lenguaje="bash"><code>cd /datos
+for i in $(seq 1 1100); do touch f$i.txt || break; done</code></pre>
+  <pre class="salida"><code>touch: no se puede tocar 'f1000.txt': Disk quota exceeded</code></pre>
+  <p>Se queda en el 999 porque ya tenía uno. Con <code>quota</code> cada usuario ve lo suyo, y el asterisco avisa de que se ha pasado del blando:</p>
+  <pre class="salida"><code>Disk quotas for user ana (uid 1005):
+     Filesystem  blocks   quota   limit   grace   files   quota   limit   grace
+      /dev/sdb1       0       0       0            1000*    800    1000   7days</code></pre>
+
+  <h2>4. Limitar el espacio</h2>
+  <p>Para que <code>luis</code> no pase de 60 MB, con aviso a partir de 50:</p>
+  <pre data-lenguaje="bash"><code>sudo setquota -u luis 50M 60M 0 0 /datos</code></pre>
+  <p>Intenta guardar un archivo de 100 MB y se corta en 60:</p>
+  <pre class="salida"><code>luis@servidor:/datos$ dd if=/dev/zero of=grande bs=1M count=100
+dd: error de E/S: Disk quota exceeded
+luis@servidor:/datos$ ls -lh grande
+-rw-r--r-- 1 luis luis 60M Dec 25 14:55 grande</code></pre>
+  <p>El archivo se queda a medias. A quien copie algo grande le pasará lo mismo, así que conviene avisar a los usuarios del límite que tienen.</p>
+
+  <h2>5. Cambiar el periodo de gracia</h2>
+  <p>Es el mismo para todos los usuarios de la partición. Pedían cuatro días:</p>
+  <pre data-lenguaje="bash"><code>sudo edquota -t</code></pre>
+  <pre class="salida"><code>Grace period before enforcing soft limits for users:
+Time units may be: days, hours, minutes, or seconds
+  Filesystem             Block grace period     Inode grace period
+  /dev/sdb1                     7days                  7days</code></pre>
+  <p>Cambia <code>7days</code> por <code>4days</code>. A quien ya se había pasado no le cambia: <code>ana</code> siguió con sus 7 días y <code>luis</code>, que se pasó después, tuvo 4.</p>
+
+  <h2>6. Copiar la cuota a otro usuario</h2>
+  <p>Con muchos usuarios no hace falta repetirlo. Primero va el que ya la tiene y después el nuevo, o varios seguidos:</p>
+  <pre data-lenguaje="bash"><code>sudo edquota -p ana luis
+sudo quota -v -u luis</code></pre>
+  <pre class="salida"><code>Disk quotas for user luis (uid 1006):
+     Filesystem  blocks   quota   limit   grace   files   quota   limit   grace
+      /dev/sdb1       0       0       0               0     800    1000</code></pre>
+
+  <h2>7. El informe del administrador</h2>
+  <pre data-lenguaje="bash"><code>sudo repquota -s /datos</code></pre>
+  <pre class="salida"><code>*** Report for user quotas on device /dev/sdb1
+Block grace time: 4days; Inode grace time: 4days
+                        Space limits                File limits
+User            used    soft    hard  grace    used  soft  hard  grace
+----------------------------------------------------------------------
+root      --   1576K      0K      0K              3     0     0
+juanma    --      0K      0K      0K              1     0     0
+ana       -+      0K      0K      0K           1000   800  1000  7days
+luis      +-  61440K  51200K  61440K  4days       1     0     0</code></pre>
+  <p>Los dos signos dicen quién se ha pasado del límite blando. El primero es el espacio y el segundo, los archivos: <code>ana</code> tiene demasiados archivos y <code>luis</code>, demasiado espacio. La <code>-s</code> es para que ponga las letras de los tamaños.</p>
+  <p>Con los grupos es igual, cambiando la <code>u</code> por una <code>g</code>. El límite es para todo el grupo junto:</p>
+  <pre data-lenguaje="bash"><code>sudo setquota -g ventas 0 0 0 1000 /datos
+sudo repquota -g /datos</code></pre>
+
+  <h2>Los avisos que salen</h2>
+  <h3>Cannot stat() mounted device tmpfs</h3>
+  <pre class="salida"><code>quotacheck: Cannot stat() mounted device tmpfs: No such file or directory</code></pre>
+  <p>Sale dos veces con casi todas las órdenes. Ubuntu 26.04 monta <code>/tmp</code> y <code>/dev/shm</code> con cuotas, y estas herramientas no saben leerlas porque están en la memoria. No tiene que ver con tu partición. Para no verlo, añade <code>2&gt;/dev/null</code> al final, pero solo cuando ya te funcione: también esconde los errores de verdad.</p>
+
+  <h3>External quota files on ext4 are deprecated</h3>
+  <p><code>quotacheck</code> y <code>quotaon</code> avisan de que esta forma, con los archivos <code>aquota</code>, se va a quitar. La nueva guarda las cuotas dentro del propio sistema de archivos. Se activa con la partición desmontada:</p>
+  <pre data-lenguaje="bash"><code>sudo umount /datos
+sudo tune2fs -O quota /dev/sdb1
+sudo mount /datos
+sudo rm /datos/aquota.user /datos/aquota.group</code></pre>
+  <p>Los límites que habías puesto se conservan. Deja <code>usrquota,grpquota</code> en <code>fstab</code>. A partir de ahora las cuotas se encienden al montar, y ya no hacen falta <code>quotacheck</code> ni <code>quotaon</code>.</p>
+  <p>Al reiniciar sale en rojo <!--email_off--><code>Failed to start quotaon@datos.service</code><!--/email_off-->. Ese servicio intenta encenderlas y se encuentra con que ya lo están. Para quitarlo:</p>
+  <!--email_off--><pre data-lenguaje="bash"><code>sudo systemctl mask quotaon@datos.service</code></pre><!--/email_off-->
+  <p>Después de reiniciar, <code>ana</code> seguía sin poder crear más archivos.</p>
+
+  <h3>Mountpoint not found or has no quota enabled</h3>
+  <p>A la partición le faltan las opciones del paso 2, o no la has vuelto a montar. Míralo con <code>findmnt -o TARGET,OPTIONS /datos</code>.</p>
+
+  <h2>Ejercicio</h2>
+  <section class="ejercicio" id="ej-cuotas-clase">
+    <h3>Ejercicio 10.1 · Las cuotas de una clase</h3>
+    <p>En <code>/datos</code> guardan sus trabajos <code>alumno1</code>, <code>alumno2</code> y <code>alumno3</code>. Cada uno puede tener 500 MB, y hasta 600 durante diez días. No importa cuántos archivos sean. ¿Qué órdenes usas, sin abrir el editor más que una vez?</p>
+    <details class="solucion"><summary>Ver mi solución</summary><div class="respuesta">
+      <p>Pongo la cuota al primero, se la copio a los otros dos y cambio la gracia del espacio a <code>10days</code>:</p>
+      <pre data-lenguaje="bash"><code>sudo setquota -u alumno1 500M 600M 0 0 /datos
+sudo edquota -p alumno1 alumno2 alumno3
+sudo edquota -t</code></pre>
+      <p>Y lo compruebo con <code>sudo repquota -s /datos</code>. En esa lista solo salen los que ya tienen algo guardado.</p>
+    </div></details>
+  </section>
+</article>
+
+<!-- Capítulo 11: copias de seguridad. El guion está probado diez días seguidos, con el disco sin montar y con el disco lleno -->
+<article data-ruta="copias-con-tar-y-cron" data-nombre="Copias con tar y cron"
+  data-titulo="Copia de seguridad en Linux con tar y cron: script diario"
+  data-descripcion="Script de copia de seguridad con tar para Ubuntu Server: se ejecuta cada noche con cron, borra las copias viejas y apunta si falla. Y cómo recuperar archivos.">
+  <p class="antetitulo">Capítulo 11</p>
+  <h1>Copias de seguridad con tar y cron</h1>
+  <p class="entradilla">En <a href="/servidor/#copias">mi servidor</a>, un script con <code>tar</code> guarda cada noche la configuración y la base de datos. Este es parecido y más corto: guarda <code>/home</code>. Lo he probado también cuando algo va mal, que es cuando hace falta que avise.</p>
+
+  <h2>1. tar a mano</h2>
+  <p><code>tar</code> junta una carpeta entera en un solo archivo y, si se lo pides, lo comprime:</p>
+  <pre class="salida"><code>juanma@servidor:~$ sudo tar -czf prueba.tar.gz /home/ana
+tar: Removing leading `/' from member names
+juanma@servidor:~$ sudo tar -tzf prueba.tar.gz
+home/ana/
+home/ana/.profile
+home/ana/notas.txt
+home/ana/.bashrc
+…</code></pre>
+  <p>El mensaje no es un error. Guarda las rutas sin la primera barra para que luego puedas sacarlas donde quieras.</p>
+  <div class="tabla"><table>
+    <tr><th>Letra</th><th>Qué hace</th></tr>
+    <tr><td><code>c</code></td><td>Crea el archivo</td></tr>
+    <tr><td><code>t</code></td><td>Enseña lo que hay dentro</td></tr>
+    <tr><td><code>x</code></td><td>Lo saca</td></tr>
+    <tr><td><code>z</code></td><td>Comprime o descomprime con <code>gzip</code></td></tr>
+    <tr><td><code>f</code></td><td>Detrás va el nombre del archivo, así que es siempre la última</td></tr>
+    <tr><td><code>v</code></td><td>Va escribiendo cada archivo por el que pasa</td></tr>
+    <tr><td><code>-C</code></td><td>Desde qué carpeta trabaja. Va aparte y en mayúscula</td></tr>
+  </table></div>
+  <p>Para dejar algo fuera, por ejemplo las fotos, añade <code>--exclude='*.jpg'</code> antes de la carpeta.</p>
+
+  <h2>2. El script</h2>
+  <p>Las copias van a <code>/copias</code>, que tiene que ser otro disco. Cómo se monta está en el <a href="/guia-ubuntu-server/anadir-un-disco/">capítulo 9</a>. Crea el archivo <code>/usr/local/bin/copia.sh</code>:</p>
+  <pre data-lenguaje="bash"><code>#!/bin/bash
+# Guarda la carpeta /home en un archivo con la fecha y borra las copias viejas
+
+DESTINO=/copias
+DIAS_GUARDADOS=7
+hoy=$(date +%F)
+archivo="$DESTINO/home-$hoy.tar.gz"
+
+# Sin el disco montado, la copia iría al disco del sistema
+if ! mountpoint -q "$DESTINO"; then
+  echo "$hoy ERROR: $DESTINO no está montado"
+  exit 1
+fi
+
+# Se llama .parcial hasta que está entera y se ha podido leer
+if tar -czf "$archivo.parcial" -C / home &amp;&amp; tar -tzf "$archivo.parcial" &gt; /dev/null; then
+  mv "$archivo.parcial" "$archivo"
+  find "$DESTINO" -name 'home-*.tar.gz' -mtime +$DIAS_GUARDADOS -delete
+  echo "$hoy OK: $(du -h "$archivo" | cut -f1)"
+else
+  rm -f "$archivo.parcial"
+  echo "$hoy ERROR: la copia ha fallado"
+  exit 1
+fi</code></pre>
+  <pre data-lenguaje="bash"><code>sudo chmod +x /usr/local/bin/copia.sh
+sudo copia.sh</code></pre>
+  <pre class="salida"><code>2026-12-25 OK: 28M</code></pre>
+  <ul>
+    <li><b>Las viejas se borran al final</b>, y solo si la nueva ha salido bien. Si se borraran antes, unos días de fallos te dejarían sin ninguna.</li>
+    <li><b>El segundo <code>tar</code></b> lee la copia entera. Si está cortada, da error y no cuenta como buena.</li>
+    <li><b>Con <code>-mtime +7</code></b> se borran las de 8 días o más. Lo probé diez días seguidos y se quedaron ocho copias, no siete.</li>
+  </ul>
+
+  <h2>3. Que se haga sola cada noche</h2>
+  <p>En la lista de tareas del administrador, con <code>sudo crontab -e</code>, y a una hora en la que no haya nadie trabajando:</p>
+  <pre data-lenguaje="crontab"><code>30 2 * * * /usr/local/bin/copia.sh &gt;&gt; /var/log/copia.log 2&gt;&amp;1</code></pre>
+  <p>El registro lleva una línea por noche. Míralo de vez en cuando:</p>
+  <pre class="salida"><code>juanma@servidor:~$ tail -3 /var/log/copia.log
+2027-01-08 OK: 28M
+2027-01-09 OK: 28M
+2027-01-10 OK: 28M</code></pre>
+  <p>Los campos de esa línea y qué hacer si la tarea no se ejecuta están en el <a href="/guia-ubuntu-server/cron-y-anacron/">capítulo de cron</a>.</p>
+
+  <h2>4. Recuperar archivos</h2>
+  <p>Una copia que no has probado a recuperar no sabes si sirve. Para sacar un solo archivo y dejarlo en su sitio:</p>
+  <pre data-lenguaje="bash"><code>sudo tar -xzf /copias/home-2027-01-10.tar.gz -C / home/ana/notas.txt</code></pre>
+  <p>La ruta va sin la primera barra, como sale con <code>tar -tzf</code>. Si la pones, contesta <code>/home/ana/notas.txt: Not found in archive</code>. Con <code>sudo</code>, el archivo vuelve con su dueño, que aquí es <code>ana</code>.</p>
+  <p>Si el archivo sigue existiendo, lo machaca. Para mirar antes lo que había, sácalo todo en otra carpeta:</p>
+  <pre data-lenguaje="bash"><code>mkdir recuperado
+sudo tar -xzf /copias/home-2027-01-10.tar.gz -C recuperado</code></pre>
+
+  <h2>5. Qué pasa cuando falla</h2>
+  <div class="tabla"><table>
+    <tr><th>Qué he provocado</th><th>Qué hace el script</th></tr>
+    <tr><td>El disco de las copias sin montar</td><td>Apunta <code>ERROR: /copias no está montado</code> y no copia nada</td></tr>
+    <tr><td>El disco lleno</td><td><code>tar</code> dice <code>No space left on device</code>. El script borra la copia a medias y no toca las anteriores</td></tr>
+    <tr><td>Un archivo que cambia mientras lo lee</td><td><code>tar</code> dice <code>file changed as we read it</code>, y la copia cuenta como fallida</td></tr>
+  </table></div>
+  <p>Por lo último no se copia así una base de datos en marcha, que cambia todo el rato. De esas se saca antes un volcado con <code>mysqldump</code> y se guarda el volcado.</p>
+
+  <h2>Un fallo que no se ve: la tubería</h2>
+  <p>El volcado se suele comprimir en la misma línea, con <code>mysqldump … | gzip &gt; copia.sql.gz</code>. Bash solo mira si ha ido bien la última orden, y <code>gzip</code> siempre va bien, aunque no le llegue nada. Con <code>false</code>, que es una orden que falla siempre, se ve claro:</p>
+  <pre class="salida"><code>juanma@servidor:~$ false | gzip &gt; vacia.gz
+juanma@servidor:~$ echo $?
+0
+juanma@servidor:~$ stat -c %s vacia.gz
+20</code></pre>
+  <p>El 0 significa que todo ha ido bien, y la copia son 20 bytes vacíos. Lo encontré revisando el script de mi servidor. Se arregla con esta línea al principio, que hace que la tubería falle si falla cualquiera de las dos:</p>
+  <pre data-lenguaje="bash"><code>set -o pipefail</code></pre>
+
+  <h2>Ejercicio</h2>
+  <section class="ejercicio" id="ej-copia-de-etc">
+    <h3>Ejercicio 11.1 · Una copia de la configuración</h3>
+    <p>Cambia el script para que guarde <code>/etc</code> todos los domingos a las 4:00 y conserve las copias de un mes. ¿Qué líneas tocas?</p>
+    <details class="solucion"><summary>Ver mi solución</summary><div class="respuesta">
+      <p>Cuatro del script. La de <code>find</code> es la que más se olvida: si se queda en <code>home-*</code>, las de <code>/etc</code> no se borran nunca.</p>
+      <pre data-lenguaje="bash"><code>DIAS_GUARDADOS=30
+archivo="$DESTINO/etc-$hoy.tar.gz"
+if tar -czf "$archivo.parcial" -C / etc &amp;&amp; tar -tzf "$archivo.parcial" &gt; /dev/null; then
+  find "$DESTINO" -name 'etc-*.tar.gz' -mtime +$DIAS_GUARDADOS -delete</code></pre>
+      <p>Si lo guardas como <code>copia-etc.sh</code>, la tarea es:</p>
+      <pre data-lenguaje="crontab"><code>0 4 * * 7 /usr/local/bin/copia-etc.sh &gt;&gt; /var/log/copia-etc.log 2&gt;&amp;1</code></pre>
+    </div></details>
+  </section>
 </article>

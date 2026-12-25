@@ -4,7 +4,7 @@ void main() {
 
   // Solicitamos la posición del mes
   int mes = Integer
-      .parseInt(IO.readln("Introduce un número entero del 1 al 12 y te diré que mes ocupa esa posición: "));
+      .parseInt(IO.readln("Introduce un número entero del 1 al 12 y te diré qué mes ocupa esa posición: "));
 
   // Programa principal con switch
   String nombre;

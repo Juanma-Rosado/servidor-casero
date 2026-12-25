@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comandos de Linux: lista con ejemplos y ejercicios</title>
+<meta name="description" content="Los comandos de Linux que dimos en clase: ls, cp, grep, find, chmod… Con lo que contesta cada uno, 17 ejercicios resueltos y una calculadora de permisos.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-linux/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Comandos de Linux: lista con ejemplos y ejercicios">
+<meta property="og:description" content="Los comandos de Linux que dimos en clase: ls, cp, grep, find, chmod… Con lo que contesta cada uno, 17 ejercicios resueltos y una calculadora de permisos.">
+<meta property="og:url" content="https://juanmarosado.com/guia-linux/">
+<meta property="og:image" content="https://juanmarosado.com/guia-linux/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: comandos de Linux con ejercicios resueltos y calculadora de permisos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Comandos de Linux: lista con ejemplos y ejercicios",
+      "description": "Los comandos de Linux que dimos en clase: ls, cp, grep, find, chmod… Con lo que contesta cada uno, 17 ejercicios resueltos y una calculadora de permisos.",
+      "image": "https://juanmarosado.com/guia-linux/img/og.png",
+      "url": "https://juanmarosado.com/guia-linux/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-linux/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Comandos de Linux",
+          "item": "https://juanmarosado.com/guia-linux/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-linux/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Qué es y lista</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Comandos de Linux</p>
+    <p class="lateral__subtitulo">Con ejercicios y calculadora de permisos</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-linux/" aria-current="page"><span class="numero">00</span><span>Qué es y lista</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#la-terminal">La terminal</a></li>
+          <li><a href="#la-carpeta-de-practicas">La carpeta de prácticas</a></li>
+          <li><a href="#lista-de-comandos">Lista de comandos</a></li>
+          <li><a href="#fecha-espacio-y-copias">Fecha, espacio y copias</a></li>
+          <li><a href="#si-vienes-del-cmd">Si vienes del CMD</a></li>
+          <li><a href="#capitulos">Capítulos</a></li>
+          <li><a href="#fuentes">Fuentes</a></li>
+        </ol></li>
+      <li><a href="/guia-linux/rutas-y-ls/"><span class="numero">01</span><span>Rutas, ls y comodines</span></a></li>
+      <li><a href="/guia-linux/copiar-mover-y-borrar/"><span class="numero">02</span><span>Copiar, mover y borrar</span></a></li>
+      <li><a href="/guia-linux/ver-ficheros/"><span class="numero">03</span><span>Ver ficheros</span></a></li>
+      <li><a href="/guia-linux/grep-sort-y-cut/"><span class="numero">04</span><span>grep, sort y cut</span></a></li>
+      <li><a href="/guia-linux/find/"><span class="numero">05</span><span>find</span></a></li>
+      <li><a href="/guia-linux/usuarios-y-grupos/"><span class="numero">06</span><span>Usuarios y grupos</span></a></li>
+      <li><a href="/guia-linux/permisos/"><span class="numero">07</span><span>Permisos y chmod</span></a></li>
+      <li><a href="/guia-linux/errores/"><span class="numero">08</span><span>Errores</span></a></li>
+      <li><a href="/guia-linux/ejercicios-resueltos/"><span class="numero">09</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › Comandos de Linux</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Sistemas Operativos Monopuesto · 1.º SMR</p>
+  <h1>Comandos de Linux con ejercicios resueltos</h1>
+  <p class="entradilla">En un servidor con Linux no hay ventanas: todo se hace escribiendo órdenes en la terminal. Aquí están las que dimos en clase, con lo que contesta cada una en Ubuntu Server 26.04.</p>
+  <ul class="ficha">
+    <li><b>Comandos:</b> 52</li>
+    <li><b>Ejercicios:</b> 17 resueltos</li>
+    <li><b>Probado en:</b> Ubuntu Server 26.04 y Debian 13</li>
+    <li><b>Última revisión:</b> 25 de diciembre de 2026</li>
+  </ul>
+
+  <h2 id="la-terminal">La terminal</h2>
+  <p>En Ubuntu Server sale sola al encender. En un Linux con escritorio se abre con <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd> o buscando «Terminal» en el menú.</p>
+  <figure class="captura"><img src="/guia-linux/img/terminal.webp" width="984" height="440" alt="Terminal de Ubuntu Server. En la carpeta tienda se han escrito ls, ls -l y grep Roja bicis.txt, y debajo de cada orden sale lo que contesta" loading="lazy"><figcaption>La terminal de Ubuntu Server. Las carpetas salen en azul.</figcaption></figure>
+  <p>Lo que hay al principio de la línea es el prompt. En <code>juanma@servidor:~/tienda$</code>, <code>juanma</code> es el usuario, <code>servidor</code> es el equipo y <code>~/tienda</code>, la carpeta en la que estás. El signo <code>~</code> es tu carpeta personal, que aquí es <code>/home/juanma</code>. Si la línea termina en <code>$</code> eres un usuario normal. Si termina en <code>#</code> eres <code>root</code>, el administrador.</p>
+  <ul>
+    <li>Las mayúsculas cuentan. <code>ls</code> funciona y <code>LS</code> no, y <code>Notas.txt</code> y <code>notas.txt</code> son dos ficheros distintos.</li>
+    <li>Con el tabulador se completan los nombres. Con la flecha hacia arriba vuelve la orden anterior.</li>
+    <li><kbd>Ctrl</kbd> + <kbd>C</kbd> corta una orden que no termina y <code>clear</code> borra la pantalla.</li>
+    <li>La ayuda sale con <code>man ls</code> o con <code>ls --help</code>. De <code>man</code> se sale con la <kbd>Q</kbd>.</li>
+    <li>Con <code>sudo</code> delante, la orden se hace como administrador. Pide tu contraseña y no se ve nada mientras la escribes.</li>
+    <li>La sesión se cierra con <code>exit</code> o con <kbd>Ctrl</kbd> + <kbd>D</kbd>.</li>
+  </ul>
+  <div class="aviso"><strong>Si tu Linux contesta otra cosa</strong><p>Ubuntu 26.04 trae muchos de estos comandos reescritos desde cero. Se usan igual, pero los meses salen en inglés y los errores van mezclados, unos en español y otros en inglés. En Debian salen casi todos en español. En <a href="/guia-linux/errores/">Errores</a> están de las dos formas.</p></div>
+
+  <h2 id="la-carpeta-de-practicas">La carpeta de prácticas</h2>
+  <p>Todos los ejemplos son con esta carpeta, la de una tienda de bicis:</p>
+  <pre class="salida"><code>/home/juanma/tienda
+├── .notas
+├── abrir.sh
+├── bicis.txt
+├── facturas
+│   ├── enero.txt
+│   ├── febrero.txt
+│   └── marzo.txt
+├── fotos
+│   ├── b01.jpg
+│   ├── b02.jpg
+│   ├── b03.jpg
+│   ├── b10.jpg
+│   ├── b10.png
+│   ├── escaparate.jpg
+│   └── Logo.png
+└── proveedores
+    ├── 2025
+    └── 2026</code></pre>
+  <p>Para hacerla en tu Linux, copia esto y pégalo en la terminal:</p>
+  <pre data-lenguaje="bash"><code>mkdir ~/tienda
+cd ~/tienda
+mkdir facturas fotos proveedores proveedores/2025 proveedores/2026
+cd fotos
+touch b01.jpg b02.jpg b03.jpg b10.jpg b10.png escaparate.jpg Logo.png
+cd ..
+echo "Enero: 1240 euros" &gt; facturas/enero.txt
+echo "Febrero: 980 euros" &gt; facturas/febrero.txt
+echo "Marzo: 2310 euros" &gt; facturas/marzo.txt
+echo "Pedir cubiertas de 29" &gt; .notas
+echo "echo Tienda abierta" &gt; abrir.sh
+nano bicis.txt</code></pre>
+  <p>La última línea abre un editor, <code>nano</code>. Pega esta lista, guarda con <kbd>Ctrl</kbd> + <kbd>O</kbd> e Intro y sal con <kbd>Ctrl</kbd> + <kbd>X</kbd>. Son el código, el tipo, el color y el precio de cada bici, separados por dos puntos:</p>
+  <pre data-lenguaje="bicis.txt"><code>B01:Montaña:Azul:620
+B02:Paseo:Roja:310
+B03:Montaña:Negra:1150
+B04:Carretera:Blanca:1890
+B05:Infantil:Roja:95
+B06:paseo:Azul:450
+B07:Carretera:Negra:2300</code></pre>
+  <div class="aviso cuidado"><strong>Practica sin sudo</strong><p>Lo que se borra con <code>rm</code> no va a ninguna papelera. Como usuario normal solo puedes estropear lo tuyo. Con <code>sudo</code> puedes dejar el equipo sin arrancar.</p></div>
+
+  <h2 id="lista-de-comandos">Lista de comandos</h2>
+  <div class="tabla"><table>
+    <tr><th>Comando</th><th>Para qué</th><th>Capítulo</th></tr>
+    <tr><td><code>cd</code> y <code>pwd</code></td><td>Cambiar de carpeta y ver en cuál estás</td><td rowspan="2"><a href="/guia-linux/rutas-y-ls/">Rutas, ls y comodines</a></td></tr>
+    <tr><td><code>ls</code></td><td>Ver lo que hay en una carpeta</td></tr>
+    <tr><td><code>mkdir</code> y <code>rmdir</code></td><td>Crear y borrar carpetas</td><td rowspan="6"><a href="/guia-linux/copiar-mover-y-borrar/">Copiar, mover y borrar</a></td></tr>
+    <tr><td><code>touch</code></td><td>Crear un fichero vacío</td></tr>
+    <tr><td><code>cp</code></td><td>Copiar</td></tr>
+    <tr><td><code>mv</code> y <code>rename</code></td><td>Mover y cambiar el nombre</td></tr>
+    <tr><td><code>rm</code></td><td>Borrar</td></tr>
+    <tr><td><code>ln</code></td><td>Crear enlaces</td></tr>
+    <tr><td><code>cat</code>, <code>more</code> y <code>less</code></td><td>Ver un fichero entero o por pantallas</td><td rowspan="4"><a href="/guia-linux/ver-ficheros/">Ver ficheros</a></td></tr>
+    <tr><td><code>head</code> y <code>tail</code></td><td>Ver el principio o el final</td></tr>
+    <tr><td><code>wc</code></td><td>Contar líneas y palabras</td></tr>
+    <tr><td><code>nano</code> y <code>vi</code></td><td>Escribir en un fichero</td></tr>
+    <tr><td><code>grep</code></td><td>Buscar las líneas que tienen un texto</td><td rowspan="4"><a href="/guia-linux/grep-sort-y-cut/">grep, sort y cut</a></td></tr>
+    <tr><td><code>sort</code></td><td>Ordenar líneas</td></tr>
+    <tr><td><code>cut</code> y <code>paste</code></td><td>Sacar columnas y juntarlas</td></tr>
+    <tr><td><code>sed</code></td><td>Cambiar un texto por otro</td></tr>
+    <tr><td><code>find</code></td><td>Buscar ficheros</td><td><a href="/guia-linux/find/">find</a></td></tr>
+    <tr><td><code>whoami</code>, <code>id</code>, <code>groups</code> y <code>who</code></td><td>Quién eres, en qué grupos estás y quién está conectado</td><td rowspan="4"><a href="/guia-linux/usuarios-y-grupos/">Usuarios y grupos</a></td></tr>
+    <tr><td><code>useradd</code>, <code>userdel</code> y <code>passwd</code></td><td>Crear usuarios, borrarlos y ponerles contraseña</td></tr>
+    <tr><td><code>groupadd</code> y <code>groupdel</code></td><td>Crear y borrar grupos</td></tr>
+    <tr><td><code>su</code> y <code>sudo</code></td><td>Cambiar de usuario o hacer algo como administrador</td></tr>
+    <tr><td><code>chmod</code></td><td>Cambiar los permisos</td><td rowspan="3"><a href="/guia-linux/permisos/">Permisos y chmod</a></td></tr>
+    <tr><td><code>chown</code> y <code>chgrp</code></td><td>Cambiar el dueño y el grupo</td></tr>
+    <tr><td><code>umask</code></td><td>Los permisos con los que nace lo nuevo</td></tr>
+    <tr><td><code>date</code>, <code>cal</code> y <code>uname</code></td><td>La hora, el calendario y la versión</td><td rowspan="5">Esta página</td></tr>
+    <tr><td><code>du</code> y <code>df</code></td><td>Lo que ocupa una carpeta y lo que queda libre</td></tr>
+    <tr><td><code>tar</code> y <code>gzip</code></td><td>Juntar y comprimir</td></tr>
+    <tr><td><code>shutdown</code> y <code>reboot</code></td><td>Apagar y reiniciar</td></tr>
+    <tr><td><code>man</code>, <code>clear</code> y <code>exit</code></td><td>La ayuda, borrar la pantalla y salir</td></tr>
+  </table></div>
+  <p>En los apuntes salen además <code>write</code>, <code>wall</code> y <code>mesg</code>, que mandan mensajes a otros usuarios del mismo equipo, <code>dd</code>, que copia discos, <code>mount</code>, que los monta en una carpeta, y <code>runlevel</code>, que en Ubuntu 26.04 ya no está. Aquí no los he puesto.</p>
+  <p>Los procesos (<code>ps</code>, <code>top</code>, <code>jobs</code> y <code>kill</code>) están en otra guía, en <a href="/guia-planificacion-de-procesos/procesos-en-linux/">procesos en Linux</a>.</p>
+
+  <h2 id="fecha-espacio-y-copias">Fecha, espacio y copias</h2>
+  <p>Estos se usan poco y no tienen capítulo:</p>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Qué hace</th></tr>
+    <tr><td><code>date +%H:%M</code></td><td>Dice la hora. Sin nada detrás, también la fecha</td></tr>
+    <tr><td><code>cal 3 2027</code></td><td>El calendario de marzo de 2027. En Ubuntu Server hay que instalarlo: <code>sudo apt install ncal</code></td></tr>
+    <tr><td><code>uname -a</code></td><td>La versión del núcleo de Linux</td></tr>
+    <tr><td><code>du facturas</code></td><td>Lo que ocupa una carpeta, en KB</td></tr>
+    <tr><td><code>df</code></td><td>Lo que queda libre en cada disco</td></tr>
+    <tr><td><code class="largo">sudo shutdown -r +2 "Aviso"</code></td><td>Reinicia dentro de dos minutos y avisa a los que estén conectados. Con <code>-h</code> apaga y con <code>-c</code> se cancela</td></tr>
+    <tr><td><code>sudo reboot</code></td><td>Reinicia en el momento</td></tr>
+  </table></div>
+  <p><code>tar</code> mete una carpeta en un solo fichero y <code>gzip</code> lo comprime:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ tar -cvf facturas.tar facturas
+facturas/
+facturas/febrero.txt
+facturas/enero.txt
+facturas/marzo.txt
+juanma@servidor:~/tienda$ gzip facturas.tar
+juanma@servidor:~/tienda$ ls -l facturas.tar.gz
+-rw-rw-r-- 1 juanma juanma 238 Dec 25 14:32 facturas.tar.gz</code></pre>
+  <p>Con <code>-c</code> se crea. Para sacar lo que hay dentro se descomprime con <code>gunzip</code> y se usa <code>-x</code>:</p>
+  <pre class="salida"><code>juanma@servidor:~/tienda$ gunzip facturas.tar.gz
+juanma@servidor:~/tienda$ tar -xvf facturas.tar
+facturas/
+facturas/febrero.txt
+facturas/enero.txt
+facturas/marzo.txt</code></pre>
+  <p>La <code>v</code> es para ver los nombres, y la <code>f</code> tiene que ir justo delante del nombre del fichero. Con <code>-tvf</code> enseña lo que hay dentro sin sacarlo.</p>
+
+  <h2 id="si-vienes-del-cmd">Si vienes del CMD</h2>
+  <p>En la misma asignatura dimos los <a href="/guia-cmd/">comandos de CMD</a>. Casi todos tienen pareja:</p>
+  <div class="tabla"><table>
+    <tr><th>CMD</th><th>Linux</th></tr>
+    <tr><td><code>dir</code> y <code>dir /a</code></td><td><code>ls -l</code> y <code>ls -la</code></td></tr>
+    <tr><td><code>cd</code>, sin nada detrás</td><td><code>pwd</code>. En Linux, <code>cd</code> solo te lleva a tu carpeta personal</td></tr>
+    <tr><td><code>md</code> y <code>rd</code></td><td><code>mkdir</code> y <code>rmdir</code></td></tr>
+    <tr><td><code>rd /s</code></td><td><code>rm -r</code>, que no pregunta</td></tr>
+    <tr><td><code>copy</code> y <code>xcopy /e</code></td><td><code>cp</code> y <code>cp -r</code></td></tr>
+    <tr><td><code>move</code> y <code>ren</code></td><td><code>mv</code></td></tr>
+    <tr><td><code>del</code></td><td><code>rm</code></td></tr>
+    <tr><td><code>type</code></td><td><code>cat</code></td></tr>
+    <tr><td><code class="largo">find "Linux" lista.txt</code></td><td><code class="largo">grep Linux lista.txt</code></td></tr>
+    <tr><td><code>dir *.txt /s</code></td><td><code class="largo">find . -name "*.txt"</code></td></tr>
+    <tr><td><code>sort /+11</code></td><td><code>sort -k2</code>, con el número de columna</td></tr>
+    <tr><td><code class="largo">attrib +h notas.txt</code></td><td><code class="largo">mv notas.txt .notas.txt</code>. Con un punto delante ya está oculto</td></tr>
+    <tr><td><code class="largo">attrib +r notas.txt</code></td><td><code class="largo">chmod ugo-w notas.txt</code></td></tr>
+    <tr><td><code>cls</code> y <code>help dir</code></td><td><code>clear</code> y <code>man ls</code></td></tr>
+  </table></div>
+  <p>En Linux la barra de las rutas es <code>/</code> y no <code>\</code>, y las opciones empiezan por un guion.</p>
+
+  <h2 id="capitulos">Capítulos</h2>
+  <div class="tabla"><table>
+    <tr><th>Capítulo</th><th>Qué explica</th></tr>
+    <tr><td><a href="/guia-linux/rutas-y-ls/">1. Rutas, ls y comodines</a></td><td>Absolutas y relativas, las opciones de <code>ls</code> y cómo elegir varios ficheros con <code>*</code>, <code>?</code> y <code>[ ]</code></td></tr>
+    <tr><td><a href="/guia-linux/copiar-mover-y-borrar/">2. Copiar, mover y borrar</a></td><td><code>mkdir</code>, <code>touch</code>, <code>cp</code>, <code>mv</code>, <code>rm</code> y los enlaces con <code>ln</code></td></tr>
+    <tr><td><a href="/guia-linux/ver-ficheros/">3. Ver ficheros</a></td><td><code>cat</code>, <code>less</code>, <code>head</code>, <code>tail</code>, <code>nano</code>, y qué hacen &gt; y &gt;&gt;</td></tr>
+    <tr><td><a href="/guia-linux/grep-sort-y-cut/">4. grep, sort y cut</a></td><td>Buscar, ordenar por una columna y juntar órdenes con la tubería |</td></tr>
+    <tr><td><a href="/guia-linux/find/">5. find</a></td><td>Buscar ficheros por nombre, tipo, tamaño, fecha o permisos</td></tr>
+    <tr><td><a href="/guia-linux/usuarios-y-grupos/">6. Usuarios y grupos</a></td><td>Crearlos, borrarlos y cambiar de uno a otro</td></tr>
+    <tr><td><a href="/guia-linux/permisos/">7. Permisos y chmod</a></td><td>Con una calculadora para pasar de <code>rwxr-xr-x</code> a 755</td></tr>
+    <tr><td><a href="/guia-linux/errores/">8. Errores</a></td><td>Qué significa cada mensaje, en español y en inglés</td></tr>
+    <tr><td><a href="/guia-linux/ejercicios-resueltos/">9. Ejercicios resueltos</a></td><td>Seis más largos, y uno es como los de examen</td></tr>
+  </table></div>
+
+  <h2 id="fuentes">Fuentes</h2>
+  <ul>
+    <li>Lo que di en Sistemas Operativos Monopuesto, 1.º de SMR, IES Belén (Málaga). La tienda y los enunciados son míos.</li>
+    <li><a href="https://manpages.debian.org/trixie/manpages-es/index.html" target="_blank" rel="noopener">Las páginas de man de Debian en español</a>, para leerlas en el navegador. Por ejemplo, la de <a href="https://manpages.debian.org/trixie/manpages-es/ls.1.es.html" target="_blank" rel="noopener">ls</a> y la de <a href="https://manpages.debian.org/trixie/manpages-es/chmod.1.es.html" target="_blank" rel="noopener">chmod</a>.</li>
+    <li><a href="https://manpages.debian.org/trixie/findutils/find.1.en.html" target="_blank" rel="noopener">La de find</a>, que está en inglés.</li>
+  </ul>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <span></span>
+    <a class="siguiente" href="/guia-linux/rutas-y-ls/"><small>Siguiente →</small>Rutas, ls y comodines</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Comandos de Linux con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

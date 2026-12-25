@@ -1,0 +1,44 @@
+/* propio.css: estilos que solo usa la guía de CMD.
+   El resto está en /comun/css/guia.css, compartido con las demás guías. */
+
+/* Las tablas y los bloques de las soluciones, separados del borde de la caja */
+.respuesta > .tabla,
+.respuesta > pre {
+  margin: 12px 0;
+}
+
+/* Las órdenes y los patrones de una tabla no se parten en dos líneas */
+.tabla td:first-child code,
+.patrones code {
+  white-space: nowrap;
+}
+
+/* EL PROBADOR DE COMODINES */
+.probador {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* A 16 px, porque con la letra más pequeña el iPhone amplía la página al escribir */
+.probador textarea {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  font: 1rem/1.5 var(--mono);
+  color: var(--texto);
+  background: var(--fondo);
+  border: 1px solid var(--suave);
+  border-radius: 3px;
+  resize: vertical;
+}
+
+#pro-tabla td {
+  font-family: var(--mono);
+  font-size: .88rem;
+  color: var(--suave);
+}
+
+#pro-tabla .sale td {
+  font-weight: 600;
+  color: var(--texto);
+  background: var(--bien-suave);
+}

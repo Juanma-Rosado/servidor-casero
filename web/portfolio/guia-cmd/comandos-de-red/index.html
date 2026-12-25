@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comandos de red en CMD: ping, ipconfig, tracert y netstat</title>
+<meta name="description" content="Los comandos de red de CMD explicados con lo que contestan: ping, ipconfig, tracert, nslookup, netstat y arp. Cómo saber qué falla cuando no hay Internet.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-cmd/comandos-de-red/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Comandos de red en CMD: ping, ipconfig, tracert y netstat">
+<meta property="og:description" content="Los comandos de red de CMD explicados con lo que contestan: ping, ipconfig, tracert, nslookup, netstat y arp. Cómo saber qué falla cuando no hay Internet.">
+<meta property="og:url" content="https://juanmarosado.com/guia-cmd/comandos-de-red/">
+<meta property="og:image" content="https://juanmarosado.com/guia-cmd/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: comandos de CMD con ejercicios resueltos y un probador de comodines">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Comandos de red en CMD: ping, ipconfig, tracert y netstat",
+      "description": "Los comandos de red de CMD explicados con lo que contestan: ping, ipconfig, tracert, nslookup, netstat y arp. Cómo saber qué falla cuando no hay Internet.",
+      "image": "https://juanmarosado.com/guia-cmd/img/og.png",
+      "url": "https://juanmarosado.com/guia-cmd/comandos-de-red/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-cmd/comandos-de-red/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Comandos de CMD",
+          "item": "https://juanmarosado.com/guia-cmd/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Comandos de red",
+          "item": "https://juanmarosado.com/guia-cmd/comandos-de-red/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-cmd/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Comandos de red</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Comandos de CMD</p>
+    <p class="lateral__subtitulo">Con ejercicios y probador de comodines</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-cmd/"><span class="numero">00</span><span>Qué es y lista</span></a></li>
+      <li><a href="/guia-cmd/rutas/"><span class="numero">01</span><span>Rutas y carpetas</span></a></li>
+      <li><a href="/guia-cmd/dir/"><span class="numero">02</span><span>dir</span></a></li>
+      <li><a href="/guia-cmd/comodines/"><span class="numero">03</span><span>Comodines * y ?</span></a></li>
+      <li><a href="/guia-cmd/copiar-mover-y-borrar/"><span class="numero">04</span><span>Copiar, mover y borrar</span></a></li>
+      <li><a href="/guia-cmd/attrib/"><span class="numero">05</span><span>attrib</span></a></li>
+      <li><a href="/guia-cmd/buscar-y-ordenar/"><span class="numero">06</span><span>Buscar y ordenar</span></a></li>
+      <li><a href="/guia-cmd/path-y-sistema/"><span class="numero">07</span><span>PATH y sistema</span></a></li>
+      <li><a href="/guia-cmd/comandos-de-red/" aria-current="page"><span class="numero">08</span><span>Comandos de red</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#cual-usar">Cuál usar</a></li>
+          <li><a href="#que-falla-cuando-no-hay-internet">Qué falla cuando no hay Internet</a></li>
+          <li><a href="#ipconfig-la-configuracion-de-tu-equipo">ipconfig: la configuración de tu equipo</a></li>
+          <li><a href="#ping-si-llego-a-otro-equipo">ping: si llego a otro equipo</a></li>
+          <li><a href="#nslookup-la-ip-de-una-web">nslookup: la IP de una web</a></li>
+          <li><a href="#tracert-por-donde-pasa">tracert: por dónde pasa</a></li>
+          <li><a href="#netstat-conexiones-y-puertos">netstat: conexiones y puertos</a></li>
+          <li><a href="#arp-a-las-mac-de-tu-red">arp -a: las MAC de tu red</a></li>
+          <li><a href="#los-mismos-en-linux">Los mismos en Linux</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-que-falla">8.1 · Dónde está el fallo</a></li>
+          <li><a href="#ej-ordenes-de-red">8.2 · Escribe la orden</a></li>
+        </ol></li>
+      <li><a href="/guia-cmd/errores/"><span class="numero">09</span><span>Errores</span></a></li>
+      <li><a href="/guia-cmd/ejercicios-resueltos/"><span class="numero">10</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-cmd/">Comandos de CMD</a> › Comandos de red</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 8</p>
+  <h1>Comandos de red en CMD</h1>
+  <p class="entradilla">Con estos comandos sabes qué falla cuando no hay Internet: tu equipo, el router o el DNS. No son de MS-DOS. Los dimos en Redes Locales y los he repetido en una máquina virtual con Windows 11.</p>
+
+  <h2 id="cual-usar">Cuál usar</h2>
+  <div class="tabla"><table>
+    <tr><th>Quiero saber</th><th>Comando</th></tr>
+    <tr><td>Mi IP, mi máscara y la IP de mi router</td><td><code>ipconfig</code></td></tr>
+    <tr><td>Mi MAC y los DNS que tengo puestos</td><td><code>ipconfig /all</code></td></tr>
+    <tr><td>Si llego a otro equipo</td><td><code>ping</code></td></tr>
+    <tr><td>Qué IP tiene una web</td><td><code>nslookup</code></td></tr>
+    <tr><td>Por qué routers paso hasta llegar</td><td><code>tracert</code></td></tr>
+    <tr><td>Qué conexiones y qué puertos tengo abiertos</td><td><code>netstat</code></td></tr>
+    <tr><td>La MAC de los equipos de mi red</td><td><code>arp -a</code></td></tr>
+  </table></div>
+
+  <h2 id="que-falla-cuando-no-hay-internet">Qué falla cuando no hay Internet</h2>
+  <p>Prueba estas cuatro cosas en orden. La primera que falle te dice dónde está el problema.</p>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Si falla, el problema está en</th></tr>
+    <tr><td><code>ipconfig</code></td><td>Tu equipo, el cable o el wifi. No tienes IP o empieza por <code>169.254</code></td></tr>
+    <tr><td><code>ping 192.168.50.1</code>, con la IP de tu router</td><td>Tu red, entre el equipo y el router</td></tr>
+    <tr><td><code>ping 8.8.8.8</code></td><td>La salida a Internet: el router o la operadora</td></tr>
+    <tr><td><code>ping juanmarosado.com</code></td><td>El DNS. Lo demás va bien, pero tu equipo no sabe qué IP tiene esa web</td></tr>
+  </table></div>
+
+  <h2 id="ipconfig-la-configuracion-de-tu-equipo">ipconfig: la configuración de tu equipo</h2>
+  <pre class="salida"><code>C:\TALLER&gt;ipconfig
+
+Configuración IP de Windows
+
+Adaptador de Ethernet Ethernet:
+
+   Sufijo DNS específico para la conexión. . :
+   Vínculo: dirección IPv6 local. . . : fe80::1c2d:3e4f:5a6b:7c8d%11
+   Dirección IPv4. . . . . . . . . . . . . . : 192.168.50.3
+   Máscara de subred . . . . . . . . . . . . : 255.255.255.0
+   Puerta de enlace predeterminada . . . . . : 192.168.50.1</code></pre>
+  <p>La puerta de enlace es tu router. Con <code>ipconfig /all</code> sale mucho más, y casi siempre lo que buscas es una de estas líneas:</p>
+  <ul>
+    <li><b>Dirección física:</b> la MAC de la tarjeta.</li>
+    <li><b>DHCP habilitado:</b> si pone «sí», la IP te la da el router. Si pone «no», es fija.</li>
+    <li><b>Servidores DNS:</b> a quién le pregunta tu equipo la IP de las webs.</li>
+  </ul>
+
+  <h3>Soltar la IP y pedir otra</h3>
+  <p><code>ipconfig /release</code> devuelve la IP al DHCP y <code>ipconfig /renew</code> pide una. No hace falta ser administrador. Entre las dos te quedas sin red:</p>
+  <pre class="salida"><code>C:\TALLER&gt;ipconfig /release
+
+Configuración IP de Windows
+
+Adaptador de Ethernet Ethernet:
+
+   Sufijo DNS específico para la conexión. . :
+   Vínculo: dirección IPv6 local. . . : fe80::1c2d:3e4f:5a6b:7c8d%11
+   Puerta de enlace predeterminada . . . . . :
+
+C:\TALLER&gt;ping -n 1 8.8.8.8
+
+Haciendo ping a 8.8.8.8 con 32 bytes de datos:
+PING: error en la transmisión. Error general.</code></pre>
+  <p>Si al rato no ha contestado ningún DHCP, Windows se pone él mismo una IP que empieza por <code>169.254</code>. Con ella no sales a Internet. Cuando la veas, mira el cable, el wifi o el router.</p>
+  <p>Con una IP fija no hay nada que soltar, y las dos órdenes contestan lo mismo:</p>
+  <pre class="salida"><code>Error en la operación. No hay ningún adaptador permitido para
+esta operación.</code></pre>
+  <p>Hay otra que también se usa mucho, <code>ipconfig /flushdns</code>. Borra las IP de las webs que tu equipo tiene guardadas. Sirve cuando una web se ha mudado de servidor y tú sigues yendo al de antes.</p>
+
+  <h2 id="ping-si-llego-a-otro-equipo">ping: si llego a otro equipo</h2>
+  <pre class="salida"><code>C:\TALLER&gt;ping 8.8.8.8
+
+Haciendo ping a 8.8.8.8 con 32 bytes de datos:
+Respuesta desde 8.8.8.8: bytes=32 tiempo=20ms TTL=119
+Respuesta desde 8.8.8.8: bytes=32 tiempo=13ms TTL=119
+Respuesta desde 8.8.8.8: bytes=32 tiempo=13ms TTL=119
+Respuesta desde 8.8.8.8: bytes=32 tiempo=13ms TTL=119
+
+Estadísticas de ping para 8.8.8.8:
+    Paquetes: enviados = 4, recibidos = 4, perdidos = 0
+    (0% perdidos),
+Tiempos aproximados de ida y vuelta en milisegundos:
+    Mínimo = 13ms, Máximo = 20ms, Media = 14ms</code></pre>
+  <p>Manda cuatro mensajes de 32 bytes y espera la respuesta. <b>Tiempo</b> es lo que tarda en ir y volver. <b>TTL</b> son los routers por los que todavía podía pasar el mensaje: cada uno resta 1, y cuando llega a 0 lo tiran.</p>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Qué hace</th></tr>
+    <tr><td><code>ping -t 8.8.8.8</code></td><td>No para hasta que pulses <kbd>Ctrl</kbd> + <kbd>C</kbd>. Va bien para mover un cable y ver cuándo vuelve</td></tr>
+    <tr><td><code>ping -n 10 8.8.8.8</code></td><td>Manda diez en vez de cuatro</td></tr>
+    <tr><td><code>ping -l 1000 8.8.8.8</code></td><td>Los mensajes son de 1000 bytes</td></tr>
+  </table></div>
+
+  <h3>Lo que contesta cuando falla</h3>
+  <div class="tabla"><table>
+    <tr><th>Mensaje</th><th>Qué significa</th></tr>
+    <tr><td><code>Tiempo de espera agotado para esta solicitud.</code></td><td>No contesta nadie. El equipo está apagado, no existe o su firewall no deja. Es lo que sale con <code>ping 1.2.3.4</code></td></tr>
+    <tr><td><code>Host de destino inaccesible.</code></td><td>En tu red no hay ningún equipo encendido con esa IP</td></tr>
+    <tr><td><code>La solicitud de ping no pudo encontrar el host…</code></td><td>No sabe qué IP tiene ese nombre. Está mal escrito o falla el DNS</td></tr>
+    <tr><td><code>PING: error en la transmisión. Error general.</code></td><td>Tu equipo no tiene IP</td></tr>
+  </table></div>
+  <p>El segundo engaña, porque las estadísticas dicen que ha ido bien:</p>
+  <pre class="salida"><code>C:\TALLER&gt;ping -n 2 192.168.50.77
+
+Haciendo ping a 192.168.50.77 con 32 bytes de datos:
+Respuesta desde 192.168.50.3: Host de destino inaccesible.
+Respuesta desde 192.168.50.3: Host de destino inaccesible.
+
+Estadísticas de ping para 192.168.50.77:
+    Paquetes: enviados = 2, recibidos = 2, perdidos = 0
+    (0% perdidos),</code></pre>
+  <p>Mira quién responde. <code>192.168.50.3</code> es mi propio equipo, que avisa de que no encuentra al otro.</p>
+  <div class="aviso cuidado"><strong>Windows 11 no contesta al ping</strong><p>Su firewall trae esa regla apagada. Si haces ping al ordenador de un compañero y se agota el tiempo, puede que esté encendido y bien conectado. Prueba antes con el router.</p></div>
+
+  <h2 id="nslookup-la-ip-de-una-web">nslookup: la IP de una web</h2>
+  <pre class="salida"><code>C:\TALLER&gt;nslookup juanmarosado.com
+Respuesta no autoritativa:
+
+Servidor:  dns.google
+Address:  8.8.8.8
+
+Nombre:  juanmarosado.com
+Addresses:  2a06:98c1:3120::5
+	  2a06:98c1:3121::5
+	  188.114.97.5
+	  188.114.96.5</code></pre>
+  <p>Arriba sale el DNS que ha contestado y abajo, las IP de la web. «No autoritativa» quiere decir que ese DNS no es el que lleva el dominio, solo te pasa la respuesta.</p>
+  <p>Mi web está en un servidor de mi casa, pero esas IP son de Cloudflare, que es por donde se entra. Si escribes una en el navegador no sale mi web, sale <code>error code: 1003</code>. En la misma IP hay muchas webs, y sin el nombre no sabe cuál quieres.</p>
+  <ul>
+    <li><code>nslookup juanmarosado.com 8.8.8.8</code> le pregunta a otro DNS, en este caso al de Google. Si con el tuyo falla y con ese no, ya sabes cuál está mal.</li>
+    <li><code>nslookup 8.8.8.8</code> lo hace al revés: le das la IP y te dice el nombre, <code>dns.google</code>.</li>
+    <li><code>Non-existent domain</code> es que ese nombre no existe.</li>
+    <li><code>No response from server</code> es que el DNS no contesta.</li>
+  </ul>
+
+  <h2 id="tracert-por-donde-pasa">tracert: por dónde pasa</h2>
+  <pre class="salida"><code>C:\TALLER&gt;tracert -d 8.8.8.8
+
+Traza a 8.8.8.8 sobre caminos de 30 saltos como máximo.
+
+  1    &lt;1 ms    &lt;1 ms    &lt;1 ms  192.168.0.1
+  2     7 ms     3 ms     3 ms  203.0.113.1
+  3    13 ms    13 ms    13 ms  198.51.100.10
+  4    13 ms    13 ms    12 ms  198.51.100.20
+  5    13 ms    13 ms    13 ms  198.51.100.30
+  6    14 ms    13 ms    13 ms  198.51.100.40
+  7    13 ms    12 ms    12 ms  8.8.8.8
+
+Traza completa.</code></pre>
+  <p>Cada línea es un router y se llama <b>salto</b>. El primero es tu puerta de enlace y el último, el sitio al que vas. Los tres tiempos son tres pruebas. Esta traza es de mi casa, con las IP del 2 al 6 cambiadas por otras de ejemplo.</p>
+  <p>Con <code>-d</code> no busca el nombre de cada IP y acaba antes. Si en una línea salen asteriscos pero las siguientes contestan, no pasa nada: ese router no responde a estas pruebas. Si a partir de un salto ya no contesta ninguno, el corte puede estar ahí.</p>
+
+  <h2 id="netstat-conexiones-y-puertos">netstat: conexiones y puertos</h2>
+  <p>He abierto dos conexiones con mi web y después he escrito esto. He quitado líneas para que se vea mejor:</p>
+  <pre class="salida"><code>C:\TALLER&gt;netstat -ano
+
+Conexiones activas
+
+  Proto  Dirección local          Dirección remota        Estado           PID
+  TCP    0.0.0.0:135            0.0.0.0:0              LISTENING       464
+  TCP    0.0.0.0:445            0.0.0.0:0              LISTENING       4
+  TCP    192.168.50.3:55603     188.114.97.5:443       ESTABLISHED     5128
+  TCP    192.168.50.3:55604     188.114.97.5:80        CLOSE_WAIT      5128</code></pre>
+  <p>Lo que va detrás de los dos puntos es el puerto. El de la web es el 443 si entras por <code>https</code> y el 80 si es <code>http</code>. El de mi equipo, 55603, lo elige Windows cada vez.</p>
+  <div class="tabla"><table>
+    <tr><th>Estado</th><th>Qué significa</th></tr>
+    <tr><td><code>LISTENING</code></td><td>Un programa espera a que alguien se conecte a ese puerto</td></tr>
+    <tr><td><code>ESTABLISHED</code></td><td>La conexión está abierta</td></tr>
+    <tr><td><code>CLOSE_WAIT</code></td><td>El otro equipo ya ha cerrado y mi programa todavía no</td></tr>
+    <tr><td><code>TIME_WAIT</code></td><td>Está cerrada. Windows la guarda un rato por si llega algo tarde</td></tr>
+  </table></div>
+  <div class="tabla"><table>
+    <tr><th>Opción</th><th>Qué añade</th></tr>
+    <tr><td><code>-a</code></td><td>Los puertos que están esperando</td></tr>
+    <tr><td><code>-n</code></td><td>Números en vez de nombres. Sale mucho más rápido</td></tr>
+    <tr><td><code>-o</code></td><td>El PID, que es el número del programa</td></tr>
+    <tr><td><code>-b</code></td><td>El nombre del programa. Hay que abrir el CMD como administrador</td></tr>
+  </table></div>
+  <p>Para saber de quién es una conexión sin ser administrador, saca el PID y búscalo:</p>
+  <pre data-lenguaje="cmd"><code>netstat -ano | find ":443"
+tasklist /fi "PID eq 5128"</code></pre>
+
+  <h2 id="arp-a-las-mac-de-tu-red">arp -a: las MAC de tu red</h2>
+  <pre class="salida"><code>C:\TALLER&gt;arp -a
+
+Interfaz: 192.168.50.3 --- 0xb
+  Dirección de Internet          Dirección física      Tipo
+  192.168.50.1          08-00-27-1a-2b-3c     dinámico
+  192.168.50.255        ff-ff-ff-ff-ff-ff     estático
+  224.0.0.22            01-00-5e-00-00-16     estático</code></pre>
+  <p>Tu equipo apunta aquí la MAC de cada uno con el que habla. Para ver la de un compañero, hazle antes un <code>ping</code>. La que acaba en 255 y las que empiezan por 224 no son equipos: sirven para hablar con toda la red o con un grupo.</p>
+  <p>En la práctica había que cambiar a mano la MAC del router por la de un compañero, para entender qué es el <b>ARP spoofing</b>. Si alguien hace eso en tu equipo, lo que mandas a Internet pasa antes por el suyo. En Windows 11, <code>arp -s</code> me contesta «Acceso denegado» hasta como administrador.</p>
+
+  <h2 id="los-mismos-en-linux">Los mismos en Linux</h2>
+  <p>En otra práctica los hicimos en Debian. Cambia el nombre, pero dicen lo mismo:</p>
+  <div class="tabla"><table>
+    <tr><th>Windows</th><th>Linux</th></tr>
+    <tr><td><code>ipconfig</code></td><td><code>ip a</code>, y <code>ip route</code> para la puerta de enlace</td></tr>
+    <tr><td><code>ping -n 4</code></td><td><code>ping -c 4</code>. Sin el <code>-c</code> no para</td></tr>
+    <tr><td><code>tracert</code></td><td><code>traceroute</code></td></tr>
+    <tr><td><code>nslookup</code></td><td><code>nslookup</code>, <code>host</code> o <code>dig</code></td></tr>
+    <tr><td><code>netstat -ano</code></td><td><code>netstat -anpt</code></td></tr>
+  </table></div>
+  <p>Los de ficheros y permisos están en la <a href="/guia-linux/">guía de comandos de Linux</a>. Y si lo que no entiendes es la máscara, mira la de <a href="/guia-subredes/">subredes</a>.</p>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-que-falla">
+    <h3>Ejercicio 8.1 · Dónde está el fallo</h3>
+    <p>En estos cuatro equipos no se puede entrar en una web. La IP del router es <code>192.168.1.1</code>. ¿Qué falla en cada uno?</p>
+    <ol>
+      <li><code>ipconfig</code> dice que la IP es <code>169.254.72.2</code>.</li>
+      <li><code>ping 192.168.1.1</code> contesta, pero con <code>ping 8.8.8.8</code> sale «Tiempo de espera agotado para esta solicitud».</li>
+      <li><code>ping 8.8.8.8</code> contesta, pero con <code>ping juanmarosado.com</code> sale «no pudo encontrar el host».</li>
+      <li><code>ping 192.168.1.1</code> contesta «Respuesta desde 192.168.1.20: Host de destino inaccesible», con 0% perdidos.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ol>
+          <li>No ha encontrado el DHCP. Hay que mirar el cable o el wifi y, si están bien, el router.</li>
+          <li>La red de casa está bien. Falla la salida a Internet, del router hacia fuera.</li>
+          <li>Hay Internet y falla el DNS. Se comprueba con <code>nslookup juanmarosado.com 8.8.8.8</code>: si así responde, hay que cambiar el DNS del equipo.</li>
+          <li>No llega ni al router, aunque ponga 0% perdidos. La <code>192.168.1.20</code> es la del propio equipo. El router está apagado o el cable va a otro sitio.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-ordenes-de-red">
+    <h3>Ejercicio 8.2 · Escribe la orden</h3>
+    <ol>
+      <li>Mandar diez mensajes de 500 bytes a <code>8.8.8.8</code>.</li>
+      <li>Ver la MAC de tu tarjeta y los DNS que tienes.</li>
+      <li>Preguntarle al DNS de Google qué IP tiene <code>wikipedia.org</code>.</li>
+      <li>Ver las conexiones que usan el puerto 443, con su PID.</li>
+      <li>Guardar en <code>traza.txt</code> los saltos hasta <code>8.8.8.8</code>, sin buscar los nombres.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="cmd"><code>ping -n 10 -l 500 8.8.8.8
+ipconfig /all
+nslookup wikipedia.org 8.8.8.8
+netstat -ano | find ":443"
+tracert -d 8.8.8.8 &gt; traza.txt</code></pre>
+        <p>En la última no sale nada en pantalla hasta que termina, porque todo va al fichero. Lo de <code>&gt;</code> y <code>|</code> está en <a href="/guia-cmd/buscar-y-ordenar/">Buscar y ordenar</a>.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-cmd/path-y-sistema/"><small>← Anterior</small>PATH y sistema</a>
+    <a class="siguiente" href="/guia-cmd/errores/"><small>Siguiente →</small>Errores</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Comandos de CMD con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

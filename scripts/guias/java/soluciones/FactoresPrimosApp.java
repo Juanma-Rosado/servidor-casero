@@ -1,6 +1,6 @@
 void main() {
   // Imprimimos la cabecera
-  IO.println("CALCULO DE FACTORES PRIMOS");
+  IO.println("CÁLCULO DE FACTORES PRIMOS");
 
   // Solicitamos un número entero mayor que 1
   int num = Integer.parseInt(IO.readln("Introduce un número entero mayor que 1 para descomponerlo en factores primos: "));

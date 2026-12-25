@@ -1,0 +1,1763 @@
+<!-- Capítulos de la guía de Python, uno por página. Los monta scripts/guias/montar.py -->
+<!-- Las soluciones están en la carpeta soluciones. Lo que sale en cada una es de haberla ejecutado -->
+
+<!-- Página principal: cómo se usa y la lista de ejercicios -->
+<article data-ruta="" data-nombre="Lista de ejercicios"
+  data-titulo="Ejercicios de Python resueltos para principiantes"
+  data-descripcion="52 ejercicios de Python resueltos, de fácil a difícil: if, for, while, funciones, listas, diccionarios y clases. Con lo que sale al ejecutar cada uno.">
+  <p class="antetitulo">Iniciación a la programación · 2.º SMR</p>
+  <h1>Ejercicios de Python resueltos</h1>
+  <p class="entradilla">En 2.º de SMR di Python desde cero. Aquí hay ejercicios como los que hacíamos, de más fácil a más difícil. Cada uno lleva mi solución y lo que sale al ejecutarla.</p>
+  <ul class="ficha">
+    <li><b>Ejercicios:</b> 52 resueltos</li>
+    <li><b>Python:</b> 3.14 y 3.15</li>
+    <li><b>Última revisión:</b> {{REVISION}}</li>
+  </ul>
+
+  <h2>Cómo usar la guía</h2>
+  <ol>
+    <li>Lee el enunciado y mira el ejemplo. Lo que está en rojo es lo que se teclea.</li>
+    <li>Intenta hacerlo antes de abrir la solución.</li>
+    <li>Si el tuyo hace lo mismo y es distinto, también está bien.</li>
+  </ol>
+  <p>Muchos bucles llevan una tabla con lo que vale cada variable en cada vuelta. Cuando un bucle no te salga, hazla en papel. Es la forma más rápida de ver dónde está el fallo.</p>
+
+  <h2>Preparar Python</h2>
+  <p>Python se descarga de <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org</a>. Para Windows hay dos opciones:</p>
+  <ul>
+    <li>El botón principal baja el Python install manager. Después de instalarlo, abre el <a href="/guia-cmd/">CMD</a> y escribe <code>python</code>. La primera vez descarga la última versión.</li>
+    <li>El instalador de siempre, que en la página se llama «standalone installer». Marca la casilla «Add python.exe to PATH», o el CMD no encontrará <code>python</code>. Qué es el <a href="/guia-cmd/path-y-sistema/">PATH</a> lo cuento en la guía de CMD.</li>
+  </ul>
+  <p>En clase usábamos Visual Studio Code, pero para empezar vale cualquier editor. Guarda el programa en un fichero que acabe en <code>.py</code> y ejecútalo desde el CMD:</p>
+  <pre data-lenguaje="cmd"><code>python --version
+python hola.py</code></pre>
+  <p>En Linux el comando es <code>python3</code>.</p>
+
+  <h2>Todos los ejercicios</h2>
+  <div class="tabla"><table class="lista-ejercicios">
+    <tr><th>Tema</th><th>Ejercicios</th></tr>
+    <tr><td><a href="/guia-python/variables-e-input/">1. Variables e input</a></td><td><a href="/guia-python/variables-e-input/#ej-minutos">1.1 De minutos a horas</a><br><a href="/guia-python/variables-e-input/#ej-cuenta">1.2 La cuenta del bar</a><br><a href="/guia-python/variables-e-input/#ej-iva">1.3 El IVA</a><br><a href="/guia-python/variables-e-input/#ej-billetes">1.4 El cajero</a></td></tr>
+    <tr><td><a href="/guia-python/condicionales/">2. Condicionales</a></td><td><a href="/guia-python/condicionales/#ej-nota">2.1 La nota con palabras</a><br><a href="/guia-python/condicionales/#ej-cine">2.2 La entrada del cine</a><br><a href="/guia-python/condicionales/#ej-mayor-de-tres">2.3 El mayor de tres</a><br><a href="/guia-python/condicionales/#ej-bisiesto">2.4 El año bisiesto</a><br><a href="/guia-python/condicionales/#ej-calculadora">2.5 La calculadora</a></td></tr>
+    <tr><td><a href="/guia-python/bucle-for/">3. Bucle for</a></td><td><a href="/guia-python/bucle-for/#ej-suma">3.1 Sumar del 1 al que digas</a><br><a href="/guia-python/bucle-for/#ej-tabla">3.2 La tabla de multiplicar</a><br><a href="/guia-python/bucle-for/#ej-multiplos">3.3 Los múltiplos, separados por comas</a><br><a href="/guia-python/bucle-for/#ej-factorial">3.4 El factorial</a><br><a href="/guia-python/bucle-for/#ej-perfecto">3.5 El número perfecto</a><br><a href="/guia-python/bucle-for/#ej-media">3.6 La media de las notas</a></td></tr>
+    <tr><td><a href="/guia-python/bucle-while/">4. Bucle while</a></td><td><a href="/guia-python/bucle-while/#ej-ahorro">4.1 ¿Cuántos meses tardo?</a><br><a href="/guia-python/bucle-while/#ej-del-1-al-10">4.2 Un número del 1 al 10</a><br><a href="/guia-python/bucle-while/#ej-pin">4.3 El PIN del móvil</a><br><a href="/guia-python/bucle-while/#ej-ticket">4.4 El tique de la compra</a><br><a href="/guia-python/bucle-while/#ej-al-reves">4.5 Un número del revés</a><br><a href="/guia-python/bucle-while/#ej-adivina">4.6 Adivina el número</a></td></tr>
+    <tr><td><a href="/guia-python/piramide-de-asteriscos/">5. Figuras con asteriscos</a></td><td><a href="/guia-python/piramide-de-asteriscos/#ej-rombo">5.1 El rombo</a><br><a href="/guia-python/piramide-de-asteriscos/#ej-cuadrado-hueco">5.2 El cuadrado hueco</a><br><a href="/guia-python/piramide-de-asteriscos/#ej-arbol">5.3 El árbol de Navidad</a></td></tr>
+    <tr><td><a href="/guia-python/funciones/">6. Funciones</a></td><td><a href="/guia-python/funciones/#ej-descuento">6.1 El precio con descuento</a><br><a href="/guia-python/funciones/#ej-primos">6.2 Los números primos</a><br><a href="/guia-python/funciones/#ej-temperaturas">6.3 Celsius y Fahrenheit</a><br><a href="/guia-python/funciones/#ej-menu">6.4 Un menú para los ahorros</a></td></tr>
+    <tr><td><a href="/guia-python/listas-y-cadenas/">7. Listas y cadenas</a></td><td><a href="/guia-python/listas-y-cadenas/#ej-aprobados">7.1 Aprobados y suspensos</a><br><a href="/guia-python/listas-y-cadenas/#ej-mayor-y-menor">7.2 El mayor y el menor</a><br><a href="/guia-python/listas-y-cadenas/#ej-sin-repetidos">7.3 Quitar los repetidos</a><br><a href="/guia-python/listas-y-cadenas/#ej-vocales">7.4 Contar las vocales</a><br><a href="/guia-python/listas-y-cadenas/#ej-palindromo">7.5 El palíndromo</a><br><a href="/guia-python/listas-y-cadenas/#ej-burbuja">7.6 Ordenar con la burbuja</a></td></tr>
+    <tr><td><a href="/guia-python/slicing/">8. Slicing</a></td><td><a href="/guia-python/slicing/#ej-que-sale">8.1 ¿Qué sale?</a><br><a href="/guia-python/slicing/#ej-telefono">8.2 Tapar un teléfono</a><br><a href="/guia-python/slicing/#ej-iniciales">8.3 Las iniciales</a></td></tr>
+    <tr><td><a href="/guia-python/diccionarios/">9. Diccionarios</a></td><td><a href="/guia-python/diccionarios/#ej-contar-palabras">9.1 Contar las palabras</a><br><a href="/guia-python/diccionarios/#ej-compra">9.2 La lista de la compra</a><br><a href="/guia-python/diccionarios/#ej-mejor-nota">9.3 La nota más alta</a><br><a href="/guia-python/diccionarios/#ej-agenda">9.4 Una agenda con menú</a></td></tr>
+    <tr><td><a href="/guia-python/excepciones/">10. Excepciones</a></td><td><a href="/guia-python/excepciones/#ej-dividir">10.1 Dividir sin que se pare</a><br><a href="/guia-python/excepciones/#ej-pedir-entero">10.2 Pedir un número hasta que esté bien</a><br><a href="/guia-python/excepciones/#ej-poner-nota">10.3 Una nota que no puede ser</a></td></tr>
+    <tr><td><a href="/guia-python/clases-y-objetos/">11. Clases y objetos</a></td><td><a href="/guia-python/clases-y-objetos/#ej-rectangulo">11.1 El rectángulo</a><br><a href="/guia-python/clases-y-objetos/#ej-hucha">11.2 La hucha</a><br><a href="/guia-python/clases-y-objetos/#ej-canciones">11.3 Una lista de canciones</a><br><a href="/guia-python/clases-y-objetos/#ej-entradas">11.4 La entrada joven</a></td></tr>
+    <tr><td><a href="/guia-python/como-los-de-examen/">13. Como los de examen</a></td><td><a href="/guia-python/como-los-de-examen/#ej-contrasena">13.1 Comprobar una contraseña</a><br><a href="/guia-python/como-los-de-examen/#ej-cesar">13.2 El cifrado César</a><br><a href="/guia-python/como-los-de-examen/#ej-notas-clase">13.3 Las notas de la clase</a><br><a href="/guia-python/como-los-de-examen/#ej-maquina">13.4 La máquina de bebidas</a></td></tr>
+  </table></div>
+  <p>Además hay una página con el <a href="/guia-python/slicing/">slicing</a>, que tiene un visor para probarlo, y otra con los <a href="/guia-python/errores/">errores de Python</a> y lo que significan.</p>
+
+  <h2>Fuentes</h2>
+  <ul>
+    <li>Lo que di en Iniciación a la programación, 2.º de SMR, IES Belén (Málaga). Los enunciados y las soluciones son míos.</li>
+    <li><a href="https://docs.python.org/es/3/tutorial/" target="_blank" rel="noopener">El tutorial de Python</a>, en español.</li>
+    <li><a href="https://docs.python.org/3/using/windows.html" target="_blank" rel="noopener">Cómo se instala en Windows</a>, en la documentación oficial.</li>
+  </ul>
+</article>
+
+<!-- Capítulo 1: variables, input y operadores -->
+<article data-ruta="variables-e-input" data-nombre="Variables e input"
+  data-titulo="Ejercicios de Python con input, int y float"
+  data-descripcion="Cómo pedir un dato con input, pasarlo a número con int o float y enseñarlo con f-strings. Con la división entera, el resto y cuatro ejercicios resueltos.">
+  <p class="antetitulo">Capítulo 1</p>
+  <h1>Variables, input y cuentas</h1>
+  <p class="entradilla">Pedir un dato, hacer una cuenta y enseñar el resultado. Con eso ya salen los primeros programas.</p>
+
+  <h2>Pedir un dato</h2>
+  <p><code>input</code> enseña un mensaje y espera a que escribas algo. Lo que devuelve es siempre un texto, aunque escribas un número:</p>
+  <pre data-lenguaje="python"><code>edad = input("Edad: ")
+print(edad + edad)</code></pre>
+  <pre class="salida"><code>Edad: <kbd>19</kbd>
+1919</code></pre>
+  <p>Con textos, el <code>+</code> los pega. Para hacer cuentas hay que pasarlo a número:</p>
+  <pre data-lenguaje="python"><code>edad = int(input("Edad: "))
+print(edad + edad)</code></pre>
+  <pre class="salida"><code>Edad: <kbd>19</kbd>
+38</code></pre>
+  <p><code>int</code> es para números enteros y <code>float</code>, para los que llevan decimales. Los decimales se escriben con punto. Si escribes <code>4,5</code> con coma, el programa se para con un <a href="/guia-python/errores/">ValueError</a>.</p>
+
+  <h2>Las operaciones</h2>
+  <div class="tabla"><table>
+    <tr><th>Operación</th><th>Resultado</th><th>Qué hace</th></tr>
+    <tr><td><code>7 + 2 * 3</code></td><td><code>13</code></td><td>Primero multiplica, como en matemáticas</td></tr>
+    <tr><td><code>7 / 2</code></td><td><code>3.5</code></td><td>Divide y siempre saca decimales</td></tr>
+    <tr><td><code>6 / 2</code></td><td><code>3.0</code></td><td>Aunque la división sea exacta</td></tr>
+    <tr><td><code>7 // 2</code></td><td><code>3</code></td><td>Divide y se queda con la parte entera</td></tr>
+    <tr><td><code>7 % 2</code></td><td><code>1</code></td><td>Lo que sobra de la división</td></tr>
+    <tr><td><code>2 ** 10</code></td><td><code>1024</code></td><td>Potencia</td></tr>
+  </table></div>
+  <p><code>//</code> y <code>%</code> van juntos en muchos ejercicios. El primero dice cuántas veces cabe un número en otro, y el segundo lo que queda sin repartir.</p>
+
+  <h2>Enseñar el resultado</h2>
+  <p>Lo más cómodo es poner una <code>f</code> delante de las comillas y las variables entre llaves. Detrás de dos puntos se dice cómo tiene que salir. Con <code>precio = 4.5</code> y <code>numero = 7</code>:</p>
+  <div class="tabla"><table>
+    <tr><th>Código</th><th>Sale</th><th>Para qué</th></tr>
+    <tr><td><code>f"Cuesta {precio} €"</code></td><td><code>'Cuesta 4.5 €'</code></td><td>El valor tal cual</td></tr>
+    <tr><td><code>f"Cuesta {precio:.2f} €"</code></td><td><code>'Cuesta 4.50 €'</code></td><td>Con dos decimales</td></tr>
+    <tr><td><code>f"{numero:3}"</code></td><td><code>'  7'</code></td><td>Ocupando tres huecos, para que las columnas cuadren</td></tr>
+    <tr><td><code>f"{numero:03}"</code></td><td><code>'007'</code></td><td>Lo mismo, relleno con ceros</td></tr>
+  </table></div>
+  <div class="aviso error"><strong>Salen las llaves en vez del valor</strong><p>Si en la pantalla aparece <code>Cuesta {precio} €</code>, falta la <code>f</code> de delante de las comillas.</p></div>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-minutos">
+    <h3>Ejercicio 1.1 · De minutos a horas</h3>
+    <p>Pide una cantidad de minutos y di cuántas horas y minutos son.</p>
+    <pre class="salida"><code>Minutos: <kbd>135</kbd>
+135 minutos son 2 h y 15 min</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>minutos.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:minutos}}
+        <p>135 // 60 son las 2 horas enteras. 135 % 60 son los 15 minutos que sobran.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-cuenta">
+    <h3>Ejercicio 1.2 · La cuenta del bar</h3>
+    <p>Pide el total de la cuenta y cuántas personas sois. Di lo que paga cada una, con dos decimales.</p>
+    <pre class="salida"><code>Total de la cuenta: <kbd>87.5</kbd>
+¿Cuántos sois? <kbd>4</kbd>
+Cada uno paga 21.88 €</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>cuenta.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:cuenta}}
+        <p>El total es <code>float</code>, porque puede llevar céntimos. Las personas son <code>int</code>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-iva">
+    <h3>Ejercicio 1.3 · El IVA</h3>
+    <p>Pide un precio sin IVA y enseña el IVA del 21 % y el total, con las cifras una debajo de otra.</p>
+    <pre class="salida"><code>Precio sin IVA: <kbd>49.9</kbd>
+IVA:      10.48 €
+Total:    60.38 €</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>iva.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:iva}}
+        <p>En <code>{iva:8.2f}</code>, el 8 es el ancho total. Como los dos números ocupan lo mismo, las comas quedan en la misma columna.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-billetes">
+    <h3>Ejercicio 1.4 · El cajero</h3>
+    <p>Pide una cantidad en euros y repártela en billetes de 50, 20 y 10 y monedas de 1, con los menos posibles.</p>
+    <pre class="salida"><code>Cantidad en euros: <kbd>187</kbd>
+Billetes de 50: 3
+Billetes de 20: 1
+Billetes de 10: 1
+Monedas de 1: 7</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>billetes.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:billetes}}
+        <p>Se empieza por el billete más grande. Lo que sobra de cada paso es con lo que se sigue en el siguiente.</p>
+      </div>
+    </details>
+  </section>
+
+</article>
+
+<!-- Capítulo 2: if, elif, else y match -->
+<article data-ruta="condicionales" data-nombre="Condicionales"
+  data-titulo="Ejercicios de if, elif y else en Python resueltos"
+  data-descripcion="Ejercicios de condicionales en Python: notas, el mayor de tres números, años bisiestos y una calculadora con match. También el fallo más típico con or.">
+  <p class="antetitulo">Capítulo 2</p>
+  <h1>if, elif y else</h1>
+  <p class="entradilla">El programa hace una cosa u otra según se cumpla una condición. Las mira por orden y entra en la primera que se cumple.</p>
+
+  <h2>Cómo se escribe</h2>
+  <pre data-lenguaje="python"><code>edad = int(input("Edad: "))
+
+if edad &gt;= 18:
+    print("Mayor de edad")
+elif edad &gt;= 16:
+    print("Puede trabajar, pero es menor")
+else:
+    print("Menor de edad")
+
+print("Fin")</code></pre>
+  <pre class="salida"><code>Edad: <kbd>16</kbd>
+Puede trabajar, pero es menor
+Fin</code></pre>
+  <ul>
+    <li>Las condiciones acaban en dos puntos.</li>
+    <li>Lo que va dentro lleva cuatro espacios delante. Eso es lo que dice dónde empieza y dónde acaba cada parte. «Fin» sale siempre, porque está fuera.</li>
+    <li>Puede haber varios <code>elif</code> y no hace falta poner <code>else</code>.</li>
+  </ul>
+
+  <h2>Las condiciones</h2>
+  <p>Con <code>edad = 16</code> y <code>nombre = "Ana"</code>:</p>
+  <div class="tabla"><table>
+    <tr><th>Condición</th><th>Vale</th><th>Se lee</th></tr>
+    <tr><td><code>edad == 16</code></td><td><code>True</code></td><td>Es igual. Con un solo = se guarda un valor</td></tr>
+    <tr><td><code>edad != 16</code></td><td><code>False</code></td><td>Es distinto</td></tr>
+    <tr><td><code>edad &gt;= 12 and edad &lt; 18</code></td><td><code>True</code></td><td>Se cumplen las dos</td></tr>
+    <tr><td><code>edad &lt; 12 or edad &gt; 64</code></td><td><code>False</code></td><td>Se cumple alguna</td></tr>
+    <tr><td><code>not edad &gt; 64</code></td><td><code>True</code></td><td>No se cumple</td></tr>
+    <tr><td><code>12 &lt;= edad &lt; 18</code></td><td><code>True</code></td><td>Está entre las dos. En Java esto no se puede</td></tr>
+    <tr><td><code>nombre == "ana"</code></td><td><code>False</code></td><td>Las mayúsculas cuentan</td></tr>
+  </table></div>
+
+  <div class="aviso error"><strong>or "S" se cumple siempre</strong><p>Con <code>if respuesta == "s" or "S":</code> entra aunque escribas que no. Python lo lee como dos condiciones, y la segunda es solo <code>"S"</code>. Un texto que no está vacío cuenta como verdadero.</p></div>
+  <pre data-lenguaje="python"><code>respuesta = input("¿Sigo? (s/n): ")
+
+if respuesta == "s" or "S":
+    print("Sigue")</code></pre>
+  <pre class="salida"><code>¿Sigo? (s/n): <kbd>no</kbd>
+Sigue</code></pre>
+  <p>Hay que repetir la variable: <code>respuesta == "s" or respuesta == "S"</code>. Más corto es pasarlo a minúscula, <code>respuesta.lower() == "s"</code>.</p>
+
+  <h2>elif o varios if</h2>
+  <p>Con <code>elif</code> solo entra en uno. Con varios <code>if</code> seguidos los mira todos, y pueden cumplirse a la vez:</p>
+  <pre data-lenguaje="python"><code>nota = 9
+
+if nota &gt;= 5:
+    print("Aprobado")
+if nota &gt;= 7:
+    print("Notable")
+if nota &gt;= 9:
+    print("Sobresaliente")</code></pre>
+  <pre class="salida"><code>Aprobado
+Notable
+Sobresaliente</code></pre>
+  <p>Si solo tiene que salir uno, van con <code>elif</code> y empezando por la condición más difícil de cumplir.</p>
+
+  <p class="nota">En Java se hace parecido: <a href="/guia-java/condicionales/">if, else y switch</a>.</p>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-nota">
+    <h3>Ejercicio 2.1 · La nota con palabras</h3>
+    <p>Pide una nota y di si es suspenso, suficiente (de 5 a 6), bien (de 6 a 7), notable (de 7 a 9) o sobresaliente. Si no está entre 0 y 10, avisa.</p>
+    <pre class="salida"><code>Nota: <kbd>6.5</kbd>
+Bien</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>nota.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:nota}}
+        <p>Al llegar a <code>elif nota &lt; 7</code> ya se sabe que es 6 o más, porque los de antes no se han cumplido. No hace falta escribir <code>nota &gt;= 6 and nota &lt; 7</code>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-cine">
+    <h3>Ejercicio 2.2 · La entrada del cine</h3>
+    <p>La entrada vale 8 €. Hasta los 12 años y desde los 65 cuesta 5,50 €, y los menores de 4 no pagan. Los miércoles es la mitad para todos. Pide la edad y el día.</p>
+    <pre class="salida"><code>Edad: <kbd>12</kbd>
+Día de la semana: <kbd>Miércoles</kbd>
+La entrada cuesta 2.75 €</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>cine.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:cine}}
+        <p>El descuento del miércoles va en otro <code>if</code>. Si fuera otro <code>elif</code>, solo se miraría cuando no se cumple ninguno de los de arriba.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-mayor-de-tres">
+    <h3>Ejercicio 2.3 · El mayor de tres</h3>
+    <p>Pide tres números y di cuál es el mayor, sin usar <code>max</code>.</p>
+    <pre class="salida"><code>Primer número: <kbd>4</kbd>
+Segundo número: <kbd>19</kbd>
+Tercer número: <kbd>7</kbd>
+El mayor es 19</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>mayor_de_tres.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:mayor_de_tres}}
+        <p>Se da por bueno el primero y se cambia si aparece otro más grande. Con cuatro números solo hay que añadir otro <code>if</code>, y funciona también si hay dos iguales.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-bisiesto">
+    <h3>Ejercicio 2.4 · El año bisiesto</h3>
+    <p>Un año es bisiesto si se puede dividir entre 4. Los que acaban en 00 son una excepción: solo lo son si se pueden dividir entre 400. Pide un año y di si lo es.</p>
+    <pre class="salida"><code>Año: <kbd>1900</kbd>
+1900 no es bisiesto</code></pre>
+    <pre class="salida"><code>Año: <kbd>2028</kbd>
+2028 es bisiesto</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>bisiesto.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:bisiesto}}
+        <p>Un número se puede dividir entre otro cuando el resto es 0. 1900 se puede dividir entre 4, pero también entre 100 y no entre 400.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-calculadora">
+    <h3>Ejercicio 2.5 · La calculadora</h3>
+    <p>Pide un número, una operación y otro número, y enseña el resultado. Usa <code>match</code> y ten en cuenta que no se puede dividir entre 0.</p>
+    <pre class="salida"><code>Primer número: <kbd>7</kbd>
+Operación (+, -, *, /): <kbd>*</kbd>
+Segundo número: <kbd>6</kbd>
+42.0</code></pre>
+    <pre class="salida"><code>Primer número: <kbd>7</kbd>
+Operación (+, -, *, /): <kbd>/</kbd>
+Segundo número: <kbd>0</kbd>
+No se puede dividir entre 0</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>calculadora.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:calculadora}}
+        <p><code>match</code> compara un valor con varios. Es como un <code>if</code> con muchos <code>elif operacion == …</code>, y se lee mejor. El <code>case _</code> es el <code>else</code>. Existe desde Python 3.10.</p>
+      </div>
+    </details>
+  </section>
+
+</article>
+
+<!-- Capítulo 3: for y range -->
+<article data-ruta="bucle-for" data-nombre="Bucle for"
+  data-titulo="Ejercicios de bucle for en Python resueltos"
+  data-descripcion="Seis ejercicios del bucle for en Python con su solución: sumas, tablas de multiplicar, múltiplos, factorial, números perfectos y medias. Y cómo funciona range.">
+  <p class="antetitulo">Capítulo 3</p>
+  <h1>El bucle for y range</h1>
+  <p class="entradilla">El <code>for</code> repite algo un número de veces que ya se sabe. En cada vuelta, la variable vale una cosa distinta.</p>
+
+  <h2>Los números de range</h2>
+  <div class="tabla"><table>
+    <tr><th>range</th><th>Números</th><th>Se lee</th></tr>
+    <tr><td><code>list(range(5))</code></td><td><code>[0, 1, 2, 3, 4]</code></td><td>Cinco números, empezando en 0</td></tr>
+    <tr><td><code>list(range(1, 6))</code></td><td><code>[1, 2, 3, 4, 5]</code></td><td>Del 1 al 5</td></tr>
+    <tr><td><code>list(range(0, 10, 3))</code></td><td><code>[0, 3, 6, 9]</code></td><td>De 3 en 3</td></tr>
+    <tr><td><code>list(range(5, 0, -1))</code></td><td><code>[5, 4, 3, 2, 1]</code></td><td>Cuenta atrás</td></tr>
+    <tr><td><code>list(range(5, 1))</code></td><td><code>[]</code></td><td>Ninguno: el bucle no entra</td></tr>
+  </table></div>
+  <div class="aviso error"><strong>El último número no entra</strong><p>Para contar del 1 al 10 hay que poner <code>range(1, 11)</code>. Si tu bucle se queda a falta de una vuelta, casi siempre es esto.</p></div>
+  <p>También se puede recorrer un texto letra a letra o una lista. No hace falta <code>range</code>:</p>
+  <pre data-lenguaje="python"><code>for letra in "SMR":
+    print(letra)</code></pre>
+  <pre class="salida"><code>S
+M
+R</code></pre>
+
+  <h2>Contar y sumar</h2>
+  <p>En casi todos hay una variable que se prepara antes del bucle y va cambiando dentro. Si es para sumar empieza en 0, y si es para multiplicar, en 1.</p>
+
+  <p class="nota">En Java hay tres: <a href="/guia-java/bucles/">for, while y do-while</a>.</p>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-suma">
+    <h3>Ejercicio 3.1 · Sumar del 1 al que digas</h3>
+    <p>Pide un número y suma todos los que hay desde el 1 hasta él.</p>
+    <pre class="salida"><code>Sumar hasta: <kbd>5</kbd>
+La suma es 15</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>suma_hasta.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:suma_hasta}}
+        <p>Así va cambiando con el 5:</p>
+        <div class="tabla"><table class="traza">
+    <tr><th>Vuelta</th><th>i</th><th>suma</th></tr>
+    <tr><td>1</td><td>1</td><td>1</td></tr>
+    <tr><td>2</td><td>2</td><td>3</td></tr>
+    <tr><td>3</td><td>3</td><td>6</td></tr>
+    <tr><td>4</td><td>4</td><td>10</td></tr>
+    <tr><td>5</td><td>5</td><td>15</td></tr>
+  </table></div>
+        <p><code>suma += i</code> es lo mismo que <code>suma = suma + i</code>. Si pones <code>suma = 0</code> dentro del bucle, se borra en cada vuelta y al final queda solo el último número.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-tabla">
+    <h3>Ejercicio 3.2 · La tabla de multiplicar</h3>
+    <p>Pide un número y escribe su tabla del 1 al 10, con los resultados en columna.</p>
+    <pre class="salida"><code>Tabla del: <kbd>7</kbd>
+7 x  1 =   7
+7 x  2 =  14
+7 x  3 =  21
+7 x  4 =  28
+7 x  5 =  35
+7 x  6 =  42
+7 x  7 =  49
+7 x  8 =  56
+7 x  9 =  63
+7 x 10 =  70</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>tabla.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:tabla}}
+        <p>El <code>:2</code> y el <code>:3</code> son los huecos que ocupa cada número. Sin ellos, la línea del 10 saldría corrida.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-multiplos">
+    <h3>Ejercicio 3.3 · Los múltiplos, separados por comas</h3>
+    <p>Pide un número y un límite. Escribe en una sola línea los múltiplos del número hasta ese límite, separados por comas y sin que sobre ninguna al final.</p>
+    <pre class="salida"><code>Múltiplos de: <kbd>4</kbd>
+Hasta: <kbd>30</kbd>
+4, 8, 12, 16, 20, 24, 28</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>multiplos.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:multiplos}}
+        <p><code>range</code> ya va de 4 en 4, así que no hace falta ningún <code>if</code> para saber si es múltiplo. Con <code>end=""</code>, <code>print</code> no salta de línea.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-factorial">
+    <h3>Ejercicio 3.4 · El factorial</h3>
+    <p>El factorial de 5 es 1 × 2 × 3 × 4 × 5. Pide un número y calcula el suyo.</p>
+    <pre class="salida"><code>Factorial de: <kbd>5</kbd>
+5! = 120</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>factorial.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:factorial}}
+        <div class="tabla"><table class="traza">
+    <tr><th>Vuelta</th><th>i</th><th>factorial</th></tr>
+    <tr><td>1</td><td>2</td><td>2</td></tr>
+    <tr><td>2</td><td>3</td><td>6</td></tr>
+    <tr><td>3</td><td>4</td><td>24</td></tr>
+    <tr><td>4</td><td>5</td><td>120</td></tr>
+  </table></div>
+        <p>El factorial de 0 es 1, y aquí sale bien sin hacer nada: el bucle no entra y se queda el 1 del principio.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-perfecto">
+    <h3>Ejercicio 3.5 · El número perfecto</h3>
+    <p>Un número es perfecto si la suma de sus divisores, sin contarlo a él, es él mismo. El 6 lo es: 1 + 2 + 3. Pide un número y di si es perfecto.</p>
+    <pre class="salida"><code>Número: <kbd>28</kbd>
+28 es perfecto</code></pre>
+    <pre class="salida"><code>Número: <kbd>12</kbd>
+12 no es perfecto: sus divisores suman 16</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>perfecto.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:perfecto}}
+        <p>Los divisores se buscan probando todos los números. Con llegar a la mitad basta, porque ninguno más grande puede dividirlo. Por debajo de 1000 solo hay tres: 6, 28 y 496.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-media">
+    <h3>Ejercicio 3.6 · La media de las notas</h3>
+    <p>Pregunta cuántas notas hay, pídelas una a una y calcula la media.</p>
+    <pre class="salida"><code>¿Cuántas notas? <kbd>3</kbd>
+Nota 1: <kbd>7</kbd>
+Nota 2: <kbd>4.5</kbd>
+Nota 3: <kbd>9</kbd>
+La media es 6.83</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>media.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:media}}
+        <p>El <code>if</code> del final es por si alguien contesta 0. Sin él, el programa se para con un <code>ZeroDivisionError</code>.</p>
+      </div>
+    </details>
+  </section>
+
+</article>
+
+<!-- Capítulo 4: while -->
+<article data-ruta="bucle-while" data-nombre="Bucle while"
+  data-titulo="Ejercicios de bucle while en Python resueltos"
+  data-descripcion="Ejercicios del bucle while en Python con la solución: validar un dato, un PIN con tres intentos, sumar hasta un 0, dar la vuelta a un número y adivinarlo.">
+  <p class="antetitulo">Capítulo 4</p>
+  <h1>El bucle while</h1>
+  <p class="entradilla">Repite mientras se cumple una condición. Sirve cuando no se sabe cuántas vueltas va a dar, por ejemplo hasta que alguien escriba bien un dato.</p>
+
+  <h2>for o while</h2>
+  <div class="tabla"><table>
+    <tr><th></th><th>for</th><th>while</th></tr>
+    <tr><td>Cuándo</td><td>Se sabe cuántas veces</td><td>Depende de lo que pase</td></tr>
+    <tr><td>La variable</td><td>Cambia sola</td><td>Hay que cambiarla dentro</td></tr>
+    <tr><td>Ejemplo</td><td>Las 12 mensualidades</td><td>Pedir la contraseña hasta que sea buena</td></tr>
+  </table></div>
+  <p>Este cuenta hasta 3 con los dos pasos que el <code>for</code> hace solo, empezar y sumar:</p>
+  <pre data-lenguaje="python"><code>i = 1
+while i &lt;= 3:
+    print(i)
+    i += 1</code></pre>
+  <pre class="salida"><code>1
+2
+3</code></pre>
+  <div class="aviso error"><strong>El programa no termina nunca</strong><p>Si se te olvida el <code>i += 1</code>, la condición se cumple siempre y sale un 1 detrás de otro. Se corta con <kbd>Ctrl</kbd> + <kbd>C</kbd>. Dentro del bucle tiene que haber algo que haga que la condición deje de cumplirse.</p></div>
+
+  <h2>Pedir antes y al final</h2>
+  <p>Para leer datos hasta que llegue uno que dice basta, se pide el primero antes del bucle y los demás en la última línea de dentro. Así el que sirve para parar no se cuenta. El ejercicio 4.4 está hecho de esa forma.</p>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-ahorro">
+    <h3>Ejercicio 4.1 · ¿Cuántos meses tardo?</h3>
+    <p>Quieres comprarte algo y ahorras lo mismo todos los meses. Pide el precio y lo que ahorras, y di en cuántos meses lo tienes y cuánto te sobra.</p>
+    <pre class="salida"><code>¿Cuánto cuesta? <kbd>250</kbd>
+¿Cuánto ahorras al mes? <kbd>40</kbd>
+Lo tienes en 7 meses y te sobran 30.00 €</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>ahorro.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:ahorro}}
+        <div class="tabla"><table class="traza">
+    <tr><th>Vuelta</th><th>meses</th><th>ahorrado</th></tr>
+    <tr><td>1</td><td>1</td><td>40.0</td></tr>
+    <tr><td>2</td><td>2</td><td>80.0</td></tr>
+    <tr><td>3</td><td>3</td><td>120.0</td></tr>
+    <tr><td>4</td><td>4</td><td>160.0</td></tr>
+    <tr><td>5</td><td>5</td><td>200.0</td></tr>
+    <tr><td>6</td><td>6</td><td>240.0</td></tr>
+    <tr><td>7</td><td>7</td><td>280.0</td></tr>
+  </table></div>
+        <p>Con 240 € todavía falta, así que da otra vuelta. Si alguien dice que ahorra 0 € al mes, el bucle no termina nunca. Habría que comprobarlo antes.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-del-1-al-10">
+    <h3>Ejercicio 4.2 · Un número del 1 al 10</h3>
+    <p>Pide un número del 1 al 10. Si no lo es, avisa y vuelve a pedirlo todas las veces que haga falta.</p>
+    <pre class="salida"><code>Número del 1 al 10: <kbd>0</kbd>
+Ese no vale
+Número del 1 al 10: <kbd>25</kbd>
+Ese no vale
+Número del 1 al 10: <kbd>7</kbd>
+Has elegido el 7</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>del_1_al_10.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:del_1_al_10}}
+        <p>La condición del <code>while</code> es la de que esté mal. Va con <code>or</code>, porque un número no puede ser menor que 1 y mayor que 10 a la vez. Con <code>and</code> no entraría nunca.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-pin">
+    <h3>Ejercicio 4.3 · El PIN del móvil</h3>
+    <p>El programa tiene guardado un PIN y da tres intentos. Después de cada fallo dice cuántos quedan. Al final di si el móvil se ha desbloqueado o se ha bloqueado.</p>
+    <pre class="salida"><code>PIN: <kbd>1111</kbd>
+No es ese. Intentos que quedan: 2
+PIN: <kbd>1234</kbd>
+No es ese. Intentos que quedan: 1
+PIN: <kbd>4826</kbd>
+Móvil desbloqueado</code></pre>
+    <pre class="salida"><code>PIN: <kbd>1111</kbd>
+No es ese. Intentos que quedan: 2
+PIN: <kbd>1234</kbd>
+No es ese. Intentos que quedan: 1
+PIN: <kbd>9999</kbd>
+No es ese. Intentos que quedan: 0
+Móvil bloqueado</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>pin.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:pin}}
+        <p>El bucle puede acabar por dos motivos, y por eso hay dos condiciones. La variable <code>acertado</code> dice al final cuál de los dos ha sido. El PIN es un texto y no un número. Con <code>int</code>, el PIN 0042 se quedaría en 42.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-ticket">
+    <h3>Ejercicio 4.4 · El tique de la compra</h3>
+    <p>Ve pidiendo precios hasta que se escriba un 0. Di cuántos artículos hay, el total y lo que cuesta el más caro.</p>
+    <pre class="salida"><code>Precio (0 para acabar): <kbd>1.2</kbd>
+Precio (0 para acabar): <kbd>5.75</kbd>
+Precio (0 para acabar): <kbd>3</kbd>
+Precio (0 para acabar): <kbd>0</kbd>
+3 artículos: 9.95 €
+El más caro cuesta 5.75 €</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>ticket.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:ticket}}
+        <p>El 0 no entra en el bucle, así que no cuenta como artículo.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-al-reves">
+    <h3>Ejercicio 4.5 · Un número del revés</h3>
+    <p>Pide un número y dale la vuelta sin pasarlo a texto. Con 5283 tiene que salir 3825.</p>
+    <pre class="salida"><code>Número: <kbd>5283</kbd>
+Al revés es 3825</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>al_reves.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:al_reves}}
+        <p><code>% 10</code> saca la última cifra y <code>// 10</code> la quita:</p>
+        <div class="tabla"><table class="traza">
+    <tr><th>Vuelta</th><th>cifra</th><th>al_reves</th><th>numero</th></tr>
+    <tr><td>1</td><td>3</td><td>3</td><td>528</td></tr>
+    <tr><td>2</td><td>8</td><td>38</td><td>52</td></tr>
+    <tr><td>3</td><td>2</td><td>382</td><td>5</td></tr>
+    <tr><td>4</td><td>5</td><td>3825</td><td>0</td></tr>
+  </table></div>
+        <p>Multiplicar por 10 es dejar un hueco a la derecha para la cifra que viene.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-adivina">
+    <h3>Ejercicio 4.6 · Adivina el número</h3>
+    <p>El programa piensa un número del 1 al 100. Pide números hasta que se acierte, y en cada fallo di si el bueno es más grande o más pequeño. Al final di cuántos intentos han hecho falta.</p>
+    <pre class="salida"><code>Número: <kbd>50</kbd>
+Es más grande
+Número: <kbd>75</kbd>
+Es más grande
+Número: <kbd>88</kbd>
+Es más pequeño
+Número: <kbd>81</kbd>
+Es más grande
+Número: <kbd>84</kbd>
+Has acertado en 5 intentos</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>adivina.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:adivina}}
+        <p><code>numero</code> empieza en 0 porque el <code>while</code> lo mira antes de que se pida el primero, y 0 no puede salir en el sorteo. Si pruebas siempre por la mitad de lo que queda, aciertas como mucho en 7 intentos.</p>
+      </div>
+    </details>
+  </section>
+
+</article>
+
+<!-- Capítulo 5: figuras. El dibujante lo lleva js/figuras.js -->
+<article data-ruta="piramide-de-asteriscos" data-nombre="Figuras con asteriscos"
+  data-titulo="Pirámide de asteriscos en Python y otras figuras"
+  data-descripcion="Cómo se dibuja una pirámide de asteriscos en Python, normal, invertida o con bucles anidados, y también triángulos, un rombo y un árbol. Con la cuenta de cada fila.">
+  <p class="antetitulo">Capítulo 5</p>
+  <h1>Pirámides y otras figuras con asteriscos</h1>
+  <p class="entradilla">Este ejercicio cae siempre con los bucles. El truco es no pensar en el dibujo entero, sino en una fila: cuántos espacios lleva y cuántos asteriscos.</p>
+
+  <h2>El triángulo</h2>
+  {{PROGRAMA:triangulo}}
+    <pre class="salida"><code>Altura: <kbd>5</kbd>
+*
+**
+***
+****
+*****</code></pre>
+  <p>La fila 1 lleva un asterisco, la 2 lleva dos… El número de asteriscos es el de la fila. En Python, multiplicar un texto por un número lo repite: <code>"*" * 3</code> es <code>***</code>.</p>
+
+  <h2>Al revés y a la derecha</h2>
+  <p>Para que empiece por la fila larga, <code>range</code> cuenta hacia atrás:</p>
+  {{PROGRAMA:triangulo_invertido}}
+    <pre class="salida"><code>Altura: <kbd>5</kbd>
+*****
+****
+***
+**
+*</code></pre>
+  <p>Para pegarlo a la derecha hacen falta espacios delante. En la primera fila van cuatro y en la última, ninguno. Son los que faltan hasta la altura:</p>
+  {{PROGRAMA:triangulo_derecha}}
+    <pre class="salida"><code>Altura: <kbd>5</kbd>
+    *
+   **
+  ***
+ ****
+*****</code></pre>
+
+  <h2>La pirámide</h2>
+  {{PROGRAMA:piramide}}
+    <pre class="salida"><code>Altura: <kbd>5</kbd>
+    *
+   ***
+  *****
+ *******
+*********</code></pre>
+  <p>Los espacios son los mismos que en el triángulo de la derecha. Los asteriscos van de dos en dos, porque en cada fila sale uno más por cada lado:</p>
+  <div class="tabla"><table class="traza">
+    <tr><th>Fila</th><th>Espacios (5 − fila)</th><th>Asteriscos (2 × fila − 1)</th></tr>
+    <tr><td>1</td><td>4</td><td>1</td></tr>
+    <tr><td>2</td><td>3</td><td>3</td></tr>
+    <tr><td>3</td><td>2</td><td>5</td></tr>
+    <tr><td>4</td><td>1</td><td>7</td></tr>
+    <tr><td>5</td><td>0</td><td>9</td></tr>
+  </table></div>
+  <p>Haz esta tabla en papel antes de escribir nada. Cuando tienes las dos columnas, el programa sale solo.</p>
+
+  <h2>Con bucles anidados</h2>
+  <p>Si no te dejan multiplicar textos, cada fila necesita dos bucles, uno para los espacios y otro para los asteriscos:</p>
+  {{PROGRAMA:piramide_con_bucles}}
+  <p>Sale lo mismo. El <code>end=""</code> hace que <code>print</code> no salte de línea, y el <code>print()</code> vacío del final es el que salta. Si lo metes dentro de uno de los bucles, sale todo descolocado.</p>
+
+  <h2>La pirámide invertida</h2>
+  {{PROGRAMA:piramide_invertida}}
+    <pre class="salida"><code>Altura: <kbd>5</kbd>
+*********
+ *******
+  *****
+   ***
+    *</code></pre>
+  <p>Las cuentas de cada fila no cambian. Solo se recorren al revés, de la última a la primera.</p>
+
+  <h2>Dibujar una figura</h2>
+  <p>Elige la figura y la altura para ver cómo queda y cuántos espacios y asteriscos lleva cada fila.</p>
+  <noscript><div class="aviso cuidado"><strong>Hace falta JavaScript</strong><p>Sin él solo se ve el ejemplo.</p></div></noscript>
+  <form class="calculadora" id="figuras">
+    <p><label for="fig-figura">Figura</label><select id="fig-figura" name="figura">
+      <option value="triangulo">Triángulo</option>
+      <option value="triangulo_invertido">Triángulo al revés</option>
+      <option value="triangulo_derecha">Triángulo a la derecha</option>
+      <option value="piramide" selected>Pirámide</option>
+      <option value="piramide_invertida">Pirámide invertida</option>
+      <option value="rombo">Rombo</option>
+      <option value="arbol">Árbol</option>
+    </select></p>
+    <p><label for="fig-altura">Altura</label><input id="fig-altura" name="altura" type="number" min="1" max="15" value="4" inputmode="numeric"></p>
+    <p class="calculadora__error" role="alert" hidden></p>
+  </form>
+  <pre class="salida figura" id="fig-dibujo" role="img" aria-label="Pirámide de altura 4"><code>   *
+  ***
+ *****
+*******</code></pre>
+  <div class="tabla"><table class="traza" id="fig-tabla"><tr><th>Fila</th><th>Espacios</th><th>Asteriscos</th></tr><tr><td>1</td><td>3</td><td>1</td></tr><tr><td>2</td><td>2</td><td>3</td></tr><tr><td>3</td><td>1</td><td>5</td></tr><tr><td>4</td><td>0</td><td>7</td></tr></table></div>
+  <script src="/guia-python/js/figuras.js?v=20261225" defer></script>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-rombo">
+    <h3>Ejercicio 5.1 · El rombo</h3>
+    <p>Pide la altura de la mitad de arriba, contando la fila del medio, y dibuja un rombo.</p>
+    <pre class="salida"><code>Altura de la mitad: <kbd>4</kbd>
+   *
+  ***
+ *****
+*******
+ *****
+  ***
+   *</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>rombo.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:rombo}}
+        <p>Es una pirámide y debajo otra invertida. La segunda empieza en <code>altura - 1</code> para que la fila del medio no salga dos veces.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-cuadrado-hueco">
+    <h3>Ejercicio 5.2 · El cuadrado hueco</h3>
+    <p>Pide el lado y dibuja un cuadrado con solo el borde.</p>
+    <pre class="salida"><code>Lado: <kbd>6</kbd>
+******
+*    *
+*    *
+*    *
+*    *
+******</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>cuadrado_hueco.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:cuadrado_hueco}}
+        <p>La primera fila y la última van enteras. En las demás hay un asterisco en cada punta y, en medio, el lado menos esos dos.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-arbol">
+    <h3>Ejercicio 5.3 · El árbol de Navidad</h3>
+    <p>Dibuja una pirámide de la altura que se pida y ponle un tronco de dos filas en el centro.</p>
+    <pre class="salida"><code>Altura: <kbd>5</kbd>
+    *
+   ***
+  *****
+ *******
+*********
+    *
+    *</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>arbol.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:arbol}}
+        <p>El tronco va debajo de la punta, así que lleva los mismos espacios que la primera fila: <code>altura - 1</code>.</p>
+      </div>
+    </details>
+  </section>
+
+</article>
+
+<!-- Capítulo 6: funciones -->
+<article data-ruta="funciones" data-nombre="Funciones"
+  data-titulo="Ejercicios de funciones en Python resueltos"
+  data-descripcion="Ejercicios de funciones en Python con la solución: parámetros, return, valores por defecto, números primos y un menú sin variables globales. Y por qué sale None.">
+  <p class="antetitulo">Capítulo 6</p>
+  <h1>Funciones</h1>
+  <p class="entradilla">Una función es un trozo de programa con nombre. Se escribe una vez y se usa las que haga falta, con datos distintos.</p>
+
+  <h2>Cómo se escribe</h2>
+  <pre data-lenguaje="python"><code>def area(ancho, alto):
+    return ancho * alto
+
+
+print(area(3, 4))
+print(area(10, 2.5))</code></pre>
+  <pre class="salida"><code>12
+25.0</code></pre>
+  <ul>
+    <li><code>ancho</code> y <code>alto</code> son los parámetros, lo que la función necesita.</li>
+    <li><code>return</code> devuelve el resultado y termina la función.</li>
+    <li>La función tiene que estar escrita antes de usarla.</li>
+  </ul>
+
+  <h2>print no es return</h2>
+  <p>Una función que solo hace <code>print</code> enseña el resultado, pero no lo devuelve. Al guardarlo en una variable queda <code>None</code>, que es «nada»:</p>
+  <pre data-lenguaje="python"><code>def doble(numero):
+    print(numero * 2)
+
+
+resultado = doble(5)
+print("Guardado:", resultado)</code></pre>
+  <pre class="salida"><code>10
+Guardado: None</code></pre>
+  <p>Es mejor que la función devuelva el dato y que el <code>print</code> esté fuera. Así el resultado se puede usar en otra cuenta.</p>
+
+  <h2>Las variables de dentro y las de fuera</h2>
+  <p>Una función puede leer una variable de fuera, pero al cambiarla Python cree que es otra, de dentro:</p>
+  <pre data-lenguaje="python"><code>puntos = 10
+
+
+def ganar():
+    puntos += 5
+
+
+ganar()</code></pre>
+  <pre class="salida"><code>Traceback (most recent call last):
+  File "programa.py", line 8, in &lt;module&gt;
+    ganar()
+    ~~~~~^^
+  File "programa.py", line 5, in ganar
+    puntos += 5
+    ^^^^^^
+UnboundLocalError: cannot access local variable 'puntos' where it is not associated with a value</code></pre>
+  <p>En clase lo arreglábamos con <code>global puntos</code> en la primera línea de la función. Funciona, pero en un programa largo no se sabe quién cambia cada cosa. Es más claro pasar el dato y devolver el nuevo:</p>
+  <pre data-lenguaje="python"><code>def ganar(puntos):
+    return puntos + 5
+
+
+puntos = 10
+puntos = ganar(puntos)
+print(puntos)</code></pre>
+  <pre class="salida"><code>15</code></pre>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-descuento">
+    <h3>Ejercicio 6.1 · El precio con descuento</h3>
+    <p>Haz una función que reciba un precio y un descuento en porcentaje y devuelva lo que hay que pagar. Si no se le da el descuento, es 0. Pruébala con 60 €, sin descuento y con un 25 %.</p>
+    <pre class="salida"><code>60.0
+45.0</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>descuento.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:descuento}}
+        <p><code>descuento=0</code> es un valor por defecto. Los parámetros que lo llevan van siempre los últimos.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-primos">
+    <h3>Ejercicio 6.2 · Los números primos</h3>
+    <p>Haz una función que diga si un número es primo y úsala para enseñar los que hay hasta el 50. Un primo solo se puede dividir entre 1 y entre él mismo, y el 1 no cuenta.</p>
+    <pre class="salida"><code>2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 </code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>es_primo.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:es_primo}}
+        <p>En cuanto encuentra un divisor, <code>return False</code> sale de la función y no mira más. El <code>return True</code> va fuera del bucle. Si lo pones dentro, en un <code>else</code>, dice que es primo después de probar solo con el 2, y el 9 saldría como primo.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-temperaturas">
+    <h3>Ejercicio 6.3 · Celsius y Fahrenheit</h3>
+    <p>Haz una función para cada conversión y un programa que pregunte los grados y en qué unidad están. De Celsius a Fahrenheit se multiplica por 9/5 y se suma 32.</p>
+    <pre class="salida"><code>Grados: <kbd>25</kbd>
+¿Celsius o Fahrenheit? (c/f): <kbd>c</kbd>
+25.0 °C son 77.0 °F</code></pre>
+    <pre class="salida"><code>Grados: <kbd>100</kbd>
+¿Celsius o Fahrenheit? (c/f): <kbd>f</kbd>
+100.0 °F son 37.8 °C</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>temperaturas.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:temperaturas}}
+        <p>Las funciones no piden ni enseñan nada, solo hacen la cuenta. Así valen para cualquier otro programa.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-menu">
+    <h3>Ejercicio 6.4 · Un menú para los ahorros</h3>
+    <p>Haz un menú para meter y sacar dinero de una hucha, con una función para cada opción. No se puede sacar más de lo que hay. Después de cada operación enseña lo que queda.</p>
+    <pre class="salida"><code>1. Meter dinero
+2. Sacar dinero
+0. Salir
+Opción: <kbd>1</kbd>
+¿Cuánto metes? <kbd>50</kbd>
+Hay 50.00 €
+1. Meter dinero
+2. Sacar dinero
+0. Salir
+Opción: <kbd>2</kbd>
+¿Cuánto sacas? <kbd>80</kbd>
+No hay tanto
+Hay 50.00 €
+1. Meter dinero
+2. Sacar dinero
+0. Salir
+Opción: <kbd>2</kbd>
+¿Cuánto sacas? <kbd>20</kbd>
+Hay 30.00 €
+1. Meter dinero
+2. Sacar dinero
+0. Salir
+Opción: <kbd>0</kbd></code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>menu_ahorros.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:menu_ahorros}}
+        <p>Las funciones reciben el saldo y devuelven el nuevo, sin <code>global</code>. La opción se compara como texto. Con <code>int</code>, el programa se pararía si alguien escribe una letra.</p>
+      </div>
+    </details>
+  </section>
+
+</article>
+
+<!-- Capítulo 7: listas y cadenas -->
+<article data-ruta="listas-y-cadenas" data-nombre="Listas y cadenas"
+  data-titulo="Ejercicios de listas y cadenas en Python resueltos"
+  data-descripcion="Ejercicios de listas y cadenas en Python con la solución: el mayor y el menor sin max, quitar repetidos, contar vocales, palíndromos y el método de la burbuja.">
+  <p class="antetitulo">Capítulo 7</p>
+  <h1>Listas y cadenas</h1>
+  <p class="entradilla">Una lista guarda varios datos en una sola variable. Un texto se recorre igual que una lista, letra a letra.</p>
+
+  <h2>Lo que se puede hacer con una lista</h2>
+  <p>Con <code>notas = [7, 4, 9]</code>:</p>
+  <div class="tabla"><table>
+    <tr><th>Código</th><th>Resultado</th><th>Qué hace</th></tr>
+    <tr><td><code>notas[0]</code></td><td><code>7</code></td><td>El primero. Se empieza a contar en 0</td></tr>
+    <tr><td><code>notas[-1]</code></td><td><code>9</code></td><td>El último</td></tr>
+    <tr><td><code>len(notas)</code></td><td><code>3</code></td><td>Cuántos hay</td></tr>
+    <tr><td><code>9 in notas</code></td><td><code>True</code></td><td>Si está o no</td></tr>
+    <tr><td><code>sum(notas)</code></td><td><code>20</code></td><td>La suma</td></tr>
+    <tr><td><code>sorted(notas)</code></td><td><code>[4, 7, 9]</code></td><td>Una lista nueva, ordenada</td></tr>
+  </table></div>
+  <p>Y para cambiarla:</p>
+  <pre data-lenguaje="python"><code>notas = [7, 4, 9]
+notas.append(5)
+notas[1] = 6
+notas.remove(9)
+print(notas)</code></pre>
+  <pre class="salida"><code>[7, 6, 5]</code></pre>
+  <p><code>append</code> añade al final y <code>remove</code> quita el primero que encuentre con ese valor. Con <code>pop()</code> se quita el último.</p>
+
+  <h2>Copiar una lista</h2>
+  <pre data-lenguaje="python"><code>notas = [7, 4, 9]
+copia = notas
+copia.append(10)
+print(notas)</code></pre>
+  <pre class="salida"><code>[7, 4, 9, 10]</code></pre>
+  <p>Al cambiar la copia ha cambiado también la primera. Con <code>=</code> no se copia nada: las dos variables son la misma lista. Para copiarla de verdad está <code>notas.copy()</code>.</p>
+
+  <h2>Los textos no se pueden cambiar</h2>
+  <p>Con un texto se puede usar <code>texto[0]</code>, <code>len(texto)</code> o <code>in</code>, pero <code>texto[0] = "B"</code> da error. Hay que hacer uno nuevo. Estos métodos devuelven otro texto y dejan el primero como estaba. Con <code>frase = "Hola, Ana"</code>:</p>
+  <div class="tabla"><table>
+    <tr><th>Código</th><th>Resultado</th><th>Qué hace</th></tr>
+    <tr><td><code>frase.lower()</code></td><td><code>'hola, ana'</code></td><td>A minúsculas</td></tr>
+    <tr><td><code>frase.replace("a", "o")</code></td><td><code>'Holo, Ano'</code></td><td>Cambia unas letras por otras</td></tr>
+    <tr><td><code>frase.split()</code></td><td><code>['Hola,', 'Ana']</code></td><td>Lo parte por los espacios</td></tr>
+    <tr><td><code>"-".join(["a", "b", "c"])</code></td><td><code>'a-b-c'</code></td><td>Une una lista en un texto</td></tr>
+  </table></div>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-aprobados">
+    <h3>Ejercicio 7.1 · Aprobados y suspensos</h3>
+    <p>Con la lista de notas <code>[4.5, 7, 9.2, 3, 5]</code>, haz otras dos, una con las aprobadas y otra con las suspensas. Di cuántas hay en cada una.</p>
+    <pre class="salida"><code>3 aprobados: [7, 9.2, 5]
+2 suspensos: [4.5, 3]</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>aprobados.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:aprobados}}
+        <p>Se empieza con las dos listas vacías y se va añadiendo. No hace falta un contador, porque <code>len</code> ya dice cuántas hay.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-mayor-y-menor">
+    <h3>Ejercicio 7.2 · El mayor y el menor</h3>
+    <p>Haz una función que reciba una lista y devuelva el número más grande y el más pequeño, sin usar <code>max</code> ni <code>min</code>. Pruébala con <code>[7, 12, 3, 9]</code>.</p>
+    <pre class="salida"><code>Mayor: 12. Menor: 3</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>mayor_y_menor.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:mayor_y_menor}}
+        <div class="tabla"><table class="traza">
+    <tr><th>Vuelta</th><th>numero</th><th>mayor</th><th>menor</th></tr>
+    <tr><td>1</td><td>7</td><td>7</td><td>7</td></tr>
+    <tr><td>2</td><td>12</td><td>12</td><td>7</td></tr>
+    <tr><td>3</td><td>3</td><td>12</td><td>3</td></tr>
+    <tr><td>4</td><td>9</td><td>12</td><td>3</td></tr>
+  </table></div>
+        <p>Las dos variables empiezan con el primero de la lista. Si <code>menor</code> empezara en 0, con esta lista diría que el menor es 0, que ni siquiera está.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-sin-repetidos">
+    <h3>Ejercicio 7.3 · Quitar los repetidos</h3>
+    <p>Haz una función que reciba una lista y devuelva otra con los mismos elementos, pero sin repetir y en el mismo orden. Pruébala con <code>[3, 5, 3, 8, 5, 5, 1]</code>.</p>
+    <pre class="salida"><code>[3, 5, 8, 1]</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>sin_repetidos.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:sin_repetidos}}
+        <p>También se podría ir borrando de la misma lista mientras se recorre, pero no lo hagas: al quitar uno, los demás se mueven un sitio y el bucle se salta el siguiente.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-vocales">
+    <h3>Ejercicio 7.4 · Contar las vocales</h3>
+    <p>Pide un texto y di cuántas vocales tiene. Cuentan también las mayúsculas y las que llevan tilde.</p>
+    <pre class="salida"><code>Texto: <kbd>Málaga en invierno</kbd>
+Tiene 8 vocales</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>vocales.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:vocales}}
+        <p><code>in</code> mira si la letra está dentro de otro texto. Es mucho más corto que comparar con cada vocal.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-palindromo">
+    <h3>Ejercicio 7.5 · El palíndromo</h3>
+    <p>Un palíndromo se lee igual del derecho que del revés. Pide una frase y di si lo es, sin tener en cuenta los espacios, los signos ni las tildes.</p>
+    <pre class="salida"><code>Frase: <kbd>Dábale arroz a la zorra el abad</kbd>
+Se lee igual del derecho que del revés</code></pre>
+    <pre class="salida"><code>Frase: <kbd>Mañana es martes</kbd>
+No es un palíndromo</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>palindromo.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:palindromo}}
+        <p>Sin la función de las tildes, la primera frase no salía. La <code>á</code> del principio y la <code>a</code> del final son letras distintas para Python. <code>limpio[::-1]</code> es el texto del revés, y se explica en <a href="/guia-python/slicing/">slicing</a>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-burbuja">
+    <h3>Ejercicio 7.6 · Ordenar con la burbuja</h3>
+    <p>Ordena una lista de menor a mayor sin <code>sort</code> ni <code>sorted</code>. Compara cada número con el que tiene al lado y cámbialos de sitio si están al revés. Al acabar, vuelve a empezar. Pruébalo con <code>[5, 2, 8, 1]</code>.</p>
+    <pre class="salida"><code>[1, 2, 5, 8]</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>burbuja.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:burbuja}}
+        <p>Así queda la lista después de cada pasada:</p>
+        <div class="tabla"><table class="traza">
+    <tr><th>Vuelta</th><th>lista</th></tr>
+    <tr><td>1</td><td>[1, 2, 5, 8]</td></tr>
+    <tr><td>2</td><td>[1, 2, 5, 8]</td></tr>
+    <tr><td>3</td><td>[1, 2, 5, 8]</td></tr>
+  </table></div>
+        <p>En la primera pasada el más grande llega al final y ya no hay que volver a mirarlo. Por eso en cada pasada se compara uno menos.</p>
+      </div>
+    </details>
+  </section>
+
+</article>
+
+<!-- Capítulo 8: slicing. El visor lo lleva js/slicing.js -->
+<article data-ruta="slicing" data-nombre="Slicing"
+  data-titulo="Slicing en Python, con un visor para probarlo"
+  data-descripcion="Cómo coger un trozo de una lista o de un texto en Python con [inicio:fin:paso], qué son los índices negativos y un visor para ver qué letras coge cada uno.">
+  <p class="antetitulo">Capítulo 8</p>
+  <h1>Slicing: coger un trozo</h1>
+  <p class="entradilla">Con <code>texto[inicio:fin:paso]</code> se coge un trozo de un texto o de una lista. Se escribe rápido, pero al principio cuesta saber qué letras entran.</p>
+
+  <h2>Las posiciones</h2>
+  <p>Cada letra tiene dos números. Uno se cuenta desde el principio, empezando en 0, y el otro desde el final, empezando en −1:</p>
+  <div class="tabla"><table class="posiciones">
+    <tr><th>Desde el principio</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+    <tr><th>Letra</th><td><b>t</b></td><td><b>e</b></td><td><b>c</b></td><td><b>l</b></td><td><b>a</b></td><td><b>d</b></td><td><b>o</b></td></tr>
+    <tr><th>Desde el final</th><td>−7</td><td>−6</td><td>−5</td><td>−4</td><td>−3</td><td>−2</td><td>−1</td></tr>
+  </table></div>
+
+  <h2>inicio, fin y paso</h2>
+  <p>Con <code>texto = "teclado"</code>:</p>
+  <div class="tabla"><table>
+    <tr><th>Código</th><th>Resultado</th><th>Se lee</th></tr>
+    <tr><td><code>texto[1:4]</code></td><td><code>'ecl'</code></td><td>Desde la 1 hasta la 4, sin coger la 4</td></tr>
+    <tr><td><code>texto[:4]</code></td><td><code>'tecl'</code></td><td>Las cuatro primeras</td></tr>
+    <tr><td><code>texto[4:]</code></td><td><code>'ado'</code></td><td>Desde la 4 hasta el final</td></tr>
+    <tr><td><code>texto[-3:]</code></td><td><code>'ado'</code></td><td>Las tres últimas</td></tr>
+    <tr><td><code>texto[:-1]</code></td><td><code>'teclad'</code></td><td>Todo menos la última</td></tr>
+    <tr><td><code>texto[::2]</code></td><td><code>'tcao'</code></td><td>Una sí y otra no</td></tr>
+    <tr><td><code>texto[::-1]</code></td><td><code>'odalcet'</code></td><td>Del revés</td></tr>
+    <tr><td><code>texto[5:2]</code></td><td><code>''</code></td><td>Nada: el inicio está después del fin</td></tr>
+    <tr><td><code>texto[2:100]</code></td><td><code>'clado'</code></td><td>No da error aunque se pase</td></tr>
+  </table></div>
+  <ul>
+    <li>El <code>fin</code> no entra, igual que en <code>range</code>.</li>
+    <li>Lo que se deja vacío va hasta la punta.</li>
+    <li>Con listas funciona igual y sale otra lista. <code>[7, 4, 9][:2]</code> es <code>[7, 4]</code>.</li>
+  </ul>
+  <div class="aviso cuidado"><strong>texto[100] sí da error</strong><p>Al coger un trozo no pasa nada si te sales. Al pedir una sola posición que no existe sale un <code>IndexError</code>.</p></div>
+
+  <h2>Visor de slicing</h2>
+  <p>Cambia el texto o los números. Las letras que entran salen marcadas, y debajo está el orden en que las coge.</p>
+  <noscript><div class="aviso cuidado"><strong>Hace falta JavaScript</strong><p>Sin él solo se ve el ejemplo.</p></div></noscript>
+  <form class="calculadora cortador" id="visor">
+    <p class="cortador__texto"><label for="vis-texto">Texto</label><input id="vis-texto" name="texto" value="teclado" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false"></p>
+    <p><label for="vis-inicio">Inicio</label><input id="vis-inicio" name="inicio" value="1" maxlength="4" autocomplete="off"></p>
+    <p><label for="vis-fin">Fin</label><input id="vis-fin" name="fin" value="6" maxlength="4" autocomplete="off"></p>
+    <p><label for="vis-paso">Paso</label><input id="vis-paso" name="paso" value="2" maxlength="4" autocomplete="off"></p>
+    <p class="calculadora__error" role="alert" hidden></p>
+  </form>
+  <div id="vis-resultado">
+    <pre class="salida"><code id="vis-codigo" role="status">texto[1:6:2]  →  'eld'</code></pre>
+    <div class="tabla"><table class="posiciones" id="vis-tabla"><tr><th>Desde el principio</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><th>Letra</th><td>t</td><td class="coge">e</td><td>c</td><td class="coge">l</td><td>a</td><td class="coge">d</td><td>o</td></tr><tr><th>Desde el final</th><td>−7</td><td>−6</td><td>−5</td><td>−4</td><td>−3</td><td>−2</td><td>−1</td></tr></table></div>
+    <p id="vis-orden">Coge las posiciones 1, 3 y 5.</p>
+  </div>
+  <p class="nota">Inicio, fin y paso pueden quedarse vacíos o ser negativos. Lo que escribes no se manda a ningún sitio.</p>
+  <script src="/guia-python/js/slicing.js?v=20261225" defer></script>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-que-sale">
+    <h3>Ejercicio 8.1 · ¿Qué sale?</h3>
+    <p>Con <code>palabra = "servidor"</code>, escribe en papel lo que da cada uno: <code>palabra[:3]</code>, <code>palabra[3:6]</code>, <code>palabra[-4:]</code>, <code>palabra[1::3]</code>, <code>palabra[::-2]</code> y <code>palabra[6:2:-1]</code>.</p>
+    <details class="solucion">
+      <summary>Ver la respuesta</summary>
+      <div class="respuesta">
+  <div class="tabla"><table>
+    <tr><th>Código</th><th>Resultado</th><th>Por qué</th></tr>
+    <tr><td><code>palabra[:3]</code></td><td><code>'ser'</code></td><td>Posiciones 0, 1 y 2</td></tr>
+    <tr><td><code>palabra[3:6]</code></td><td><code>'vid'</code></td><td>Posiciones 3, 4 y 5</td></tr>
+    <tr><td><code>palabra[-4:]</code></td><td><code>'idor'</code></td><td>Las cuatro últimas</td></tr>
+    <tr><td><code>palabra[1::3]</code></td><td><code>'eir'</code></td><td>Posiciones 1, 4 y 7</td></tr>
+    <tr><td><code>palabra[::-2]</code></td><td><code>'rdve'</code></td><td>Desde el final y de dos en dos: 7, 5, 3 y 1</td></tr>
+    <tr><td><code>palabra[6:2:-1]</code></td><td><code>'odiv'</code></td><td>Hacia atrás desde la 6, sin llegar a la 2</td></tr>
+  </table></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-telefono">
+    <h3>Ejercicio 8.2 · Tapar un teléfono</h3>
+    <p>Pide un teléfono y enséñalo con asteriscos, menos las tres últimas cifras.</p>
+    <pre class="salida"><code>Teléfono: <kbd>600123456</kbd>
+******456</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>ocultar_telefono.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:ocultar_telefono}}
+        <p>El teléfono se deja como texto. No se va a sumar nada con él, y así se puede coger un trozo.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-iniciales">
+    <h3>Ejercicio 8.3 · Las iniciales</h3>
+    <p>Pide un nombre completo y saca sus iniciales en mayúscula, con un punto detrás de cada una.</p>
+    <pre class="salida"><code>Nombre completo: <kbd>ada lovelace byron</kbd>
+A.L.B.</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>iniciales.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:iniciales}}
+        <p><code>split()</code> da la lista de palabras y <code>palabra[0]</code> es la primera letra de cada una. Si hay dos espacios seguidos, <code>split()</code> no hace caso y también sale bien.</p>
+      </div>
+    </details>
+  </section>
+
+</article>
+
+<!-- Capítulo 9: diccionarios -->
+<article data-ruta="diccionarios" data-nombre="Diccionarios"
+  data-titulo="Ejercicios de diccionarios en Python resueltos"
+  data-descripcion="Ejercicios de diccionarios en Python con la solución: contar palabras, una lista de la compra, la nota más alta y una agenda con menú. Y cómo evitar el KeyError.">
+  <p class="antetitulo">Capítulo 9</p>
+  <h1>Diccionarios</h1>
+  <p class="entradilla">En una lista los datos se buscan por su posición. En un diccionario, por su nombre, que se llama clave.</p>
+
+  <h2>Crear, cambiar y borrar</h2>
+  <pre data-lenguaje="python"><code>notas = {"Ana": 7.5, "Hugo": 4}
+notas["Lola"] = 9
+notas["Hugo"] = 5
+del notas["Ana"]
+print(notas)
+print(len(notas))</code></pre>
+  <pre class="salida"><code>{'Hugo': 5, 'Lola': 9}
+2</code></pre>
+  <p>Añadir y cambiar se escriben igual. Si la clave no está, la crea, y si ya está, cambia el valor. Por eso no puede haber dos claves iguales.</p>
+
+  <h2>Recorrerlo</h2>
+  <pre data-lenguaje="python"><code>notas = {"Lola": 9, "Hugo": 5}
+
+for nombre in notas:
+    print(nombre)
+
+for nombre, nota in notas.items():
+    print(f"{nombre} tiene un {nota}")</code></pre>
+  <pre class="salida"><code>Lola
+Hugo
+Lola tiene un 9
+Hugo tiene un 5</code></pre>
+  <p>El <code>for</code> a secas da las claves. Con <code>items()</code> salen la clave y el valor a la vez, y con <code>values()</code>, solo los valores.</p>
+
+  <h2>Cuando la clave no está</h2>
+  <pre data-lenguaje="python"><code>notas = {"Lola": 9, "Hugo": 5}
+print(notas["Marta"])</code></pre>
+  <pre class="salida"><code>Traceback (most recent call last):
+  File "programa.py", line 2, in &lt;module&gt;
+    print(notas["Marta"])
+          ~~~~~^^^^^^^^^
+KeyError: 'Marta'</code></pre>
+  <p>El programa se para. Hay dos formas de evitarlo:</p>
+  <pre data-lenguaje="python"><code>notas = {"Lola": 9, "Hugo": 5}
+
+if "Marta" in notas:
+    print(notas["Marta"])
+
+print(notas.get("Marta", "No está"))</code></pre>
+  <pre class="salida"><code>No está</code></pre>
+  <p><code>in</code> mira las claves, no los valores. A <code>get</code> se le dice qué tiene que devolver si no la encuentra. Si no se le dice nada, devuelve <code>None</code>.</p>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-contar-palabras">
+    <h3>Ejercicio 9.1 · Contar las palabras</h3>
+    <p>Pide una frase y di cuántas veces sale cada palabra.</p>
+    <pre class="salida"><code>Frase: <kbd>si no lo sé no lo pongo</kbd>
+si: 1
+no: 2
+lo: 2
+sé: 1
+pongo: 1</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>contar_palabras.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:contar_palabras}}
+        <p>La primera vez que sale una palabra no está en el diccionario, y <code>veces[palabra] += 1</code> daría un <code>KeyError</code>. Con <code>get</code> se queda en una línea: <code>veces[palabra] = veces.get(palabra, 0) + 1</code>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-compra">
+    <h3>Ejercicio 9.2 · La lista de la compra</h3>
+    <p>En un diccionario están los precios de una tienda y en otro, cuánto quieres de cada cosa. Calcula el total y avisa de lo que no venden.</p>
+  <pre data-lenguaje="python"><code>precios = {"pan": 1.2, "leche": 0.95, "huevos": 2.4, "café": 3.1}
+compra = {"pan": 2, "leche": 6, "queso": 1}</code></pre>
+    <pre class="salida"><code>No hay queso
+Total: 8.10 €</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>lista_compra.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:lista_compra}}
+        <p>Se recorre la compra, y con la misma clave se busca el precio en el otro diccionario.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-mejor-nota">
+    <h3>Ejercicio 9.3 · La nota más alta</h3>
+    <p>Con un diccionario de alumnos y notas, di cuál es la más alta y quién la tiene. Puede haber más de uno.</p>
+  <pre data-lenguaje="python"><code>notas = {"Ana": 7.5, "Hugo": 4, "Lola": 9.1, "Iván": 9.1}</code></pre>
+    <pre class="salida"><code>La nota más alta es un 9.1
+- Lola
+- Iván</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>mejor_nota.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:mejor_nota}}
+        <p>Primero se busca la nota y después se recorre todo otra vez para ver quién la tiene. Así salen los dos que empatan.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-agenda">
+    <h3>Ejercicio 9.4 · Una agenda con menú</h3>
+    <p>Haz un menú para guardar, buscar y borrar teléfonos por el nombre. Se sale con un 0.</p>
+    <pre class="salida"><code>1. Guardar  2. Buscar  3. Borrar  0. Salir
+Opción: <kbd>1</kbd>
+Nombre: <kbd>Ana</kbd>
+Teléfono: <kbd>600111222</kbd>
+1. Guardar  2. Buscar  3. Borrar  0. Salir
+Opción: <kbd>2</kbd>
+Nombre: <kbd>Hugo</kbd>
+No está
+1. Guardar  2. Buscar  3. Borrar  0. Salir
+Opción: <kbd>2</kbd>
+Nombre: <kbd>Ana</kbd>
+600111222
+1. Guardar  2. Buscar  3. Borrar  0. Salir
+Opción: <kbd>0</kbd></code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>agenda.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:agenda}}
+        <p>Si se guarda dos veces el mismo nombre, se queda con el último teléfono. Los datos se pierden al cerrar el programa, porque solo están en la memoria.</p>
+      </div>
+    </details>
+  </section>
+
+</article>
+
+<!-- Capítulo 10: excepciones -->
+<article data-ruta="excepciones" data-nombre="Excepciones"
+  data-titulo="try y except en Python con ejercicios resueltos"
+  data-descripcion="Cómo se usan try, except, else, finally y raise en Python, en qué orden se ejecuta cada parte y cómo pedir un número hasta que lo escriban bien. Con ejercicios.">
+  <p class="antetitulo">Capítulo 10</p>
+  <h1>try y except</h1>
+  <p class="entradilla">Cuando algo falla, Python lanza una excepción y el programa se para. Con <code>try</code> se puede hacer otra cosa en vez de pararse.</p>
+
+  <h2>Cómo se escribe</h2>
+  <pre data-lenguaje="python"><code>try:
+    numero = int(input("Número: "))
+    print("El doble es", numero * 2)
+except ValueError:
+    print("Eso no es un número")
+
+print("El programa sigue")</code></pre>
+  <pre class="salida"><code>Número: <kbd>hola</kbd>
+Eso no es un número
+El programa sigue</code></pre>
+  <p>Lo que puede fallar va dentro del <code>try</code>. En cuanto falla una línea, salta al <code>except</code> y las que quedaban del <code>try</code> no se ejecutan.</p>
+
+  <h2>Qué parte se ejecuta</h2>
+  <div class="tabla"><table>
+    <tr><th>Parte</th><th>Si va bien</th><th>Si falla</th></tr>
+    <tr><td><code>try</code></td><td>Entera</td><td>Hasta la línea que falla</td></tr>
+    <tr><td><code>except</code></td><td>No</td><td>Sí, si es el error que dice</td></tr>
+    <tr><td><code>else</code></td><td>Sí</td><td>No</td></tr>
+    <tr><td><code>finally</code></td><td>Sí</td><td>Sí</td></tr>
+  </table></div>
+  <p><code>else</code> y <code>finally</code> no son obligatorios. El ejercicio 10.1 usa las cuatro.</p>
+
+  <h2>except sin nada detrás</h2>
+  <div class="aviso error"><strong>Un except vacío esconde los fallos</strong><p>Con <code>except:</code> a secas entra cualquier error, también los tuyos. En este ejemplo he escrito mal <code>numero</code> y el programa le echa la culpa al que teclea.</p></div>
+  <pre data-lenguaje="python"><code>try:
+    numero = int(input("Número: "))
+    print(numer * 2)
+except:
+    print("Eso no es un número")</code></pre>
+  <pre class="salida"><code>Número: <kbd>5</kbd>
+Eso no es un número</code></pre>
+  <p>Pon siempre qué error esperas. Si quieres verlos todos, usa <code>except Exception as error:</code> y enseña <code>error</code>.</p>
+
+  <h2>Lanzar un error con raise</h2>
+  <p>Una función puede avisar de que le han dado un dato que no vale. No tiene que enseñar nada, solo lanza la excepción, y el que la ha llamado decide qué hacer. Está en el ejercicio 10.3.</p>
+
+  <p class="nota">En Java se hace parecido: <a href="/guia-java/excepciones/">try y catch</a>.</p>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-dividir">
+    <h3>Ejercicio 10.1 · Dividir sin que se pare</h3>
+    <p>Pide dos números enteros y divídelos. Avisa si alguno no es un número o si el segundo es 0. Al final di siempre «Fin del programa».</p>
+    <pre class="salida"><code>Dividendo: <kbd>9</kbd>
+Divisor: <kbd>2</kbd>
+El resultado es 4.5
+Fin del programa</code></pre>
+    <pre class="salida"><code>Dividendo: <kbd>9</kbd>
+Divisor: <kbd>0</kbd>
+No se puede dividir entre 0
+Fin del programa</code></pre>
+    <pre class="salida"><code>Dividendo: <kbd>nueve</kbd>
+Eso no es un número entero
+Fin del programa</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>dividir.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:dividir}}
+        <p>Cada error tiene su <code>except</code> y su mensaje. En el tercer caso ni siquiera llega a pedir el divisor.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-pedir-entero">
+    <h3>Ejercicio 10.2 · Pedir un número hasta que esté bien</h3>
+    <p>Haz una función que pida un número entero y no pare hasta que lo sea. Úsala para pedir una edad.</p>
+    <pre class="salida"><code>Edad: <kbd>diez</kbd>
+Tiene que ser un número entero
+Edad: <kbd>9.5</kbd>
+Tiene que ser un número entero
+Edad: <kbd>19</kbd>
+El año que viene cumples 20</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>pedir_entero.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:pedir_entero}}
+        <p><code>while True</code> repite sin parar, y el <code>return</code> es lo que lo corta. Si <code>int</code> falla, no llega a hacer el <code>return</code>. Esta función vale para casi todos los ejercicios de la guía.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-poner-nota">
+    <h3>Ejercicio 10.3 · Una nota que no puede ser</h3>
+    <p>Haz una función que guarde la nota de un alumno en un diccionario. Si no está entre 0 y 10, tiene que lanzar un <code>ValueError</code>. Prueba con un 7 y con un 15.</p>
+    <pre class="salida"><code>La nota tiene que estar entre 0 y 10
+{'Ana': 7}</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>poner_nota.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:poner_nota}}
+        <p>Después del <code>raise</code> no se ejecuta nada más de la función, así que el 15 no se guarda.</p>
+      </div>
+    </details>
+  </section>
+
+</article>
+
+<!-- Capítulo 11: clases -->
+<article data-ruta="clases-y-objetos" data-nombre="Clases y objetos"
+  data-titulo="Ejercicios de clases y objetos en Python (POO)"
+  data-descripcion="Ejercicios de programación orientada a objetos en Python con la solución: atributos, métodos, __init__, __str__, listas de objetos y herencia, paso a paso.">
+  <p class="antetitulo">Capítulo 11</p>
+  <h1>Clases y objetos</h1>
+  <p class="entradilla">Una clase es el molde y los objetos son lo que sale de él. Cada objeto guarda sus propios datos y todos saben hacer lo mismo.</p>
+
+  <h2>Cómo se escribe</h2>
+  <pre data-lenguaje="python"><code>class Movil:
+    def __init__(self, marca, bateria):
+        self.marca = marca
+        self.bateria = bateria
+
+    def usar(self, horas):
+        self.bateria -= horas * 10
+
+
+mio = Movil("Nokia", 100)
+tuyo = Movil("Samsung", 60)
+mio.usar(3)
+print(mio.marca, mio.bateria)
+print(tuyo.marca, tuyo.bateria)</code></pre>
+  <pre class="salida"><code>Nokia 70
+Samsung 60</code></pre>
+  <ul>
+    <li><code>__init__</code> se ejecuta solo al crear el objeto y le pone sus datos.</li>
+    <li><code>self</code> es el objeto. En <code>mio.usar(3)</code>, <code>self</code> es <code>mio</code> y <code>horas</code> es 3.</li>
+    <li>Lo que lleva <code>self.</code> delante se queda guardado en el objeto. Lo demás se borra al acabar el método.</li>
+  </ul>
+
+  <h2>Olvidar self</h2>
+  <pre data-lenguaje="python"><code>class Movil:
+    def sonar():
+        print("Ring")
+
+
+Movil().sonar()</code></pre>
+  <pre class="salida"><code>Traceback (most recent call last):
+  File "programa.py", line 6, in &lt;module&gt;
+    Movil().sonar()
+    ~~~~~~~~~~~~~^^
+TypeError: Movil.sonar() takes 0 positional arguments but 1 was given</code></pre>
+  <p>Dice que <code>sonar</code> no necesita ningún dato y se le ha dado uno. Es el objeto, que se manda solo. Todos los métodos llevan <code>self</code> como primer parámetro, aunque no lo usen.</p>
+
+  <p class="nota">En Java hay que decir además si cada dato es público o privado: <a href="/guia-java/crear-clases/">crear clases en Java</a>.</p>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-rectangulo">
+    <h3>Ejercicio 11.1 · El rectángulo</h3>
+    <p>Haz una clase con el ancho y el alto de un rectángulo, un método que devuelva el área y otro que diga si es un cuadrado. Pruébala con uno de 48 por 27.</p>
+    <pre class="salida"><code>1296
+False</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>rectangulo.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:rectangulo}}
+        <p>Una comparación ya es <code>True</code> o <code>False</code>, así que se puede devolver tal cual, sin <code>if</code>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-hucha">
+    <h3>Ejercicio 11.2 · La hucha</h3>
+    <p>Haz una clase para una hucha con un objetivo. Tiene que poder meter dinero, que no puede ser 0 ni negativo, y decir cuánto falta. Al hacer <code>print</code> de la hucha tiene que salir algo que se entienda. Prueba con un objetivo de 300 € y mete 120 y 50.</p>
+    <pre class="salida"><code>170 € de 300 €
+Faltan 130 €</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>hucha.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:hucha}}
+        <p><code>dinero</code> empieza siempre en 0, así que no hace falta pedirlo al crear la hucha. <code>__str__</code> es lo que usa <code>print</code>. Sin él saldría algo como <code>&lt;__main__.Hucha object at 0x…&gt;</code>. El <code>max</code> es para que nunca falte dinero en negativo.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-canciones">
+    <h3>Ejercicio 11.3 · Una lista de canciones</h3>
+    <p>Haz una clase con el título y los segundos de una canción, y un método que dé la duración como 3:05. Mete en una lista tres, de 185, 242 y 63 segundos, enséñalas y di lo que duran en total.</p>
+    <pre class="salida"><code>Uno (3:05)
+Dos (4:02)
+Tres (1:03)
+En total, 8 min y 10 s</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>canciones.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:canciones}}
+        <p>En una lista se pueden guardar objetos, igual que números. El <code>:02</code> pone un cero delante si los segundos solo tienen una cifra.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-entradas">
+    <h3>Ejercicio 11.4 · La entrada joven</h3>
+    <p>Haz una clase <code>Entrada</code> con un evento y un precio. Después haz <code>EntradaJoven</code>, que además guarda la edad y tiene un 20 % de descuento para los menores de 26. Prueba las dos con un concierto de 30 € y alguien de 19 años.</p>
+    <pre class="salida"><code>Concierto: 30.00 €
+Concierto: 24.00 €</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>entradas.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:entradas}}
+        <p><code>EntradaJoven</code> hereda todo lo de <code>Entrada</code> y solo cambia el precio final. <code>super().__init__</code> llama al de arriba para no repetir las líneas que guardan el evento y el precio. El <code>__str__</code> está escrito una vez y sirve para las dos.</p>
+      </div>
+    </details>
+  </section>
+
+</article>
+
+<!-- Capítulo 12: los errores -->
+<article data-ruta="errores" data-nombre="Errores de Python"
+  data-titulo="Errores de Python: qué significa cada mensaje"
+  data-descripcion="IndentationError, NameError, TypeError, ValueError, IndexError… Qué significa cada error de Python, un programa que lo provoca y cómo se arregla.">
+  <p class="antetitulo">Capítulo 12</p>
+  <h1>Errores de Python y cómo se arreglan</h1>
+  <p class="entradilla">Los mensajes salen en inglés y asustan un poco, pero dicen la línea y el motivo. Se leen empezando por abajo.</p>
+
+  <h2>Cómo se lee un error</h2>
+  <pre data-lenguaje="python"><code>nombre = "Ana"
+edad = 19
+print("Hola, " + nombre + ". Tienes " + edad)</code></pre>
+  <pre class="salida"><code>Traceback (most recent call last):
+  File "programa.py", line 3, in &lt;module&gt;
+    print("Hola, " + nombre + ". Tienes " + edad)
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+TypeError: can only concatenate str (not "int") to str</code></pre>
+  <ul>
+    <li>La última línea dice qué ha pasado: <code>TypeError</code> es el tipo, y detrás va la explicación.</li>
+    <li>Más arriba están el fichero y el número de línea.</li>
+    <li>Las rayitas y los acentos marcan la parte que falla.</li>
+  </ul>
+  <p>Este sale por juntar un texto y un número con <code>+</code>. Se arregla con <code>str(edad)</code> o, mejor, con una f-string: <code>f"Hola, {nombre}. Tienes {edad}"</code>.</p>
+
+  <h2>Los que salen antes de empezar</h2>
+  <p>Con estos no se ejecuta ni la primera línea, porque Python no entiende lo que está escrito.</p>
+
+  <h3>SyntaxError: expected ':'</h3>
+  <pre data-lenguaje="python"><code>edad = 19
+if edad &gt;= 18
+    print("Mayor de edad")</code></pre>
+  <pre class="salida"><code>  File "programa.py", line 2
+    if edad &gt;= 18
+                 ^
+SyntaxError: expected ':'</code></pre>
+  <p>Faltan los dos puntos al final del <code>if</code>. Pasa lo mismo con <code>elif</code>, <code>else</code>, <code>for</code>, <code>while</code>, <code>def</code> y <code>class</code>.</p>
+
+  <h3>SyntaxError: '(' was never closed</h3>
+  <pre data-lenguaje="python"><code>print("Hola"
+print("Adiós")</code></pre>
+  <pre class="salida"><code>  File "programa.py", line 1
+    print("Hola"
+         ^
+SyntaxError: '(' was never closed</code></pre>
+  <p>Hay un paréntesis abierto que no se ha cerrado. Si marca una línea que está bien, mira la de antes.</p>
+
+  <h3>IndentationError: expected an indented block</h3>
+  <pre data-lenguaje="python"><code>edad = 19
+if edad &gt;= 18:
+print("Mayor de edad")</code></pre>
+  <pre class="salida"><code>  File "programa.py", line 3
+    print("Mayor de edad")
+    ^^^^^
+IndentationError: expected an indented block after 'if' statement on line 2</code></pre>
+  <p>Lo de dentro del <code>if</code> tiene que llevar cuatro espacios delante. Si dice <code>unindent does not match any outer indentation level</code>, hay una línea con más o menos espacios que las demás.</p>
+
+  <h2>Los que salen por el camino</h2>
+
+  <h3>NameError: name '…' is not defined</h3>
+  <pre data-lenguaje="python"><code>contador = 0
+print(Contador)</code></pre>
+  <pre class="salida"><code>Traceback (most recent call last):
+  File "programa.py", line 2, in &lt;module&gt;
+    print(Contador)
+          ^^^^^^^^
+NameError: name 'Contador' is not defined. Did you mean: 'contador'?</code></pre>
+  <p>Esa variable no existe con ese nombre. Las mayúsculas cuentan. También sale si se usa antes de darle un valor o si a un texto le faltan las comillas.</p>
+
+  <h3>ValueError: invalid literal for int() with base 10</h3>
+  <pre data-lenguaje="python"><code>precio = int(input("Precio: "))</code></pre>
+  <pre class="salida"><code>Precio: <kbd>4,5</kbd>
+Traceback (most recent call last):
+  File "programa.py", line 1, in &lt;module&gt;
+    precio = int(input("Precio: "))
+ValueError: invalid literal for int() with base 10: '4,5'</code></pre>
+  <p>Lo que se ha escrito no es un número entero. Para decimales hay que usar <code>float</code>, y con punto en vez de coma. Para que no se pare el programa está <a href="/guia-python/excepciones/#ej-pedir-entero">try y except</a>.</p>
+
+  <h3>TypeError: 'str' object cannot be interpreted as an integer</h3>
+  <pre data-lenguaje="python"><code>veces = input("¿Cuántas veces? ")
+for i in range(veces):
+    print("Hola")</code></pre>
+  <pre class="salida"><code>¿Cuántas veces? <kbd>5</kbd>
+Traceback (most recent call last):
+  File "programa.py", line 2, in &lt;module&gt;
+    for i in range(veces):
+             ~~~~~^^^^^^^
+TypeError: 'str' object cannot be interpreted as an integer</code></pre>
+  <p><code>input</code> da un texto y <code>range</code> quiere un número. Falta el <code>int()</code>.</p>
+
+  <h3>IndexError: list index out of range</h3>
+  <pre data-lenguaje="python"><code>notas = [7, 4, 9]
+print(notas[3])</code></pre>
+  <pre class="salida"><code>Traceback (most recent call last):
+  File "programa.py", line 2, in &lt;module&gt;
+    print(notas[3])
+          ~~~~~^^^
+IndexError: list index out of range</code></pre>
+  <p>La lista tiene tres elementos, pero están en las posiciones 0, 1 y 2. El último siempre es <code>len(notas) - 1</code>, o <code>notas[-1]</code>.</p>
+
+  <h3>KeyError</h3>
+  <pre data-lenguaje="python"><code>precios = {"pan": 1.2}
+print(precios["leche"])</code></pre>
+  <pre class="salida"><code>Traceback (most recent call last):
+  File "programa.py", line 2, in &lt;module&gt;
+    print(precios["leche"])
+          ~~~~~~~^^^^^^^^^
+KeyError: 'leche'</code></pre>
+  <p>Esa clave no está en el diccionario. Se arregla con <a href="/guia-python/diccionarios/#cuando-la-clave-no-esta"><code>in</code> o <code>get</code></a>.</p>
+
+  <h3>ZeroDivisionError: division by zero</h3>
+  <pre data-lenguaje="python"><code>notas = []
+print(sum(notas) / len(notas))</code></pre>
+  <pre class="salida"><code>Traceback (most recent call last):
+  File "programa.py", line 2, in &lt;module&gt;
+    print(sum(notas) / len(notas))
+          ~~~~~~~~~~~^~~~~~~~~~~~
+ZeroDivisionError: division by zero</code></pre>
+  <p>Se está dividiendo entre 0. Casi siempre es una media de una lista vacía. Se comprueba antes con un <code>if</code>.</p>
+
+  <h3>AttributeError: … object has no attribute</h3>
+  <pre data-lenguaje="python"><code>notas = [7, 4]
+notas.add(9)</code></pre>
+  <pre class="salida"><code>Traceback (most recent call last):
+  File "programa.py", line 2, in &lt;module&gt;
+    notas.add(9)
+    ^^^^^^^^^
+AttributeError: 'list' object has no attribute 'add'</code></pre>
+  <p>Ese tipo de dato no sabe hacer eso. En las listas es <code>append</code>. La versión 3.15 añade una pista al final del mensaje. Con una clase tuya, suele ser que falta <code>self.</code> delante del dato en <code>__init__</code>.</p>
+
+  <h3>TypeError: missing 1 required positional argument</h3>
+  <pre data-lenguaje="python"><code>def area(ancho, alto):
+    return ancho * alto
+
+
+print(area(3))</code></pre>
+  <pre class="salida"><code>Traceback (most recent call last):
+  File "programa.py", line 5, in &lt;module&gt;
+    print(area(3))
+          ~~~~^^^
+TypeError: area() missing 1 required positional argument: 'alto'</code></pre>
+  <p>A la función le falta un dato, y dice cuál.</p>
+
+  <h3>UnboundLocalError</h3>
+  <p>Sale al cambiar dentro de una función una variable de fuera. Está explicado en <a href="/guia-python/funciones/#las-variables-de-dentro-y-las-de-fuera">funciones</a>.</p>
+
+  <h2>El programa no da error, pero sale mal</h2>
+  <div class="tabla"><table>
+    <tr><th>Lo que pasa</th><th>Suele ser</th></tr>
+    <tr><td>5 más 3 da 53</td><td>Falta el <code>int()</code> en el <a href="/guia-python/variables-e-input/">input</a></td></tr>
+    <tr><td>Sale <code>None</code></td><td>La función hace <code>print</code> y no <a href="/guia-python/funciones/#print-no-es-return">return</a></td></tr>
+    <tr><td>Falta la última vuelta</td><td>El final de <a href="/guia-python/bucle-for/#los-numeros-de-range">range</a> no entra</td></tr>
+    <tr><td>El programa no acaba nunca</td><td>La condición del <a href="/guia-python/bucle-while/#for-o-while">while</a> no cambia</td></tr>
+    <tr><td>Entra siempre en el <code>if</code></td><td><a href="/guia-python/condicionales/#las-condiciones"><code>== "s" or "S"</code></a></td></tr>
+    <tr><td>Cambias una lista y cambia otra</td><td>Son <a href="/guia-python/listas-y-cadenas/#copiar-una-lista">la misma</a></td></tr>
+  </table></div>
+  <p>Para encontrar un fallo así, pon un <code>print</code> con las variables dentro del bucle y compáralo con la tabla que has hecho en papel.</p>
+</article>
+
+<!-- Capítulo 13: ejercicios que lo juntan todo -->
+<article data-ruta="como-los-de-examen" data-nombre="Como los de examen"
+  data-titulo="Ejercicios de examen de Python: cifrado César y 3 más"
+  data-descripcion="Cuatro ejercicios de Python como los de examen, resueltos: comprobar una contraseña, el cifrado César, las notas de una clase y una máquina de bebidas con clases.">
+  <p class="antetitulo">Capítulo 13</p>
+  <h1>Ejercicios como los de examen</h1>
+  <p class="entradilla">Estos juntan varias cosas a la vez. Antes de escribir, decide qué funciones vas a hacer, qué recibe cada una y qué devuelve.</p>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-contrasena">
+    <h3>Ejercicio 13.1 · Comprobar una contraseña</h3>
+    <p>Haz una función que reciba una contraseña y devuelva una lista con lo que está mal: que tenga menos de 8 letras, que no tenga mayúsculas o que no tenga números. El programa la pide hasta que la lista está vacía.</p>
+    <pre class="salida"><code>Contraseña: <kbd>hola</kbd>
+No vale: tiene menos de 8 letras, no tiene mayúsculas, no tiene números
+Contraseña: <kbd>holahola7</kbd>
+No vale: no tiene mayúsculas
+Contraseña: <kbd>Hola2026</kbd>
+Contraseña cambiada</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>contrasena.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:contrasena}}
+        <p>Si al pasarla a minúsculas no cambia nada, es que no tenía ninguna mayúscula. La función no hace ningún <code>print</code>. Al devolver una lista, el programa puede enseñar los fallos y también saber si hay alguno.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-cesar">
+    <h3>Ejercicio 13.2 · El cifrado César</h3>
+    <p>Este cifrado cambia cada letra por la que está unas posiciones después en el abecedario. Con un salto de 3, la <code>a</code> pasa a ser <code>d</code>, y después de la <code>z</code> se sigue por la <code>a</code>. Haz una función para cifrar y úsala también para descifrar. Prueba con «Mañana hay examen».</p>
+    <pre class="salida"><code>odqdpd kdb hadohp
+mañana hay examen</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>cesar.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:cesar}}
+        <p>El resto de dividir entre 27 es lo que hace que después de la <code>z</code> se vuelva a la <code>a</code>. Para descifrar vale la misma función con el salto en negativo. La letra con tilde no está en el abecedario y se quedaría sin cifrar.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-notas-clase">
+    <h3>Ejercicio 13.3 · Las notas de la clase</h3>
+    <p>En un diccionario están los alumnos y, para cada uno, la lista de sus notas. Enseña la media de cada uno en columnas, di si aprueba y, al final, quiénes tienen que recuperar.</p>
+  <pre data-lenguaje="python"><code>clase = {
+    "Ana": [7, 8.5, 6],
+    "Hugo": [3, 5.5, 4],
+    "Lola": [9, 10, 8.5],
+}</code></pre>
+    <pre class="salida"><code>Ana     7.17 aprueba
+Hugo    4.17 suspende
+Lola    9.17 aprueba
+Tienen que recuperar: Hugo</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>notas_clase.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:notas_clase}}
+        <p>La media se calcula en una función porque hace falta en dos sitios. Los datos van al final, después de las funciones, y así se pueden cambiar sin tocar nada más.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-maquina">
+    <h3>Ejercicio 13.4 · La máquina de bebidas</h3>
+    <p>Haz una clase para una máquina. Se rellena con un producto, su precio y cuántos hay. Al comprar se le dice el producto y el dinero, y devuelve el cambio. Tiene que lanzar un error si no vende ese producto, si se ha acabado o si falta dinero, y saber cuánto hay en la caja.</p>
+    <p>Prueba con un agua a 0,80 € y cinco zumos a 1,50 €. Compra dos aguas y un zumo dando 1 € en cada compra, y después un café con 2 €.</p>
+    <pre class="salida"><code>agua: cambio 0.20 €
+No queda agua
+Faltan 0.50 €
+No vendo café
+En la caja hay 0.80 €</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>maquina.py</span></summary>
+      <div class="respuesta">
+        {{PROGRAMA:maquina}}
+        <p>Las comprobaciones van antes de tocar nada. Si se restara el producto al principio y después faltara dinero, la máquina se quedaría con uno de menos sin haberlo vendido.</p>
+      </div>
+    </details>
+  </section>
+
+</article>

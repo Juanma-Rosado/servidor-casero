@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejercicios de funciones en Python resueltos</title>
+<meta name="description" content="Ejercicios de funciones en Python con la solución: parámetros, return, valores por defecto, números primos y un menú sin variables globales. Y por qué sale None.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-python/funciones/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Ejercicios de funciones en Python resueltos">
+<meta property="og:description" content="Ejercicios de funciones en Python con la solución: parámetros, return, valores por defecto, números primos y un menú sin variables globales. Y por qué sale None.">
+<meta property="og:url" content="https://juanmarosado.com/guia-python/funciones/">
+<meta property="og:image" content="https://juanmarosado.com/guia-python/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: ejercicios de Python resueltos, de fácil a difícil">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Ejercicios de funciones en Python resueltos",
+      "description": "Ejercicios de funciones en Python con la solución: parámetros, return, valores por defecto, números primos y un menú sin variables globales. Y por qué sale None.",
+      "image": "https://juanmarosado.com/guia-python/img/og.png",
+      "url": "https://juanmarosado.com/guia-python/funciones/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-python/funciones/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ejercicios de Python",
+          "item": "https://juanmarosado.com/guia-python/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Funciones",
+          "item": "https://juanmarosado.com/guia-python/funciones/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-python/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Funciones</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Ejercicios de Python</p>
+    <p class="lateral__subtitulo">Resueltos y explicados</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-python/"><span class="numero">00</span><span>Lista de ejercicios</span></a></li>
+      <li><a href="/guia-python/variables-e-input/"><span class="numero">01</span><span>Variables e input</span></a></li>
+      <li><a href="/guia-python/condicionales/"><span class="numero">02</span><span>Condicionales</span></a></li>
+      <li><a href="/guia-python/bucle-for/"><span class="numero">03</span><span>Bucle for</span></a></li>
+      <li><a href="/guia-python/bucle-while/"><span class="numero">04</span><span>Bucle while</span></a></li>
+      <li><a href="/guia-python/piramide-de-asteriscos/"><span class="numero">05</span><span>Figuras con asteriscos</span></a></li>
+      <li><a href="/guia-python/funciones/" aria-current="page"><span class="numero">06</span><span>Funciones</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#como-se-escribe">Cómo se escribe</a></li>
+          <li><a href="#print-no-es-return">print no es return</a></li>
+          <li><a href="#las-variables-de-dentro-y-las-de-fuera">Las variables de dentro y las de fuera</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-descuento">6.1 · El precio con descuento</a></li>
+          <li><a href="#ej-primos">6.2 · Los números primos</a></li>
+          <li><a href="#ej-temperaturas">6.3 · Celsius y Fahrenheit</a></li>
+          <li><a href="#ej-menu">6.4 · Un menú para los ahorros</a></li>
+        </ol></li>
+      <li><a href="/guia-python/listas-y-cadenas/"><span class="numero">07</span><span>Listas y cadenas</span></a></li>
+      <li><a href="/guia-python/slicing/"><span class="numero">08</span><span>Slicing</span></a></li>
+      <li><a href="/guia-python/diccionarios/"><span class="numero">09</span><span>Diccionarios</span></a></li>
+      <li><a href="/guia-python/excepciones/"><span class="numero">10</span><span>Excepciones</span></a></li>
+      <li><a href="/guia-python/clases-y-objetos/"><span class="numero">11</span><span>Clases y objetos</span></a></li>
+      <li><a href="/guia-python/errores/"><span class="numero">12</span><span>Errores de Python</span></a></li>
+      <li><a href="/guia-python/como-los-de-examen/"><span class="numero">13</span><span>Como los de examen</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-python/">Ejercicios de Python</a> › Funciones</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 6</p>
+  <h1>Funciones</h1>
+  <p class="entradilla">Una función es un trozo de programa con nombre. Se escribe una vez y se usa las que haga falta, con datos distintos.</p>
+
+  <h2 id="como-se-escribe">Cómo se escribe</h2>
+  <pre data-lenguaje="python"><code>def area(ancho, alto):
+    return ancho * alto
+
+
+print(area(3, 4))
+print(area(10, 2.5))</code></pre>
+  <pre class="salida"><code>12
+25.0</code></pre>
+  <ul>
+    <li><code>ancho</code> y <code>alto</code> son los parámetros, lo que la función necesita.</li>
+    <li><code>return</code> devuelve el resultado y termina la función.</li>
+    <li>La función tiene que estar escrita antes de usarla.</li>
+  </ul>
+
+  <h2 id="print-no-es-return">print no es return</h2>
+  <p>Una función que solo hace <code>print</code> enseña el resultado, pero no lo devuelve. Al guardarlo en una variable queda <code>None</code>, que es «nada»:</p>
+  <pre data-lenguaje="python"><code>def doble(numero):
+    print(numero * 2)
+
+
+resultado = doble(5)
+print("Guardado:", resultado)</code></pre>
+  <pre class="salida"><code>10
+Guardado: None</code></pre>
+  <p>Es mejor que la función devuelva el dato y que el <code>print</code> esté fuera. Así el resultado se puede usar en otra cuenta.</p>
+
+  <h2 id="las-variables-de-dentro-y-las-de-fuera">Las variables de dentro y las de fuera</h2>
+  <p>Una función puede leer una variable de fuera, pero al cambiarla Python cree que es otra, de dentro:</p>
+  <pre data-lenguaje="python"><code>puntos = 10
+
+
+def ganar():
+    puntos += 5
+
+
+ganar()</code></pre>
+  <pre class="salida"><code>Traceback (most recent call last):
+  File "programa.py", line 8, in &lt;module&gt;
+    ganar()
+    ~~~~~^^
+  File "programa.py", line 5, in ganar
+    puntos += 5
+    ^^^^^^
+UnboundLocalError: cannot access local variable 'puntos' where it is not associated with a value</code></pre>
+  <p>En clase lo arreglábamos con <code>global puntos</code> en la primera línea de la función. Funciona, pero en un programa largo no se sabe quién cambia cada cosa. Es más claro pasar el dato y devolver el nuevo:</p>
+  <pre data-lenguaje="python"><code>def ganar(puntos):
+    return puntos + 5
+
+
+puntos = 10
+puntos = ganar(puntos)
+print(puntos)</code></pre>
+  <pre class="salida"><code>15</code></pre>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-descuento">
+    <h3>Ejercicio 6.1 · El precio con descuento</h3>
+    <p>Haz una función que reciba un precio y un descuento en porcentaje y devuelva lo que hay que pagar. Si no se le da el descuento, es 0. Pruébala con 60 €, sin descuento y con un 25 %.</p>
+    <pre class="salida"><code>60.0
+45.0</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>descuento.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>def precio_final(precio, descuento=0):
+    return precio - precio * descuento / 100
+
+
+print(precio_final(60))
+print(precio_final(60, 25))</code></pre>
+        <p><code>descuento=0</code> es un valor por defecto. Los parámetros que lo llevan van siempre los últimos.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-primos">
+    <h3>Ejercicio 6.2 · Los números primos</h3>
+    <p>Haz una función que diga si un número es primo y úsala para enseñar los que hay hasta el 50. Un primo solo se puede dividir entre 1 y entre él mismo, y el 1 no cuenta.</p>
+    <pre class="salida"><code>2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 </code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>es_primo.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>def es_primo(numero):
+    if numero &lt; 2:
+        return False
+    for i in range(2, numero):
+        if numero % i == 0:
+            return False
+    return True
+
+
+for numero in range(1, 51):
+    if es_primo(numero):
+        print(numero, end=" ")
+
+print()</code></pre>
+        <p>En cuanto encuentra un divisor, <code>return False</code> sale de la función y no mira más. El <code>return True</code> va fuera del bucle. Si lo pones dentro, en un <code>else</code>, dice que es primo después de probar solo con el 2, y el 9 saldría como primo.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-temperaturas">
+    <h3>Ejercicio 6.3 · Celsius y Fahrenheit</h3>
+    <p>Haz una función para cada conversión y un programa que pregunte los grados y en qué unidad están. De Celsius a Fahrenheit se multiplica por 9/5 y se suma 32.</p>
+    <pre class="salida"><code>Grados: <kbd>25</kbd>
+¿Celsius o Fahrenheit? (c/f): <kbd>c</kbd>
+25.0 °C son 77.0 °F</code></pre>
+    <pre class="salida"><code>Grados: <kbd>100</kbd>
+¿Celsius o Fahrenheit? (c/f): <kbd>f</kbd>
+100.0 °F son 37.8 °C</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>temperaturas.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>def a_fahrenheit(celsius):
+    return celsius * 9 / 5 + 32
+
+
+def a_celsius(fahrenheit):
+    return (fahrenheit - 32) * 5 / 9
+
+
+grados = float(input("Grados: "))
+unidad = input("¿Celsius o Fahrenheit? (c/f): ")
+
+if unidad == "c":
+    print(f"{grados} °C son {a_fahrenheit(grados):.1f} °F")
+else:
+    print(f"{grados} °F son {a_celsius(grados):.1f} °C")</code></pre>
+        <p>Las funciones no piden ni enseñan nada, solo hacen la cuenta. Así valen para cualquier otro programa.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-menu">
+    <h3>Ejercicio 6.4 · Un menú para los ahorros</h3>
+    <p>Haz un menú para meter y sacar dinero de una hucha, con una función para cada opción. No se puede sacar más de lo que hay. Después de cada operación enseña lo que queda.</p>
+    <pre class="salida"><code>1. Meter dinero
+2. Sacar dinero
+0. Salir
+Opción: <kbd>1</kbd>
+¿Cuánto metes? <kbd>50</kbd>
+Hay 50.00 €
+1. Meter dinero
+2. Sacar dinero
+0. Salir
+Opción: <kbd>2</kbd>
+¿Cuánto sacas? <kbd>80</kbd>
+No hay tanto
+Hay 50.00 €
+1. Meter dinero
+2. Sacar dinero
+0. Salir
+Opción: <kbd>2</kbd>
+¿Cuánto sacas? <kbd>20</kbd>
+Hay 30.00 €
+1. Meter dinero
+2. Sacar dinero
+0. Salir
+Opción: <kbd>0</kbd></code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>menu_ahorros.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>def menu():
+    print("1. Meter dinero")
+    print("2. Sacar dinero")
+    print("0. Salir")
+    return input("Opción: ")
+
+
+def meter(saldo, cantidad):
+    return saldo + cantidad
+
+
+def sacar(saldo, cantidad):
+    if cantidad &gt; saldo:
+        print("No hay tanto")
+        return saldo
+    return saldo - cantidad
+
+
+saldo = 0
+opcion = menu()
+
+while opcion != "0":
+    if opcion == "1":
+        cantidad = float(input("¿Cuánto metes? "))
+        saldo = meter(saldo, cantidad)
+    elif opcion == "2":
+        cantidad = float(input("¿Cuánto sacas? "))
+        saldo = sacar(saldo, cantidad)
+    else:
+        print("Esa opción no está")
+    print(f"Hay {saldo:.2f} €")
+    opcion = menu()</code></pre>
+        <p>Las funciones reciben el saldo y devuelven el nuevo, sin <code>global</code>. La opción se compara como texto. Con <code>int</code>, el programa se pararía si alguien escribe una letra.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-python/piramide-de-asteriscos/"><small>← Anterior</small>Figuras con asteriscos</a>
+    <a class="siguiente" href="/guia-python/listas-y-cadenas/"><small>Siguiente →</small>Listas y cadenas</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Ejercicios de Python resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

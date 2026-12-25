@@ -53,6 +53,10 @@ GUIAS = [
   ("/guia-active-directory/", "Active Directory en Windows Server 2025"),
   ("/guia-ubuntu-server/", "Ubuntu Server en VirtualBox"),
   ("/guia-subredes/", "subredes y VLSM paso a paso"),
+  ("/guia-planificacion-de-procesos/", "planificación de procesos con simulador"),
+  ("/guia-linux/", "comandos de Linux con ejercicios resueltos"),
+  ("/guia-cmd/", "comandos de CMD con ejercicios resueltos"),
+  ("/guia-python/", "ejercicios de Python resueltos"),
 ]
 
 
@@ -107,6 +111,11 @@ def crearSolucion(archivo, lenguaje, codigo):
   )
 
 
+# El código de una solución de Python, sin desplegable: va dentro de uno que lleva también explicación
+def crearPrograma(codigo):
+  return '<pre data-lenguaje="python"><code>' + html.escape(codigo.strip("\n"), quote=False) + '</code></pre>'
+
+
 # El resultado en vivo de un ejemplo de HTML, dentro de un iframe.
 # Con sandbox puede ejecutar su JavaScript, pero no puede tocar la guía.
 def crearVista(guia, nombre, alto, conSandbox):
@@ -121,12 +130,16 @@ def crearVista(guia, nombre, alto, conSandbox):
   )
 
 
-# Cambia {{CODIGO}}, {{EJEMPLO}} y {{VISTA}} por lo que toca
+# Cambia {{CODIGO}}, {{PROGRAMA}}, {{EJEMPLO}} y {{VISTA}} por lo que toca
 def ponerCodigo(guia, contenido):
   def ponerSolucion(coincidencia):
     archivo = coincidencia.group(1) + ".java"
     codigo = (guia["origen"] / "soluciones" / archivo).read_text(encoding="utf-8")
     return crearSolucion(archivo, "java", codigo)
+
+  def ponerPrograma(coincidencia):
+    archivo = coincidencia.group(1) + ".py"
+    return crearPrograma((guia["origen"] / "soluciones" / archivo).read_text(encoding="utf-8"))
 
   def ponerEjemplo(coincidencia):
     tipo, nombre, alto, sinSandbox = coincidencia.groups()
@@ -138,6 +151,7 @@ def ponerCodigo(guia, contenido):
 
   contenido = contenido.replace("{{REVISION}}", fechaLarga(guia["revisada"]))
   contenido = re.sub(r"\{\{CODIGO:(\w+)\}\}", ponerSolucion, contenido)
+  contenido = re.sub(r"\{\{PROGRAMA:(\w+)\}\}", ponerPrograma, contenido)
   return re.sub(r"\{\{(EJEMPLO|VISTA):([\w-]+):(\d+)(:sin-sandbox)?\}\}", ponerEjemplo, contenido)
 
 
@@ -147,7 +161,9 @@ def ponerIdentificadores(contenido):
     atributos, texto = coincidencia.groups()
     if "id=" in atributos:
       return coincidencia.group(0)
-    return '<h2 id="%s"%s>%s</h2>' % (crearIdentificador(quitarEtiquetas(texto)), atributos, texto)
+    # Un título puede llevar signos escritos como &gt;, que en el id no pintan nada
+    identificador = crearIdentificador(html.unescape(quitarEtiquetas(texto)))
+    return '<h2 id="%s"%s>%s</h2>' % (identificador, atributos, texto)
 
   return re.sub(r"<h2([^>]*)>(.*?)</h2>", ponerId, contenido, flags=re.S)
 

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crear usuarios en Active Directory con PowerShell y CSV</title>
-<meta name="description" content="Crea usuarios en Active Directory con New-ADUser, de uno en uno o desde un CSV, mételos en grupos y dales permisos. Con los errores que salen y su motivo.">
+<title>Crear usuarios masivos en Active Directory con PowerShell</title>
+<meta name="description" content="Crea usuarios en Active Directory con New-ADUser, de uno en uno o importando un CSV, mételos en grupos y dales permisos. Con los errores más comunes.">
 <!-- Google puede enseñar las capturas en grande -->
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://juanmarosado.com/guia-active-directory/usuarios-con-powershell/">
@@ -17,8 +17,8 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Juanma Rosado">
-<meta property="og:title" content="Crear usuarios en Active Directory con PowerShell y CSV">
-<meta property="og:description" content="Crea usuarios en Active Directory con New-ADUser, de uno en uno o desde un CSV, mételos en grupos y dales permisos. Con los errores que salen y su motivo.">
+<meta property="og:title" content="Crear usuarios masivos en Active Directory con PowerShell">
+<meta property="og:description" content="Crea usuarios en Active Directory con New-ADUser, de uno en uno o importando un CSV, mételos en grupos y dales permisos. Con los errores más comunes.">
 <meta property="og:url" content="https://juanmarosado.com/guia-active-directory/usuarios-con-powershell/">
 <meta property="og:image" content="https://juanmarosado.com/guia-active-directory/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -32,14 +32,14 @@
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "Crear usuarios en Active Directory con PowerShell y CSV",
-      "description": "Crea usuarios en Active Directory con New-ADUser, de uno en uno o desde un CSV, mételos en grupos y dales permisos. Con los errores que salen y su motivo.",
+      "headline": "Crear usuarios masivos en Active Directory con PowerShell",
+      "description": "Crea usuarios en Active Directory con New-ADUser, de uno en uno o importando un CSV, mételos en grupos y dales permisos. Con los errores más comunes.",
       "image": "https://juanmarosado.com/guia-active-directory/img/og.png",
       "url": "https://juanmarosado.com/guia-active-directory/usuarios-con-powershell/",
       "mainEntityOfPage": "https://juanmarosado.com/guia-active-directory/usuarios-con-powershell/",
       "inLanguage": "es",
       "datePublished": "2026-12-24",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "author": {
         "@type": "Person",
         "@id": "https://juanmarosado.com/#persona",
@@ -79,7 +79,7 @@
 <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
 <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/comun/css/fonts.css">
-<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
 <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body>
@@ -144,7 +144,7 @@ New-ADUser -Name "Eduardo Peláez" `
     <tr><td><code>-Enabled</code></td><td>Si no lo pones, la cuenta se crea deshabilitada</td></tr>
   </table></div>
   <div class="aviso cuidado"><strong>«La contraseña no cumple los requisitos»</strong>
-    <p>Por defecto pide tres de estos cuatro tipos: mayúsculas, minúsculas, números y símbolos. Tampoco puede llevar el nombre del usuario. Ojo, porque aunque salga el error la cuenta se queda creada, pero deshabilitada y sin contraseña. Si repites el comando dice <b>La cuenta especificada ya existe</b>. Se arregla así:</p>
+    <p>Por defecto pide 7 caracteres como mínimo y tres de estos cuatro tipos: mayúsculas, minúsculas, números y símbolos. Tampoco puede llevar el nombre del usuario. Ojo, porque aunque salga el error la cuenta se queda creada, pero deshabilitada y sin contraseña. Si repites el comando dice <b>La cuenta especificada ya existe</b>. Se arregla así:</p>
     <pre data-lenguaje="powershell"><code>Set-ADAccountPassword -Identity eduardo -Reset -NewPassword (Read-Host "Nueva" -AsSecureString)
 Enable-ADAccount -Identity eduardo</code></pre>
   </div>
@@ -155,7 +155,8 @@ Enable-ADAccount -Identity eduardo</code></pre>
 Lucía;Martín;lucia;Alumnado
 Íñigo;Núñez;inigo;Alumnado
 Carmen;Ortega;carmen;Alumnado</code></pre>
-  <p>Este script los recorre y crea el que falte. Si lo ejecutas dos veces no pasa nada, porque se salta los que ya están:</p>
+  <p>Este script los recorre y crea el que falte. Si lo ejecutas dos veces no pasa nada, porque se salta los que ya están. Mira solo una cosa: si se para porque la contraseña no cumple los requisitos, el primer usuario se queda creado a medias y la segunda vez se lo salta. A ese arréglalo con los dos comandos de arriba.</p>
+  <p>Guárdalo en el servidor como <code>crear-usuarios.ps1</code>. En el Bloc de notas, al guardar, elige la codificación <b>UTF-8 con BOM</b>, porque si no la ñ sale mal. Después, desde su carpeta, ejecuta <code>.\crear-usuarios.ps1</code>:</p>
   <!--email_off--><pre data-lenguaje="powershell"><code># Crea en el dominio los usuarios de un CSV separado por punto y coma
 $rutaCsv = "C:\usuarios.csv"
 $claveInicial = Read-Host "Contraseña inicial para todos" -AsSecureString
@@ -215,7 +216,7 @@ Remove-ADUser -Identity eduardo</code></pre>
     <li>En un grupo <b>global</b> se mete a personas: Directiva, Contabilidad, Técnicos.</li>
     <li>A un grupo <b>local de dominio</b> se le da permiso sobre algo: una impresora, una carpeta.</li>
   </ul>
-  <p>El global se mete dentro del local. Así, cuando entra alguien nuevo en Contabilidad, lo añades a un solo grupo y ya puede entrar en todas las carpetas que le tocan.</p>
+  <p>El global se mete dentro del local. Así, cuando entra alguien nuevo en Contabilidad, lo añades a un solo grupo y ya puede entrar en todas las carpetas que le tocan. Si tenía la sesión abierta, tiene que cerrarla y volver a entrar, porque Windows mira los grupos al iniciar sesión.</p>
   <pre data-lenguaje="powershell"><code># Las personas
 New-ADGroup -Name "Contabilidad" -GroupScope Global -GroupCategory Security
 Add-ADGroupMember -Identity "Contabilidad" -Members "lucia", "carmen"
@@ -254,12 +255,12 @@ Lucía Martín</code></pre>
       </a>
       <span><i>Active Directory en Windows Server 2025</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
     </p>
-    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
-    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
   </div>
   </div></main>
 </div>
-<script src="/js/main.js?v=20261126d"></script>
-<script src="/comun/js/guia.js?v=20261224"></script>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
 </body>
 </html>

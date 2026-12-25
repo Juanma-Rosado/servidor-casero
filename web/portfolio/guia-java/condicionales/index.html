@@ -39,7 +39,7 @@
       "mainEntityOfPage": "https://juanmarosado.com/guia-java/condicionales/",
       "inLanguage": "es",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "author": {
         "@type": "Person",
         "@id": "https://juanmarosado.com/#persona",
@@ -79,7 +79,7 @@
 <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
 <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/comun/css/fonts.css">
-<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
 <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body>
@@ -165,7 +165,7 @@ boolean laborable = !finDeSemana;</code></pre>
   <p>Con más de dos opciones se lee fatal. Ahí, mejor un <code>if</code>.</p>
 
   <h2 id="switch">switch</h2>
-  <p>Cuando hay que comparar una variable con muchos valores concretos, se lee mejor que una fila de <code>else if</code>. Funciona con enteros, caracteres y <code>String</code>. <code>default</code> recoge cualquier otro valor.</p>
+  <p>Cuando hay que comparar una variable con muchos valores concretos, se lee mejor que una fila de <code>else if</code>. Funciona con <code>int</code>, <code>char</code> y <code>String</code>, pero no con <code>long</code> ni con <code>double</code>. <code>default</code> recoge cualquier otro valor.</p>
   <pre data-lenguaje="java"><code>int opcion = 2;
 switch (opcion) {
   case 1:
@@ -218,6 +218,8 @@ IO.println("Pagas " + precio + " €");</code></pre>
     <tr><td>Un texto igual da <code>false</code></td><td>Lo has comparado con <code>==</code>. Va con <a href="/guia-java/clases-y-objetos/#por-que-falla-con-los-textos"><code>equals</code></a>.</td></tr>
     <tr><td>Un valor justo del límite no entra en ningún rango</td><td>Hay un hueco entre dos condiciones. Me pasó en el ejercicio 4.4.</td></tr>
   </table></div>
+
+  <p class="nota">En Python se hace parecido: <a href="/guia-python/condicionales/">if, elif y else</a>.</p>
 
   <h2 id="ejercicios">Ejercicios</h2>
 
@@ -283,13 +285,16 @@ La ecuación tiene 2 soluciones: 2.0 y 1.0</code></pre>
 
 }</code></pre>
     </details>
+    <div class="aviso error"><strong>Con a = 0 falla</strong>
+      <p>Sin <code>x²</code> ya no es de segundo grado. El programa divide entre <code>2 * a</code>, que es 0, y dice que las soluciones son <code>NaN</code> y <code>-Infinity</code>. Se arregla con un <code>if</code> delante que mire si <code>a</code> es 0.</p>
+    </div>
   </section>
 
   <section class="ejercicio" id="ej-meses">
     <h3>Ejercicio 4.3 · El nombre del mes</h3>
     <p>Pide un número del 1 al 12 y enseña el nombre del mes con un <code>switch</code>. Si el número no es válido, avisa. Truco: guarda el nombre en una variable y escribe el mensaje una sola vez, al final.</p>
     <pre class="salida"><code>NOMBRES DE MES
-Introduce un número entero del 1 al 12 y te diré que mes ocupa esa posición: <kbd>10</kbd>
+Introduce un número entero del 1 al 12 y te diré qué mes ocupa esa posición: <kbd>10</kbd>
 El mes con posición 10 tiene el nombre "Octubre"</code></pre>
     <details class="solucion">
       <summary>Ver mi solución <span>NombreMesesMejoradaApp.java</span></summary>
@@ -299,7 +304,7 @@ El mes con posición 10 tiene el nombre "Octubre"</code></pre>
 
   // Solicitamos la posición del mes
   int mes = Integer
-      .parseInt(IO.readln("Introduce un número entero del 1 al 12 y te diré que mes ocupa esa posición: "));
+      .parseInt(IO.readln("Introduce un número entero del 1 al 12 y te diré qué mes ocupa esa posición: "));
 
   // Programa principal con switch
   String nombre;
@@ -355,7 +360,8 @@ El mes con posición 10 tiene el nombre "Octubre"</code></pre>
 
   <section class="ejercicio" id="ej-imc">
     <h3>Ejercicio 4.4 · Índice de masa corporal</h3>
-    <p>Pide el peso en kilos y la altura en metros y calcula el IMC (<code>peso / altura²</code>). Según el valor, enseña su clasificación: menos de 16, ingreso por infrapeso; de 16 a 17, infrapeso; de 17 a 18, bajo peso; de 18 a 25, normal; de 25 a 30, obesidad de grado I; de 30 a 35, grado II; de 35 a 40, grado III, y más de 40, grado IV.</p>
+    <p>Pide el peso en kilos y la altura en metros y calcula el IMC (<code>peso / altura²</code>). Según el valor, enseña su clasificación: menos de 16, ingreso por infrapeso; de 16 a 17, infrapeso; de 17 a 18, bajo peso; de 18 a 25, normal; de 25 a 30, sobrepeso (obesidad de grado I); de 30 a 35, grado II; de 35 a 40, grado III, y más de 40, grado IV. El primer número de cada tramo entra y el último no: con 25 justos ya es grado I. Solo el 40 se queda en el grado III.</p>
+    <p class="nota">Es la tabla que nos dieron en clase. La OMS usa otros nombres: a partir de 25 es sobrepeso y a partir de 30, obesidad.</p>
     <pre class="salida"><code>PROGRAMA DE CÁLCULO DE ÍNDICE DE MASA CORPORAL
 Introduce tu peso (en kg): <kbd>52</kbd>
 Introduce tu altura (en metros): <kbd>1.75</kbd>
@@ -380,13 +386,13 @@ Su IMC es de 16.979591836734695, con un diagnóstico de infrapeso</code></pre>
     IO.println("Su IMC es de " + imc + ", con un diagnóstico de ingreso en hospital por infrapeso");
   } else if (imc &lt; 17) {
     IO.println("Su IMC es de " + imc + ", con un diagnóstico de infrapeso");
-  } else if (imc &lt;= 18) {
+  } else if (imc &lt; 18) {
     IO.println("Su IMC es de " + imc + ", con un diagnóstico de bajo peso");
-  } else if (imc &lt;= 25) {
+  } else if (imc &lt; 25) {
     IO.println("Su IMC es de " + imc + ", con un diagnóstico de peso normal (saludable)");
-  } else if (imc &lt;= 30) {
+  } else if (imc &lt; 30) {
     IO.println("Su IMC es de " + imc + ", con un diagnóstico de sobrepeso (obesidad de grado I)");
-  } else if (imc &lt;= 35) {
+  } else if (imc &lt; 35) {
     IO.println("Su IMC es de " + imc + ", con un diagnóstico de sobrepeso crónico (obesidad de grado II)");
   } else if (imc &lt;= 40) {
     IO.println("Su IMC es de " + imc + ", con un diagnóstico de obesidad premórbida (obesidad de grado III)");
@@ -418,12 +424,12 @@ Su IMC es de 16.979591836734695, con un diagnóstico de infrapeso</code></pre>
       </a>
       <span><i>Aprender Java desde cero</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. El código de las soluciones lo puedes copiar y usar como quieras.</span>
     </p>
-    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
-    <p>Otras guías: <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
   </div>
   </div></main>
 </div>
-<script src="/js/main.js?v=20261126d"></script>
-<script src="/comun/js/guia.js?v=20261224"></script>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
 </body>
 </html>

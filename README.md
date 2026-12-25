@@ -12,8 +12,12 @@ He escrito una guía paso a paso de cómo lo monté: https://juanmarosado.com/se
 | `web/portfolio/servidor/` | La guía del servidor, y dos páginas aparte: los avisos por Telegram y WordPress detrás del túnel | VM 103, `/srv/data/portfolio/servidor` |
 | `web/portfolio/guia-dual-w11-mint/` | La guía de dual boot de Windows 11 y Linux Mint, en un PC y en VirtualBox | VM 103, `/srv/data/portfolio/guia-dual-w11-mint` |
 | `web/portfolio/guia-active-directory/` | La guía de Active Directory con Windows Server 2025 | VM 103, `/srv/data/portfolio/guia-active-directory` |
-| `web/portfolio/guia-ubuntu-server/` | La guía de Ubuntu Server: IP fija, Webmin, Apache, FTP, DHCP y WordPress | VM 103, `/srv/data/portfolio/guia-ubuntu-server` |
+| `web/portfolio/guia-ubuntu-server/` | La guía de Ubuntu Server: IP fija, Webmin, Apache, FTP, DHCP, WordPress, cron, discos, cuotas y copias | VM 103, `/srv/data/portfolio/guia-ubuntu-server` |
 | `web/portfolio/guia-subredes/` | La guía de subredes y VLSM, con una calculadora | VM 103, `/srv/data/portfolio/guia-subredes` |
+| `web/portfolio/guia-linux/` | La guía de comandos de Linux, con una calculadora de permisos | VM 103, `/srv/data/portfolio/guia-linux` |
+| `web/portfolio/guia-cmd/` | La guía de comandos de CMD, con un probador de comodines | VM 103, `/srv/data/portfolio/guia-cmd` |
+| `web/portfolio/guia-planificacion-de-procesos/` | La guía de planificación de procesos, con un simulador | VM 103, `/srv/data/portfolio/guia-planificacion-de-procesos` |
+| `web/portfolio/guia-python/` | Los ejercicios de Python resueltos | VM 103, `/srv/data/portfolio/guia-python` |
 | `web/portfolio/guia-java/` | La guía para aprender Java desde cero | VM 103, `/srv/data/portfolio/guia-java` |
 | `web/portfolio/guia-html/` | La guía para aprender HTML desde cero, con los ejercicios funcionando | VM 103, `/srv/data/portfolio/guia-html` |
 | `web/portfolio/guia-entidad-relacion/` | La guía del modelo entidad-relación, con los diagramas en SVG | VM 103, `/srv/data/portfolio/guia-entidad-relacion` |

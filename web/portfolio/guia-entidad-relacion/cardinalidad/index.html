@@ -39,7 +39,7 @@
       "mainEntityOfPage": "https://juanmarosado.com/guia-entidad-relacion/cardinalidad/",
       "inLanguage": "es",
       "datePublished": "2026-12-24",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "author": {
         "@type": "Person",
         "@id": "https://juanmarosado.com/#persona",
@@ -79,7 +79,7 @@
 <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
 <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/comun/css/fonts.css">
-<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
 <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body>
@@ -130,7 +130,7 @@
     <li><b>Un</b> técnico, ¿cuántos equipos repara? Puede que ninguno, si acaba de llegar, y puede que muchos. Es <code>(0,N)</code> y se escribe al lado de <code>EQUIPO</code>.</li>
     <li><b>Un</b> equipo, ¿cuántos técnicos lo reparan? Al menos uno, y pueden ser varios. Es <code>(1,N)</code> y se escribe al lado de <code>TÉCNICO</code>.</li>
   </ol>
-  <p>El par se pone en el lado contrario al de la entidad por la que preguntas. Así el diagrama se lee seguido: un técnico repara de 0 a N equipos.</p>
+  <p>El par se pone en el lado contrario al de la entidad por la que preguntas. Así el diagrama se lee seguido: un técnico repara de 0 a N equipos. En los diagramas de clases el número va en el mismo lado: lo tienes en <a href="/guia-diagrama-de-clases/multiplicidad/">la multiplicidad en UML</a>.</p>
   <div class="aviso cuidado"><strong>Mira qué criterio usan en tu clase</strong><p>Hay libros que escriben el par en el otro lado, junto a la entidad por la que preguntas. El diagrama dice lo mismo, pero si mezclas los dos criterios sale al revés. En esta guía va siempre en el lado contrario, que es como lo he dado yo.</p></div>
 
   <h2 id="los-cuatro-pares-posibles">Los cuatro pares posibles</h2>
@@ -170,7 +170,7 @@
   <p>En una reflexiva el mínimo casi nunca es 1. Si pusieras que todo empleado tiene jefe, el jefe de todos necesitaría otro, y ese otro, y no acabarías nunca.</p>
 
   <h2 id="practica">Practica</h2>
-  <p>Saca la participación y la cardinalidad antes de abrir la solución. Lo que no diga el enunciado, supónlo tú.</p>
+  <p>Saca la participación y la cardinalidad antes de abrir la solución. Lo que no diga el enunciado, suponlo tú.</p>
   <section class="ejercicio" id="ej-cinco-relaciones">
     <h3>Ejercicio 1.1 · Cinco relaciones</h3>
     <ol>
@@ -214,12 +214,12 @@
       </a>
       <span><i>Modelo entidad-relación con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
     </p>
-    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
-    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
   </div>
   </div></main>
 </div>
-<script src="/js/main.js?v=20261126d"></script>
-<script src="/comun/js/guia.js?v=20261224"></script>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
 </body>
 </html>

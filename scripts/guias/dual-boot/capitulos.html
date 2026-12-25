@@ -42,7 +42,7 @@
   <p>Muchos PC con Windows 11 vienen con el disco cifrado aunque nadie lo haya pedido. Compruébalo en un Terminal como administrador:</p>
   <pre data-lenguaje="powershell"><code>manage-bde -status C:</code></pre>
   <figure class="captura"><img src="/guia-dual-w11-mint/img/pc-bitlocker.webp" width="1000" height="505" alt="Terminal con manage-bde -status C: y el resultado Cifrado en progreso, 93,8 %, con la protección desactivada" loading="lazy"><figcaption>Un Windows 11 recién instalado, con cuenta local. Nadie le ha pedido que cifre el disco.</figcaption></figure>
-  <p>Si en <b>Estado de conversión</b> pone <b>Totalmente descifrado</b>, pasa al siguiente punto. Si está cifrado, tienes dos opciones:</p>
+  <p>Si en <b>Estado de conversión</b> pone <b>Descifrado completo</b>, pasa al siguiente punto. Si está cifrado, tienes dos opciones:</p>
   <ul>
     <li>Quitarlo. Es lo más cómodo si vas a cambiar mucho de sistema. En <b>Configuración → Privacidad y seguridad → Cifrado de dispositivo</b>, o con <code>manage-bde -off C:</code>. Tarda un rato.</li>
     <li>Dejarlo y apuntar la clave de recuperación, porque Windows te la va a pedir. La enseña <code>manage-bde -protectors -get C:</code>, y si entras con una cuenta de Microsoft está también en <a href="https://account.microsoft.com/devices/recoverykey" target="_blank" rel="noopener">tu cuenta</a>.</li>
@@ -75,7 +75,7 @@ manage-bde -protectors -enable C:</code></pre>
     </li>
   </ol>
   <div class="aviso cuidado"><strong>Si te deja reducir mucho menos de lo que tienes libre</strong>
-    <p>Hay ficheros de Windows que no se pueden mover y están al final del disco: la hibernación, la paginación y los puntos de restauración. Desactiva los tres, reinicia, reduce y vuelve a activarlos.</p>
+    <p>Hay ficheros de Windows que no se pueden mover y están al final del disco: la hibernación, la paginación y los puntos de restauración. La hibernación ya la quitaste en el paso 3. Desactiva los otros dos, reinicia, reduce y vuelve a activarlos. La hibernación déjala quitada, porque con ella vuelve el inicio rápido.</p>
   </div>
 
   <h2>5. Prepara el USB</h2>
@@ -84,7 +84,7 @@ manage-bde -protectors -enable C:</code></pre>
       <p>De <a href="https://www.linuxmint.com/download.php" target="_blank" rel="noopener">linuxmint.com</a>. Hay tres ediciones que solo cambian el escritorio. Cinnamon es la más completa y XFCE la más ligera, que es la que usé.</p>
     </li>
     <li><strong>Comprueba la descarga</strong>
-      <p>Una ISO a medias da errores raros a mitad de la instalación. Saca su suma y compárala con la de <code>sha256sum.txt</code>, que está en la misma página:</p>
+      <p>Una ISO a medias da errores raros a mitad de la instalación. Saca su suma y compárala con la de <code>sha256sum.txt</code>, que está en la misma página. PowerShell la escribe en mayúsculas y en el fichero está en minúsculas, pero es la misma:</p>
       <pre data-lenguaje="powershell"><code>Get-FileHash .\linuxmint-27-xfce-64bit.iso</code></pre>
     </li>
     <li><strong>Grábala con Rufus</strong>

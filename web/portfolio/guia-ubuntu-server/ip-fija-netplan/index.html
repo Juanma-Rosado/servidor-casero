@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Poner una IP fija en Ubuntu Server con Netplan</title>
+<title>Poner una IP fija en Ubuntu Server 26.04 con Netplan</title>
 <meta name="description" content="Cómo configurar una IP estática en Ubuntu Server 26.04 con Netplan: el archivo YAML explicado línea a línea, netplan try y qué hacer si la red queda DOWN.">
 <!-- Google puede enseñar las capturas en grande -->
 <meta name="robots" content="max-image-preview:large">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Juanma Rosado">
-<meta property="og:title" content="Poner una IP fija en Ubuntu Server con Netplan">
+<meta property="og:title" content="Poner una IP fija en Ubuntu Server 26.04 con Netplan">
 <meta property="og:description" content="Cómo configurar una IP estática en Ubuntu Server 26.04 con Netplan: el archivo YAML explicado línea a línea, netplan try y qué hacer si la red queda DOWN.">
 <meta property="og:url" content="https://juanmarosado.com/guia-ubuntu-server/ip-fija-netplan/">
 <meta property="og:image" content="https://juanmarosado.com/guia-ubuntu-server/img/og.png">
@@ -32,14 +32,14 @@
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "Poner una IP fija en Ubuntu Server con Netplan",
+      "headline": "Poner una IP fija en Ubuntu Server 26.04 con Netplan",
       "description": "Cómo configurar una IP estática en Ubuntu Server 26.04 con Netplan: el archivo YAML explicado línea a línea, netplan try y qué hacer si la red queda DOWN.",
       "image": "https://juanmarosado.com/guia-ubuntu-server/img/og.png",
       "url": "https://juanmarosado.com/guia-ubuntu-server/ip-fija-netplan/",
       "mainEntityOfPage": "https://juanmarosado.com/guia-ubuntu-server/ip-fija-netplan/",
       "inLanguage": "es",
       "datePublished": "2026-12-24",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "author": {
         "@type": "Person",
         "@id": "https://juanmarosado.com/#persona",
@@ -79,7 +79,7 @@
 <!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
 <link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/comun/css/fonts.css">
-<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
 <script src="/js/tema.js?v=20261126"></script>
 </head>
 <body>
@@ -110,6 +110,10 @@
       <li><a href="/guia-ubuntu-server/ftp-proftpd/"><span class="numero">05</span><span>Servidor FTP con ProFTPD</span></a></li>
       <li><a href="/guia-ubuntu-server/dhcp/"><span class="numero">06</span><span>Servidor DHCP</span></a></li>
       <li><a href="/guia-ubuntu-server/wordpress/"><span class="numero">07</span><span>Pasar WordPress de XAMPP al servidor</span></a></li>
+      <li><a href="/guia-ubuntu-server/cron-y-anacron/"><span class="numero">08</span><span>Cron y anacron</span></a></li>
+      <li><a href="/guia-ubuntu-server/anadir-un-disco/"><span class="numero">09</span><span>Añadir un disco</span></a></li>
+      <li><a href="/guia-ubuntu-server/cuotas-de-disco/"><span class="numero">10</span><span>Cuotas de disco</span></a></li>
+      <li><a href="/guia-ubuntu-server/copias-con-tar-y-cron/"><span class="numero">11</span><span>Copias con tar y cron</span></a></li>
     </ol>
   </aside>
 
@@ -167,7 +171,7 @@ sudo nano /etc/netplan/00-installer-config.yaml</code></pre>
 sudo netplan try</code></pre>
   <p><code>netplan try</code> pone la configuración nueva y espera dos minutos. Si no pulsas Enter, vuelve a la de antes. Por SSH te salva: si te equivocas de IP y se corta, a los dos minutos puedes volver a entrar.</p>
   <figure class="captura"><img src="/guia-ubuntu-server/img/netplan-try.webp" width="800" height="212" alt="Consola con netplan try, la configuración aceptada y la tarjeta enp0s3 con la IP 192.168.50.20" loading="lazy"><figcaption>Al pulsar Enter se queda con la configuración nueva.</figcaption></figure>
-  <p>Si estás delante de la consola, en vez de <code>try</code> puedes usar <code>sudo netplan apply</code>, que es lo que hicimos en clase. Si estabas por SSH, entra otra vez con la IP nueva.</p>
+  <p>Hazlo en la consola de VirtualBox. Por SSH, al cambiar la IP la ventana se queda colgada, no puedes pulsar Enter y a los dos minutos vuelve la IP de antes. Si solo puedes entrar por SSH, revisa bien el archivo, usa <code>sudo netplan apply</code>, que es lo que hicimos en clase, y entra otra vez con la IP nueva.</p>
 
   <h2 id="4-comprueba">4. Comprueba</h2>
   <pre data-lenguaje="bash"><code>ip -br a
@@ -217,12 +221,12 @@ ping -c 2 ubuntu.com</code></pre>
       </a>
       <span><i>Ubuntu Server en VirtualBox</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
     </p>
-    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 24 de diciembre de 2026.</p>
-    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
   </div>
   </div></main>
 </div>
-<script src="/js/main.js?v=20261126d"></script>
-<script src="/comun/js/guia.js?v=20261224"></script>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 <!-- WordPress en bucle de redirecciones. La monta scripts/guias/montar.py -->
 <article data-ruta="" data-nombre="WordPress y las redirecciones"
-  data-titulo="WordPress: demasiadas redirecciones con Cloudflare Tunnel"
-  data-descripcion="Por qué WordPress da ERR_TOO_MANY_REDIRECTS detrás de Cloudflare Tunnel y Nginx Proxy Manager, cómo saber quién hace el bucle y cómo arreglar cada caso.">
+  data-titulo="ERR_TOO_MANY_REDIRECTS en WordPress con Cloudflare Tunnel"
+  data-descripcion="WordPress entra en un bucle de redirecciones detrás de Cloudflare Tunnel y Nginx Proxy Manager. Cómo saber quién lo hace y cómo arreglar cada caso.">
   <h1>WordPress con demasiadas redirecciones detrás de Cloudflare Tunnel</h1>
   <p class="entradilla">La web va bien en casa, la publicas con Cloudflare Tunnel y el navegador dice que te ha redirigido demasiadas veces. WordPress no está roto. No sabe que el visitante ha entrado por https, y lo manda a https una y otra vez.</p>
   <figure class="captura"><img src="/servidor/wordpress-demasiadas-redirecciones/img/error-navegador.webp" width="700" height="380" alt="Página de error de Edge: tudominio.com te redirigió demasiadas veces, ERR_TOO_MANY_REDIRECTS" loading="lazy"><figcaption>Así sale en Edge. En Chrome cambia el dibujo, pero el código del final es el mismo.</figcaption></figure>

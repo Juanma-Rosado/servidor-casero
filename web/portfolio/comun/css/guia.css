@@ -1,6 +1,7 @@
 /* guia.css: estilos comunes de todas las guías.
    Si una guía necesita algo que no usa ninguna otra, va en su carpeta, en css/propio.css.
-   Los colores son los mismos que los del portfolio (css/styles.css). */
+   Los colores son casi los mismos que los del portfolio (css/styles.css): aquí el gris es más oscuro y la caja,
+   más clara. */
 
 /* 1. COLORES Y FUENTES
    Modo claro por defecto. El oscuro sale si el sistema lo pide
@@ -632,6 +633,10 @@ table {
   overflow-x: auto;
 }
 
+.tabla table {
+  margin: 0;
+}
+
 th, td {
   padding: 9px 12px;
   text-align: left;
@@ -883,7 +888,77 @@ kbd {
   color: var(--suave);
 }
 
-/* 14. MÓVIL: el índice pasa a ser un menú que se abre con un botón */
+/* 14. CALCULADORAS: los formularios de subredes y del simulador de procesos */
+.calculadora {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 12px 16px;
+  margin: 1.2em 0;
+  padding: 16px;
+  background: var(--caja);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: 4px;
+}
+
+.calculadora p {
+  margin: 0;
+}
+
+.calculadora label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: .88rem;
+  font-weight: 600;
+}
+
+/* A 16 px, porque con la letra más pequeña el iPhone amplía la página al escribir */
+.calculadora input,
+.calculadora select {
+  width: 100%;
+  height: 42px;
+  padding: 0 10px;
+  font: 1rem var(--mono);
+  color: var(--texto);
+  background: var(--fondo);
+  border: 1px solid var(--suave);
+  border-radius: 3px;
+}
+
+/* El aviso de error ocupa toda la fila de abajo */
+.calculadora__error {
+  grid-column: 1 / -1;
+  color: var(--mal);
+}
+
+.calculadora__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  grid-column: 1 / -1;
+}
+
+.calculadora button {
+  padding: 8px 14px;
+  font: 600 .9rem var(--letra);
+  color: var(--texto);
+  background: var(--fondo);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.calculadora button:hover {
+  color: var(--acento);
+  border-color: var(--acento);
+}
+
+.calculadora button:disabled {
+  color: var(--suave);
+  border-color: var(--linea);
+  cursor: default;
+}
+
+/* 15. MÓVIL: el índice pasa a ser un menú que se abre con un botón */
 @media (max-width: 900px) {
   .maqueta {
     grid-template-columns: minmax(0, 1fr);
@@ -891,10 +966,13 @@ kbd {
 
   .lateral {
     position: fixed;
-    inset: 0 auto 0 0;
+    /* Empieza debajo de la barra, que mide 54 px, para no tapar el botón que lo cierra */
+    inset: calc(54px + env(safe-area-inset-top, 0px)) auto 0 0;
     z-index: 30;
     width: min(86vw, 330px);
-    height: 100%;
+    height: auto;
+    /* Sin esto se queda el start de arriba y el navegador sube el panel para que quepa entero */
+    align-self: stretch;
     transform: translateX(-102%);
     /* Cerrado también se oculta: si no, el teclado entraba en enlaces que no se ven */
     visibility: hidden;
@@ -906,6 +984,15 @@ kbd {
   body.menu-abierto .lateral {
     transform: none;
     visibility: visible;
+  }
+
+  /* Celdas más juntas, para que quepan más tablas sin moverlas de lado */
+  th, td {
+    padding: 8px;
+  }
+
+  th {
+    letter-spacing: .02em;
   }
 
   .barra-movil {

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -36 505 262" width="505" height="262" role="img">
+<title>De fotos a 2026 con la ruta relativa: se sube una vez, hasta tienda, y se baja por proveedores</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .carpeta { fill: #efe6d8; }
+  .resalta { fill: #e9bfb0; }
+  .nombre { font-weight: bold; }
+  .terminal { font-family: Consolas, 'DejaVu Sans Mono', 'Courier New', monospace; font-weight: bold; }
+  line.camino { stroke: #b0442a; stroke-width: 2.4; }
+  polygon.camino { fill: #b0442a; stroke: #b0442a; }
+  text.camino { fill: #b0442a; font-weight: bold; }
+</style>
+<rect x="-2" y="-36" width="505" height="262" style="fill: #fdfcf9; stroke: none"/>
+<line x1="220" y1="18" x2="70" y2="77"/>
+<line x1="220" y1="18" x2="220" y2="77"/>
+<line x1="220" y1="18" x2="370" y2="77"/>
+<line x1="370" y1="113" x2="310" y2="172"/>
+<line x1="370" y1="113" x2="430" y2="172"/>
+<rect class="carpeta" x="166" y="-18" width="108" height="36"/>
+<rect class="carpeta" x="166" y="77" width="108" height="36"/>
+<rect class="carpeta" x="316" y="77" width="108" height="36"/>
+<rect class="carpeta" x="256" y="172" width="108" height="36"/>
+<rect class="resalta" x="16" y="77" width="108" height="36"/>
+<rect class="resalta" x="376" y="172" width="108" height="36"/>
+<line class="camino" x1="62" y1="75" x2="154.723" y2="15.9115"/>
+<polygon class="camino" points="164,10 157.411,20.1281 152.036,11.6949"/>
+<line class="camino" x1="276" y1="10" x2="368.723" y2="69.0885"/>
+<polygon class="camino" points="378,75 366.036,73.3051 371.411,64.8719"/>
+<line class="camino" x1="386" y1="115" x2="430.443" y2="162.007"/>
+<polygon class="camino" points="438,170 426.81,165.442 434.076,158.572"/>
+<text x="220" y="4.68" text-anchor="middle" font-size="13" class="nombre">tienda</text>
+<text x="220" y="99.68" text-anchor="middle" font-size="13" class="nombre">facturas</text>
+<text x="370" y="99.68" text-anchor="middle" font-size="13" class="nombre">proveedores</text>
+<text x="310" y="194.68" text-anchor="middle" font-size="13" class="nombre">2025</text>
+<text x="70" y="99.68" text-anchor="middle" font-size="13" class="nombre">fotos</text>
+<text x="430" y="194.68" text-anchor="middle" font-size="13" class="nombre">2026</text>
+<text x="100" y="36" text-anchor="end" font-size="14" class="camino">1. ..</text>
+<text x="340" y="36" text-anchor="start" font-size="14" class="camino">2. proveedores</text>
+<text x="424" y="140" text-anchor="start" font-size="14" class="camino">3. 2026</text>
+</svg>

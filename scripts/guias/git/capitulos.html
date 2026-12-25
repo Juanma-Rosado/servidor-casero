@@ -2,7 +2,7 @@
 
 <!-- Página principal: instalar, los tres sitios y el día a día -->
 <article data-ruta="" data-nombre="Empezar con Git"
-  data-titulo="Git y GitHub desde cero: subir tu proyecto paso a paso"
+  data-titulo="Cómo subir un proyecto a GitHub por primera vez con Git"
   data-descripcion="Cómo instalar Git en Windows, hacer tu primer commit y subir un proyecto a GitHub con git push, con lo que sale en la consola en cada paso.">
   <p class="antetitulo">Git 2.56 · Windows 11</p>
   <h1>Git y GitHub desde cero: subir tu proyecto paso a paso</h1>
@@ -140,7 +140,7 @@ git push</code></pre>
 
 <!-- Capítulo 1: qué comando usar según lo que quieras deshacer -->
 <article data-ruta="deshacer-commit" data-nombre="Deshacer un commit"
-  data-titulo="Deshacer un commit en Git: qué comando usar en cada caso"
+  data-titulo="Deshacer el último commit en Git sin perder los cambios"
   data-descripcion="Cómo deshacer el último commit en Git sin perder los cambios, cambiar el mensaje, revertir uno ya subido con git revert y recuperar uno borrado con reflog.">
   <p class="antetitulo">Capítulo 1</p>
   <h1>Deshacer un commit en Git</h1>
@@ -154,10 +154,10 @@ git push</code></pre>
     <tr><td>Deshacer el último y quedarte los cambios</td><td><code>git reset --soft HEAD~1</code></td><td>No</td></tr>
     <tr><td>Deshacer uno ya subido</td><td><code>git revert HEAD</code> y <code>git push</code></td><td>No</td></tr>
     <tr><td>Borrar el último con sus cambios</td><td><code>git reset --hard HEAD~1</code></td><td><b>Sí</b></td></tr>
-    <tr><td>Descartar lo que has tocado sin guardar</td><td><code>git restore archivo</code></td><td><b>Sí</b></td></tr>
+    <tr><td>Descartar lo que has tocado desde el último <code>git add</code> o commit</td><td><code>git restore archivo</code></td><td><b>Sí</b></td></tr>
     <tr><td>Sacar un archivo de los preparados</td><td><code>git restore --staged archivo</code></td><td>No</td></tr>
   </table></div>
-  <p><code>HEAD</code> es el commit en el que estás y <code>HEAD~1</code>, el anterior. Para saber si lo has subido, <code>git status</code> dice <code>Your branch is ahead of 'origin/main' by 1 commit</code> cuando hay uno sin subir.</p>
+  <p><code>HEAD</code> es el commit en el que estás y <code>HEAD~1</code>, el anterior. Si solo tienes uno no hay anterior, y sale <code>ambiguous argument 'HEAD~1'</code>. Ese se cambia con <code>--amend</code>. Para saber si lo has subido, <code>git status</code> dice <code>Your branch is ahead of 'origin/main' by 1 commit</code> cuando hay uno sin subir.</p>
 
   <h2>Deshacer el último commit sin perder los cambios</h2>
   <pre data-lenguaje="powershell"><code>git reset --soft HEAD~1
@@ -346,7 +346,7 @@ Deleted branch postres (was f4a40d3).</code></pre>
 
 <!-- Capítulo 4: lo que no se sube -->
 <article data-ruta="gitignore" data-nombre="El archivo .gitignore"
-  data-titulo=".gitignore no funciona: por qué y cómo dejar de subir archivos"
+  data-titulo=".gitignore no funciona: por qué pasa y cómo arreglarlo"
   data-descripcion="Cómo se escribe un .gitignore, por qué no hace caso a archivos que ya estaban subidos, cómo arreglarlo con git rm --cached y qué hacer si has subido una clave.">
   <p class="antetitulo">Capítulo 4</p>
   <h1>El archivo .gitignore, y qué hacer cuando no funciona</h1>
@@ -374,7 +374,7 @@ Thumbs.db</code></pre>
     <tr><td><code>/notas.txt</code></td><td>Solo el de la carpeta principal</td></tr>
     <tr><td><code>bin/</code></td><td>La carpeta entera</td></tr>
     <tr><td><code>*.zip</code></td><td>Todos los que acaben en .zip</td></tr>
-    <tr><td><code>!ejemplo.zip</code></td><td>Una excepción: ese sí se sube</td></tr>
+    <tr><td><code>!ejemplo.zip</code></td><td>Una excepción: ese sí se sube. Va debajo de <code>*.zip</code></td></tr>
   </table></div>
   <p>Mejor crearlo antes del primer commit. En el repositorio de <a href="https://github.com/Juanma-Rosado/servidor-casero" target="_blank" rel="noopener">mi servidor</a> dejo fuera los <code>.env</code>, donde están las contraseñas, y subo un <code>.env.example</code> con los nombres y sin los valores.</p>
 
@@ -392,7 +392,7 @@ git commit -m "Deja de subir el .env"</code></pre>
   <h2>Comprobar qué regla lo ignora</h2>
   <pre data-lenguaje="powershell"><code>git check-ignore -v .env</code></pre>
   <pre class="salida"><code>.gitignore:1:.env	.env</code></pre>
-  <p>Dice el archivo, la línea y la regla. Si no sale nada, ninguna regla coincide. Suele ser por una de estas cosas:</p>
+  <p>Dice el archivo, la línea y la regla. Si no sale nada, mira primero si Git todavía sigue el archivo, que es el caso de antes: con esos no contesta. Si no lo sigue, es que ninguna regla coincide. Suele ser por una de estas cosas:</p>
   <ul>
     <li>El archivo se llama <code>.gitignore.txt</code>. Windows esconde las extensiones: actívalas en el Explorador con <b>Ver → Mostrar → Extensiones de nombre de archivo</b>.</li>
     <li>La regla lleva la barra al revés. Es <code>carpeta/archivo</code>, también en Windows.</li>

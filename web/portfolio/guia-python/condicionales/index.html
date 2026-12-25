@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejercicios de if, elif y else en Python resueltos</title>
+<meta name="description" content="Ejercicios de condicionales en Python: notas, el mayor de tres números, años bisiestos y una calculadora con match. También el fallo más típico con or.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-python/condicionales/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Ejercicios de if, elif y else en Python resueltos">
+<meta property="og:description" content="Ejercicios de condicionales en Python: notas, el mayor de tres números, años bisiestos y una calculadora con match. También el fallo más típico con or.">
+<meta property="og:url" content="https://juanmarosado.com/guia-python/condicionales/">
+<meta property="og:image" content="https://juanmarosado.com/guia-python/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: ejercicios de Python resueltos, de fácil a difícil">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Ejercicios de if, elif y else en Python resueltos",
+      "description": "Ejercicios de condicionales en Python: notas, el mayor de tres números, años bisiestos y una calculadora con match. También el fallo más típico con or.",
+      "image": "https://juanmarosado.com/guia-python/img/og.png",
+      "url": "https://juanmarosado.com/guia-python/condicionales/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-python/condicionales/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ejercicios de Python",
+          "item": "https://juanmarosado.com/guia-python/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Condicionales",
+          "item": "https://juanmarosado.com/guia-python/condicionales/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-python/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Condicionales</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Ejercicios de Python</p>
+    <p class="lateral__subtitulo">Resueltos y explicados</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-python/"><span class="numero">00</span><span>Lista de ejercicios</span></a></li>
+      <li><a href="/guia-python/variables-e-input/"><span class="numero">01</span><span>Variables e input</span></a></li>
+      <li><a href="/guia-python/condicionales/" aria-current="page"><span class="numero">02</span><span>Condicionales</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#como-se-escribe">Cómo se escribe</a></li>
+          <li><a href="#las-condiciones">Las condiciones</a></li>
+          <li><a href="#elif-o-varios-if">elif o varios if</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-nota">2.1 · La nota con palabras</a></li>
+          <li><a href="#ej-cine">2.2 · La entrada del cine</a></li>
+          <li><a href="#ej-mayor-de-tres">2.3 · El mayor de tres</a></li>
+          <li><a href="#ej-bisiesto">2.4 · El año bisiesto</a></li>
+          <li><a href="#ej-calculadora">2.5 · La calculadora</a></li>
+        </ol></li>
+      <li><a href="/guia-python/bucle-for/"><span class="numero">03</span><span>Bucle for</span></a></li>
+      <li><a href="/guia-python/bucle-while/"><span class="numero">04</span><span>Bucle while</span></a></li>
+      <li><a href="/guia-python/piramide-de-asteriscos/"><span class="numero">05</span><span>Figuras con asteriscos</span></a></li>
+      <li><a href="/guia-python/funciones/"><span class="numero">06</span><span>Funciones</span></a></li>
+      <li><a href="/guia-python/listas-y-cadenas/"><span class="numero">07</span><span>Listas y cadenas</span></a></li>
+      <li><a href="/guia-python/slicing/"><span class="numero">08</span><span>Slicing</span></a></li>
+      <li><a href="/guia-python/diccionarios/"><span class="numero">09</span><span>Diccionarios</span></a></li>
+      <li><a href="/guia-python/excepciones/"><span class="numero">10</span><span>Excepciones</span></a></li>
+      <li><a href="/guia-python/clases-y-objetos/"><span class="numero">11</span><span>Clases y objetos</span></a></li>
+      <li><a href="/guia-python/errores/"><span class="numero">12</span><span>Errores de Python</span></a></li>
+      <li><a href="/guia-python/como-los-de-examen/"><span class="numero">13</span><span>Como los de examen</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-python/">Ejercicios de Python</a> › Condicionales</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 2</p>
+  <h1>if, elif y else</h1>
+  <p class="entradilla">El programa hace una cosa u otra según se cumpla una condición. Las mira por orden y entra en la primera que se cumple.</p>
+
+  <h2 id="como-se-escribe">Cómo se escribe</h2>
+  <pre data-lenguaje="python"><code>edad = int(input("Edad: "))
+
+if edad &gt;= 18:
+    print("Mayor de edad")
+elif edad &gt;= 16:
+    print("Puede trabajar, pero es menor")
+else:
+    print("Menor de edad")
+
+print("Fin")</code></pre>
+  <pre class="salida"><code>Edad: <kbd>16</kbd>
+Puede trabajar, pero es menor
+Fin</code></pre>
+  <ul>
+    <li>Las condiciones acaban en dos puntos.</li>
+    <li>Lo que va dentro lleva cuatro espacios delante. Eso es lo que dice dónde empieza y dónde acaba cada parte. «Fin» sale siempre, porque está fuera.</li>
+    <li>Puede haber varios <code>elif</code> y no hace falta poner <code>else</code>.</li>
+  </ul>
+
+  <h2 id="las-condiciones">Las condiciones</h2>
+  <p>Con <code>edad = 16</code> y <code>nombre = "Ana"</code>:</p>
+  <div class="tabla"><table>
+    <tr><th>Condición</th><th>Vale</th><th>Se lee</th></tr>
+    <tr><td><code>edad == 16</code></td><td><code>True</code></td><td>Es igual. Con un solo = se guarda un valor</td></tr>
+    <tr><td><code>edad != 16</code></td><td><code>False</code></td><td>Es distinto</td></tr>
+    <tr><td><code>edad &gt;= 12 and edad &lt; 18</code></td><td><code>True</code></td><td>Se cumplen las dos</td></tr>
+    <tr><td><code>edad &lt; 12 or edad &gt; 64</code></td><td><code>False</code></td><td>Se cumple alguna</td></tr>
+    <tr><td><code>not edad &gt; 64</code></td><td><code>True</code></td><td>No se cumple</td></tr>
+    <tr><td><code>12 &lt;= edad &lt; 18</code></td><td><code>True</code></td><td>Está entre las dos. En Java esto no se puede</td></tr>
+    <tr><td><code>nombre == "ana"</code></td><td><code>False</code></td><td>Las mayúsculas cuentan</td></tr>
+  </table></div>
+
+  <div class="aviso error"><strong>or "S" se cumple siempre</strong><p>Con <code>if respuesta == "s" or "S":</code> entra aunque escribas que no. Python lo lee como dos condiciones, y la segunda es solo <code>"S"</code>. Un texto que no está vacío cuenta como verdadero.</p></div>
+  <pre data-lenguaje="python"><code>respuesta = input("¿Sigo? (s/n): ")
+
+if respuesta == "s" or "S":
+    print("Sigue")</code></pre>
+  <pre class="salida"><code>¿Sigo? (s/n): <kbd>no</kbd>
+Sigue</code></pre>
+  <p>Hay que repetir la variable: <code>respuesta == "s" or respuesta == "S"</code>. Más corto es pasarlo a minúscula, <code>respuesta.lower() == "s"</code>.</p>
+
+  <h2 id="elif-o-varios-if">elif o varios if</h2>
+  <p>Con <code>elif</code> solo entra en uno. Con varios <code>if</code> seguidos los mira todos, y pueden cumplirse a la vez:</p>
+  <pre data-lenguaje="python"><code>nota = 9
+
+if nota &gt;= 5:
+    print("Aprobado")
+if nota &gt;= 7:
+    print("Notable")
+if nota &gt;= 9:
+    print("Sobresaliente")</code></pre>
+  <pre class="salida"><code>Aprobado
+Notable
+Sobresaliente</code></pre>
+  <p>Si solo tiene que salir uno, van con <code>elif</code> y empezando por la condición más difícil de cumplir.</p>
+
+  <p class="nota">En Java se hace parecido: <a href="/guia-java/condicionales/">if, else y switch</a>.</p>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-nota">
+    <h3>Ejercicio 2.1 · La nota con palabras</h3>
+    <p>Pide una nota y di si es suspenso, suficiente (de 5 a 6), bien (de 6 a 7), notable (de 7 a 9) o sobresaliente. Si no está entre 0 y 10, avisa.</p>
+    <pre class="salida"><code>Nota: <kbd>6.5</kbd>
+Bien</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>nota.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>nota = float(input("Nota: "))
+
+if nota &lt; 0 or nota &gt; 10:
+    print("Esa nota no existe")
+elif nota &lt; 5:
+    print("Suspenso")
+elif nota &lt; 6:
+    print("Suficiente")
+elif nota &lt; 7:
+    print("Bien")
+elif nota &lt; 9:
+    print("Notable")
+else:
+    print("Sobresaliente")</code></pre>
+        <p>Al llegar a <code>elif nota &lt; 7</code> ya se sabe que es 6 o más, porque los de antes no se han cumplido. No hace falta escribir <code>nota &gt;= 6 and nota &lt; 7</code>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-cine">
+    <h3>Ejercicio 2.2 · La entrada del cine</h3>
+    <p>La entrada vale 8 €. Hasta los 12 años y desde los 65 cuesta 5,50 €, y los menores de 4 no pagan. Los miércoles es la mitad para todos. Pide la edad y el día.</p>
+    <pre class="salida"><code>Edad: <kbd>12</kbd>
+Día de la semana: <kbd>Miércoles</kbd>
+La entrada cuesta 2.75 €</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>cine.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>edad = int(input("Edad: "))
+dia = input("Día de la semana: ").lower()
+
+if edad &lt; 4:
+    precio = 0
+elif edad &lt;= 12 or edad &gt;= 65:
+    precio = 5.50
+else:
+    precio = 8
+
+# El descuento es para todos, así que va en otro if
+if dia == "miércoles":
+    precio = precio / 2
+
+print(f"La entrada cuesta {precio:.2f} €")</code></pre>
+        <p>El descuento del miércoles va en otro <code>if</code>. Si fuera otro <code>elif</code>, solo se miraría cuando no se cumple ninguno de los de arriba.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-mayor-de-tres">
+    <h3>Ejercicio 2.3 · El mayor de tres</h3>
+    <p>Pide tres números y di cuál es el mayor, sin usar <code>max</code>.</p>
+    <pre class="salida"><code>Primer número: <kbd>4</kbd>
+Segundo número: <kbd>19</kbd>
+Tercer número: <kbd>7</kbd>
+El mayor es 19</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>mayor_de_tres.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>a = int(input("Primer número: "))
+b = int(input("Segundo número: "))
+c = int(input("Tercer número: "))
+
+mayor = a
+if b &gt; mayor:
+    mayor = b
+if c &gt; mayor:
+    mayor = c
+
+print(f"El mayor es {mayor}")</code></pre>
+        <p>Se da por bueno el primero y se cambia si aparece otro más grande. Con cuatro números solo hay que añadir otro <code>if</code>, y funciona también si hay dos iguales.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-bisiesto">
+    <h3>Ejercicio 2.4 · El año bisiesto</h3>
+    <p>Un año es bisiesto si se puede dividir entre 4. Los que acaban en 00 son una excepción: solo lo son si se pueden dividir entre 400. Pide un año y di si lo es.</p>
+    <pre class="salida"><code>Año: <kbd>1900</kbd>
+1900 no es bisiesto</code></pre>
+    <pre class="salida"><code>Año: <kbd>2028</kbd>
+2028 es bisiesto</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>bisiesto.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>anio = int(input("Año: "))
+
+if (anio % 4 == 0 and anio % 100 != 0) or anio % 400 == 0:
+    print(f"{anio} es bisiesto")
+else:
+    print(f"{anio} no es bisiesto")</code></pre>
+        <p>Un número se puede dividir entre otro cuando el resto es 0. 1900 se puede dividir entre 4, pero también entre 100 y no entre 400.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-calculadora">
+    <h3>Ejercicio 2.5 · La calculadora</h3>
+    <p>Pide un número, una operación y otro número, y enseña el resultado. Usa <code>match</code> y ten en cuenta que no se puede dividir entre 0.</p>
+    <pre class="salida"><code>Primer número: <kbd>7</kbd>
+Operación (+, -, *, /): <kbd>*</kbd>
+Segundo número: <kbd>6</kbd>
+42.0</code></pre>
+    <pre class="salida"><code>Primer número: <kbd>7</kbd>
+Operación (+, -, *, /): <kbd>/</kbd>
+Segundo número: <kbd>0</kbd>
+No se puede dividir entre 0</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>calculadora.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>numero1 = float(input("Primer número: "))
+operacion = input("Operación (+, -, *, /): ")
+numero2 = float(input("Segundo número: "))
+
+match operacion:
+    case "+":
+        print(numero1 + numero2)
+    case "-":
+        print(numero1 - numero2)
+    case "*":
+        print(numero1 * numero2)
+    case "/":
+        if numero2 == 0:
+            print("No se puede dividir entre 0")
+        else:
+            print(numero1 / numero2)
+    case _:
+        print("Esa operación no la conozco")</code></pre>
+        <p><code>match</code> compara un valor con varios. Es como un <code>if</code> con muchos <code>elif operacion == …</code>, y se lee mejor. El <code>case _</code> es el <code>else</code>. Existe desde Python 3.10.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-python/variables-e-input/"><small>← Anterior</small>Variables e input</a>
+    <a class="siguiente" href="/guia-python/bucle-for/"><small>Siguiente →</small>Bucle for</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Ejercicios de Python resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

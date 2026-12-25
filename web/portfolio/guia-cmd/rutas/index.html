@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruta absoluta y relativa en Windows, con ejemplos en CMD</title>
+<meta name="description" content="Qué es una ruta absoluta y una relativa en CMD, cómo se usan los dos puntos (..) y cómo se crean y borran carpetas con md y rd. Con ejercicios resueltos.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-cmd/rutas/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Ruta absoluta y relativa en Windows, con ejemplos en CMD">
+<meta property="og:description" content="Qué es una ruta absoluta y una relativa en CMD, cómo se usan los dos puntos (..) y cómo se crean y borran carpetas con md y rd. Con ejercicios resueltos.">
+<meta property="og:url" content="https://juanmarosado.com/guia-cmd/rutas/">
+<meta property="og:image" content="https://juanmarosado.com/guia-cmd/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: comandos de CMD con ejercicios resueltos y un probador de comodines">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Ruta absoluta y relativa en Windows, con ejemplos en CMD",
+      "description": "Qué es una ruta absoluta y una relativa en CMD, cómo se usan los dos puntos (..) y cómo se crean y borran carpetas con md y rd. Con ejercicios resueltos.",
+      "image": "https://juanmarosado.com/guia-cmd/img/og.png",
+      "url": "https://juanmarosado.com/guia-cmd/rutas/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-cmd/rutas/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Comandos de CMD",
+          "item": "https://juanmarosado.com/guia-cmd/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Rutas y carpetas",
+          "item": "https://juanmarosado.com/guia-cmd/rutas/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-cmd/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Rutas y carpetas</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Comandos de CMD</p>
+    <p class="lateral__subtitulo">Con ejercicios y probador de comodines</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-cmd/"><span class="numero">00</span><span>Qué es y lista</span></a></li>
+      <li><a href="/guia-cmd/rutas/" aria-current="page"><span class="numero">01</span><span>Rutas y carpetas</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#moverse-con-cd">Moverse con cd</a></li>
+          <li><a href="#la-misma-carpeta-de-las-dos-formas">La misma carpeta de las dos formas</a></li>
+          <li><a href="#crear-carpetas-con-md">Crear carpetas con md</a></li>
+          <li><a href="#borrar-carpetas-con-rd">Borrar carpetas con rd</a></li>
+          <li><a href="#ver-el-arbol-con-tree">Ver el árbol con tree</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-dos-formas">1.1 · Las dos formas</a></li>
+          <li><a href="#ej-sin-moverse">1.2 · Sin moverse de la raíz</a></li>
+        </ol></li>
+      <li><a href="/guia-cmd/dir/"><span class="numero">02</span><span>dir</span></a></li>
+      <li><a href="/guia-cmd/comodines/"><span class="numero">03</span><span>Comodines * y ?</span></a></li>
+      <li><a href="/guia-cmd/copiar-mover-y-borrar/"><span class="numero">04</span><span>Copiar, mover y borrar</span></a></li>
+      <li><a href="/guia-cmd/attrib/"><span class="numero">05</span><span>attrib</span></a></li>
+      <li><a href="/guia-cmd/buscar-y-ordenar/"><span class="numero">06</span><span>Buscar y ordenar</span></a></li>
+      <li><a href="/guia-cmd/path-y-sistema/"><span class="numero">07</span><span>PATH y sistema</span></a></li>
+      <li><a href="/guia-cmd/comandos-de-red/"><span class="numero">08</span><span>Comandos de red</span></a></li>
+      <li><a href="/guia-cmd/errores/"><span class="numero">09</span><span>Errores</span></a></li>
+      <li><a href="/guia-cmd/ejercicios-resueltos/"><span class="numero">10</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-cmd/">Comandos de CMD</a> › Rutas y carpetas</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 1</p>
+  <h1>Rutas absolutas y relativas</h1>
+  <p class="entradilla">Una ruta dice dónde está una carpeta o un fichero. La absoluta empieza en la unidad y sirve desde cualquier sitio. La relativa empieza en la carpeta en la que estás.</p>
+
+  <h2 id="moverse-con-cd">Moverse con cd</h2>
+  <div class="tabla"><table>
+    <tr><th>Orden</th><th>Qué hace</th></tr>
+    <tr><td><code>cd FACTURAS</code></td><td>Entra en esa carpeta, que está dentro de la tuya</td></tr>
+    <tr><td><code>cd ..</code></td><td>Sube un nivel</td></tr>
+    <tr><td><code>cd ..\..</code></td><td>Sube dos</td></tr>
+    <tr><td><code>cd \</code></td><td>Va a la raíz de la unidad</td></tr>
+    <tr><td><code>cd C:\TALLER\CLIENTES</code></td><td>Va a esa carpeta estés donde estés</td></tr>
+    <tr><td><code>cd</code></td><td>Sin nada detrás, dice en qué carpeta estás</td></tr>
+    <tr><td><code>D:</code></td><td>Cambia de unidad</td></tr>
+    <tr><td><code>cd /d D:\COPIAS</code></td><td>Cambia de unidad y de carpeta a la vez</td></tr>
+  </table></div>
+
+  <h2 id="la-misma-carpeta-de-las-dos-formas">La misma carpeta de las dos formas</h2>
+  <p>Estás en <code>C:\TALLER\DRIVERS\RED</code> y quieres ir a <code>CLIENTES\2026</code>:</p>
+  <figure class="diagrama"><img src="/guia-cmd/img/rutas.svg" width="564" height="262" alt="Árbol de carpetas. Desde RED se sube a DRIVERS y a TALLER con dos veces punto punto, y después se baja a CLIENTES y a 2026"></figure>
+  <ul>
+    <li><b>Absoluta:</b> <code>cd C:\TALLER\CLIENTES\2026</code></li>
+    <li><b>Relativa:</b> <code>cd ..\..\CLIENTES\2026</code></li>
+  </ul>
+  <p>Para la relativa hay que buscar la carpeta que tienen en común las dos, que aquí es <code>TALLER</code>. Se pone un <code>..</code> por cada nivel que hay que subir hasta ella, y desde ahí se baja por el nombre.</p>
+  <pre class="salida"><code>C:\TALLER&gt;cd DRIVERS\RED
+
+C:\TALLER\DRIVERS\RED&gt;cd ..\..\CLIENTES\2026
+
+C:\TALLER\CLIENTES\2026&gt;cd C:\TALLER\DRIVERS\RED</code></pre>
+  <p>Una ruta que empieza por <code>\</code>, como <code>\TALLER\FACTURAS</code>, sale de la raíz de la unidad en la que estés. Vale desde cualquier carpeta de <code>C:</code>, pero no desde otra unidad.</p>
+
+  <h2 id="crear-carpetas-con-md">Crear carpetas con md</h2>
+  <pre data-lenguaje="cmd"><code>md BACKUP
+md CLIENTES\2027
+md C:\TALLER\FACTURAS\2026\ENERO</code></pre>
+  <p>No hace falta estar en la carpeta donde la quieres crear. En la última línea no existía <code>2026</code>, y la crea también. Para hacer varias de una vez se escriben separadas por espacios:</p>
+  <pre data-lenguaje="cmd"><code>md BACKUP\LUNES BACKUP\MARTES</code></pre>
+  <div class="aviso error"><strong>md MIS FACTURAS crea dos carpetas</strong><p>El espacio separa un nombre de otro, así que salen <code>MIS</code> y <code>FACTURAS</code>. Si el nombre lleva espacios, va entre comillas: <code>md "MIS FACTURAS"</code>.</p></div>
+
+  <h2 id="borrar-carpetas-con-rd">Borrar carpetas con rd</h2>
+  <pre class="salida"><code>C:\TALLER&gt;rd CLIENTES\2027
+
+C:\TALLER&gt;rd BACKUP
+El directorio no está vacío.
+
+C:\TALLER&gt;rd /s BACKUP
+BACKUP, ¿Está seguro (S/N)? s</code></pre>
+  <p><code>rd</code> solo borra carpetas vacías. Con <code>/s</code> borra la carpeta con todo lo que tenga dentro, y antes pregunta. Con <code>/q</code> además no pregunta, así que mira dos veces la ruta.</p>
+  <p>Tampoco se puede borrar la carpeta en la que estás. Hay que salir antes con <code>cd ..</code>.</p>
+
+  <h2 id="ver-el-arbol-con-tree">Ver el árbol con tree</h2>
+  <pre data-lenguaje="cmd"><code>tree
+tree /f
+tree /f &gt; arbol.txt</code></pre>
+  <p><code>tree</code> enseña las carpetas y con <code>/f</code> también los ficheros. La tercera línea lo guarda en un fichero. Si lo abres con el Bloc de notas y las líneas salen con letras raras, usa <code>tree /f /a</code>, que las dibuja con guiones y barras.</p>
+  <p>En Linux las rutas van con la otra barra, <code>/</code>, y no hay letras de unidad. Está en la <a href="/guia-linux/rutas-y-ls/">guía de Linux</a>.</p>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-dos-formas">
+    <h3>Ejercicio 1.1 · Las dos formas</h3>
+    <p>Escribe cada orden con la ruta absoluta y con la relativa.</p>
+    <ol>
+      <li>Estás en <code>2025</code>. Ve a <code>CLIENTES</code>.</li>
+      <li>Estás en <code>2025</code>. Ve a <code>VIDEO</code>.</li>
+      <li>Estás en <code>FACTURAS</code>. Mira lo que hay en <code>RED</code>, sin moverte.</li>
+      <li>Estás en <code>VIDEO</code>. Crea dentro de <code>FACTURAS</code> la carpeta <code>ANTIGUAS</code>.</li>
+      <li>Estás en <code>RED</code>. Borra <code>ANTIGUAS</code>.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <div class="tabla"><table>
+          <tr><th></th><th>Absoluta</th><th>Relativa</th></tr>
+          <tr><td>1</td><td><code>cd C:\TALLER\CLIENTES</code></td><td><code>cd ..</code></td></tr>
+          <tr><td>2</td><td><code>cd C:\TALLER\DRIVERS\VIDEO</code></td><td><code>cd ..\..\DRIVERS\VIDEO</code></td></tr>
+          <tr><td>3</td><td><code>dir C:\TALLER\DRIVERS\RED</code></td><td><code>dir ..\DRIVERS\RED</code></td></tr>
+          <tr><td>4</td><td><code>md C:\TALLER\FACTURAS\ANTIGUAS</code></td><td><code>md ..\..\FACTURAS\ANTIGUAS</code></td></tr>
+          <tr><td>5</td><td><code>rd C:\TALLER\FACTURAS\ANTIGUAS</code></td><td><code>rd ..\..\FACTURAS\ANTIGUAS</code></td></tr>
+        </table></div>
+        <p>Las rutas funcionan igual en todos los comandos. En el 3 no se sube dos niveles, porque <code>FACTURAS</code> está justo debajo de <code>TALLER</code>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-sin-moverse">
+    <h3>Ejercicio 1.2 · Sin moverse de la raíz</h3>
+    <p>Estás en <code>C:\</code>. Crea esta estructura sin usar <code>cd</code> y con las menos órdenes que puedas. Después bórrala con una sola.</p>
+    <pre class="salida"><code>C:\TALLER
+└───AVERIAS
+    ├───IMPRESORAS
+    └───PORTATILES
+        ├───HP
+        └───LENOVO</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre data-lenguaje="cmd"><code>md TALLER\AVERIAS\IMPRESORAS TALLER\AVERIAS\PORTATILES\HP TALLER\AVERIAS\PORTATILES\LENOVO
+tree TALLER\AVERIAS
+rd /s TALLER\AVERIAS</code></pre>
+        <p>Se hace con un solo <code>md</code>. Basta con escribir las carpetas del final, porque <code>AVERIAS</code> y <code>PORTATILES</code> se crean solas por el camino.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-cmd/"><small>← Anterior</small>Qué es y lista</a>
+    <a class="siguiente" href="/guia-cmd/dir/"><small>Siguiente →</small>dir</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Comandos de CMD con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-python/">ejercicios de Python resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

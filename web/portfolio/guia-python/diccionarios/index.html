@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejercicios de diccionarios en Python resueltos</title>
+<meta name="description" content="Ejercicios de diccionarios en Python con la solución: contar palabras, una lista de la compra, la nota más alta y una agenda con menú. Y cómo evitar el KeyError.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-python/diccionarios/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Ejercicios de diccionarios en Python resueltos">
+<meta property="og:description" content="Ejercicios de diccionarios en Python con la solución: contar palabras, una lista de la compra, la nota más alta y una agenda con menú. Y cómo evitar el KeyError.">
+<meta property="og:url" content="https://juanmarosado.com/guia-python/diccionarios/">
+<meta property="og:image" content="https://juanmarosado.com/guia-python/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: ejercicios de Python resueltos, de fácil a difícil">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Ejercicios de diccionarios en Python resueltos",
+      "description": "Ejercicios de diccionarios en Python con la solución: contar palabras, una lista de la compra, la nota más alta y una agenda con menú. Y cómo evitar el KeyError.",
+      "image": "https://juanmarosado.com/guia-python/img/og.png",
+      "url": "https://juanmarosado.com/guia-python/diccionarios/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-python/diccionarios/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ejercicios de Python",
+          "item": "https://juanmarosado.com/guia-python/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Diccionarios",
+          "item": "https://juanmarosado.com/guia-python/diccionarios/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225e">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-python/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Diccionarios</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Ejercicios de Python</p>
+    <p class="lateral__subtitulo">Resueltos y explicados</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-python/"><span class="numero">00</span><span>Lista de ejercicios</span></a></li>
+      <li><a href="/guia-python/variables-e-input/"><span class="numero">01</span><span>Variables e input</span></a></li>
+      <li><a href="/guia-python/condicionales/"><span class="numero">02</span><span>Condicionales</span></a></li>
+      <li><a href="/guia-python/bucle-for/"><span class="numero">03</span><span>Bucle for</span></a></li>
+      <li><a href="/guia-python/bucle-while/"><span class="numero">04</span><span>Bucle while</span></a></li>
+      <li><a href="/guia-python/piramide-de-asteriscos/"><span class="numero">05</span><span>Figuras con asteriscos</span></a></li>
+      <li><a href="/guia-python/funciones/"><span class="numero">06</span><span>Funciones</span></a></li>
+      <li><a href="/guia-python/listas-y-cadenas/"><span class="numero">07</span><span>Listas y cadenas</span></a></li>
+      <li><a href="/guia-python/slicing/"><span class="numero">08</span><span>Slicing</span></a></li>
+      <li><a href="/guia-python/diccionarios/" aria-current="page"><span class="numero">09</span><span>Diccionarios</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#crear-cambiar-y-borrar">Crear, cambiar y borrar</a></li>
+          <li><a href="#recorrerlo">Recorrerlo</a></li>
+          <li><a href="#cuando-la-clave-no-esta">Cuando la clave no está</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-contar-palabras">9.1 · Contar las palabras</a></li>
+          <li><a href="#ej-compra">9.2 · La lista de la compra</a></li>
+          <li><a href="#ej-mejor-nota">9.3 · La nota más alta</a></li>
+          <li><a href="#ej-agenda">9.4 · Una agenda con menú</a></li>
+        </ol></li>
+      <li><a href="/guia-python/excepciones/"><span class="numero">10</span><span>Excepciones</span></a></li>
+      <li><a href="/guia-python/clases-y-objetos/"><span class="numero">11</span><span>Clases y objetos</span></a></li>
+      <li><a href="/guia-python/errores/"><span class="numero">12</span><span>Errores de Python</span></a></li>
+      <li><a href="/guia-python/como-los-de-examen/"><span class="numero">13</span><span>Como los de examen</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-python/">Ejercicios de Python</a> › Diccionarios</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 9</p>
+  <h1>Diccionarios</h1>
+  <p class="entradilla">En una lista los datos se buscan por su posición. En un diccionario, por su nombre, que se llama clave.</p>
+
+  <h2 id="crear-cambiar-y-borrar">Crear, cambiar y borrar</h2>
+  <pre data-lenguaje="python"><code>notas = {"Ana": 7.5, "Hugo": 4}
+notas["Lola"] = 9
+notas["Hugo"] = 5
+del notas["Ana"]
+print(notas)
+print(len(notas))</code></pre>
+  <pre class="salida"><code>{'Hugo': 5, 'Lola': 9}
+2</code></pre>
+  <p>Añadir y cambiar se escriben igual. Si la clave no está, la crea, y si ya está, cambia el valor. Por eso no puede haber dos claves iguales.</p>
+
+  <h2 id="recorrerlo">Recorrerlo</h2>
+  <pre data-lenguaje="python"><code>notas = {"Lola": 9, "Hugo": 5}
+
+for nombre in notas:
+    print(nombre)
+
+for nombre, nota in notas.items():
+    print(f"{nombre} tiene un {nota}")</code></pre>
+  <pre class="salida"><code>Lola
+Hugo
+Lola tiene un 9
+Hugo tiene un 5</code></pre>
+  <p>El <code>for</code> a secas da las claves. Con <code>items()</code> salen la clave y el valor a la vez, y con <code>values()</code>, solo los valores.</p>
+
+  <h2 id="cuando-la-clave-no-esta">Cuando la clave no está</h2>
+  <pre data-lenguaje="python"><code>notas = {"Lola": 9, "Hugo": 5}
+print(notas["Marta"])</code></pre>
+  <pre class="salida"><code>Traceback (most recent call last):
+  File "programa.py", line 2, in &lt;module&gt;
+    print(notas["Marta"])
+          ~~~~~^^^^^^^^^
+KeyError: 'Marta'</code></pre>
+  <p>El programa se para. Hay dos formas de evitarlo:</p>
+  <pre data-lenguaje="python"><code>notas = {"Lola": 9, "Hugo": 5}
+
+if "Marta" in notas:
+    print(notas["Marta"])
+
+print(notas.get("Marta", "No está"))</code></pre>
+  <pre class="salida"><code>No está</code></pre>
+  <p><code>in</code> mira las claves, no los valores. A <code>get</code> se le dice qué tiene que devolver si no la encuentra. Si no se le dice nada, devuelve <code>None</code>.</p>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-contar-palabras">
+    <h3>Ejercicio 9.1 · Contar las palabras</h3>
+    <p>Pide una frase y di cuántas veces sale cada palabra.</p>
+    <pre class="salida"><code>Frase: <kbd>si no lo sé no lo pongo</kbd>
+si: 1
+no: 2
+lo: 2
+sé: 1
+pongo: 1</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>contar_palabras.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>frase = input("Frase: ")
+veces = {}
+
+for palabra in frase.lower().split():
+    if palabra in veces:
+        veces[palabra] += 1
+    else:
+        veces[palabra] = 1
+
+for palabra, cantidad in veces.items():
+    print(f"{palabra}: {cantidad}")</code></pre>
+        <p>La primera vez que sale una palabra no está en el diccionario, y <code>veces[palabra] += 1</code> daría un <code>KeyError</code>. Con <code>get</code> se queda en una línea: <code>veces[palabra] = veces.get(palabra, 0) + 1</code>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-compra">
+    <h3>Ejercicio 9.2 · La lista de la compra</h3>
+    <p>En un diccionario están los precios de una tienda y en otro, cuánto quieres de cada cosa. Calcula el total y avisa de lo que no venden.</p>
+  <pre data-lenguaje="python"><code>precios = {"pan": 1.2, "leche": 0.95, "huevos": 2.4, "café": 3.1}
+compra = {"pan": 2, "leche": 6, "queso": 1}</code></pre>
+    <pre class="salida"><code>No hay queso
+Total: 8.10 €</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>lista_compra.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>precios = {"pan": 1.2, "leche": 0.95, "huevos": 2.4, "café": 3.1}
+compra = {"pan": 2, "leche": 6, "queso": 1}
+
+total = 0
+for producto, cantidad in compra.items():
+    if producto in precios:
+        total += precios[producto] * cantidad
+    else:
+        print(f"No hay {producto}")
+
+print(f"Total: {total:.2f} €")</code></pre>
+        <p>Se recorre la compra, y con la misma clave se busca el precio en el otro diccionario.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-mejor-nota">
+    <h3>Ejercicio 9.3 · La nota más alta</h3>
+    <p>Con un diccionario de alumnos y notas, di cuál es la más alta y quién la tiene. Puede haber más de uno.</p>
+  <pre data-lenguaje="python"><code>notas = {"Ana": 7.5, "Hugo": 4, "Lola": 9.1, "Iván": 9.1}</code></pre>
+    <pre class="salida"><code>La nota más alta es un 9.1
+- Lola
+- Iván</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>mejor_nota.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>notas = {"Ana": 7.5, "Hugo": 4, "Lola": 9.1, "Iván": 9.1}
+
+mejor = max(notas.values())
+print(f"La nota más alta es un {mejor}")
+
+for nombre, nota in notas.items():
+    if nota == mejor:
+        print(f"- {nombre}")</code></pre>
+        <p>Primero se busca la nota y después se recorre todo otra vez para ver quién la tiene. Así salen los dos que empatan.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-agenda">
+    <h3>Ejercicio 9.4 · Una agenda con menú</h3>
+    <p>Haz un menú para guardar, buscar y borrar teléfonos por el nombre. Se sale con un 0.</p>
+    <pre class="salida"><code>1. Guardar  2. Buscar  3. Borrar  0. Salir
+Opción: <kbd>1</kbd>
+Nombre: <kbd>Ana</kbd>
+Teléfono: <kbd>600111222</kbd>
+1. Guardar  2. Buscar  3. Borrar  0. Salir
+Opción: <kbd>2</kbd>
+Nombre: <kbd>Hugo</kbd>
+No está
+1. Guardar  2. Buscar  3. Borrar  0. Salir
+Opción: <kbd>2</kbd>
+Nombre: <kbd>Ana</kbd>
+600111222
+1. Guardar  2. Buscar  3. Borrar  0. Salir
+Opción: <kbd>0</kbd></code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución <span>agenda.py</span></summary>
+      <div class="respuesta">
+        <pre data-lenguaje="python"><code>agenda = {}
+opcion = ""
+
+while opcion != "0":
+    print("1. Guardar  2. Buscar  3. Borrar  0. Salir")
+    opcion = input("Opción: ")
+
+    if opcion == "1":
+        nombre = input("Nombre: ")
+        agenda[nombre] = input("Teléfono: ")
+    elif opcion == "2":
+        nombre = input("Nombre: ")
+        print(agenda.get(nombre, "No está"))
+    elif opcion == "3":
+        nombre = input("Nombre: ")
+        if nombre in agenda:
+            del agenda[nombre]
+            print("Borrado")
+        else:
+            print("No está")</code></pre>
+        <p>Si se guarda dos veces el mismo nombre, se queda con el último teléfono. Los datos se pierden al cerrar el programa, porque solo están en la memoria.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-python/slicing/"><small>← Anterior</small>Slicing</a>
+    <a class="siguiente" href="/guia-python/excepciones/"><small>Siguiente →</small>Excepciones</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Ejercicios de Python resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). <a href="/contacto.html">Busco empresa para las prácticas</a>. Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/guia-planificacion-de-procesos/">planificación de procesos con simulador</a> · <a href="/guia-linux/">comandos de Linux con ejercicios resueltos</a> · <a href="/guia-cmd/">comandos de CMD con ejercicios resueltos</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261225"></script>
+<script src="/comun/js/guia.js?v=20261225"></script>
+</body>
+</html>

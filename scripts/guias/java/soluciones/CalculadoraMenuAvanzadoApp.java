@@ -14,7 +14,7 @@ void main() {
     num2 = Integer.parseInt(IO.readln("Introduzca otro número entero: "));
     letra = IO
         .readln(
-            "Introduzca la operación a realizar (s=suma, r=resta, p=producto, d=division, m=resto de la división): ")
+            "Introduzca la operación a realizar (s=suma, r=resta, p=producto, d=división, m=resto de la división): ")
         .toLowerCase();
     switch (letra) {
       case "s":
