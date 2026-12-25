@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direcciones IPv6: cómo simplificarlas y qué tipos hay</title>
+<meta name="description" content="Cómo se escribe una dirección IPv6, las dos reglas para simplificarla, cómo volver a escribirla entera y qué tipos hay, con una tabla de prefijos.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-subredes/ipv6/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Direcciones IPv6: cómo simplificarlas y qué tipos hay">
+<meta property="og:description" content="Cómo se escribe una dirección IPv6, las dos reglas para simplificarla, cómo volver a escribirla entera y qué tipos hay, con una tabla de prefijos.">
+<meta property="og:url" content="https://juanmarosado.com/guia-subredes/ipv6/">
+<meta property="og:image" content="https://juanmarosado.com/guia-subredes/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: subredes y VLSM paso a paso, con calculadora y ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Direcciones IPv6: cómo simplificarlas y qué tipos hay",
+      "description": "Cómo se escribe una dirección IPv6, las dos reglas para simplificarla, cómo volver a escribirla entera y qué tipos hay, con una tabla de prefijos.",
+      "image": "https://juanmarosado.com/guia-subredes/img/og.png",
+      "url": "https://juanmarosado.com/guia-subredes/ipv6/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-subredes/ipv6/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Subredes y VLSM",
+          "item": "https://juanmarosado.com/guia-subredes/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Direcciones IPv6",
+          "item": "https://juanmarosado.com/guia-subredes/ipv6/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-subredes/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Direcciones IPv6</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Subredes y VLSM</p>
+    <p class="lateral__subtitulo">Con calculadora y ejercicios</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-subredes/"><span class="numero">00</span><span>Qué son y pasos</span></a></li>
+      <li><a href="/guia-subredes/direccion-de-red-y-broadcast/"><span class="numero">01</span><span>Dirección de red y broadcast</span></a></li>
+      <li><a href="/guia-subredes/tabla-cidr/"><span class="numero">02</span><span>Tabla CIDR</span></a></li>
+      <li><a href="/guia-subredes/clases-de-direcciones-ip/"><span class="numero">03</span><span>Clases de direcciones IP</span></a></li>
+      <li><a href="/guia-subredes/dividir-una-red/"><span class="numero">04</span><span>Dividir una red</span></a></li>
+      <li><a href="/guia-subredes/vlsm/"><span class="numero">05</span><span>VLSM</span></a></li>
+      <li><a href="/guia-subredes/enrutamiento-estatico/"><span class="numero">06</span><span>Enrutamiento estático</span></a></li>
+      <li><a href="/guia-subredes/ipv6/" aria-current="page"><span class="numero">07</span><span>Direcciones IPv6</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#como-se-escribe">Cómo se escribe</a></li>
+          <li><a href="#simplificar-una-direccion">Simplificar una dirección</a></li>
+          <li><a href="#volver-a-escribirla-entera">Volver a escribirla entera</a></li>
+          <li><a href="#tipos-de-direcciones-ipv6">Tipos de direcciones IPv6</a></li>
+          <li><a href="#subredes-en-ipv6">Subredes en IPv6</a></li>
+          <li><a href="#ipv4-e-ipv6-comparadas">IPv4 e IPv6 comparadas</a></li>
+          <li><a href="#en-el-navegador-y-en-el-ping">En el navegador y en el ping</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-simplificar">7.1 · Simplifica</a></li>
+          <li><a href="#ej-escribir-entera">7.2 · Escríbelas enteras</a></li>
+          <li><a href="#ej-tipos-ipv6">7.3 · ¿De qué tipo es?</a></li>
+        </ol></li>
+      <li><a href="/guia-subredes/ejercicios-resueltos/"><span class="numero">08</span><span>Ejercicios resueltos</span></a></li>
+      <li><a href="/guia-subredes/calculadora/"><span class="numero">09</span><span>Calculadora</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-subredes/">Subredes y VLSM</a> › Direcciones IPv6</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 7</p>
+  <h1>Direcciones IPv6</h1>
+  <p class="entradilla">IPv6 pasa de 32 bits a 128 para que sobren direcciones. Son más largas, pero casi todas se pueden acortar con dos reglas.</p>
+
+  <h2 id="como-se-escribe">Cómo se escribe</h2>
+  <figure class="diagrama"><img src="/guia-subredes/img/ipv6.svg" width="616" height="104" alt="La dirección 2001:0db8:0000:0a10:0000:0000:0000:0025 separada en sus ocho grupos: cuatro de red y cuatro de host"></figure>
+  <p>Son ocho grupos de cuatro cifras hexadecimales separados por dos puntos. Cada grupo tiene 16 bits. Lo normal es que la red sea /64: la mitad de la dirección es para la red y la otra mitad para el equipo.</p>
+
+  <h2 id="simplificar-una-direccion">Simplificar una dirección</h2>
+  <ol>
+    <li><b>Quita los ceros de la izquierda de cada grupo.</b> <code>0db8</code> se queda en <code>db8</code> y <code>0000</code>, en <code>0</code>. Los de la derecha no se tocan: <code>0a10</code> es <code>a10</code>, no <code>a1</code>.</li>
+    <li><b>Cambia los grupos seguidos de ceros por <code>::</code>.</b> Solo se puede hacer una vez en cada dirección.</li>
+  </ol>
+  <pre class="salida"><code>2001:0db8:0000:0a10:0000:0000:0000:0025   entera
+2001:db8:0:a10:0:0:0:25                   sin los ceros de la izquierda
+2001:db8:0:a10::25                        con ::</code></pre>
+  <p>Solo se puede una vez porque, si pones <code>2001:db8::a10::25</code>, no hay forma de saber cuántos grupos de ceros van en cada sitio.</p>
+  <p>Cuando hay varios sitios donde ponerlo, se elige el tramo de ceros más largo. Si son iguales, el primero. Y un grupo de ceros que está solo se deja como <code>0</code>.</p>
+  <div class="tabla"><table>
+    <tr><th>Entera</th><th>Simplificada</th></tr>
+    <tr><td>fe80:0000:0000:0000:01c2:0000:0000:0009</td><td>fe80::1c2:0:0:9</td></tr>
+    <tr><td>2001:0db8:0000:0000:0040:0000:0000:0001</td><td>2001:db8::40:0:0:1</td></tr>
+    <tr><td>fd12:0000:0000:0001:0000:0000:0000:0001</td><td>fd12:0:0:1::1</td></tr>
+    <tr><td>0000:0000:0000:0000:0000:0000:0000:0001</td><td>::1</td></tr>
+  </table></div>
+
+  <h2 id="volver-a-escribirla-entera">Volver a escribirla entera</h2>
+  <p>Cuenta los grupos que se ven. Los que falten hasta ocho son los que había en el <code>::</code>. En <code>fe80::1c2:9</code> se ven tres, así que faltan cinco:</p>
+  <pre class="salida"><code>fe80::1c2:9
+fe80:0000:0000:0000:0000:0000:01c2:0009</code></pre>
+
+  <h2 id="tipos-de-direcciones-ipv6">Tipos de direcciones IPv6</h2>
+  <p>Según a cuántos equipos les llega el mensaje hay tres:</p>
+  <ul>
+    <li><b>Unicast:</b> a uno solo.</li>
+    <li><b>Multicast:</b> a un grupo. En IPv6 no hay broadcast. Para hablar con todos los equipos de tu red está el grupo <code>ff02::1</code>.</li>
+    <li><b>Anycast:</b> la misma dirección la tienen varios equipos y contesta el que está más cerca. Lo usan los servidores DNS grandes.</li>
+  </ul>
+  <p>Y por cómo empieza se sabe para qué es:</p>
+  <div class="tabla"><table>
+    <tr><th>Empieza por</th><th>Prefijo</th><th>Tipo</th><th>Para qué es</th><th>En IPv4 sería</th></tr>
+    <tr><td>2 o 3</td><td>2000::/3</td><td>Global</td><td>Internet</td><td>Una IP pública</td></tr>
+    <tr><td>fe80</td><td>fe80::/10</td><td>Enlace local</td><td>Hablar dentro de tu red. Se la pone sola cada tarjeta</td><td>169.254.x.x</td></tr>
+    <tr><td>fc o fd</td><td>fc00::/7</td><td>Local única</td><td>Redes privadas</td><td>10.x.x.x o 192.168.x.x</td></tr>
+    <tr><td>ff</td><td>ff00::/8</td><td>Multicast</td><td>Grupos de equipos</td><td>Clase D</td></tr>
+    <tr><td>::1</td><td>::1/128</td><td>Loopback</td><td>El propio equipo</td><td>127.0.0.1</td></tr>
+    <tr><td>::</td><td>::/128</td><td>Sin especificar</td><td>Todavía no tiene dirección</td><td>0.0.0.0</td></tr>
+    <tr><td>::ffff:</td><td>::ffff:0:0/96</td><td>IPv4 en IPv6</td><td>Escribir una IPv4 como IPv6: <code>::ffff:192.168.1.1</code></td><td>La misma IP</td></tr>
+  </table></div>
+
+  <h2 id="subredes-en-ipv6">Subredes en IPv6</h2>
+  <p>Aquí no hay que contar hosts, porque en una /64 caben todos los que quieras. A una empresa le dan un bloque, por ejemplo una /48, y de ahí saca subredes /64. Los 16 bits que hay en medio son el cuarto grupo entero, y sirven para numerarlas: 2<sup>16</sup> = 65.536 subredes.</p>
+  <pre class="salida"><code>2001:db8:10::/48        lo que le dan
+2001:db8:10:1::/64      subred 1
+2001:db8:10:2::/64      subred 2
+2001:db8:10:ffff::/64   la última</code></pre>
+
+  <h2 id="ipv4-e-ipv6-comparadas">IPv4 e IPv6 comparadas</h2>
+  <div class="tabla"><table>
+    <tr><th></th><th>IPv4</th><th>IPv6</th></tr>
+    <tr><td><b>Bits</b></td><td>32</td><td>128</td></tr>
+    <tr><td><b>Se escribe</b></td><td>En decimal, con puntos</td><td>En hexadecimal, con dos puntos</td></tr>
+    <tr><td><b>Broadcast</b></td><td>Sí</td><td>No, se hace con multicast</td></tr>
+    <tr><td><b>NAT</b></td><td>Hace falta, porque no hay direcciones para todos</td><td>No hace falta</td></tr>
+    <tr><td><b>La dirección se pone</b></td><td>A mano o por DHCP</td><td>También se la puede poner el equipo solo</td></tr>
+  </table></div>
+
+  <h2 id="en-el-navegador-y-en-el-ping">En el navegador y en el ping</h2>
+  <p>En una URL la dirección va entre corchetes. Si no, el navegador no distingue los dos puntos de la dirección de los del puerto:</p>
+  <pre class="salida"><code>http://[2001:db8:10:1::25]:8080/</code></pre>
+  <p>Todas las tarjetas tienen una dirección que empieza por fe80, así que al usarla hay que decir por cuál se sale. En Linux se pone el nombre de la tarjeta y en Windows su número:</p>
+  <pre class="salida"><code>ping fe80::1c2:9%enp0s3
+ping fe80::1c2:9%12</code></pre>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-simplificar">
+    <h3>Ejercicio 7.1 · Simplifica</h3>
+    <ol>
+      <li><code>2001:0db8:0000:0000:<wbr>0000:00ff:0000:4200</code></li>
+      <li><code>ff02:0000:0000:0000:<wbr>0000:0000:0000:0001</code></li>
+      <li><code>2001:0db8:0000:0001:<wbr>0001:0001:0001:0001</code></li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ol>
+          <li><code>2001:db8::ff:0:4200</code>. Se juntan los tres ceros seguidos, y el que está solo se queda como 0.</li>
+          <li><code>ff02::1</code></li>
+          <li><code>2001:db8:0:1:1:1:1:1</code>. Solo hay un grupo a cero, así que no se pone <code>::</code>.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-escribir-entera">
+    <h3>Ejercicio 7.2 · Escríbelas enteras</h3>
+    <ol>
+      <li><code>2001:db8:a::42</code></li>
+      <li><code>fd00:1::5:0:9</code></li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ol>
+          <li>Se ven cuatro grupos y faltan otros cuatro: <code>2001:0db8:000a:0000:<wbr>0000:0000:0000:0042</code></li>
+          <li>Se ven cinco y faltan tres: <code>fd00:0001:0000:0000:<wbr>0000:0005:0000:0009</code></li>
+        </ol>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-tipos-ipv6">
+    <h3>Ejercicio 7.3 · ¿De qué tipo es?</h3>
+    <p><code>fe80::5</code>, <code>2001:4860:4860::8888</code>, <code>fd45:1::9</code>, <code>ff02::2</code> y <code>::1</code>.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ul>
+          <li><code>fe80::5</code> es de enlace local. Solo vale dentro de su red.</li>
+          <li><code>2001:4860:4860::8888</code> es global. Es el DNS de Google, y además es anycast: contesta el servidor que esté más cerca.</li>
+          <li><code>fd45:1::9</code> es local única, de una red privada.</li>
+          <li><code>ff02::2</code> es multicast.</li>
+          <li><code>::1</code> es el propio equipo.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-subredes/enrutamiento-estatico/"><small>← Anterior</small>Enrutamiento estático</a>
+    <a class="siguiente" href="/guia-subredes/ejercicios-resueltos/"><small>Siguiente →</small>Ejercicios resueltos</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Subredes y VLSM paso a paso</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

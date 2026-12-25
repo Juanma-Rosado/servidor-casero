@@ -82,12 +82,14 @@ html {
   scroll-behavior: smooth;
 }
 
+/* En el móvil, una palabra que no quepa en la línea se parte en vez de salirse */
 body {
   margin: 0;
   background: var(--fondo);
   color: var(--texto);
   font: 16px/1.7 var(--letra);
   -webkit-text-size-adjust: 100%;
+  overflow-wrap: break-word;
 }
 
 a {
@@ -285,6 +287,11 @@ a {
 h1, h2, h3, .t3 {
   line-height: 1.25;
   text-wrap: balance;
+}
+
+/* Palabras con guion que no se deben partir, como «entidad-relación» */
+.junto {
+  white-space: nowrap;
 }
 
 h1, .t1 {
@@ -766,6 +773,13 @@ svg .flecha2 {
   margin-top: 36px;
   padding-top: 20px;
   border-top: 1px dashed var(--linea);
+}
+
+/* El primero va justo debajo del título del apartado, que ya tiene su línea */
+h2 + .ejercicio {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 /* Al llegar a un apartado desde el índice, que no quede pegado al borde */

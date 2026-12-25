@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo calcular subredes paso a paso (subnetting)</title>
+<meta name="description" content="Qué es una subred, cuántos bits hacen falta y cómo se sacan la red, el rango y el broadcast de cada una. Con un ejemplo, ejercicios resueltos y calculadora.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-subredes/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Cómo calcular subredes paso a paso (subnetting)">
+<meta property="og:description" content="Qué es una subred, cuántos bits hacen falta y cómo se sacan la red, el rango y el broadcast de cada una. Con un ejemplo, ejercicios resueltos y calculadora.">
+<meta property="og:url" content="https://juanmarosado.com/guia-subredes/">
+<meta property="og:image" content="https://juanmarosado.com/guia-subredes/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: subredes y VLSM paso a paso, con calculadora y ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Cómo calcular subredes paso a paso (subnetting)",
+      "description": "Qué es una subred, cuántos bits hacen falta y cómo se sacan la red, el rango y el broadcast de cada una. Con un ejemplo, ejercicios resueltos y calculadora.",
+      "image": "https://juanmarosado.com/guia-subredes/img/og.png",
+      "url": "https://juanmarosado.com/guia-subredes/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-subredes/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Subredes y VLSM",
+          "item": "https://juanmarosado.com/guia-subredes/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-subredes/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Qué son y pasos</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Subredes y VLSM</p>
+    <p class="lateral__subtitulo">Con calculadora y ejercicios</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-subredes/" aria-current="page"><span class="numero">00</span><span>Qué son y pasos</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#que-es-una-subred-y-para-que-sirve">Qué es una subred y para qué sirve</a></li>
+          <li><a href="#las-dos-formulas">Las dos fórmulas</a></li>
+          <li><a href="#los-pasos-con-un-ejemplo">Los pasos, con un ejemplo</a></li>
+          <li><a href="#capitulos">Capítulos</a></li>
+          <li><a href="#fuentes">Fuentes</a></li>
+        </ol></li>
+      <li><a href="/guia-subredes/direccion-de-red-y-broadcast/"><span class="numero">01</span><span>Dirección de red y broadcast</span></a></li>
+      <li><a href="/guia-subredes/tabla-cidr/"><span class="numero">02</span><span>Tabla CIDR</span></a></li>
+      <li><a href="/guia-subredes/clases-de-direcciones-ip/"><span class="numero">03</span><span>Clases de direcciones IP</span></a></li>
+      <li><a href="/guia-subredes/dividir-una-red/"><span class="numero">04</span><span>Dividir una red</span></a></li>
+      <li><a href="/guia-subredes/vlsm/"><span class="numero">05</span><span>VLSM</span></a></li>
+      <li><a href="/guia-subredes/enrutamiento-estatico/"><span class="numero">06</span><span>Enrutamiento estático</span></a></li>
+      <li><a href="/guia-subredes/ipv6/"><span class="numero">07</span><span>Direcciones IPv6</span></a></li>
+      <li><a href="/guia-subredes/ejercicios-resueltos/"><span class="numero">08</span><span>Ejercicios resueltos</span></a></li>
+      <li><a href="/guia-subredes/calculadora/"><span class="numero">09</span><span>Calculadora</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › Subredes y VLSM</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Redes Locales · 1.º SMR</p>
+  <h1>Cómo calcular subredes paso a paso</h1>
+  <p class="entradilla">Una subred es un trozo de una red más grande. Para calcularla solo hay que decidir cuántos bits de la IP son para las redes y cuántos para los equipos. A partir de ahí son potencias de 2.</p>
+  <ul class="ficha">
+    <li><b>Direcciones:</b> IPv4, y un capítulo de IPv6</li>
+    <li><b>Ejercicios:</b> 29 resueltos</li>
+    <li><b>Para comprobar:</b> <a href="/guia-subredes/calculadora/">calculadora de subredes y VLSM</a></li>
+    <li><b>Última revisión:</b> 25 de diciembre de 2026</li>
+  </ul>
+
+  <h2 id="que-es-una-subred-y-para-que-sirve">Qué es una subred y para qué sirve</h2>
+  <p>En la red 192.168.10.0/24 caben 254 equipos, todos juntos. Si la empresa tiene un almacén, unas oficinas y una tienda, esa red se puede partir y darle un trozo a cada sitio. Cada trozo es una subred, con sus propias direcciones.</p>
+  <ul>
+    <li><b>Hay menos tráfico.</b> Los mensajes de broadcast les llegan a todos los equipos de la red. El router no los deja pasar, así que se quedan en su subred.</li>
+    <li><b>Se controla quién entra.</b> Para ir de una subred a otra hay que pasar por el router, y ahí se decide qué se permite.</li>
+    <li><b>No se tiran direcciones.</b> El cable que une dos routers solo necesita 2. Con una red de 254 sobran 252.</li>
+  </ul>
+
+  <h2 id="las-dos-formulas">Las dos fórmulas</h2>
+  <p>Una IP tiene 32 bits y la máscara dice cuántos son de red. Los que quedan son de host, que es como se llama a cualquier equipo que tenga una IP. Para hacer subredes se cogen bits de la parte de host.</p>
+  <div class="tabla"><table>
+    <tr><th>Qué quieres saber</th><th>Fórmula</th><th>Ejemplo</th></tr>
+    <tr><td>Cuántas subredes salen</td><td>2<sup>n</sup>, y n son los bits que coges</td><td>Con 3 bits, 2<sup>3</sup> = 8 subredes</td></tr>
+    <tr><td>Cuántos hosts caben en cada una</td><td>2<sup>m</sup> − 2, y m son los bits de host que quedan</td><td>Con 5 bits, 2<sup>5</sup> − 2 = 30 hosts</td></tr>
+  </table></div>
+  <p>Se restan 2 porque la primera dirección es la de la propia red y la última es la de broadcast. A un equipo no se le puede poner ninguna de las dos.</p>
+
+  <h2 id="los-pasos-con-un-ejemplo">Los pasos, con un ejemplo</h2>
+  <p>Hay que sacar 5 subredes de <b>192.168.10.0/24</b>.</p>
+  <ol>
+    <li><b>Bits que hacen falta.</b> Con 2 bits salen 4 subredes y no llegan. Con 3 salen 8. Se cogen 3.</li>
+    <li><b>Máscara nueva.</b> 24 + 3 = 27. Todas las subredes son /27, que en decimal es 255.255.255.224.</li>
+    <li><b>Tamaño.</b> Quedan 32 − 27 = 5 bits de host. Cada subred tiene 2<sup>5</sup> = 32 direcciones, y 30 son para equipos.</li>
+    <li><b>Dónde empieza cada una.</b> Si ocupan 32, van de 32 en 32: 0, 32, 64, 96, 128...</li>
+    <li><b>Rango y broadcast.</b> El broadcast es el número de antes de la subred siguiente. La primera IP va justo después de la red, y la última, justo antes del broadcast.</li>
+  </ol>
+  <figure class="diagrama"><img src="/guia-subredes/img/ocho-subredes.svg" width="692" height="112" alt="La red 192.168.10.0/24 dividida en ocho subredes /27, que empiezan en 0, 32, 64, 96, 128, 160, 192 y 224. Se usan las cinco primeras"></figure>
+  <div class="tabla"><table>
+    <tr><th>Subred</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
+    <tr><td>1</td><td>192.168.10.0/27</td><td>192.168.10.1</td><td>192.168.10.30</td><td>192.168.10.31</td></tr>
+    <tr><td>2</td><td>192.168.10.32/27</td><td>192.168.10.33</td><td>192.168.10.62</td><td>192.168.10.63</td></tr>
+    <tr><td>3</td><td>192.168.10.64/27</td><td>192.168.10.65</td><td>192.168.10.94</td><td>192.168.10.95</td></tr>
+    <tr><td>4</td><td>192.168.10.96/27</td><td>192.168.10.97</td><td>192.168.10.126</td><td>192.168.10.127</td></tr>
+    <tr><td>5</td><td>192.168.10.128/27</td><td>192.168.10.129</td><td>192.168.10.158</td><td>192.168.10.159</td></tr>
+  </table></div>
+  <p>Las otras tres, que empiezan en 160, 192 y 224, quedan libres para cuando hagan falta.</p>
+  <p>Este reparto vale si todas las subredes son del mismo tamaño. Si una necesita 110 equipos y otra 2, se hace con <a href="/guia-subredes/vlsm/">VLSM</a>.</p>
+
+  <h2 id="capitulos">Capítulos</h2>
+  <div class="tabla"><table>
+    <tr><th>Capítulo</th><th>Qué explica</th></tr>
+    <tr><td><a href="/guia-subredes/direccion-de-red-y-broadcast/">1. Dirección de red y broadcast</a></td><td>Sacar todos los datos de una IP y su máscara, en binario y sin binario</td></tr>
+    <tr><td><a href="/guia-subredes/tabla-cidr/">2. Tabla CIDR</a></td><td>Todas las máscaras de /8 a /32 y cuál elegir según los equipos</td></tr>
+    <tr><td><a href="/guia-subredes/clases-de-direcciones-ip/">3. Clases de direcciones IP</a></td><td>Las clases, las direcciones privadas y qué IP no se pueden usar</td></tr>
+    <tr><td><a href="/guia-subredes/dividir-una-red/">4. Dividir una red</a></td><td>Subredes iguales cuando te piden redes, equipos o las dos cosas</td></tr>
+    <tr><td><a href="/guia-subredes/vlsm/">5. VLSM</a></td><td>Subredes de distinto tamaño sin tirar direcciones</td></tr>
+    <tr><td><a href="/guia-subredes/enrutamiento-estatico/">6. Enrutamiento estático</a></td><td>Las tablas de tres routers y cómo saber cuál falla</td></tr>
+    <tr><td><a href="/guia-subredes/ipv6/">7. Direcciones IPv6</a></td><td>Cómo se acortan y qué tipos hay</td></tr>
+    <tr><td><a href="/guia-subredes/ejercicios-resueltos/">8. Ejercicios resueltos</a></td><td>Nueve, y el último es una empresa entera con sus rutas</td></tr>
+    <tr><td><a href="/guia-subredes/calculadora/">9. Calculadora</a></td><td>Para comprobar tus cuentas</td></tr>
+  </table></div>
+
+  <h2 id="fuentes">Fuentes</h2>
+  <ul>
+    <li>Lo que di en Redes Locales, 1.º de SMR, IES Belén (Málaga). Los ejemplos y los enunciados de los ejercicios son míos.</li>
+    <li>Las normas, que están en inglés: <a href="https://www.rfc-editor.org/rfc/rfc950.html" target="_blank" rel="noopener">subredes (RFC 950)</a>, <a href="https://www.rfc-editor.org/rfc/rfc4632.html" target="_blank" rel="noopener">CIDR (RFC 4632)</a>, <a href="https://www.rfc-editor.org/rfc/rfc1918.html" target="_blank" rel="noopener">direcciones privadas (RFC 1918)</a>, <a href="https://www.rfc-editor.org/rfc/rfc4291.html" target="_blank" rel="noopener">IPv6 (RFC 4291)</a>, <a href="https://www.rfc-editor.org/rfc/rfc5952.html" target="_blank" rel="noopener">cómo se escribe una IPv6 (RFC 5952)</a> y <a href="https://www.rfc-editor.org/rfc/rfc2453.html" target="_blank" rel="noopener">RIP (RFC 2453)</a>.</li>
+    <li><a href="https://www.netacad.com/cisco-packet-tracer" target="_blank" rel="noopener">Packet Tracer</a>, el programa de Cisco que usamos en clase para montar las redes.</li>
+  </ul>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <span></span>
+    <a class="siguiente" href="/guia-subredes/direccion-de-red-y-broadcast/"><small>Siguiente →</small>Dirección de red y broadcast</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Subredes y VLSM paso a paso</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

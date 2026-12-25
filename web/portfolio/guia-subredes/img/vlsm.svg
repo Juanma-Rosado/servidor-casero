@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -18 702 148" width="702" height="148" role="img">
+<title>La red 192.168.10.0/24 repartida con VLSM: una /25, una /26, una /27, dos /30 y 24 direcciones libres</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .red { fill: #efe6d8; }
+  .subred { fill: #e9bfb0; }
+  .host { fill: #fdfcf9; }
+  .libre { fill: #fdfcf9; stroke-dasharray: 4 3; }
+  .nombre { font-weight: bold; }
+  .numero { fill: #b0442a; font-weight: bold; }
+  .cifra { font-family: Consolas, 'DejaVu Sans Mono', monospace; }
+  .senal { stroke: #b0442a; stroke-width: 1.2; }
+</style>
+<rect x="-18" y="-18" width="702" height="148" style="fill: #fdfcf9; stroke: none"/>
+<line class="senal" x1="587.6" y1="56" x2="587.6" y2="79"/>
+<line class="senal" x1="587.6" y1="79" x2="577.6" y2="79"/>
+<line class="senal" x1="598" y1="56" x2="598" y2="103"/>
+<line class="senal" x1="598" y1="103" x2="588" y2="103"/>
+<rect class="red" x="0" y="0" width="332.8" height="56"/>
+<rect class="subred" x="332.8" y="0" width="166.4" height="56"/>
+<rect class="red" x="499.2" y="0" width="83.2" height="56"/>
+<rect class="subred" x="582.4" y="0" width="10.4" height="56"/>
+<rect class="red" x="592.8" y="0" width="10.4" height="56"/>
+<rect class="libre" x="603.2" y="0" width="62.4" height="56"/>
+<text x="166.4" y="24" text-anchor="middle" font-size="13" class="nombre">Almacén</text>
+<text x="166.4" y="42" text-anchor="middle" font-size="13">192.168.10.0/25</text>
+<text x="416" y="24" text-anchor="middle" font-size="13" class="nombre">Oficinas</text>
+<text x="416" y="42" text-anchor="middle" font-size="13">.128/26</text>
+<text x="540.8" y="24" text-anchor="middle" font-size="13" class="nombre">Tienda</text>
+<text x="540.8" y="42" text-anchor="middle" font-size="13">.192/27</text>
+<text x="634.4" y="33" text-anchor="middle" font-size="13" class="nombre">Libre</text>
+<text x="573.6" y="84" text-anchor="end" font-size="13">Enlace 1 · .224/30</text>
+<text x="584" y="108" text-anchor="end" font-size="13">Enlace 2 · .228/30</text>
+</svg>

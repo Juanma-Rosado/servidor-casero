@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-64.5 -24 460 80" width="460" height="80" role="img">
+<title>Asociación tiene entre Cliente y Mascota: un cliente tiene una o varias mascotas y una mascota es de un solo cliente</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .cabecera { fill: #efe6d8; }
+  .hueco { fill: #fdfcf9; }
+  .nombre { font-weight: bold; }
+  .numero { fill: #b0442a; font-weight: bold; }
+  .cursiva { font-style: italic; }
+  .aviso { stroke: #b0442a; stroke-width: 1.2; }
+</style>
+<rect x="-64.5" y="-24" width="460" height="80" style="fill: #fdfcf9; stroke: none"/>
+<polyline points="46,16 282.876,16"/>
+<rect class="hueco" x="-46" y="0" width="92" height="32"/>
+<rect class="cabecera" x="-46" y="0" width="92" height="32"/>
+<rect class="hueco" x="282.876" y="0" width="94.248" height="32"/>
+<rect class="cabecera" x="282.876" y="0" width="94.248" height="32"/>
+<text x="0" y="21" text-anchor="middle" font-size="14" class="nombre">Cliente</text>
+<text x="330" y="21" text-anchor="middle" font-size="14" class="nombre">Mascota</text>
+<text x="53" y="34" text-anchor="start" font-size="13" class="numero">1</text>
+<text x="275.876" y="34" text-anchor="end" font-size="13" class="numero">1..*</text>
+<text x="164.438" y="7" text-anchor="middle" font-size="13">tiene</text>
+</svg>

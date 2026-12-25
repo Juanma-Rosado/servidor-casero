@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-238.495 -18 477 306" width="477" height="306" role="img">
+<title>Realización: las clases Consulta y Producto implementan la interfaz Facturable, con línea discontinua</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .cabecera { fill: #efe6d8; }
+  .hueco { fill: #fdfcf9; }
+  .nombre { font-weight: bold; }
+  .numero { fill: #b0442a; font-weight: bold; }
+  .cursiva { font-style: italic; }
+  .aviso { stroke: #b0442a; stroke-width: 1.2; }
+</style>
+<rect x="-238.495" y="-18" width="477" height="306" style="fill: #fdfcf9; stroke: none"/>
+<polyline points="0,90 0,109 -130,109 -130,142" stroke-dasharray="5 4"/>
+<polyline points="0,90 0,109 130,109 130,142" stroke-dasharray="5 4"/>
+<rect class="hueco" x="-90.495" y="0" width="180.99" height="75"/>
+<rect class="cabecera" x="-90.495" y="0" width="180.99" height="46"/>
+<rect class="hueco" x="-220.495" y="142" width="180.99" height="128"/>
+<rect class="cabecera" x="-220.495" y="142" width="180.99" height="32"/>
+<line x1="-220.495" y1="241" x2="-39.505" y2="241"/>
+<rect class="hueco" x="39.505" y="142" width="180.99" height="109"/>
+<rect class="cabecera" x="39.505" y="142" width="180.99" height="32"/>
+<line x1="39.505" y1="222" x2="220.495" y2="222"/>
+<polygon class="hueco" points="0,75 9,90 -9,90"/>
+<text x="0" y="18" text-anchor="middle" font-size="12" class="cursiva">«interface»</text>
+<text x="0" y="35" text-anchor="middle" font-size="14" class="nombre">Facturable</text>
+<text x="-80.495" y="64" text-anchor="start" font-size="13">+ getImporte(): double</text>
+<text x="-130" y="163" text-anchor="middle" font-size="14" class="nombre">Consulta</text>
+<text x="-210.495" y="192" text-anchor="start" font-size="13">- fecha: Date</text>
+<text x="-210.495" y="211" text-anchor="start" font-size="13">- motivo: String</text>
+<text x="-210.495" y="230" text-anchor="start" font-size="13">- precio: double</text>
+<text x="-210.495" y="259" text-anchor="start" font-size="13">+ getImporte(): double</text>
+<text x="130" y="163" text-anchor="middle" font-size="14" class="nombre">Producto</text>
+<text x="49.505" y="192" text-anchor="start" font-size="13">- codigo: String</text>
+<text x="49.505" y="211" text-anchor="start" font-size="13">- precio: double</text>
+<text x="49.505" y="240" text-anchor="start" font-size="13">+ getImporte(): double</text>
+</svg>

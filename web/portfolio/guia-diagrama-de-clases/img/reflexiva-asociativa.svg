@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-86.07 -76 533 192" width="533" height="192" role="img">
+<title>Asociación reflexiva de Medicamento con la clase asociativa Incompatibilidad, que guarda el efecto y la gravedad</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .cabecera { fill: #efe6d8; }
+  .hueco { fill: #fdfcf9; }
+  .nombre { font-weight: bold; }
+  .numero { fill: #b0442a; font-weight: bold; }
+  .cursiva { font-style: italic; }
+  .aviso { stroke: #b0442a; stroke-width: 1.2; }
+</style>
+<rect x="-86.07" y="-76" width="533" height="192" style="fill: #fdfcf9; stroke: none"/>
+<polyline points="34.07,0 34.07,-36 218.07,-36 218.07,34 68.07,34"/>
+<line x1="218.07" y1="-1" x2="267.665" y2="-1" stroke-dasharray="5 4"/>
+<rect class="hueco" x="-68.07" y="0" width="136.14" height="97.6"/>
+<rect class="cabecera" x="-68.07" y="0" width="136.14" height="32"/>
+<line x1="-68.07" y1="80" x2="68.07" y2="80"/>
+<rect class="hueco" x="267.665" y="-35" width="160.81" height="97.6"/>
+<rect class="cabecera" x="267.665" y="-35" width="160.81" height="32"/>
+<line x1="267.665" y1="45" x2="428.475" y2="45"/>
+<text x="0" y="21" text-anchor="middle" font-size="14" class="nombre">Medicamento</text>
+<text x="-58.07" y="50" text-anchor="start" font-size="13">- nombre: String</text>
+<text x="-58.07" y="69" text-anchor="start" font-size="13">- dosis: double</text>
+<text x="45.07" y="-10" text-anchor="start" font-size="13" class="numero">0..*</text>
+<text x="75.07" y="52" text-anchor="start" font-size="13" class="numero">0..*</text>
+<text x="126.07" y="-45" text-anchor="middle" font-size="13">no se puede mezclar con</text>
+<text x="348.07" y="-14" text-anchor="middle" font-size="14" class="nombre">Incompatibilidad</text>
+<text x="277.665" y="15" text-anchor="start" font-size="13">- efecto: String</text>
+<text x="277.665" y="34" text-anchor="start" font-size="13">- gravedad: int</text>
+</svg>

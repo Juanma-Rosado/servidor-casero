@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-229.89 -18 460 221" width="460" height="221" role="img">
+<title>Clase Patinete con tres atributos privados y cuatro métodos públicos</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .cabecera { fill: #efe6d8; }
+  .hueco { fill: #fdfcf9; }
+  .nombre { font-weight: bold; }
+  .numero { fill: #b0442a; font-weight: bold; }
+  .cursiva { font-style: italic; }
+  .aviso { stroke: #b0442a; stroke-width: 1.2; }
+</style>
+<rect x="-229.89" y="-18" width="460" height="221" style="fill: #fdfcf9; stroke: none"/>
+<rect class="hueco" x="-108.89" y="0" width="217.78" height="185"/>
+<rect class="cabecera" x="-108.89" y="0" width="217.78" height="32"/>
+<line x1="-108.89" y1="99" x2="108.89" y2="99"/>
+<text x="0" y="21" text-anchor="middle" font-size="14" class="nombre">Patinete</text>
+<text x="-98.89" y="50" text-anchor="start" font-size="13">- codigo: String</text>
+<text x="-98.89" y="69" text-anchor="start" font-size="13">- bateria: int</text>
+<text x="-98.89" y="88" text-anchor="start" font-size="13">- alquilado: boolean</text>
+<text x="-98.89" y="117" text-anchor="start" font-size="13">+ alquilar(): boolean</text>
+<text x="-98.89" y="136" text-anchor="start" font-size="13">+ devolver(): void</text>
+<text x="-98.89" y="155" text-anchor="start" font-size="13">+ cargar(cantidad: int): void</text>
+<text x="-98.89" y="174" text-anchor="start" font-size="13">+ getBateria(): int</text>
+</svg>

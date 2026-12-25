@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-33 -18 194 62" width="194" height="62" role="img">
+<title>Símbolo UML: un rombo negro en A es una composición</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .cabecera { fill: #efe6d8; }
+  .hueco { fill: #fdfcf9; }
+  .nombre { font-weight: bold; }
+  .numero { fill: #b0442a; font-weight: bold; }
+  .cursiva { font-style: italic; }
+  .aviso { stroke: #b0442a; stroke-width: 1.2; }
+</style>
+<rect x="-33" y="-18" width="194" height="62" style="fill: #fdfcf9; stroke: none"/>
+<polyline points="15,13 113,13"/>
+<rect class="cabecera" x="-15" y="0" width="30" height="26"/>
+<rect class="cabecera" x="113" y="0" width="30" height="26"/>
+<polygon class="lleno" points="15,13 26,19.5 37,13 26,6.5"/>
+<text x="0" y="18" text-anchor="middle" font-size="14" class="nombre">A</text>
+<text x="128" y="18" text-anchor="middle" font-size="14" class="nombre">B</text>
+</svg>

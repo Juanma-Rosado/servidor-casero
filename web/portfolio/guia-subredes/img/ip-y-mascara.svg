@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-88.94 -32 684 149" width="684" height="149" role="img">
+<title>La dirección 192.168.10.77 con máscara /26 en binario: 26 bits de red y 6 bits de host</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .red { fill: #efe6d8; }
+  .subred { fill: #e9bfb0; }
+  .host { fill: #fdfcf9; }
+  .libre { fill: #fdfcf9; stroke-dasharray: 4 3; }
+  .nombre { font-weight: bold; }
+  .numero { fill: #b0442a; font-weight: bold; }
+  .cifra { font-family: Consolas, 'DejaVu Sans Mono', monospace; }
+  .senal { stroke: #b0442a; stroke-width: 1.2; }
+</style>
+<rect x="-88.94" y="-32" width="684" height="149" style="fill: #fdfcf9; stroke: none"/>
+<polyline points="1,71 1,78 474,78 474,71"/>
+<polyline points="476,71 476,78 576,78 576,71"/>
+<rect class="red" x="0" y="9" width="17" height="25"/>
+<rect class="red" x="17" y="9" width="17" height="25"/>
+<rect class="red" x="34" y="9" width="17" height="25"/>
+<rect class="red" x="51" y="9" width="17" height="25"/>
+<rect class="red" x="68" y="9" width="17" height="25"/>
+<rect class="red" x="85" y="9" width="17" height="25"/>
+<rect class="red" x="102" y="9" width="17" height="25"/>
+<rect class="red" x="119" y="9" width="17" height="25"/>
+<rect class="red" x="147" y="9" width="17" height="25"/>
+<rect class="red" x="164" y="9" width="17" height="25"/>
+<rect class="red" x="181" y="9" width="17" height="25"/>
+<rect class="red" x="198" y="9" width="17" height="25"/>
+<rect class="red" x="215" y="9" width="17" height="25"/>
+<rect class="red" x="232" y="9" width="17" height="25"/>
+<rect class="red" x="249" y="9" width="17" height="25"/>
+<rect class="red" x="266" y="9" width="17" height="25"/>
+<rect class="red" x="294" y="9" width="17" height="25"/>
+<rect class="red" x="311" y="9" width="17" height="25"/>
+<rect class="red" x="328" y="9" width="17" height="25"/>
+<rect class="red" x="345" y="9" width="17" height="25"/>
+<rect class="red" x="362" y="9" width="17" height="25"/>
+<rect class="red" x="379" y="9" width="17" height="25"/>
+<rect class="red" x="396" y="9" width="17" height="25"/>
+<rect class="red" x="413" y="9" width="17" height="25"/>
+<rect class="red" x="441" y="9" width="17" height="25"/>
+<rect class="red" x="458" y="9" width="17" height="25"/>
+<rect class="host" x="475" y="9" width="17" height="25"/>
+<rect class="host" x="492" y="9" width="17" height="25"/>
+<rect class="host" x="509" y="9" width="17" height="25"/>
+<rect class="host" x="526" y="9" width="17" height="25"/>
+<rect class="host" x="543" y="9" width="17" height="25"/>
+<rect class="host" x="560" y="9" width="17" height="25"/>
+<rect class="red" x="0" y="40" width="17" height="25"/>
+<rect class="red" x="17" y="40" width="17" height="25"/>
+<rect class="red" x="34" y="40" width="17" height="25"/>
+<rect class="red" x="51" y="40" width="17" height="25"/>
+<rect class="red" x="68" y="40" width="17" height="25"/>
+<rect class="red" x="85" y="40" width="17" height="25"/>
+<rect class="red" x="102" y="40" width="17" height="25"/>
+<rect class="red" x="119" y="40" width="17" height="25"/>
+<rect class="red" x="147" y="40" width="17" height="25"/>
+<rect class="red" x="164" y="40" width="17" height="25"/>
+<rect class="red" x="181" y="40" width="17" height="25"/>
+<rect class="red" x="198" y="40" width="17" height="25"/>
+<rect class="red" x="215" y="40" width="17" height="25"/>
+<rect class="red" x="232" y="40" width="17" height="25"/>
+<rect class="red" x="249" y="40" width="17" height="25"/>
+<rect class="red" x="266" y="40" width="17" height="25"/>
+<rect class="red" x="294" y="40" width="17" height="25"/>
+<rect class="red" x="311" y="40" width="17" height="25"/>
+<rect class="red" x="328" y="40" width="17" height="25"/>
+<rect class="red" x="345" y="40" width="17" height="25"/>
+<rect class="red" x="362" y="40" width="17" height="25"/>
+<rect class="red" x="379" y="40" width="17" height="25"/>
+<rect class="red" x="396" y="40" width="17" height="25"/>
+<rect class="red" x="413" y="40" width="17" height="25"/>
+<rect class="red" x="441" y="40" width="17" height="25"/>
+<rect class="red" x="458" y="40" width="17" height="25"/>
+<rect class="host" x="475" y="40" width="17" height="25"/>
+<rect class="host" x="492" y="40" width="17" height="25"/>
+<rect class="host" x="509" y="40" width="17" height="25"/>
+<rect class="host" x="526" y="40" width="17" height="25"/>
+<rect class="host" x="543" y="40" width="17" height="25"/>
+<rect class="host" x="560" y="40" width="17" height="25"/>
+<text x="68" y="0" text-anchor="middle" font-size="14" class="nombre">192</text>
+<text x="215" y="0" text-anchor="middle" font-size="14" class="nombre">168</text>
+<text x="362" y="0" text-anchor="middle" font-size="14" class="nombre">10</text>
+<text x="509" y="0" text-anchor="middle" font-size="14" class="nombre">77</text>
+<text x="-14" y="26" text-anchor="end" font-size="13">IP</text>
+<text class="cifra" x="8.5" y="26" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="25.5" y="26" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="42.5" y="26" text-anchor="middle" font-size="14">0</text>
+<text class="cifra" x="59.5" y="26" text-anchor="middle" font-size="14">0</text>
+<text class="cifra" x="76.5" y="26" text-anchor="middle" font-size="14">0</text>
+<text class="cifra" x="93.5" y="26" text-anchor="middle" font-size="14">0</text>
+<text class="cifra" x="110.5" y="26" text-anchor="middle" font-size="14">0</text>
+<text class="cifra" x="127.5" y="26" text-anchor="middle" font-size="14">0</text>
+<text class="cifra" x="155.5" y="26" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="172.5" y="26" text-anchor="middle" font-size="14">0</text>
+<text class="cifra" x="189.5" y="26" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="206.5" y="26" text-anchor="middle" font-size="14">0</text>
+<text class="cifra" x="223.5" y="26" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="240.5" y="26" text-anchor="middle" font-size="14">0</text>
+<text class="cifra" x="257.5" y="26" text-anchor="middle" font-size="14">0</text>
+<text class="cifra" x="274.5" y="26" text-anchor="middle" font-size="14">0</text>
+<text class="cifra" x="302.5" y="26" text-anchor="middle" font-size="14">0</text>
+<text class="cifra" x="319.5" y="26" text-anchor="middle" font-size="14">0</text>
+<text class="cifra" x="336.5" y="26" text-anchor="middle" font-size="14">0</text>
+<text class="cifra" x="353.5" y="26" text-anchor="middle" font-size="14">0</text>
+<text class="cifra" x="370.5" y="26" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="387.5" y="26" text-anchor="middle" font-size="14">0</text>
+<text class="cifra" x="404.5" y="26" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="421.5" y="26" text-anchor="middle" font-size="14">0</text>
+<text class="cifra" x="449.5" y="26" text-anchor="middle" font-size="14">0</text>
+<text class="cifra" x="466.5" y="26" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="483.5" y="26" text-anchor="middle" font-size="14">0</text>
+<text class="cifra" x="500.5" y="26" text-anchor="middle" font-size="14">0</text>
+<text class="cifra" x="517.5" y="26" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="534.5" y="26" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="551.5" y="26" text-anchor="middle" font-size="14">0</text>
+<text class="cifra" x="568.5" y="26" text-anchor="middle" font-size="14">1</text>
+<text x="-14" y="57" text-anchor="end" font-size="13">Máscara</text>
+<text class="cifra" x="8.5" y="57" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="25.5" y="57" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="42.5" y="57" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="59.5" y="57" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="76.5" y="57" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="93.5" y="57" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="110.5" y="57" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="127.5" y="57" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="155.5" y="57" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="172.5" y="57" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="189.5" y="57" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="206.5" y="57" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="223.5" y="57" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="240.5" y="57" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="257.5" y="57" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="274.5" y="57" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="302.5" y="57" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="319.5" y="57" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="336.5" y="57" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="353.5" y="57" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="370.5" y="57" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="387.5" y="57" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="404.5" y="57" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="421.5" y="57" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="449.5" y="57" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="466.5" y="57" text-anchor="middle" font-size="14">1</text>
+<text class="cifra" x="483.5" y="57" text-anchor="middle" font-size="14">0</text>
+<text class="cifra" x="500.5" y="57" text-anchor="middle" font-size="14">0</text>
+<text class="cifra" x="517.5" y="57" text-anchor="middle" font-size="14">0</text>
+<text class="cifra" x="534.5" y="57" text-anchor="middle" font-size="14">0</text>
+<text class="cifra" x="551.5" y="57" text-anchor="middle" font-size="14">0</text>
+<text class="cifra" x="568.5" y="57" text-anchor="middle" font-size="14">0</text>
+<text x="237.5" y="95" text-anchor="middle" font-size="13">26 bits de red</text>
+<text x="526" y="95" text-anchor="middle" font-size="13">6 bits de host</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-64 -18 471 74" width="471" height="74" role="img">
+<title>Agregación: una Clinica tiene uno o varios Veterinarios, con un rombo blanco en Clinica</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .cabecera { fill: #efe6d8; }
+  .hueco { fill: #fdfcf9; }
+  .nombre { font-weight: bold; }
+  .numero { fill: #b0442a; font-weight: bold; }
+  .cursiva { font-style: italic; }
+  .aviso { stroke: #b0442a; stroke-width: 1.2; }
+</style>
+<rect x="-64" y="-18" width="471" height="74" style="fill: #fdfcf9; stroke: none"/>
+<polyline points="46,16 270.802,16"/>
+<rect class="hueco" x="-46" y="0" width="92" height="32"/>
+<rect class="cabecera" x="-46" y="0" width="92" height="32"/>
+<rect class="hueco" x="270.802" y="0" width="118.395" height="32"/>
+<rect class="cabecera" x="270.802" y="0" width="118.395" height="32"/>
+<polygon class="hueco" points="46,16 57,22.5 68,16 57,9.5"/>
+<text x="0" y="21" text-anchor="middle" font-size="14" class="nombre">Clinica</text>
+<text x="330" y="21" text-anchor="middle" font-size="14" class="nombre">Veterinario</text>
+<text x="53" y="34" text-anchor="start" font-size="13" class="numero">0..1</text>
+<text x="263.802" y="34" text-anchor="end" font-size="13" class="numero">1..*</text>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-109.243 -18 658 293" width="658" height="293" role="img">
+<title>Diagrama de clases: un Cliente tiene una o varias Mascotas, y una Mascota puede ser un Perro o un Ave</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .cabecera { fill: #efe6d8; }
+  .hueco { fill: #fdfcf9; }
+  .nombre { font-weight: bold; }
+  .numero { fill: #b0442a; font-weight: bold; }
+  .cursiva { font-style: italic; }
+  .aviso { stroke: #b0442a; stroke-width: 1.2; }
+</style>
+<rect x="-109.243" y="-18" width="658" height="293" style="fill: #fdfcf9; stroke: none"/>
+<polyline points="91.2425,62 263.092,62"/>
+<polyline points="370,124 370,143 285,143 285,178"/>
+<polyline points="370,124 370,143 455,143 455,178"/>
+<rect class="hueco" x="-91.2425" y="0" width="182.485" height="128"/>
+<rect class="cabecera" x="-91.2425" y="0" width="182.485" height="32"/>
+<line x1="-91.2425" y1="99" x2="91.2425" y2="99"/>
+<rect class="hueco" x="263.092" y="0" width="213.815" height="109"/>
+<rect class="cabecera" x="263.092" y="0" width="213.815" height="32"/>
+<line x1="263.092" y1="80" x2="476.907" y2="80"/>
+<rect class="hueco" x="213.355" y="178" width="143.29" height="78.6"/>
+<rect class="cabecera" x="213.355" y="178" width="143.29" height="32"/>
+<line x1="213.355" y1="239" x2="356.645" y2="239"/>
+<rect class="hueco" x="379.715" y="178" width="150.57" height="78.6"/>
+<rect class="cabecera" x="379.715" y="178" width="150.57" height="32"/>
+<line x1="379.715" y1="239" x2="530.285" y2="239"/>
+<polygon class="hueco" points="370,109 379,124 361,124"/>
+<text x="0" y="21" text-anchor="middle" font-size="14" class="nombre">Cliente</text>
+<text x="-81.2425" y="50" text-anchor="start" font-size="13">- dni: String</text>
+<text x="-81.2425" y="69" text-anchor="start" font-size="13">- nombre: String</text>
+<text x="-81.2425" y="88" text-anchor="start" font-size="13">- telefono: String</text>
+<text x="-81.2425" y="117" text-anchor="start" font-size="13">+ contarMascotas(): int</text>
+<text x="370" y="21" text-anchor="middle" font-size="14" class="nombre">Mascota</text>
+<text x="273.092" y="50" text-anchor="start" font-size="13">- nombre: String</text>
+<text x="273.092" y="69" text-anchor="start" font-size="13">- peso: double</text>
+<text x="273.092" y="98" text-anchor="start" font-size="13">+ pesar(kilos: double): void</text>
+<text x="98.2425" y="80" text-anchor="start" font-size="13" class="numero">1</text>
+<text x="256.092" y="80" text-anchor="end" font-size="13" class="numero">1..*</text>
+<text x="177.167" y="53" text-anchor="middle" font-size="13">tiene</text>
+<text x="285" y="199" text-anchor="middle" font-size="14" class="nombre">Perro</text>
+<text x="223.355" y="228" text-anchor="start" font-size="13">- numChip: String</text>
+<text x="455" y="199" text-anchor="middle" font-size="14" class="nombre">Ave</text>
+<text x="389.715" y="228" text-anchor="start" font-size="13">- numAnilla: String</text>
+</svg>

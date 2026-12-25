@@ -1,0 +1,1279 @@
+<!-- Capítulos de la guía de subredes, uno por página. Los monta scripts/guias/montar.py -->
+<!-- Los dibujos los hace diagramas.py, en esta misma carpeta -->
+
+<!-- Página principal: qué es una subred, las dos fórmulas y los pasos con un ejemplo -->
+<article data-ruta="" data-nombre="Qué son y pasos"
+  data-titulo="Cómo calcular subredes paso a paso (subnetting)"
+  data-descripcion="Qué es una subred, cuántos bits hacen falta y cómo se sacan la red, el rango y el broadcast de cada una. Con un ejemplo, ejercicios resueltos y calculadora.">
+  <p class="antetitulo">Redes Locales · 1.º SMR</p>
+  <h1>Cómo calcular subredes paso a paso</h1>
+  <p class="entradilla">Una subred es un trozo de una red más grande. Para calcularla solo hay que decidir cuántos bits de la IP son para las redes y cuántos para los equipos. A partir de ahí son potencias de 2.</p>
+  <ul class="ficha">
+    <li><b>Direcciones:</b> IPv4, y un capítulo de IPv6</li>
+    <li><b>Ejercicios:</b> 29 resueltos</li>
+    <li><b>Para comprobar:</b> <a href="/guia-subredes/calculadora/">calculadora de subredes y VLSM</a></li>
+    <li><b>Última revisión:</b> {{REVISION}}</li>
+  </ul>
+
+  <h2>Qué es una subred y para qué sirve</h2>
+  <p>En la red 192.168.10.0/24 caben 254 equipos, todos juntos. Si la empresa tiene un almacén, unas oficinas y una tienda, esa red se puede partir y darle un trozo a cada sitio. Cada trozo es una subred, con sus propias direcciones.</p>
+  <ul>
+    <li><b>Hay menos tráfico.</b> Los mensajes de broadcast les llegan a todos los equipos de la red. El router no los deja pasar, así que se quedan en su subred.</li>
+    <li><b>Se controla quién entra.</b> Para ir de una subred a otra hay que pasar por el router, y ahí se decide qué se permite.</li>
+    <li><b>No se tiran direcciones.</b> El cable que une dos routers solo necesita 2. Con una red de 254 sobran 252.</li>
+  </ul>
+
+  <h2>Las dos fórmulas</h2>
+  <p>Una IP tiene 32 bits y la máscara dice cuántos son de red. Los que quedan son de host, que es como se llama a cualquier equipo que tenga una IP. Para hacer subredes se cogen bits de la parte de host.</p>
+  <div class="tabla"><table>
+    <tr><th>Qué quieres saber</th><th>Fórmula</th><th>Ejemplo</th></tr>
+    <tr><td>Cuántas subredes salen</td><td>2<sup>n</sup>, y n son los bits que coges</td><td>Con 3 bits, 2<sup>3</sup> = 8 subredes</td></tr>
+    <tr><td>Cuántos hosts caben en cada una</td><td>2<sup>m</sup> − 2, y m son los bits de host que quedan</td><td>Con 5 bits, 2<sup>5</sup> − 2 = 30 hosts</td></tr>
+  </table></div>
+  <p>Se restan 2 porque la primera dirección es la de la propia red y la última es la de broadcast. A un equipo no se le puede poner ninguna de las dos.</p>
+
+  <h2>Los pasos, con un ejemplo</h2>
+  <p>Hay que sacar 5 subredes de <b>192.168.10.0/24</b>.</p>
+  <ol>
+    <li><b>Bits que hacen falta.</b> Con 2 bits salen 4 subredes y no llegan. Con 3 salen 8. Se cogen 3.</li>
+    <li><b>Máscara nueva.</b> 24 + 3 = 27. Todas las subredes son /27, que en decimal es 255.255.255.224.</li>
+    <li><b>Tamaño.</b> Quedan 32 − 27 = 5 bits de host. Cada subred tiene 2<sup>5</sup> = 32 direcciones, y 30 son para equipos.</li>
+    <li><b>Dónde empieza cada una.</b> Si ocupan 32, van de 32 en 32: 0, 32, 64, 96, 128...</li>
+    <li><b>Rango y broadcast.</b> El broadcast es el número de antes de la subred siguiente. La primera IP va justo después de la red, y la última, justo antes del broadcast.</li>
+  </ol>
+  <figure class="diagrama"><img src="/guia-subredes/img/ocho-subredes.svg" width="692" height="112" alt="La red 192.168.10.0/24 dividida en ocho subredes /27, que empiezan en 0, 32, 64, 96, 128, 160, 192 y 224. Se usan las cinco primeras"></figure>
+  <div class="tabla"><table>
+    <tr><th>Subred</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
+    <tr><td>1</td><td>192.168.10.0/27</td><td>192.168.10.1</td><td>192.168.10.30</td><td>192.168.10.31</td></tr>
+    <tr><td>2</td><td>192.168.10.32/27</td><td>192.168.10.33</td><td>192.168.10.62</td><td>192.168.10.63</td></tr>
+    <tr><td>3</td><td>192.168.10.64/27</td><td>192.168.10.65</td><td>192.168.10.94</td><td>192.168.10.95</td></tr>
+    <tr><td>4</td><td>192.168.10.96/27</td><td>192.168.10.97</td><td>192.168.10.126</td><td>192.168.10.127</td></tr>
+    <tr><td>5</td><td>192.168.10.128/27</td><td>192.168.10.129</td><td>192.168.10.158</td><td>192.168.10.159</td></tr>
+  </table></div>
+  <p>Las otras tres, que empiezan en 160, 192 y 224, quedan libres para cuando hagan falta.</p>
+  <p>Este reparto vale si todas las subredes son del mismo tamaño. Si una necesita 110 equipos y otra 2, se hace con <a href="/guia-subredes/vlsm/">VLSM</a>.</p>
+
+  <h2>Capítulos</h2>
+  <div class="tabla"><table>
+    <tr><th>Capítulo</th><th>Qué explica</th></tr>
+    <tr><td><a href="/guia-subredes/direccion-de-red-y-broadcast/">1. Dirección de red y broadcast</a></td><td>Sacar todos los datos de una IP y su máscara, en binario y sin binario</td></tr>
+    <tr><td><a href="/guia-subredes/tabla-cidr/">2. Tabla CIDR</a></td><td>Todas las máscaras de /8 a /32 y cuál elegir según los equipos</td></tr>
+    <tr><td><a href="/guia-subredes/clases-de-direcciones-ip/">3. Clases de direcciones IP</a></td><td>Las clases, las direcciones privadas y qué IP no se pueden usar</td></tr>
+    <tr><td><a href="/guia-subredes/dividir-una-red/">4. Dividir una red</a></td><td>Subredes iguales cuando te piden redes, equipos o las dos cosas</td></tr>
+    <tr><td><a href="/guia-subredes/vlsm/">5. VLSM</a></td><td>Subredes de distinto tamaño sin tirar direcciones</td></tr>
+    <tr><td><a href="/guia-subredes/enrutamiento-estatico/">6. Enrutamiento estático</a></td><td>Las tablas de tres routers y cómo saber cuál falla</td></tr>
+    <tr><td><a href="/guia-subredes/ipv6/">7. Direcciones IPv6</a></td><td>Cómo se acortan y qué tipos hay</td></tr>
+    <tr><td><a href="/guia-subredes/ejercicios-resueltos/">8. Ejercicios resueltos</a></td><td>Nueve, y el último es una empresa entera con sus rutas</td></tr>
+    <tr><td><a href="/guia-subredes/calculadora/">9. Calculadora</a></td><td>Para comprobar tus cuentas</td></tr>
+  </table></div>
+
+  <h2>Fuentes</h2>
+  <ul>
+    <li>Lo que di en Redes Locales, 1.º de SMR, IES Belén (Málaga). Los ejemplos y los enunciados de los ejercicios son míos.</li>
+    <li>Las normas, que están en inglés: <a href="https://www.rfc-editor.org/rfc/rfc950.html" target="_blank" rel="noopener">subredes (RFC 950)</a>, <a href="https://www.rfc-editor.org/rfc/rfc4632.html" target="_blank" rel="noopener">CIDR (RFC 4632)</a>, <a href="https://www.rfc-editor.org/rfc/rfc1918.html" target="_blank" rel="noopener">direcciones privadas (RFC 1918)</a>, <a href="https://www.rfc-editor.org/rfc/rfc4291.html" target="_blank" rel="noopener">IPv6 (RFC 4291)</a>, <a href="https://www.rfc-editor.org/rfc/rfc5952.html" target="_blank" rel="noopener">cómo se escribe una IPv6 (RFC 5952)</a> y <a href="https://www.rfc-editor.org/rfc/rfc2453.html" target="_blank" rel="noopener">RIP (RFC 2453)</a>.</li>
+    <li><a href="https://www.netacad.com/cisco-packet-tracer" target="_blank" rel="noopener">Packet Tracer</a>, el programa de Cisco que usamos en clase para montar las redes.</li>
+  </ul>
+</article>
+
+<!-- Capítulo 1: de una IP y su máscara a la red, el rango y el broadcast -->
+<article data-ruta="direccion-de-red-y-broadcast" data-nombre="Dirección de red y broadcast"
+  data-titulo="Cómo calcular la dirección de red y el broadcast"
+  data-descripcion="Cómo sacar la dirección de red, el broadcast, la primera IP y la última a partir de una IP y su máscara: en binario y sin pasar a binario. Con ejercicios.">
+  <p class="antetitulo">Capítulo 1</p>
+  <h1>Cómo calcular la dirección de red y el broadcast</h1>
+  <p class="entradilla">Con una IP y su máscara se saca todo lo demás: a qué red pertenece, cuál es el broadcast y qué direcciones se pueden usar. Primero va en binario, que es como se entiende, y después el camino corto.</p>
+
+  <h2>Pasar un número a binario</h2>
+  <p>Una IP son cuatro números de 8 bits, por eso se llaman octetos y van del 0 al 255. Cada bit vale el doble que el de su derecha:</p>
+  <div class="tabla"><table>
+    <tr><th>Número</th><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr>
+    <tr><td><b>77</b></td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+    <tr><td><b>192</b></td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td><b>10</b></td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+  </table></div>
+  <p>Se empieza por la izquierda y se va restando. En el 77 no cabe el 128, así que va un 0. Cabe el 64 y quedan 13. No caben el 32 ni el 16. Cabe el 8 y quedan 5, cabe el 4 y queda 1, no cabe el 2 y cabe el 1. Sale <code>01001101</code>.</p>
+  <p>Para volver a decimal se suman los que tienen un 1: 64 + 8 + 4 + 1 = 77.</p>
+  <p>Escribe siempre los 8 bits, aunque los primeros sean ceros. Si al 10 le pones solo <code>1010</code>, después no cuadra con la máscara.</p>
+
+  <h2>Qué parte es de red y cuál de host</h2>
+  <p>La máscara también tiene 32 bits: primero todos los unos y después todos los ceros. Los unos marcan la parte de red y los ceros, la de host. El <code>/26</code> dice que hay 26 unos, que en decimal es 255.255.255.192.</p>
+  <figure class="diagrama"><img src="/guia-subredes/img/ip-y-mascara.svg" width="684" height="149" alt="La IP 192.168.10.77 y la máscara /26 en binario, una encima de la otra: 26 bits de red y 6 de host"></figure>
+
+  <h2>La dirección de red: hacer un AND</h2>
+  <p>Se ponen la IP y la máscara una encima de la otra y se va bit a bit. Donde la máscara tiene un 1, se copia el bit de la IP. Donde tiene un 0, va un 0.</p>
+  <pre class="salida bits"><code>IP         <b>11000000.10101000.00001010.01</b>001101   192.168.10.77
+Máscara    <b>11111111.11111111.11111111.11</b>000000   255.255.255.192
+Red        <b>11000000.10101000.00001010.01</b>000000   192.168.10.64</code></pre>
+  <p>La IP 192.168.10.77/26 está en la red 192.168.10.64/26.</p>
+
+  <h2>Broadcast, primera IP y última IP</h2>
+  <p>La parte de red ya no se toca. Solo cambian los 6 bits de host:</p>
+  <pre class="salida bits"><code>Red        <b>11000000.10101000.00001010.01</b>000000   192.168.10.64    todo ceros
+Primera    <b>11000000.10101000.00001010.01</b>000001   192.168.10.65    ceros y un 1 al final
+Última     <b>11000000.10101000.00001010.01</b>111110   192.168.10.126   unos y un 0 al final
+Broadcast  <b>11000000.10101000.00001010.01</b>111111   192.168.10.127   todo unos</code></pre>
+  <p>De la 65 a la 126 hay 62 direcciones, lo mismo que da la fórmula: 2<sup>6</sup> − 2 = 62.</p>
+
+  <h2>El camino corto, sin binario</h2>
+  <p>Con 6 bits de host cada red ocupa 2<sup>6</sup> = 64 direcciones, así que las redes /26 empiezan en 0, 64, 128 y 192. El 77 está entre 64 y 128. Su red es la 64 y el broadcast es el número de antes de la siguiente, el 127.</p>
+  <figure class="diagrama"><img src="/guia-subredes/img/redes-de-64.svg" width="636" height="130" alt="Las cuatro redes /26 de 192.168.10.0: del 0 al 63, del 64 al 127, del 128 al 191 y del 192 al 255. La 77 cae en la segunda" loading="lazy"></figure>
+  <p>Si la máscara se queda a medias en otro número, se hace la misma cuenta en ese. Por ejemplo, con <b>172.20.150.9/20</b>:</p>
+  <ol>
+    <li>20 son 8 + 8 + 4. Los dos primeros números son de red enteros y el tercero está a medias.</li>
+    <li>En el tercero quedan 4 bits de host, y 2<sup>4</sup> = 16. Las redes van de 16 en 16: 0, 16, 32... 128, 144, 160.</li>
+    <li>El 150 está entre 144 y 160. La red es <b>172.20.144.0</b>.</li>
+    <li>El broadcast es la última dirección antes de la red siguiente: <b>172.20.159.255</b>.</li>
+  </ol>
+  <p>El rango va de 172.20.144.1 a 172.20.159.254, y caben 2<sup>12</sup> − 2 = 4094 hosts.</p>
+  <div class="aviso error"><strong>El fallo de siempre: 172.20.144.255</strong><p>Ese no es el broadcast. La red no acaba en la 144: sigue por la 145, la 146 y así hasta la 159. Con una /20, la 172.20.144.255 y la 172.20.145.0 son direcciones normales y se le pueden poner a un ordenador.</p></div>
+
+  <h2>Saber si dos equipos están en la misma red</h2>
+  <p>Se calcula la red de cada uno. Si es la misma, se hablan directamente. Si no, el paquete va a la puerta de enlace, que es el router.</p>
+  <div class="tabla"><table>
+    <tr><th>Equipo</th><th>Su red</th></tr>
+    <tr><td>192.168.10.77/26</td><td>192.168.10.64/26</td></tr>
+    <tr><td>192.168.10.120/26</td><td>192.168.10.64/26</td></tr>
+    <tr><td>192.168.10.130/26</td><td>192.168.10.128/26</td></tr>
+  </table></div>
+  <p>Los dos primeros se ven entre ellos. El tercero está en otra red, aunque el número se parezca, y para llegar hasta él hace falta un router.</p>
+  <p>Con la puerta de enlace pasa lo mismo: tiene que estar en la red del equipo. Si al 192.168.10.77/26 le pones la 192.168.10.1, no sale a ningún sitio, porque la 1 está en la red 192.168.10.0/26.</p>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-datos">
+    <h3>Ejercicio 1.1 · Saca todos los datos</h3>
+    <p>Calcula la red, la primera IP, la última, el broadcast y los hosts que caben con la IP <b>192.168.4.203/28</b>.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>Quedan 32 − 28 = 4 bits de host, y 2<sup>4</sup> = 16. Las redes van de 16 en 16: ... 176, 192, 208. El 203 está entre 192 y 208.</p>
+        <div class="tabla"><table>
+          <tr><th>Dato</th><th>Resultado</th></tr>
+          <tr><td>Red</td><td>192.168.4.192/28</td></tr>
+          <tr><td>Primera IP</td><td>192.168.4.193</td></tr>
+          <tr><td>Última IP</td><td>192.168.4.206</td></tr>
+          <tr><td>Broadcast</td><td>192.168.4.207</td></tr>
+          <tr><td>Hosts</td><td>2<sup>4</sup> − 2 = 14</td></tr>
+        </table></div>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-tercer-octeto">
+    <h3>Ejercicio 1.2 · Con la máscara en decimal</h3>
+    <p>Lo mismo con <b>10.77.140.9</b> y la máscara <b>255.255.248.0</b>.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>248 en binario es <code>11111000</code>. Son 8 + 8 + 5 = 21 bits de red, y en el tercer número quedan 3 de host. 2<sup>3</sup> = 8, así que las redes van de 8 en 8: ... 128, 136, 144. El 140 está entre 136 y 144.</p>
+        <div class="tabla"><table>
+          <tr><th>Dato</th><th>Resultado</th></tr>
+          <tr><td>Red</td><td>10.77.136.0/21</td></tr>
+          <tr><td>Primera IP</td><td>10.77.136.1</td></tr>
+          <tr><td>Última IP</td><td>10.77.143.254</td></tr>
+          <tr><td>Broadcast</td><td>10.77.143.255</td></tr>
+          <tr><td>Hosts</td><td>2<sup>11</sup> − 2 = 2046</td></tr>
+        </table></div>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-puerta-de-enlace">
+    <h3>Ejercicio 1.3 · No sale a Internet</h3>
+    <p>Un ordenador tiene la IP 172.16.5.100, la máscara 255.255.255.128 y la puerta de enlace 172.16.5.129. Ve la impresora de al lado, pero no tiene Internet. ¿Qué está mal?</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>La máscara es /25 y las redes empiezan en 0 y en 128. El ordenador está en la 172.16.5.0/25 y la puerta de enlace, en la 172.16.5.128/25. Como están en redes distintas, el ordenador no llega hasta el router.</p>
+        <p>La puerta de enlace tiene que ser la IP que tenga el router en esa red, entre 172.16.5.1 y 172.16.5.126.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 2: todas las máscaras -->
+<article data-ruta="tabla-cidr" data-nombre="Tabla CIDR"
+  data-titulo="Tabla CIDR completa: máscaras de subred y hosts"
+  data-descripcion="Todas las máscaras de subred de /8 a /32: en decimal, cuántos hosts caben en cada una y dónde empiezan las redes. Y qué máscara elegir según los equipos.">
+  <p class="antetitulo">Capítulo 2</p>
+  <h1>Tabla CIDR: máscaras de subred y hosts</h1>
+  <p class="entradilla">El número que va detrás de la barra dice cuántos bits de la IP son de red. Cuanto más grande es ese número, más pequeña es la red.</p>
+
+  <h2>Máscaras de /24 a /32</h2>
+  <p>Son las que más salen. La última columna dice en qué números puede empezar una red con esa máscara.</p>
+  <div class="tabla"><table>
+    <tr><th>CIDR</th><th>Máscara</th><th>Último número en binario</th><th>Direcciones</th><th>Hosts</th><th>Las redes empiezan en</th></tr>
+    <tr><td>/24</td><td>255.255.255.0</td><td><code>00000000</code></td><td>256</td><td>254</td><td>0</td></tr>
+    <tr><td>/25</td><td>255.255.255.128</td><td><code>10000000</code></td><td>128</td><td>126</td><td>0 y 128</td></tr>
+    <tr><td>/26</td><td>255.255.255.192</td><td><code>11000000</code></td><td>64</td><td>62</td><td>0, 64, 128 y 192</td></tr>
+    <tr><td>/27</td><td>255.255.255.224</td><td><code>11100000</code></td><td>32</td><td>30</td><td>De 32 en 32</td></tr>
+    <tr><td>/28</td><td>255.255.255.240</td><td><code>11110000</code></td><td>16</td><td>14</td><td>De 16 en 16</td></tr>
+    <tr><td>/29</td><td>255.255.255.248</td><td><code>11111000</code></td><td>8</td><td>6</td><td>De 8 en 8</td></tr>
+    <tr><td>/30</td><td>255.255.255.252</td><td><code>11111100</code></td><td>4</td><td>2</td><td>De 4 en 4</td></tr>
+    <tr><td>/31</td><td>255.255.255.254</td><td><code>11111110</code></td><td>2</td><td>0</td><td>De 2 en 2</td></tr>
+    <tr><td>/32</td><td>255.255.255.255</td><td><code>11111111</code></td><td>1</td><td>0</td><td>En cualquiera</td></tr>
+  </table></div>
+  <ul>
+    <li><b>La /30 es la de los cables entre dos routers</b>, que solo necesitan dos direcciones.</li>
+    <li><b>En la /31 no queda nada para los equipos.</b> Hay <a href="https://www.rfc-editor.org/rfc/rfc3021.html" target="_blank" rel="noopener">una norma</a> que deja usarla entre dos routers, pero en los ejercicios se usa la /30.</li>
+    <li><b>La /32 es una sola dirección.</b> Sirve para señalar un equipo concreto, por ejemplo en una ruta o en un firewall.</li>
+  </ul>
+
+  <h2>Máscaras de /16 a /23</h2>
+  <p>Aquí la máscara se queda a medias en el tercer número. Las redes dan el salto en ese, y el cuarto siempre empieza en 0.</p>
+  <div class="tabla"><table>
+    <tr><th>CIDR</th><th>Máscara</th><th>Direcciones</th><th>Hosts</th><th>El tercer número va</th></tr>
+    <tr><td>/16</td><td>255.255.0.0</td><td>65.536</td><td>65.534</td><td>Siempre en 0</td></tr>
+    <tr><td>/17</td><td>255.255.128.0</td><td>32.768</td><td>32.766</td><td>De 128 en 128</td></tr>
+    <tr><td>/18</td><td>255.255.192.0</td><td>16.384</td><td>16.382</td><td>De 64 en 64</td></tr>
+    <tr><td>/19</td><td>255.255.224.0</td><td>8192</td><td>8190</td><td>De 32 en 32</td></tr>
+    <tr><td>/20</td><td>255.255.240.0</td><td>4096</td><td>4094</td><td>De 16 en 16</td></tr>
+    <tr><td>/21</td><td>255.255.248.0</td><td>2048</td><td>2046</td><td>De 8 en 8</td></tr>
+    <tr><td>/22</td><td>255.255.252.0</td><td>1024</td><td>1022</td><td>De 4 en 4</td></tr>
+    <tr><td>/23</td><td>255.255.254.0</td><td>512</td><td>510</td><td>De 2 en 2</td></tr>
+  </table></div>
+
+  <h2>Máscaras de /8 a /15</h2>
+  <div class="tabla"><table>
+    <tr><th>CIDR</th><th>Máscara</th><th>Direcciones</th><th>Hosts</th><th>El segundo número va</th></tr>
+    <tr><td>/8</td><td>255.0.0.0</td><td>16.777.216</td><td>16.777.214</td><td>Siempre en 0</td></tr>
+    <tr><td>/9</td><td>255.128.0.0</td><td>8.388.608</td><td>8.388.606</td><td>De 128 en 128</td></tr>
+    <tr><td>/10</td><td>255.192.0.0</td><td>4.194.304</td><td>4.194.302</td><td>De 64 en 64</td></tr>
+    <tr><td>/11</td><td>255.224.0.0</td><td>2.097.152</td><td>2.097.150</td><td>De 32 en 32</td></tr>
+    <tr><td>/12</td><td>255.240.0.0</td><td>1.048.576</td><td>1.048.574</td><td>De 16 en 16</td></tr>
+    <tr><td>/13</td><td>255.248.0.0</td><td>524.288</td><td>524.286</td><td>De 8 en 8</td></tr>
+    <tr><td>/14</td><td>255.252.0.0</td><td>262.144</td><td>262.142</td><td>De 4 en 4</td></tr>
+    <tr><td>/15</td><td>255.254.0.0</td><td>131.072</td><td>131.070</td><td>De 2 en 2</td></tr>
+  </table></div>
+
+  <h2>Qué máscara necesito según los equipos</h2>
+  <div class="tabla"><table>
+    <tr><th>Hosts que necesitas</th><th>Máscara</th></tr>
+    <tr><td>1 o 2</td><td>/30</td></tr>
+    <tr><td>De 3 a 6</td><td>/29</td></tr>
+    <tr><td>De 7 a 14</td><td>/28</td></tr>
+    <tr><td>De 15 a 30</td><td>/27</td></tr>
+    <tr><td>De 31 a 62</td><td>/26</td></tr>
+    <tr><td>De 63 a 126</td><td>/25</td></tr>
+    <tr><td>De 127 a 254</td><td>/24</td></tr>
+    <tr><td>De 255 a 510</td><td>/23</td></tr>
+    <tr><td>De 511 a 1022</td><td>/22</td></tr>
+  </table></div>
+  <div class="aviso cuidado"><strong>El router también cuenta</strong><p>30 ordenadores y su router son 31 direcciones, y ya no caben en una /27. Si el enunciado dice «30 hosts», el router va dentro de esos 30. Si dice «30 ordenadores», súmalo tú.</p></div>
+
+  <h2>Pasar de CIDR a decimal y al revés</h2>
+  <p>En una máscara los unos van todos seguidos, así que en cada número solo pueden salir estos nueve valores:</p>
+  <div class="tabla"><table>
+    <tr><th>Bits a 1</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
+    <tr><td><b>Número</b></td><td>0</td><td>128</td><td>192</td><td>224</td><td>240</td><td>248</td><td>252</td><td>254</td><td>255</td></tr>
+  </table></div>
+  <ul>
+    <li><b>De CIDR a decimal.</b> /20 son 8 + 8 + 4. Se escribe 255 dos veces, el de 4 bits es 240 y lo que falta va a 0: 255.255.240.0.</li>
+    <li><b>De decimal a CIDR.</b> 255.255.255.224 son 8 + 8 + 8 + 3, que es /27.</li>
+  </ul>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-traducir-mascaras">
+    <h3>Ejercicio 2.1 · Traduce las máscaras</h3>
+    <p>Pasa a CIDR <b>255.255.252.0</b> y <b>255.240.0.0</b>, y a decimal <b>/18</b> y <b>/29</b>.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ul>
+          <li>255.255.252.0 son 8 + 8 + 6 = <b>/22</b></li>
+          <li>255.240.0.0 son 8 + 4 = <b>/12</b></li>
+          <li>/18 son 8 + 8 + 2 = <b>255.255.192.0</b></li>
+          <li>/29 son 8 + 8 + 8 + 5 = <b>255.255.255.248</b></li>
+        </ul>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-aula">
+    <h3>Ejercicio 2.2 · La red de un aula</h3>
+    <p>En un aula hay 28 ordenadores y una impresora de red, y el router también necesita su IP. ¿Qué máscara le pondrías? ¿Y si mañana compran otra impresora?</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>28 + 1 + 1 = 30 direcciones. Caben justas en una <b>/27</b>.</p>
+        <p>Con otra impresora son 31 y ya no caben. Habría que cambiar a una <b>/26</b>, que tiene 62. Por eso, si no te obligan a ajustar, conviene elegir la máscara que deja algo de sitio.</p>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-mascaras-imposibles">
+    <h3>Ejercicio 2.3 · Máscaras imposibles</h3>
+    <p>¿Cuáles de estas no son máscaras de verdad? <b>255.255.200.0</b>, <b>255.255.254.0</b> y <b>255.0.255.0</b>.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ul>
+          <li><b>255.255.200.0 no vale.</b> 200 es <code>11001000</code>: hay un 1 después de un 0.</li>
+          <li><b>255.255.254.0 sí.</b> Es la /23.</li>
+          <li><b>255.0.255.0 tampoco vale.</b> Tiene 8 unos, 8 ceros y otra vez unos.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 3: clases, direcciones privadas y especiales -->
+<article data-ruta="clases-de-direcciones-ip" data-nombre="Clases de direcciones IP"
+  data-titulo="Clases de direcciones IP: rangos, máscaras y privadas"
+  data-descripcion="Las clases A, B, C, D y E con su rango, su máscara por defecto y cuántos hosts caben. Las direcciones IP privadas y cómo saber si una IP es válida.">
+  <p class="antetitulo">Capítulo 3</p>
+  <h1>Clases de direcciones IP</h1>
+  <p class="entradilla">Al principio la máscara no se escribía: se sabía mirando el primer número de la IP. Esos grupos son las clases, y en los ejercicios siguen saliendo.</p>
+
+  <h2>Tabla de clases</h2>
+  <div class="tabla"><table>
+    <tr><th>Clase</th><th>Primer número</th><th>En binario empieza por</th><th>Máscara por defecto</th><th>Redes</th><th>Hosts en cada red</th></tr>
+    <tr><td><b>A</b></td><td>De 1 a 126</td><td><code>0</code></td><td>255.0.0.0 (/8)</td><td>126</td><td>16.777.214</td></tr>
+    <tr><td><b>B</b></td><td>De 128 a 191</td><td><code>10</code></td><td>255.255.0.0 (/16)</td><td>16.384</td><td>65.534</td></tr>
+    <tr><td><b>C</b></td><td>De 192 a 223</td><td><code>110</code></td><td>255.255.255.0 (/24)</td><td>2.097.152</td><td>254</td></tr>
+    <tr><td><b>D</b></td><td>De 224 a 239</td><td><code>1110</code></td><td colspan="3">No tiene. Es para multicast, mensajes a un grupo de equipos</td></tr>
+    <tr><td><b>E</b></td><td>De 240 a 255</td><td><code>1111</code></td><td colspan="3">No tiene. Está reservada para pruebas</td></tr>
+  </table></div>
+  <p>El 0 y el 127 también empiezan por <code>0</code>, pero no se reparten. El 0 está reservado y el 127 es para que un equipo hable consigo mismo.</p>
+
+  <h2>Cómo saber la clase de una IP</h2>
+  <p>Con la tabla basta mirar el primer número. Si te lo piden en binario, cuenta los unos que hay antes del primer cero: ninguno es clase A, uno es B, dos es C, tres es D y cuatro es E.</p>
+  <ul>
+    <li>10 es <code>00001010</code>. Empieza por cero, clase <b>A</b>.</li>
+    <li>172 es <code>10101100</code>. Un uno y un cero, clase <b>B</b>.</li>
+    <li>200 es <code>11001000</code>. Dos unos y un cero, clase <b>C</b>.</li>
+  </ul>
+
+  <h2>Direcciones IP privadas</h2>
+  <div class="tabla"><table>
+    <tr><th>Clase</th><th>Desde</th><th>Hasta</th><th>En CIDR</th></tr>
+    <tr><td>A</td><td>10.0.0.0</td><td>10.255.255.255</td><td>10.0.0.0/8</td></tr>
+    <tr><td>B</td><td>172.16.0.0</td><td>172.31.255.255</td><td>172.16.0.0/12</td></tr>
+    <tr><td>C</td><td>192.168.0.0</td><td>192.168.255.255</td><td>192.168.0.0/16</td></tr>
+  </table></div>
+  <p>Son las que se usan dentro de las casas y las empresas. Se pueden repetir en todas, porque no salen a Internet. Cuando un equipo quiere salir, el router cambia su IP privada por la pública. A eso se le llama NAT.</p>
+  <p>La privada de tu ordenador se ve con <code>ipconfig</code> en Windows y con <code>ip a</code> en Linux. La pública se ve en una página como <a href="https://www.whatismyip.com/" target="_blank" rel="noopener">whatismyip.com</a>.</p>
+  <div class="aviso cuidado"><strong>Con las que empiezan por 172</strong><p>Solo son privadas de la 172.16 a la 172.31. La 172.15.0.1 y la 172.32.0.1 ya son públicas.</p></div>
+
+  <h2>Otras direcciones especiales</h2>
+  <div class="tabla"><table>
+    <tr><th>Dirección</th><th>Qué es</th></tr>
+    <tr><td>127.0.0.1</td><td>El propio equipo, <code>localhost</code>. Si le haces ping y no contesta, el problema está en tu ordenador y no en el cable</td></tr>
+    <tr><td>0.0.0.0</td><td>Ninguna dirección todavía. En una tabla de rutas, 0.0.0.0/0 es «cualquier destino»</td></tr>
+    <tr><td>255.255.255.255</td><td>Todos los equipos de la red en la que estás</td></tr>
+    <tr><td>169.254.x.x</td><td>La que se pone un equipo solo cuando no le contesta ningún <a href="/guia-ubuntu-server/dhcp/">servidor DHCP</a></td></tr>
+  </table></div>
+
+  <h2>¿Se le puede poner esta IP a un equipo?</h2>
+  <p>Estas preguntas, en orden, descartan cualquier dirección mala:</p>
+  <ol>
+    <li>¿Tiene cuatro números?</li>
+    <li>¿Están los cuatro entre 0 y 255?</li>
+    <li>¿El primero es distinto de 0 y de 127?</li>
+    <li>¿El primero es menor que 224?</li>
+    <li>¿Hay algún 1 en la parte de host? Si son todo ceros, es la dirección de la red.</li>
+    <li>¿Hay algún 0 en la parte de host? Si son todo unos, es la de broadcast.</li>
+  </ol>
+  <p>Si a todo es que sí, la dirección vale. Con la máscara de su clase:</p>
+  <div class="tabla"><table>
+    <tr><th>Dirección</th><th>¿Vale?</th><th>Por qué</th></tr>
+    <tr><td>10.20.30</td><td>No</td><td>Le falta un número</td></tr>
+    <tr><td>192.168.300.5</td><td>No</td><td>300 no cabe en 8 bits</td></tr>
+    <tr><td>127.0.0.9</td><td>No</td><td>Todas las que empiezan por 127 son del propio equipo</td></tr>
+    <tr><td>224.0.0.9</td><td>No</td><td>Es de clase D</td></tr>
+    <tr><td>172.18.0.0</td><td>No</td><td>Clase B. Los dos últimos números son de host y están a 0: es la red</td></tr>
+    <tr><td>192.168.7.255</td><td>No</td><td>Clase C. El último número es de host y es todo unos: es el broadcast</td></tr>
+    <tr><td>172.18.0.255</td><td>Sí</td><td>Clase B. La parte de host es 0.255, que no es todo unos</td></tr>
+    <tr><td>10.0.255.0</td><td>Sí</td><td>Clase A. La parte de host es 0.255.0, que no es todo ceros</td></tr>
+  </table></div>
+  <p>Las dos últimas engañan. Que una IP acabe en 0 o en 255 no quiere decir nada si la parte de host es más larga que el último número.</p>
+
+  <h2>¿Se siguen usando las clases?</h2>
+  <p>Para repartir direcciones en Internet, no. Desde 1993 se usa CIDR, que permite poner cualquier máscara a cualquier red. En los ejercicios sí: si el enunciado no da la máscara, se empieza con la de su clase.</p>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-clases">
+    <h3>Ejercicio 3.1 · Clase, máscara y tipo</h3>
+    <p>Di la clase, la máscara por defecto y si es pública o privada: <b>10.4.5.6</b>, <b>172.31.200.1</b>, <b>172.40.1.1</b> y <b>200.10.20.30</b>.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <div class="tabla"><table>
+          <tr><th>Dirección</th><th>Clase</th><th>Máscara por defecto</th><th>Tipo</th></tr>
+          <tr><td>10.4.5.6</td><td>A</td><td>255.0.0.0</td><td>Privada</td></tr>
+          <tr><td>172.31.200.1</td><td>B</td><td>255.255.0.0</td><td>Privada, está en el último bloque</td></tr>
+          <tr><td>172.40.1.1</td><td>B</td><td>255.255.0.0</td><td>Pública, ya pasa de la 172.31</td></tr>
+          <tr><td>200.10.20.30</td><td>C</td><td>255.255.255.0</td><td>Pública</td></tr>
+        </table></div>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-validas">
+    <h3>Ejercicio 3.2 · ¿Valen para un equipo?</h3>
+    <p>Con la máscara de su clase: <b>150.10.0.0</b>, <b>191.255.255.254</b>, <b>223.1.1.0</b>, <b>126.255.255.255</b> y <b>1.0.0.1</b>.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ul>
+          <li><b>150.10.0.0 no.</b> Es de clase B y es la dirección de la red.</li>
+          <li><b>191.255.255.254 sí.</b> Es de clase B y es la última IP de su red. El broadcast es 191.255.255.255.</li>
+          <li><b>223.1.1.0 no.</b> Es de clase C y es la dirección de la red.</li>
+          <li><b>126.255.255.255 no.</b> Es de clase A y es el broadcast.</li>
+          <li><b>1.0.0.1 sí.</b> Es de clase A y es la primera IP de su red.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 4: subredes del mismo tamaño -->
+<article data-ruta="dividir-una-red" data-nombre="Dividir una red"
+  data-titulo="Dividir una red en subredes iguales: paso a paso"
+  data-descripcion="Cómo dividir una red en subredes del mismo tamaño cuando te piden un número de subredes, un número de hosts o las dos cosas. Con ejemplos y tablas.">
+  <p class="antetitulo">Capítulo 4</p>
+  <h1>Dividir una red en subredes iguales</h1>
+  <p class="entradilla">Hacer subredes es alargar la máscara. Los bits que se le quitan a la parte de host sirven para numerar las subredes.</p>
+
+  <h2>De dónde salen los bits</h2>
+  <figure class="diagrama"><img src="/guia-subredes/img/bits-prestados.svg" width="651" height="167" alt="La red 192.168.10.0 en binario con /24 y con /27. Al pasar a /27, los tres primeros bits de host son ahora de subred"></figure>
+  <p>De /24 a /27 se cogen 3 bits. Con 3 bits hay 8 combinaciones, de la <code>000</code> a la <code>111</code>, y cada una es una subred.</p>
+
+  <h2>Te piden un número de subredes</h2>
+  <p>«Divide la red 172.20.0.0 en 6 subredes.»</p>
+  <ol>
+    <li><b>Máscara de partida.</b> El enunciado no la da, así que es la de su clase. La 172 es de clase B: /16.</li>
+    <li><b>Bits.</b> 2<sup>2</sup> = 4 no llega a 6. 2<sup>3</sup> = 8 sí. Se cogen 3.</li>
+    <li><b>Máscara nueva.</b> 16 + 3 = /19, que es 255.255.224.0.</li>
+    <li><b>Tamaño.</b> Quedan 32 − 19 = 13 bits de host: 2<sup>13</sup> − 2 = 8190 hosts en cada subred.</li>
+    <li><b>De cuánto en cuánto van.</b> Los 3 bits se cogen del tercer número y ahí quedan 5. Como 2<sup>5</sup> = 32, el tercer número va de 32 en 32.</li>
+  </ol>
+  <pre class="salida bits"><code>Subred 1   <b>10101100.00010100.000</b>00000.00000000   172.20.0.0
+Subred 2   <b>10101100.00010100.001</b>00000.00000000   172.20.32.0
+Subred 3   <b>10101100.00010100.010</b>00000.00000000   172.20.64.0
+Subred 4   <b>10101100.00010100.011</b>00000.00000000   172.20.96.0
+Subred 5   <b>10101100.00010100.100</b>00000.00000000   172.20.128.0
+Subred 6   <b>10101100.00010100.101</b>00000.00000000   172.20.160.0</code></pre>
+  <div class="tabla"><table>
+    <tr><th>Subred</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
+    <tr><td>1</td><td>172.20.0.0/19</td><td>172.20.0.1</td><td>172.20.31.254</td><td>172.20.31.255</td></tr>
+    <tr><td>2</td><td>172.20.32.0/19</td><td>172.20.32.1</td><td>172.20.63.254</td><td>172.20.63.255</td></tr>
+    <tr><td>3</td><td>172.20.64.0/19</td><td>172.20.64.1</td><td>172.20.95.254</td><td>172.20.95.255</td></tr>
+    <tr><td>4</td><td>172.20.96.0/19</td><td>172.20.96.1</td><td>172.20.127.254</td><td>172.20.127.255</td></tr>
+    <tr><td>5</td><td>172.20.128.0/19</td><td>172.20.128.1</td><td>172.20.159.254</td><td>172.20.159.255</td></tr>
+    <tr><td>6</td><td>172.20.160.0/19</td><td>172.20.160.1</td><td>172.20.191.254</td><td>172.20.191.255</td></tr>
+  </table></div>
+  <p>Sobran dos: la 172.20.192.0/19 y la 172.20.224.0/19.</p>
+
+  <h2>Te piden un número de hosts</h2>
+  <p>«Divide la red 192.168.50.0/24 en subredes de 25 hosts.» Se empieza por el otro lado, por los bits de host:</p>
+  <ol>
+    <li><b>Bits de host.</b> 2<sup>4</sup> − 2 = 14 no llega a 25. 2<sup>5</sup> − 2 = 30 sí. Hacen falta 5.</li>
+    <li><b>Máscara nueva.</b> 32 − 5 = /27.</li>
+    <li><b>Subredes que salen.</b> 27 − 24 = 3 bits, y 2<sup>3</sup> = 8 subredes.</li>
+  </ol>
+  <p>Van de 32 en 32: 192.168.50.0, 192.168.50.32, 192.168.50.64 y así hasta la 192.168.50.224.</p>
+
+  <h2>Te piden las dos cosas</h2>
+  <p>Se calculan los bits para las subredes y se mira si con los que quedan caben los hosts. Con la red 192.168.50.0/24:</p>
+  <div class="tabla"><table>
+    <tr><th>Piden</th><th>Bits de subred</th><th>Bits de host que quedan</th><th>Hosts que caben</th><th>¿Se puede?</th></tr>
+    <tr><td>4 subredes de 50 hosts</td><td>2</td><td>6</td><td>62</td><td>Sí, con /26</td></tr>
+    <tr><td>6 subredes de 40 hosts</td><td>3</td><td>5</td><td>30</td><td>No</td></tr>
+  </table></div>
+  <p>La segunda necesita una red más grande. Hacen falta 3 bits para las 6 subredes y 6 para los 40 hosts, que son 9 bits. Eso lo tiene una /23.</p>
+
+  <h2>La primera y la última subred también se usan</h2>
+  <p>En algunos ejercicios no dejan coger la subred 0. Viene de los equipos antiguos, que se liaban porque la primera subred tiene la misma dirección que la red entera, y la última, el mismo broadcast. Hoy se usan todas. Si el enunciado dice que te saltes la subred 0, hazle caso y empieza por la siguiente.</p>
+
+  <h2>Errores que se repiten</h2>
+  <div class="tabla"><table>
+    <tr><th>Error</th><th>Por qué está mal</th></tr>
+    <tr><td>Restar 2 también a las subredes</td><td>El − 2 es por la dirección de red y la de broadcast que hay dentro de cada subred. Con 3 bits salen 8 subredes, no 6</td></tr>
+    <tr><td>Poner la 172.20.1.0 como segunda subred</td><td>Con /19 el tercer número va de 32 en 32. La segunda es la 172.20.32.0</td></tr>
+    <tr><td>Dejar la máscara antigua en los equipos</td><td>Un equipo con 172.20.40.5 y máscara /16 cree que toda la 172.20 es su red. Para hablar con las otras subredes no usa el router, y no llega</td></tr>
+  </table></div>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-veinte-subredes">
+    <h3>Ejercicio 4.1 · Veinte subredes</h3>
+    <p>Divide la red <b>10.0.0.0</b> en 20 subredes. Di la máscara, los hosts de cada una y los datos de la primera, la segunda y la número 20.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>Es de clase A, así que se parte de /8. 2<sup>4</sup> = 16 no llega a 20 y 2<sup>5</sup> = 32 sí. La máscara nueva es 8 + 5 = <b>/13</b>, 255.248.0.0. Quedan 19 bits de host: 2<sup>19</sup> − 2 = 524.286.</p>
+        <p>En el segundo número quedan 3 bits de host, y va de 8 en 8. La número 20 empieza en 19 × 8 = 152, porque la primera es la 0.</p>
+        <div class="tabla"><table>
+          <tr><th>Subred</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
+          <tr><td>1</td><td>10.0.0.0/13</td><td>10.0.0.1</td><td>10.7.255.254</td><td>10.7.255.255</td></tr>
+          <tr><td>2</td><td>10.8.0.0/13</td><td>10.8.0.1</td><td>10.15.255.254</td><td>10.15.255.255</td></tr>
+          <tr><td>20</td><td>10.152.0.0/13</td><td>10.152.0.1</td><td>10.159.255.254</td><td>10.159.255.255</td></tr>
+        </table></div>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-partir-una-25">
+    <h3>Ejercicio 4.2 · Una red que ya venía partida</h3>
+    <p>Te dan la <b>192.168.200.0/25</b> y tienes que sacar 4 subredes.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>El enunciado da la máscara, así que se parte de /25 y no de /24. Para 4 subredes hacen falta 2 bits: 25 + 2 = <b>/27</b>, con 30 hosts en cada una.</p>
+        <div class="tabla"><table>
+          <tr><th>Subred</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
+          <tr><td>1</td><td>192.168.200.0/27</td><td>192.168.200.1</td><td>192.168.200.30</td><td>192.168.200.31</td></tr>
+          <tr><td>2</td><td>192.168.200.32/27</td><td>192.168.200.33</td><td>192.168.200.62</td><td>192.168.200.63</td></tr>
+          <tr><td>3</td><td>192.168.200.64/27</td><td>192.168.200.65</td><td>192.168.200.94</td><td>192.168.200.95</td></tr>
+          <tr><td>4</td><td>192.168.200.96/27</td><td>192.168.200.97</td><td>192.168.200.126</td><td>192.168.200.127</td></tr>
+        </table></div>
+        <p>De la 128 en adelante no se puede coger nada: es de la otra /25.</p>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-camaras">
+    <h3>Ejercicio 4.3 · Cámaras por planta</h3>
+    <p>Un edificio tiene la red <b>192.168.7.0/26</b> para sus cámaras. En cada planta hay 10 cámaras y un grabador, y el router necesita otra IP. ¿Cuántas plantas se pueden poner, cada una en su subred?</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>En cada planta son 10 + 1 + 1 = 12 hosts. 2<sup>3</sup> − 2 = 6 no llega y 2<sup>4</sup> − 2 = 14 sí: 4 bits de host y máscara <b>/28</b>.</p>
+        <p>De /26 a /28 hay 2 bits, así que salen <b>4 plantas</b>: 192.168.7.0, 192.168.7.16, 192.168.7.32 y 192.168.7.48.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 5: subredes de distinto tamaño -->
+<article data-ruta="vlsm" data-nombre="VLSM"
+  data-titulo="VLSM paso a paso, con ejercicios resueltos"
+  data-descripcion="Cómo repartir una red con VLSM y darle a cada subred la máscara que necesita. El método, un ejemplo completo con su tabla y ejercicios resueltos.">
+  <p class="antetitulo">Capítulo 5</p>
+  <h1>VLSM paso a paso</h1>
+  <p class="entradilla">Con VLSM cada subred tiene la máscara que necesita. Así, de la misma red salen una subred para 110 equipos y otra de 2 para un cable entre routers. Las siglas son de <i lang="en">Variable Length Subnet Mask</i>, máscara de subred de longitud variable.</p>
+
+  <h2>Cuándo hace falta</h2>
+  <p>Una empresa tiene la red <b>192.168.10.0/24</b> y necesita esto:</p>
+  <div class="tabla"><table>
+    <tr><th>Subred</th><th>Hosts</th></tr>
+    <tr><td>Almacén</td><td>110</td></tr>
+    <tr><td>Oficinas</td><td>50</td></tr>
+    <tr><td>Tienda</td><td>25</td></tr>
+    <tr><td>Enlace 1, entre el router del almacén y el de las oficinas</td><td>2</td></tr>
+    <tr><td>Enlace 2, entre el router de las oficinas y el de la tienda</td><td>2</td></tr>
+  </table></div>
+  <p>Son 5 subredes. Si se hacen iguales salen /27, con 30 hosts cada una. En la del almacén no caben, y en cada enlace sobran 28.</p>
+
+  <h2>El método</h2>
+  <ol>
+    <li>Ordena las subredes de más hosts a menos.</li>
+    <li>Coge la primera y busca sus bits de host: el primer m con el que 2<sup>m</sup> − 2 llega a los hosts que pide.</li>
+    <li>Su máscara es 32 − m.</li>
+    <li>Ponla en la primera dirección que esté libre.</li>
+    <li>La siguiente empieza justo después de su broadcast. Vuelve al paso 2.</li>
+  </ol>
+
+  <h2>El ejemplo, subred a subred</h2>
+  <ul>
+    <li><b>Almacén, 110 hosts.</b> Con 7 bits caben 2<sup>7</sup> − 2 = 126. Máscara /25. Va de la 192.168.10.0 a la 192.168.10.127.</li>
+    <li><b>Oficinas, 50 hosts.</b> Con 6 bits caben 62. Máscara /26. Empieza en la 128 y acaba en la 191.</li>
+    <li><b>Tienda, 25 hosts.</b> Con 5 bits caben 30. Máscara /27. De la 192 a la 223.</li>
+    <li><b>Enlace 1, 2 hosts.</b> Con 2 bits caben 2. Máscara /30. De la 224 a la 227.</li>
+    <li><b>Enlace 2, 2 hosts.</b> Otra /30, de la 228 a la 231.</li>
+  </ul>
+  <figure class="diagrama"><img src="/guia-subredes/img/vlsm.svg" width="702" height="148" alt="La red 192.168.10.0/24 repartida: almacén /25, oficinas /26, tienda /27, dos enlaces /30 y 24 direcciones libres"></figure>
+  <div class="tabla"><table>
+    <tr><th>Subred</th><th>Piden</th><th>Caben</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
+    <tr><td>Almacén</td><td>110</td><td>126</td><td>192.168.10.0/25</td><td>192.168.10.1</td><td>192.168.10.126</td><td>192.168.10.127</td></tr>
+    <tr><td>Oficinas</td><td>50</td><td>62</td><td>192.168.10.128/26</td><td>192.168.10.129</td><td>192.168.10.190</td><td>192.168.10.191</td></tr>
+    <tr><td>Tienda</td><td>25</td><td>30</td><td>192.168.10.192/27</td><td>192.168.10.193</td><td>192.168.10.222</td><td>192.168.10.223</td></tr>
+    <tr><td>Enlace 1</td><td>2</td><td>2</td><td>192.168.10.224/30</td><td>192.168.10.225</td><td>192.168.10.226</td><td>192.168.10.227</td></tr>
+    <tr><td>Enlace 2</td><td>2</td><td>2</td><td>192.168.10.228/30</td><td>192.168.10.229</td><td>192.168.10.230</td><td>192.168.10.231</td></tr>
+  </table></div>
+  <p>Quedan 24 direcciones libres, de la 232 a la 255.</p>
+
+  <h2>Por qué se empieza por la más grande</h2>
+  <p>Una red no puede empezar en cualquier número: tiene que ser un múltiplo de su tamaño. Una /25 ocupa 128, así que solo puede empezar en 0 o en 128.</p>
+  <p>Si pones primero un enlace, ocupa de la 0 a la 3 y lo siguiente libre es la 4. El almacén no puede empezar ahí. Tendrías que saltar a la 128 y dejar un hueco en medio. Si empiezas por la más grande, cada subred cae justo donde acaba la anterior y lo que sobra se queda todo junto al final.</p>
+
+  <h2>Cómo comprobar el reparto</h2>
+  <ul>
+    <li><b>Cada red empieza en un múltiplo de su tamaño.</b> 128 es múltiplo de 64, 192 lo es de 32, y 224 y 228 lo son de 4.</li>
+    <li><b>No se pisan.</b> El broadcast de una es el número de antes de la red siguiente.</li>
+    <li><b>La suma cabe.</b> 128 + 64 + 32 + 4 + 4 = 232, y hay 256.</li>
+  </ul>
+  <p>También puedes meter los números en la <a href="/guia-subredes/calculadora/#repartir-con-vlsm">calculadora</a> y ver si sale lo mismo.</p>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-vlsm-instituto">
+    <h3>Ejercicio 5.1 · La red de un instituto</h3>
+    <p>Con la red <b>10.10.0.0/22</b>, haz una subred para las aulas (400 hosts), otra para la wifi (200), otra para los departamentos (100), otra para secretaría (50) y tres enlaces entre routers.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>Una /22 tiene 1024 direcciones y el tercer número va del 0 al 3. Las aulas necesitan 9 bits de host y ocupan dos números enteros, el 0 y el 1.</p>
+        <div class="tabla"><table>
+          <tr><th>Subred</th><th>Piden</th><th>Caben</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
+          <tr><td>Aulas</td><td>400</td><td>510</td><td>10.10.0.0/23</td><td>10.10.0.1</td><td>10.10.1.254</td><td>10.10.1.255</td></tr>
+          <tr><td>Wifi</td><td>200</td><td>254</td><td>10.10.2.0/24</td><td>10.10.2.1</td><td>10.10.2.254</td><td>10.10.2.255</td></tr>
+          <tr><td>Departamentos</td><td>100</td><td>126</td><td>10.10.3.0/25</td><td>10.10.3.1</td><td>10.10.3.126</td><td>10.10.3.127</td></tr>
+          <tr><td>Secretaría</td><td>50</td><td>62</td><td>10.10.3.128/26</td><td>10.10.3.129</td><td>10.10.3.190</td><td>10.10.3.191</td></tr>
+          <tr><td>Enlace 1</td><td>2</td><td>2</td><td>10.10.3.192/30</td><td>10.10.3.193</td><td>10.10.3.194</td><td>10.10.3.195</td></tr>
+          <tr><td>Enlace 2</td><td>2</td><td>2</td><td>10.10.3.196/30</td><td>10.10.3.197</td><td>10.10.3.198</td><td>10.10.3.199</td></tr>
+          <tr><td>Enlace 3</td><td>2</td><td>2</td><td>10.10.3.200/30</td><td>10.10.3.201</td><td>10.10.3.202</td><td>10.10.3.203</td></tr>
+        </table></div>
+        <p>Se ocupan 972 direcciones y quedan 52 libres.</p>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-vlsm-caben">
+    <h3>Ejercicio 5.2 · ¿Caben?</h3>
+    <p>Una empresa tiene la <b>192.168.30.0/24</b> y quiere cuatro oficinas de 60 hosts y dos enlaces. En total son 244 hosts y en la red caben 254. ¿Se puede?</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p><b>No.</b> Cada oficina necesita una /26, que ocupa 64 direcciones. Las cuatro ocupan 4 × 64 = 256, la red entera, y para los enlaces no queda ninguna.</p>
+        <p>No se suman los hosts que piden, sino lo que ocupa cada subred. Aquí hacen falta 256 + 4 + 4 = 264 direcciones, así que hay que partir de una /23.</p>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-vlsm-fallo">
+    <h3>Ejercicio 5.3 · Encuentra el fallo</h3>
+    <p>Alguien ha repartido así la <b>192.168.5.0/24</b>. Hay algo mal. Encuéntralo y corrígelo.</p>
+    <div class="tabla"><table>
+      <tr><th>Subred</th><th>Hosts</th><th>Red que ha puesto</th></tr>
+      <tr><td>Taller</td><td>60</td><td>192.168.5.0/26</td></tr>
+      <tr><td>Oficina</td><td>25</td><td>192.168.5.64/27</td></tr>
+      <tr><td>Almacén</td><td>100</td><td>192.168.5.96/25</td></tr>
+    </table></div>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>Las máscaras están bien. Lo que falla es el almacén: una /25 solo puede empezar en 0 o en 128. Si haces el AND, la 192.168.5.96/25 está dentro de la red 192.168.5.0/25, y se pisa con las otras dos.</p>
+        <p>No ha empezado por la más grande. En orden sale bien:</p>
+        <div class="tabla"><table>
+          <tr><th>Subred</th><th>Piden</th><th>Caben</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
+          <tr><td>Almacén</td><td>100</td><td>126</td><td>192.168.5.0/25</td><td>192.168.5.1</td><td>192.168.5.126</td><td>192.168.5.127</td></tr>
+          <tr><td>Taller</td><td>60</td><td>62</td><td>192.168.5.128/26</td><td>192.168.5.129</td><td>192.168.5.190</td><td>192.168.5.191</td></tr>
+          <tr><td>Oficina</td><td>25</td><td>30</td><td>192.168.5.192/27</td><td>192.168.5.193</td><td>192.168.5.222</td><td>192.168.5.223</td></tr>
+        </table></div>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 6: las tablas de rutas de tres routers -->
+<article data-ruta="enrutamiento-estatico" data-nombre="Enrutamiento estático"
+  data-titulo="Enrutamiento estático con 3 routers: tablas y rutas"
+  data-descripcion="Cómo se escriben las tablas de enrutamiento de tres routers, con la ruta por defecto, en Packet Tracer y en Linux. Y qué falla según lo que conteste el ping.">
+  <p class="antetitulo">Capítulo 6</p>
+  <h1>Enrutamiento estático con tres routers</h1>
+  <p class="entradilla">Dos subredes no se ven hasta que hay un router en medio que sabe llegar a las dos. En el enrutamiento estático los caminos se escriben a mano, en la tabla de cada router.</p>
+
+  <h2>La red del ejemplo</h2>
+  <p>Es la empresa del <a href="/guia-subredes/vlsm/">capítulo de VLSM</a>. Cada router tiene una IP en cada red que toca:</p>
+  <figure class="diagrama"><img src="/guia-subredes/img/tres-routers.svg" width="687" height="219" alt="R1 une el almacén con el enlace 1, R2 une los dos enlaces con las oficinas y R3 une el enlace 2 con la tienda"></figure>
+  <div class="tabla"><table>
+    <tr><th>Router</th><th>En su red local</th><th>En los enlaces</th></tr>
+    <tr><td>R1</td><td>192.168.10.1/25</td><td>192.168.10.225/30</td></tr>
+    <tr><td>R2</td><td>192.168.10.129/26</td><td>192.168.10.226/30 y 192.168.10.229/30</td></tr>
+    <tr><td>R3</td><td>192.168.10.193/27</td><td>192.168.10.230/30</td></tr>
+  </table></div>
+  <p>En las redes locales le he dado al router la primera IP. Podría ser otra, pero así se encuentra rápido. Esa IP es la puerta de enlace de los ordenadores de esa red.</p>
+
+  <h2>Qué lleva una tabla de enrutamiento</h2>
+  <div class="tabla"><table>
+    <tr><th>Columna</th><th>Qué dice</th></tr>
+    <tr><td>Destino y máscara</td><td>La red a la que se quiere llegar</td></tr>
+    <tr><td>Puerta de enlace o siguiente salto</td><td>A qué router se le pasa el paquete. Tiene que estar en una red que este router tenga conectada</td></tr>
+    <tr><td>Interfaz</td><td>Por qué tarjeta sale</td></tr>
+    <tr><td>Métrica</td><td>Lo que cuesta ese camino. Si hay dos, se usa el de número más bajo</td></tr>
+  </table></div>
+  <p>El router busca de lo más concreto a lo más general. Primero mira si tiene una ruta para ese equipo, después para su red y, si no, usa la ruta por defecto. Si tampoco tiene ruta por defecto, tira el paquete y avisa a quien lo mandó.</p>
+
+  <h2>Las tablas del ejemplo</h2>
+  <p>El asterisco quiere decir que esa red está conectada al equipo y no hay que pasar por nadie. <b>0.0.0.0/0</b> es la ruta por defecto: cualquier destino que no esté en la tabla.</p>
+  <h3>Un ordenador del almacén</h3>
+  <div class="tabla"><table>
+    <tr><th>Destino</th><th>Siguiente salto</th></tr>
+    <tr><td>192.168.10.0/25</td><td>*</td></tr>
+    <tr><td>0.0.0.0/0</td><td>192.168.10.1</td></tr>
+  </table></div>
+  <h3>R1</h3>
+  <div class="tabla"><table>
+    <tr><th>Destino</th><th>Siguiente salto</th><th>Para llegar a</th></tr>
+    <tr><td>192.168.10.0/25</td><td>*</td><td>Almacén</td></tr>
+    <tr><td>192.168.10.224/30</td><td>*</td><td>Enlace 1</td></tr>
+    <tr><td>0.0.0.0/0</td><td>192.168.10.226</td><td>Todo lo demás, por R2</td></tr>
+  </table></div>
+  <h3>R2</h3>
+  <div class="tabla"><table>
+    <tr><th>Destino</th><th>Siguiente salto</th><th>Para llegar a</th></tr>
+    <tr><td>192.168.10.128/26</td><td>*</td><td>Oficinas</td></tr>
+    <tr><td>192.168.10.224/30</td><td>*</td><td>Enlace 1</td></tr>
+    <tr><td>192.168.10.228/30</td><td>*</td><td>Enlace 2</td></tr>
+    <tr><td>192.168.10.0/25</td><td>192.168.10.225</td><td>Almacén, por R1</td></tr>
+    <tr><td>192.168.10.192/27</td><td>192.168.10.230</td><td>Tienda, por R3</td></tr>
+  </table></div>
+  <h3>R3</h3>
+  <div class="tabla"><table>
+    <tr><th>Destino</th><th>Siguiente salto</th><th>Para llegar a</th></tr>
+    <tr><td>192.168.10.192/27</td><td>*</td><td>Tienda</td></tr>
+    <tr><td>192.168.10.228/30</td><td>*</td><td>Enlace 2</td></tr>
+    <tr><td>0.0.0.0/0</td><td>192.168.10.229</td><td>Todo lo demás, por R2</td></tr>
+  </table></div>
+  <p>R1 y R3 están en las puntas y solo tienen una salida. Vaya donde vaya el paquete, sale por ahí, y con la ruta por defecto es suficiente. R2 está en medio y necesita una línea para cada lado.</p>
+
+  <h2>Ponerlas en Packet Tracer</h2>
+  <ol>
+    <li>En la pestaña <b>Config</b> del router, entra en cada tarjeta, escribe la IP y la máscara y marca <b>Port Status: On</b>. Vienen apagadas.</li>
+    <li>En <b>Config → Static</b>, escribe cada ruta en <b>Network</b>, <b>Mask</b> y <b>Next Hop</b>, y pulsa <b>Add</b>.</li>
+    <li>En cada ordenador, pon de puerta de enlace la IP que tiene el router en esa red.</li>
+  </ol>
+  <p>Las redes con asterisco no se escriben, porque el router ya las conoce por sus tarjetas. En total son estas cuatro:</p>
+  <div class="tabla"><table>
+    <tr><th>Router</th><th>Network</th><th>Mask</th><th>Next Hop</th></tr>
+    <tr><td>R1</td><td>0.0.0.0</td><td>0.0.0.0</td><td>192.168.10.226</td></tr>
+    <tr><td>R2</td><td>192.168.10.0</td><td>255.255.255.128</td><td>192.168.10.225</td></tr>
+    <tr><td>R2</td><td>192.168.10.192</td><td>255.255.255.224</td><td>192.168.10.230</td></tr>
+    <tr><td>R3</td><td>0.0.0.0</td><td>0.0.0.0</td><td>192.168.10.229</td></tr>
+  </table></div>
+  <p>Al pulsar Add, en el cuadro de abajo sale la orden que habría que escribir en la consola del router. La primera de R2 es:</p>
+  <pre data-lenguaje="cisco"><code>ip route 192.168.10.0 255.255.255.128 192.168.10.225</code></pre>
+
+  <h2>Ponerlas en Linux</h2>
+  <p>Un Linux con dos tarjetas de red también puede hacer de router. Primero hay que decirle que pase paquetes de una tarjeta a la otra, porque de fábrica no lo hace:</p>
+  <pre data-lenguaje="bash"><code>sudo sysctl -w net.ipv4.ip_forward=1</code></pre>
+  <p>Las rutas de R2 se ponen así:</p>
+  <pre data-lenguaje="bash"><code>sudo ip route add 192.168.10.0/25 via 192.168.10.225
+sudo ip route add 192.168.10.192/27 via 192.168.10.230</code></pre>
+  <p>Y la ruta por defecto de R1:</p>
+  <pre data-lenguaje="bash"><code>sudo ip route add default via 192.168.10.226</code></pre>
+  <p>Con <code>ip route</code> se ve la tabla. Esta es la de R2:</p>
+  <pre class="salida"><code>192.168.10.0/25 via 192.168.10.225 dev eth1
+192.168.10.128/26 dev eth0 proto kernel scope link src 192.168.10.129
+192.168.10.192/27 via 192.168.10.230 dev eth2
+192.168.10.224/30 dev eth1 proto kernel scope link src 192.168.10.226
+192.168.10.228/30 dev eth2 proto kernel scope link src 192.168.10.229</code></pre>
+  <p>Las que llevan <code>via</code> son las que has escrito. Las que llevan <code>scope link</code> son las de sus tarjetas, las del asterisco.</p>
+  <p>Y con <code>ip route get</code> te dice por dónde mandaría un paquete a una IP concreta:</p>
+  <pre class="salida"><code>$ <kbd>ip route get 192.168.10.200</kbd>
+192.168.10.200 via 192.168.10.230 dev eth2 src 192.168.10.229</code></pre>
+  <p>Todo esto se borra al reiniciar. Para que se quede hay que ponerlo en la configuración de red. En Ubuntu Server es <a href="/guia-ubuntu-server/ip-fija-netplan/">Netplan</a>, en el mismo apartado <code>routes</code> donde va la puerta de enlace.</p>
+  <div class="aviso error"><strong>Error: Nexthop has invalid gateway</strong><p>El siguiente salto no está en ninguna red de este router. Tiene que ser la IP del router vecino en el cable que los une, no la que tiene en su red local.</p></div>
+  <div class="aviso error"><strong>Error: Invalid prefix for given prefix length</strong><p>Has puesto la IP de un equipo en vez de la red. <code>192.168.10.200/27</code> no es una red. La suya es <code>192.168.10.192/27</code>.</p></div>
+  <div class="aviso error"><strong>No sale ningún error, pero la ruta no funciona</strong><p>Mira si se te ha olvidado la máscara. Con <code>ip route add 192.168.10.192 via ...</code>, sin el <code>/27</code>, Linux entiende que la ruta es para esa única IP.</p></div>
+
+  <h2>Qué falla según lo que conteste el ping</h2>
+  <p>Desde un ordenador del almacén se hace ping a uno de la tienda. Según qué ruta falte, sale una cosa o la otra:</p>
+  <div class="tabla"><table>
+    <tr><th>En Linux</th><th>En Windows</th><th>Qué pasa</th></tr>
+    <tr><td><code>Destination Net Unreachable</code></td><td>Red de destino inaccesible</td><td>El router que firma el mensaje no tiene ruta para ese destino. Si pone <code>From 192.168.10.226</code>, es R2</td></tr>
+    <tr><td>No sale nada: <code>100% packet loss</code></td><td>Tiempo de espera agotado para esta solicitud</td><td>El ping llega, pero la respuesta no sabe volver. Falta una ruta de vuelta. También pasa si el otro equipo tiene un firewall que no contesta</td></tr>
+    <tr><td><code>Time to live exceeded</code></td><td>TTL expirado en tránsito</td><td>Dos routers se pasan el paquete el uno al otro. Uno de los dos tiene mal el siguiente salto</td></tr>
+    <tr><td><code>Destination Host Unreachable</code></td><td>Host de destino inaccesible</td><td>Si lo firma tu propio ordenador, su puerta de enlace está mal escrita o apagada</td></tr>
+    <tr><td><code>Network is unreachable</code></td><td>Error en la transmisión. Error general</td><td>Tu ordenador no tiene puerta de enlace</td></tr>
+  </table></div>
+  <p>El más difícil es el segundo, porque nadie dice nada. Ahí sirve <code>traceroute</code>, que va enseñando los routers por los que pasa. Aquí a R3 le falta la ruta por defecto:</p>
+  <pre class="salida"><code>$ <kbd>traceroute -n 192.168.10.194</kbd>
+ 1  192.168.10.1  0.014 ms  0.002 ms  0.002 ms
+ 2  192.168.10.226  0.006 ms  0.002 ms  0.002 ms
+ 3  * * *
+ 4  * * *</code></pre>
+  <p>Contestan R1 y R2. R3 no, porque recibe el paquete y tampoco sabe volver al almacén. El fallo está en el primer router que no contesta. Con su ruta puesta, llega hasta el final:</p>
+  <pre class="salida"><code>$ <kbd>traceroute -n 192.168.10.194</kbd>
+ 1  192.168.10.1  0.014 ms  0.003 ms  0.001 ms
+ 2  192.168.10.226  0.005 ms  0.003 ms  0.002 ms
+ 3  192.168.10.230  0.005 ms  0.003 ms  0.003 ms
+ 4  192.168.10.194  0.005 ms  0.005 ms  0.003 ms</code></pre>
+  <p>En Windows es <code>tracert -d</code>. En Ubuntu Server hay que instalarlo antes con <code>sudo apt install traceroute</code>.</p>
+
+  <h2>RIP: que se lo cuenten entre ellos</h2>
+  <p>Con tres routers las tablas se escriben en un rato. Con treinta, no. En el enrutamiento dinámico cada router les cuenta a sus vecinos las redes que conoce, y las tablas se rellenan solas. El protocolo que dimos es RIP:</p>
+  <ul>
+    <li>Cada 30 segundos manda su tabla a los routers vecinos.</li>
+    <li>La métrica son los saltos, que son los routers que hay que cruzar. Gana el camino con menos.</li>
+    <li>Llega como mucho a 15 saltos. Si son 16, da la red por perdida.</li>
+    <li>La versión 1 no manda la máscara, así que con VLSM no sirve. La versión 2 sí.</li>
+  </ul>
+  <p>En Packet Tracer está en <b>Config → RIP</b>, y en cada router se añaden las redes que tiene conectadas.</p>
+  <div class="aviso cuidado"><strong>Con la red del ejemplo hace falta la versión 2</strong><p>Aquí cada subred tiene una máscara distinta, y los routers de Cisco <a href="https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_rip/configuration/15-0sy/irr-cfg-info-prot.html" target="_blank" rel="noopener">mandan la versión 1</a> si no les dices otra cosa. Se cambia en la consola del router: dentro de <code>router rip</code>, escribe <code>version 2</code>.</p></div>
+  <div class="tabla"><table>
+    <tr><th></th><th>Estático</th><th>Dinámico</th></tr>
+    <tr><td><b>Quién escribe la tabla</b></td><td>Tú, router por router</td><td>Los routers, hablando entre ellos</td></tr>
+    <tr><td><b>Si se corta un cable</b></td><td>Hay que cambiar las rutas a mano</td><td>Buscan otro camino, si lo hay</td></tr>
+    <tr><td><b>Dónde encaja</b></td><td>Redes pequeñas o con una sola salida</td><td>Redes grandes o que cambian</td></tr>
+  </table></div>
+  <p>Hay otros protocolos, como OSPF, que calcula el camino más corto, o BGP, que es el que usan los operadores entre ellos.</p>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-cuarto-router">
+    <h3>Ejercicio 6.1 · El cuarto router</h3>
+    <p>La empresa abre un garaje y pone un router más, R4, conectado a R3. El enlace es la 192.168.10.232/30 y la red del garaje, la 192.168.10.240/28.</p>
+    <figure class="diagrama"><img src="/guia-subredes/img/cuarto-router.svg" width="460" height="219" alt="R3, con la tienda, unido por el enlace 192.168.10.232/30 a R4, con el garaje" loading="lazy"></figure>
+    <p>¿Qué rutas hay que añadir para que todos los ordenadores se vean?</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <div class="tabla"><table>
+          <tr><th>Router</th><th>Destino</th><th>Siguiente salto</th></tr>
+          <tr><td>R4</td><td>0.0.0.0/0</td><td>192.168.10.233</td></tr>
+          <tr><td>R3</td><td>192.168.10.240/28</td><td>192.168.10.234</td></tr>
+          <tr><td>R2</td><td>192.168.10.240/28</td><td>192.168.10.230</td></tr>
+        </table></div>
+        <p>En R1 no hay que tocar nada, porque su ruta por defecto ya manda a R2 todo lo que no conoce.</p>
+        <p>La que más se olvida es la de R2. Sin ella, la tienda y el garaje se ven, pero el almacén y las oficinas no llegan al garaje.</p>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-leer-ping">
+    <h3>Ejercicio 6.2 · ¿Qué router está mal?</h3>
+    <p>En la red de los tres routers, desde el almacén sale esto:</p>
+    <pre class="salida"><code>$ <kbd>ping -c 1 192.168.10.194</kbd>
+PING 192.168.10.194 (192.168.10.194) 56(84) bytes of data.
+From 192.168.10.226 icmp_seq=1 Destination Net Unreachable</code></pre>
+    <p>¿Qué router falla y qué línea le falta?</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>El que contesta es 192.168.10.226, que es <b>R2</b>. Le llega el paquete, pero no sabe por dónde se va a la tienda. Le falta la ruta <b>192.168.10.192/27 con siguiente salto 192.168.10.230</b>.</p>
+        <p>R1 está bien, porque el paquete ha llegado hasta R2.</p>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-mas-concreta">
+    <h3>Ejercicio 6.3 · ¿Qué línea se usa?</h3>
+    <p>Un router tiene esta tabla. ¿A quién le pasa un paquete para 10.20.5.1? ¿Y para 10.30.1.1? ¿Y para 8.8.8.8?</p>
+    <div class="tabla"><table>
+      <tr><th>Destino</th><th>Siguiente salto</th></tr>
+      <tr><td>10.0.0.0/8</td><td>192.168.1.2</td></tr>
+      <tr><td>10.20.0.0/16</td><td>192.168.1.3</td></tr>
+      <tr><td>0.0.0.0/0</td><td>192.168.1.1</td></tr>
+    </table></div>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ul>
+          <li><b>10.20.5.1 va a 192.168.1.3.</b> Está en las tres rutas, pero la /16 es la más concreta. No importa el orden en el que estén escritas.</li>
+          <li><b>10.30.1.1 va a 192.168.1.2.</b> Empieza por 10, pero no por 10.20.</li>
+          <li><b>8.8.8.8 va a 192.168.1.1</b>, la ruta por defecto.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 7: direcciones IPv6 -->
+<article data-ruta="ipv6" data-nombre="Direcciones IPv6"
+  data-titulo="Direcciones IPv6: cómo simplificarlas y qué tipos hay"
+  data-descripcion="Cómo se escribe una dirección IPv6, las dos reglas para simplificarla, cómo volver a escribirla entera y qué tipos hay, con una tabla de prefijos.">
+  <p class="antetitulo">Capítulo 7</p>
+  <h1>Direcciones IPv6</h1>
+  <p class="entradilla">IPv6 pasa de 32 bits a 128 para que sobren direcciones. Son más largas, pero casi todas se pueden acortar con dos reglas.</p>
+
+  <h2>Cómo se escribe</h2>
+  <figure class="diagrama"><img src="/guia-subredes/img/ipv6.svg" width="616" height="104" alt="La dirección 2001:0db8:0000:0a10:0000:0000:0000:0025 separada en sus ocho grupos: cuatro de red y cuatro de host"></figure>
+  <p>Son ocho grupos de cuatro cifras hexadecimales separados por dos puntos. Cada grupo tiene 16 bits. Lo normal es que la red sea /64: la mitad de la dirección es para la red y la otra mitad para el equipo.</p>
+
+  <h2>Simplificar una dirección</h2>
+  <ol>
+    <li><b>Quita los ceros de la izquierda de cada grupo.</b> <code>0db8</code> se queda en <code>db8</code> y <code>0000</code>, en <code>0</code>. Los de la derecha no se tocan: <code>0a10</code> es <code>a10</code>, no <code>a1</code>.</li>
+    <li><b>Cambia los grupos seguidos de ceros por <code>::</code>.</b> Solo se puede hacer una vez en cada dirección.</li>
+  </ol>
+  <pre class="salida"><code>2001:0db8:0000:0a10:0000:0000:0000:0025   entera
+2001:db8:0:a10:0:0:0:25                   sin los ceros de la izquierda
+2001:db8:0:a10::25                        con ::</code></pre>
+  <p>Solo se puede una vez porque, si pones <code>2001:db8::a10::25</code>, no hay forma de saber cuántos grupos de ceros van en cada sitio.</p>
+  <p>Cuando hay varios sitios donde ponerlo, se elige el tramo de ceros más largo. Si son iguales, el primero. Y un grupo de ceros que está solo se deja como <code>0</code>.</p>
+  <div class="tabla"><table>
+    <tr><th>Entera</th><th>Simplificada</th></tr>
+    <tr><td>fe80:0000:0000:0000:01c2:0000:0000:0009</td><td>fe80::1c2:0:0:9</td></tr>
+    <tr><td>2001:0db8:0000:0000:0040:0000:0000:0001</td><td>2001:db8::40:0:0:1</td></tr>
+    <tr><td>fd12:0000:0000:0001:0000:0000:0000:0001</td><td>fd12:0:0:1::1</td></tr>
+    <tr><td>0000:0000:0000:0000:0000:0000:0000:0001</td><td>::1</td></tr>
+  </table></div>
+
+  <h2>Volver a escribirla entera</h2>
+  <p>Cuenta los grupos que se ven. Los que falten hasta ocho son los que había en el <code>::</code>. En <code>fe80::1c2:9</code> se ven tres, así que faltan cinco:</p>
+  <pre class="salida"><code>fe80::1c2:9
+fe80:0000:0000:0000:0000:0000:01c2:0009</code></pre>
+
+  <h2>Tipos de direcciones IPv6</h2>
+  <p>Según a cuántos equipos les llega el mensaje hay tres:</p>
+  <ul>
+    <li><b>Unicast:</b> a uno solo.</li>
+    <li><b>Multicast:</b> a un grupo. En IPv6 no hay broadcast. Para hablar con todos los equipos de tu red está el grupo <code>ff02::1</code>.</li>
+    <li><b>Anycast:</b> la misma dirección la tienen varios equipos y contesta el que está más cerca. Lo usan los servidores DNS grandes.</li>
+  </ul>
+  <p>Y por cómo empieza se sabe para qué es:</p>
+  <div class="tabla"><table>
+    <tr><th>Empieza por</th><th>Prefijo</th><th>Tipo</th><th>Para qué es</th><th>En IPv4 sería</th></tr>
+    <tr><td>2 o 3</td><td>2000::/3</td><td>Global</td><td>Internet</td><td>Una IP pública</td></tr>
+    <tr><td>fe80</td><td>fe80::/10</td><td>Enlace local</td><td>Hablar dentro de tu red. Se la pone sola cada tarjeta</td><td>169.254.x.x</td></tr>
+    <tr><td>fc o fd</td><td>fc00::/7</td><td>Local única</td><td>Redes privadas</td><td>10.x.x.x o 192.168.x.x</td></tr>
+    <tr><td>ff</td><td>ff00::/8</td><td>Multicast</td><td>Grupos de equipos</td><td>Clase D</td></tr>
+    <tr><td>::1</td><td>::1/128</td><td>Loopback</td><td>El propio equipo</td><td>127.0.0.1</td></tr>
+    <tr><td>::</td><td>::/128</td><td>Sin especificar</td><td>Todavía no tiene dirección</td><td>0.0.0.0</td></tr>
+    <tr><td>::ffff:</td><td>::ffff:0:0/96</td><td>IPv4 en IPv6</td><td>Escribir una IPv4 como IPv6: <code>::ffff:192.168.1.1</code></td><td>La misma IP</td></tr>
+  </table></div>
+
+  <h2>Subredes en IPv6</h2>
+  <p>Aquí no hay que contar hosts, porque en una /64 caben todos los que quieras. A una empresa le dan un bloque, por ejemplo una /48, y de ahí saca subredes /64. Los 16 bits que hay en medio son el cuarto grupo entero, y sirven para numerarlas: 2<sup>16</sup> = 65.536 subredes.</p>
+  <pre class="salida"><code>2001:db8:10::/48        lo que le dan
+2001:db8:10:1::/64      subred 1
+2001:db8:10:2::/64      subred 2
+2001:db8:10:ffff::/64   la última</code></pre>
+
+  <h2>IPv4 e IPv6 comparadas</h2>
+  <div class="tabla"><table>
+    <tr><th></th><th>IPv4</th><th>IPv6</th></tr>
+    <tr><td><b>Bits</b></td><td>32</td><td>128</td></tr>
+    <tr><td><b>Se escribe</b></td><td>En decimal, con puntos</td><td>En hexadecimal, con dos puntos</td></tr>
+    <tr><td><b>Broadcast</b></td><td>Sí</td><td>No, se hace con multicast</td></tr>
+    <tr><td><b>NAT</b></td><td>Hace falta, porque no hay direcciones para todos</td><td>No hace falta</td></tr>
+    <tr><td><b>La dirección se pone</b></td><td>A mano o por DHCP</td><td>También se la puede poner el equipo solo</td></tr>
+  </table></div>
+
+  <h2>En el navegador y en el ping</h2>
+  <p>En una URL la dirección va entre corchetes. Si no, el navegador no distingue los dos puntos de la dirección de los del puerto:</p>
+  <pre class="salida"><code>http://[2001:db8:10:1::25]:8080/</code></pre>
+  <p>Todas las tarjetas tienen una dirección que empieza por fe80, así que al usarla hay que decir por cuál se sale. En Linux se pone el nombre de la tarjeta y en Windows su número:</p>
+  <pre class="salida"><code>ping fe80::1c2:9%enp0s3
+ping fe80::1c2:9%12</code></pre>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-simplificar">
+    <h3>Ejercicio 7.1 · Simplifica</h3>
+    <ol>
+      <li><code>2001:0db8:0000:0000:<wbr>0000:00ff:0000:4200</code></li>
+      <li><code>ff02:0000:0000:0000:<wbr>0000:0000:0000:0001</code></li>
+      <li><code>2001:0db8:0000:0001:<wbr>0001:0001:0001:0001</code></li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ol>
+          <li><code>2001:db8::ff:0:4200</code>. Se juntan los tres ceros seguidos, y el que está solo se queda como 0.</li>
+          <li><code>ff02::1</code></li>
+          <li><code>2001:db8:0:1:1:1:1:1</code>. Solo hay un grupo a cero, así que no se pone <code>::</code>.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-escribir-entera">
+    <h3>Ejercicio 7.2 · Escríbelas enteras</h3>
+    <ol>
+      <li><code>2001:db8:a::42</code></li>
+      <li><code>fd00:1::5:0:9</code></li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ol>
+          <li>Se ven cuatro grupos y faltan otros cuatro: <code>2001:0db8:000a:0000:<wbr>0000:0000:0000:0042</code></li>
+          <li>Se ven cinco y faltan tres: <code>fd00:0001:0000:0000:<wbr>0000:0005:0000:0009</code></li>
+        </ol>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-tipos-ipv6">
+    <h3>Ejercicio 7.3 · ¿De qué tipo es?</h3>
+    <p><code>fe80::5</code>, <code>2001:4860:4860::8888</code>, <code>fd45:1::9</code>, <code>ff02::2</code> y <code>::1</code>.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ul>
+          <li><code>fe80::5</code> es de enlace local. Solo vale dentro de su red.</li>
+          <li><code>2001:4860:4860::8888</code> es global. Es el DNS de Google, y además es anycast: contesta el servidor que esté más cerca.</li>
+          <li><code>fd45:1::9</code> es local única, de una red privada.</li>
+          <li><code>ff02::2</code> es multicast.</li>
+          <li><code>::1</code> es el propio equipo.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 8: ejercicios de todo -->
+<article data-ruta="ejercicios-resueltos" data-nombre="Ejercicios resueltos"
+  data-titulo="Ejercicios de subredes y VLSM resueltos paso a paso"
+  data-descripcion="Nueve ejercicios de subredes resueltos paso a paso: red y broadcast, dividir una red, VLSM, encontrar fallos, IPv6 y una empresa entera con sus rutas.">
+  <p class="antetitulo">Capítulo 8</p>
+  <h1>Ejercicios de subredes y VLSM resueltos</h1>
+  <p class="entradilla">Van de menos a más. Hazlos en papel antes de abrir la solución. Si no te sale igual, busca el primer paso en el que cambia.</p>
+
+  <h2>Con una dirección</h2>
+  <section class="ejercicio" id="ej-tres-direcciones">
+    <h3>Ejercicio 8.1 · Tres direcciones</h3>
+    <p>Saca la red, el rango, el broadcast y los hosts de <b>192.168.77.140/27</b>, de <b>10.200.33.7</b> con máscara <b>255.255.254.0</b> y de <b>172.19.250.3/18</b>.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ul>
+          <li><b>La /27</b> tiene 5 bits de host y va de 32 en 32: 128 ≤ 140 &lt; 160.</li>
+          <li><b>255.255.254.0 es /23.</b> En el tercer número queda 1 bit de host y va de 2 en 2: 32 ≤ 33 &lt; 34.</li>
+          <li><b>La /18</b> deja 6 bits en el tercer número y va de 64 en 64: 192 ≤ 250. Es la última.</li>
+        </ul>
+        <div class="tabla"><table>
+          <tr><th>IP</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th><th>Hosts</th></tr>
+          <tr><td>192.168.77.140</td><td>192.168.77.128/27</td><td>192.168.77.129</td><td>192.168.77.158</td><td>192.168.77.159</td><td>30</td></tr>
+          <tr><td>10.200.33.7</td><td>10.200.32.0/23</td><td>10.200.32.1</td><td>10.200.33.254</td><td>10.200.33.255</td><td>510</td></tr>
+          <tr><td>172.19.250.3</td><td>172.19.192.0/18</td><td>172.19.192.1</td><td>172.19.255.254</td><td>172.19.255.255</td><td>16.382</td></tr>
+        </table></div>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-sin-router">
+    <h3>Ejercicio 8.2 · ¿Se ven sin router?</h3>
+    <ol>
+      <li>192.168.1.30/27 y 192.168.1.33/27</li>
+      <li>10.1.15.200/20 y 10.1.2.7/20</li>
+      <li>172.16.64.1/18 y 172.16.127.254/18</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ol>
+          <li><b>No.</b> El 30 está en la red 192.168.1.0 y el 33, en la 192.168.1.32.</li>
+          <li><b>Sí.</b> Con /20 el tercer número va de 16 en 16. El 15 y el 2 están entre 0 y 16, así que los dos son de la 10.1.0.0.</li>
+          <li><b>Sí.</b> Con /18 va de 64 en 64. Son la primera y la última IP de la 172.16.64.0.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <h2>Dividir una red</h2>
+  <section class="ejercicio" id="ej-diez-aulas">
+    <h3>Ejercicio 8.3 · Diez aulas</h3>
+    <p>Un centro tiene la red <b>172.30.0.0</b> y quiere una subred para cada una de sus 10 aulas. Haz la tabla completa.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>Es de clase B, así que se parte de /16. 2<sup>3</sup> = 8 no llega a 10 y 2<sup>4</sup> = 16 sí. La máscara es <b>/20</b>, 255.255.240.0. En el tercer número quedan 4 bits de host y va de 16 en 16. En cada aula caben 2<sup>12</sup> − 2 = 4094 hosts.</p>
+        <div class="tabla"><table>
+          <tr><th>Aula</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
+          <tr><td>1</td><td>172.30.0.0/20</td><td>172.30.0.1</td><td>172.30.15.254</td><td>172.30.15.255</td></tr>
+          <tr><td>2</td><td>172.30.16.0/20</td><td>172.30.16.1</td><td>172.30.31.254</td><td>172.30.31.255</td></tr>
+          <tr><td>3</td><td>172.30.32.0/20</td><td>172.30.32.1</td><td>172.30.47.254</td><td>172.30.47.255</td></tr>
+          <tr><td>4</td><td>172.30.48.0/20</td><td>172.30.48.1</td><td>172.30.63.254</td><td>172.30.63.255</td></tr>
+          <tr><td>5</td><td>172.30.64.0/20</td><td>172.30.64.1</td><td>172.30.79.254</td><td>172.30.79.255</td></tr>
+          <tr><td>6</td><td>172.30.80.0/20</td><td>172.30.80.1</td><td>172.30.95.254</td><td>172.30.95.255</td></tr>
+          <tr><td>7</td><td>172.30.96.0/20</td><td>172.30.96.1</td><td>172.30.111.254</td><td>172.30.111.255</td></tr>
+          <tr><td>8</td><td>172.30.112.0/20</td><td>172.30.112.1</td><td>172.30.127.254</td><td>172.30.127.255</td></tr>
+          <tr><td>9</td><td>172.30.128.0/20</td><td>172.30.128.1</td><td>172.30.143.254</td><td>172.30.143.255</td></tr>
+          <tr><td>10</td><td>172.30.144.0/20</td><td>172.30.144.1</td><td>172.30.159.254</td><td>172.30.159.255</td></tr>
+        </table></div>
+        <p>Quedan 6 subredes libres, de la 172.30.160.0 en adelante.</p>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-doce-hosts">
+    <h3>Ejercicio 8.4 · Subredes de 12 hosts</h3>
+    <p>Divide la <b>192.168.15.0/24</b> en subredes de 12 hosts. ¿Cuántas salen? ¿En cuál está la 192.168.15.100?</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>2<sup>3</sup> − 2 = 6 no llega y 2<sup>4</sup> − 2 = 14 sí. Con 4 bits de host la máscara es <b>/28</b>. Quedan 4 bits para subredes, así que salen <b>16</b>, de 16 en 16.</p>
+        <p>El 100 está entre 96 y 112. Es la <b>192.168.15.96/28</b>, y es la número 7: 0, 16, 32, 48, 64, 80 y 96. Su broadcast es la 192.168.15.111.</p>
+      </div>
+    </details>
+  </section>
+
+  <h2>VLSM</h2>
+  <section class="ejercicio" id="ej-hotel">
+    <h3>Ejercicio 8.5 · La red de un hotel</h3>
+    <p>Un hotel tiene la <b>10.0.50.0/24</b>. Necesita una subred para las cámaras (40 hosts), otra para dirección (5), otra para las habitaciones (100), otra para recepción (12) y un enlace entre dos routers.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>Lo primero es ordenarlas: 100, 40, 12, 5 y 2.</p>
+        <div class="tabla"><table>
+          <tr><th>Subred</th><th>Piden</th><th>Caben</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
+          <tr><td>Habitaciones</td><td>100</td><td>126</td><td>10.0.50.0/25</td><td>10.0.50.1</td><td>10.0.50.126</td><td>10.0.50.127</td></tr>
+          <tr><td>Cámaras</td><td>40</td><td>62</td><td>10.0.50.128/26</td><td>10.0.50.129</td><td>10.0.50.190</td><td>10.0.50.191</td></tr>
+          <tr><td>Recepción</td><td>12</td><td>14</td><td>10.0.50.192/28</td><td>10.0.50.193</td><td>10.0.50.206</td><td>10.0.50.207</td></tr>
+          <tr><td>Dirección</td><td>5</td><td>6</td><td>10.0.50.208/29</td><td>10.0.50.209</td><td>10.0.50.214</td><td>10.0.50.215</td></tr>
+          <tr><td>Enlace</td><td>2</td><td>2</td><td>10.0.50.216/30</td><td>10.0.50.217</td><td>10.0.50.218</td><td>10.0.50.219</td></tr>
+        </table></div>
+        <p>Quedan 36 direcciones libres, de la 220 a la 255.</p>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-supermercados">
+    <h3>Ejercicio 8.6 · Subredes de más de 254 hosts</h3>
+    <p>Una cadena de supermercados tiene la <b>172.16.8.0/21</b>. Necesita subredes para las tiendas (900 hosts), el almacén (450), las oficinas (200), las cámaras (100) y las cajas (60), y dos enlaces.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>Una /21 tiene 2048 direcciones, y el tercer número va del 8 al 15. Las tiendas necesitan 10 bits de host y se llevan cuatro de esos números. El almacén necesita 9 y se lleva dos.</p>
+        <div class="tabla"><table>
+          <tr><th>Subred</th><th>Piden</th><th>Caben</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
+          <tr><td>Tiendas</td><td>900</td><td>1022</td><td>172.16.8.0/22</td><td>172.16.8.1</td><td>172.16.11.254</td><td>172.16.11.255</td></tr>
+          <tr><td>Almacén</td><td>450</td><td>510</td><td>172.16.12.0/23</td><td>172.16.12.1</td><td>172.16.13.254</td><td>172.16.13.255</td></tr>
+          <tr><td>Oficinas</td><td>200</td><td>254</td><td>172.16.14.0/24</td><td>172.16.14.1</td><td>172.16.14.254</td><td>172.16.14.255</td></tr>
+          <tr><td>Cámaras</td><td>100</td><td>126</td><td>172.16.15.0/25</td><td>172.16.15.1</td><td>172.16.15.126</td><td>172.16.15.127</td></tr>
+          <tr><td>Cajas</td><td>60</td><td>62</td><td>172.16.15.128/26</td><td>172.16.15.129</td><td>172.16.15.190</td><td>172.16.15.191</td></tr>
+          <tr><td>Enlace 1</td><td>2</td><td>2</td><td>172.16.15.192/30</td><td>172.16.15.193</td><td>172.16.15.194</td><td>172.16.15.195</td></tr>
+          <tr><td>Enlace 2</td><td>2</td><td>2</td><td>172.16.15.196/30</td><td>172.16.15.197</td><td>172.16.15.198</td><td>172.16.15.199</td></tr>
+        </table></div>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-tres-fallos">
+    <h3>Ejercicio 8.7 · Tres fallos</h3>
+    <p>En este reparto de la <b>192.168.60.0/24</b> hay tres errores. Encuéntralos y hazlo bien.</p>
+    <div class="tabla"><table>
+      <tr><th>Subred</th><th>Hosts</th><th>Red que ha puesto</th><th>IP de los routers</th></tr>
+      <tr><td>Ventas</td><td>70</td><td>192.168.60.0/26</td><td>192.168.60.1</td></tr>
+      <tr><td>Taller</td><td>30</td><td>192.168.60.64/27</td><td>192.168.60.65</td></tr>
+      <tr><td>Oficina</td><td>10</td><td>192.168.60.100/28</td><td>192.168.60.101</td></tr>
+      <tr><td>Enlace</td><td>2</td><td>192.168.60.120/30</td><td>192.168.60.120 y 192.168.60.121</td></tr>
+    </table></div>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ol>
+          <li><b>En ventas no caben.</b> Una /26 tiene 62 hosts y hacen falta 70. Tiene que ser /25.</li>
+          <li><b>La oficina no empieza donde toca.</b> Una /28 va de 16 en 16, y 100 no es múltiplo de 16.</li>
+          <li><b>En el enlace se ha usado la dirección de red.</b> La 192.168.60.120 es la red. Los routers tendrían que llevar la 121 y la 122.</li>
+        </ol>
+        <p>Como ventas pasa a ocupar más, hay que mover todas las demás:</p>
+        <div class="tabla"><table>
+          <tr><th>Subred</th><th>Piden</th><th>Caben</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
+          <tr><td>Ventas</td><td>70</td><td>126</td><td>192.168.60.0/25</td><td>192.168.60.1</td><td>192.168.60.126</td><td>192.168.60.127</td></tr>
+          <tr><td>Taller</td><td>30</td><td>30</td><td>192.168.60.128/27</td><td>192.168.60.129</td><td>192.168.60.158</td><td>192.168.60.159</td></tr>
+          <tr><td>Oficina</td><td>10</td><td>14</td><td>192.168.60.160/28</td><td>192.168.60.161</td><td>192.168.60.174</td><td>192.168.60.175</td></tr>
+          <tr><td>Enlace</td><td>2</td><td>2</td><td>192.168.60.176/30</td><td>192.168.60.177</td><td>192.168.60.178</td><td>192.168.60.179</td></tr>
+        </table></div>
+      </div>
+    </details>
+  </section>
+
+  <h2>IPv6</h2>
+  <section class="ejercicio" id="ej-subredes-ipv6">
+    <h3>Ejercicio 8.8 · Subredes IPv6</h3>
+    <p>A una empresa le dan la <b>2001:db8:abcd::/48</b>. Escribe las tres primeras subredes /64, la décima y la número 17.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre class="salida"><code>1    2001:db8:abcd::/64
+2    2001:db8:abcd:1::/64
+3    2001:db8:abcd:2::/64
+10   2001:db8:abcd:9::/64
+17   2001:db8:abcd:10::/64</code></pre>
+        <p>La primera es la 0, por eso la décima es la 9. La 17 es la 16, que en hexadecimal se escribe <code>10</code>. Entre medias van de la <code>a</code> a la <code>f</code>.</p>
+      </div>
+    </details>
+  </section>
+
+  <h2>Todo junto</h2>
+  <section class="ejercicio" id="ej-tres-sedes">
+    <h3>Ejercicio 8.9 · Una empresa con tres sedes</h3>
+    <p>Una empresa tiene la red <b>172.16.20.0/23</b>. En la central hay 200 hosts, en la sede norte 100 y en la sur 50. El router de la central, R1, está unido con un cable a R2, el de la norte, y con otro a R3, el de la sur.</p>
+    <p>La salida a Internet está en R1. El operador le ha dado la IP 203.0.113.2/30 y su router es el 203.0.113.1.</p>
+    <p>Haz el reparto con VLSM y las tablas de los tres routers.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p><b>El reparto.</b> Una /23 son dos números enteros, el 20 y el 21. La central se queda con el 20.</p>
+        <div class="tabla"><table>
+          <tr><th>Subred</th><th>Piden</th><th>Caben</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
+          <tr><td>Central</td><td>200</td><td>254</td><td>172.16.20.0/24</td><td>172.16.20.1</td><td>172.16.20.254</td><td>172.16.20.255</td></tr>
+          <tr><td>Norte</td><td>100</td><td>126</td><td>172.16.21.0/25</td><td>172.16.21.1</td><td>172.16.21.126</td><td>172.16.21.127</td></tr>
+          <tr><td>Sur</td><td>50</td><td>62</td><td>172.16.21.128/26</td><td>172.16.21.129</td><td>172.16.21.190</td><td>172.16.21.191</td></tr>
+          <tr><td>R1 con R2</td><td>2</td><td>2</td><td>172.16.21.192/30</td><td>172.16.21.193</td><td>172.16.21.194</td><td>172.16.21.195</td></tr>
+          <tr><td>R1 con R3</td><td>2</td><td>2</td><td>172.16.21.196/30</td><td>172.16.21.197</td><td>172.16.21.198</td><td>172.16.21.199</td></tr>
+        </table></div>
+        <figure class="diagrama"><img src="/guia-subredes/img/tres-sedes.svg" width="860" height="319" alt="R1 une Internet, la central, R2 y R3. De R2 cuelga la sede norte y de R3, la sede sur" loading="lazy"></figure>
+        <p><b>Las rutas.</b> Solo escribo las que hay que añadir, porque las redes conectadas ya las conoce cada router.</p>
+        <div class="tabla"><table>
+          <tr><th>Router</th><th>Destino</th><th>Siguiente salto</th><th>Para llegar a</th></tr>
+          <tr><td>R1</td><td>172.16.21.0/25</td><td>172.16.21.194</td><td>Norte</td></tr>
+          <tr><td>R1</td><td>172.16.21.128/26</td><td>172.16.21.198</td><td>Sur</td></tr>
+          <tr><td>R1</td><td>0.0.0.0/0</td><td>203.0.113.1</td><td>Internet</td></tr>
+          <tr><td>R2</td><td>0.0.0.0/0</td><td>172.16.21.193</td><td>Todo lo demás</td></tr>
+          <tr><td>R3</td><td>0.0.0.0/0</td><td>172.16.21.197</td><td>Todo lo demás</td></tr>
+        </table></div>
+        <p>De la sede norte a la sur el paquete pasa por R2, R1 y R3. R2 no necesita saber dónde está la sur, porque se lo manda todo a R1.</p>
+        <p>Para salir a Internet falta que R1 haga <a href="/guia-subredes/clases-de-direcciones-ip/#direcciones-ip-privadas">NAT</a>. Las 172.16 son privadas, y el operador no sabe devolver las respuestas a una dirección privada.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 9: las calculadoras. Las cuentas las hace js/calculadora.js.
+     Los resultados que vienen escritos son los del ejemplo: así se ven aunque el JavaScript no cargue -->
+<article data-ruta="calculadora" data-nombre="Calculadora"
+  data-titulo="Calculadora de subredes IPv4 y VLSM, con los pasos"
+  data-descripcion="Calcula la red, el broadcast y el rango de una IP con su máscara, divide una red en subredes iguales o repártela con VLSM. Con las cuentas en binario.">
+  <p class="antetitulo">Capítulo 9</p>
+  <h1>Calculadora de subredes y VLSM</h1>
+  <p class="entradilla">Son tres calculadoras para comprobar tus cuentas. Hazlas antes a mano, que en el examen no la vas a tener. Al cambiar un dato, el resultado se actualiza solo.</p>
+  <noscript><div class="aviso cuidado"><strong>Hace falta JavaScript</strong><p>Sin él solo se ve el resultado del ejemplo.</p></div></noscript>
+
+  <h2>Datos de una red</h2>
+  <p>Escribe una IP y elige la máscara. También puedes pegar las dos juntas, como <code>192.168.10.77/26</code>. Cómo se hace a mano está en el <a href="/guia-subredes/direccion-de-red-y-broadcast/">capítulo 1</a>.</p>
+  <form class="calculadora" id="datos">
+    <p><label for="datos-ip">Dirección IP</label><input id="datos-ip" name="ip" value="192.168.10.77" inputmode="decimal" autocomplete="off"></p>
+    <p><label for="datos-mascara">Máscara</label><select id="datos-mascara" name="mascara" data-elegida="26"></select></p>
+    <p class="calculadora__error" role="alert" hidden></p>
+  </form>
+  <div id="datos-resultado">
+    <div class="tabla"><table id="datos-tabla">
+      <tr><th>Dato</th><th>Resultado</th></tr>
+      <tr><td>Dirección de red</td><td>192.168.10.64/26</td></tr>
+      <tr><td>Primera IP</td><td>192.168.10.65</td></tr>
+      <tr><td>Última IP</td><td>192.168.10.126</td></tr>
+      <tr><td>Broadcast</td><td>192.168.10.127</td></tr>
+      <tr><td>Hosts</td><td>62</td></tr>
+      <tr><td>Máscara</td><td>255.255.255.192</td></tr>
+      <tr><td>Clase</td><td>C</td></tr>
+      <tr><td>Tipo</td><td>Privada</td></tr>
+    </table></div>
+    <pre class="salida bits"><code id="datos-bits">IP         <b>11000000.10101000.00001010.01</b>001101   192.168.10.77
+Máscara    <b>11111111.11111111.11111111.11</b>000000   255.255.255.192
+Red        <b>11000000.10101000.00001010.01</b>000000   192.168.10.64
+Broadcast  <b>11000000.10101000.00001010.01</b>111111   192.168.10.127
+</code></pre>
+    <p id="datos-salto" role="status">Quedan 6 bits de host. Las redes /26 van de 64 en 64 en el cuarto número.</p>
+  </div>
+
+  <h2>Dividir en subredes iguales</h2>
+  <p>Pon la red y cuántas subredes quieres. Es el método del <a href="/guia-subredes/dividir-una-red/">capítulo 4</a>.</p>
+  <form class="calculadora" id="iguales">
+    <p><label for="iguales-ip">Red</label><input id="iguales-ip" name="ip" value="192.168.10.0" inputmode="decimal" autocomplete="off"></p>
+    <p><label for="iguales-mascara">Máscara</label><select id="iguales-mascara" name="mascara" data-elegida="24"></select></p>
+    <p><label for="iguales-cantidad">Subredes</label><input id="iguales-cantidad" name="cantidad" type="number" min="2" value="5"></p>
+    <p class="calculadora__error" role="alert" hidden></p>
+  </form>
+  <div id="iguales-resultado">
+    <p id="iguales-cuentas" role="status">Bits que se cogen: 3. Salen 8 subredes /27 (255.255.255.224) de 30 hosts.</p>
+    <div class="tabla"><table id="iguales-tabla">
+      <tr><th>Subred</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
+      <tr><td>1</td><td>192.168.10.0/27</td><td>192.168.10.1</td><td>192.168.10.30</td><td>192.168.10.31</td></tr>
+      <tr><td>2</td><td>192.168.10.32/27</td><td>192.168.10.33</td><td>192.168.10.62</td><td>192.168.10.63</td></tr>
+      <tr><td>3</td><td>192.168.10.64/27</td><td>192.168.10.65</td><td>192.168.10.94</td><td>192.168.10.95</td></tr>
+      <tr><td>4</td><td>192.168.10.96/27</td><td>192.168.10.97</td><td>192.168.10.126</td><td>192.168.10.127</td></tr>
+      <tr><td>5</td><td>192.168.10.128/27</td><td>192.168.10.129</td><td>192.168.10.158</td><td>192.168.10.159</td></tr>
+      <tr><td>6</td><td>192.168.10.160/27</td><td>192.168.10.161</td><td>192.168.10.190</td><td>192.168.10.191</td></tr>
+      <tr><td>7</td><td>192.168.10.192/27</td><td>192.168.10.193</td><td>192.168.10.222</td><td>192.168.10.223</td></tr>
+      <tr><td>8</td><td>192.168.10.224/27</td><td>192.168.10.225</td><td>192.168.10.254</td><td>192.168.10.255</td></tr>
+    </table></div>
+  </div>
+
+  <h2>Repartir con VLSM</h2>
+  <p>Escribe los hosts de cada subred separados por comas, en el orden que quieras. La calculadora los ordena de más a menos, como en el <a href="/guia-subredes/vlsm/">capítulo 5</a>.</p>
+  <form class="calculadora" id="vlsm">
+    <p><label for="vlsm-ip">Red</label><input id="vlsm-ip" name="ip" value="192.168.10.0" inputmode="decimal" autocomplete="off"></p>
+    <p><label for="vlsm-mascara">Máscara</label><select id="vlsm-mascara" name="mascara" data-elegida="24"></select></p>
+    <p><label for="vlsm-hosts">Hosts de cada subred</label><input id="vlsm-hosts" name="hosts" value="110, 50, 25, 2, 2" autocomplete="off"></p>
+    <p class="calculadora__error" role="alert" hidden></p>
+  </form>
+  <div id="vlsm-resultado">
+    <p id="vlsm-cuentas" role="status">Se ocupan 232 direcciones de 256. Quedan 24 libres.</p>
+    <div class="tabla"><table id="vlsm-tabla">
+      <tr><th>Piden</th><th>Caben</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
+      <tr><td>110</td><td>126</td><td>192.168.10.0/25</td><td>192.168.10.1</td><td>192.168.10.126</td><td>192.168.10.127</td></tr>
+      <tr><td>50</td><td>62</td><td>192.168.10.128/26</td><td>192.168.10.129</td><td>192.168.10.190</td><td>192.168.10.191</td></tr>
+      <tr><td>25</td><td>30</td><td>192.168.10.192/27</td><td>192.168.10.193</td><td>192.168.10.222</td><td>192.168.10.223</td></tr>
+      <tr><td>2</td><td>2</td><td>192.168.10.224/30</td><td>192.168.10.225</td><td>192.168.10.226</td><td>192.168.10.227</td></tr>
+      <tr><td>2</td><td>2</td><td>192.168.10.228/30</td><td>192.168.10.229</td><td>192.168.10.230</td><td>192.168.10.231</td></tr>
+    </table></div>
+  </div>
+
+  <p class="nota">Las cuentas las hace tu navegador. Lo que escribes no se manda a ningún sitio.</p>
+  <script src="/guia-subredes/js/calculadora.js?v=20261225" defer></script>
+</article>

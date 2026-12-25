@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-230.245 -18 812 486" width="812" height="486" role="img">
+<title>Mensajería: Envio y Furgoneta implementan Localizable, una Furgoneta lleva Envios, y EnvioUrgente y EnvioFragil heredan de Envio</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .cabecera { fill: #efe6d8; }
+  .hueco { fill: #fdfcf9; }
+  .nombre { font-weight: bold; }
+  .numero { fill: #b0442a; font-weight: bold; }
+  .cursiva { font-style: italic; }
+  .aviso { stroke: #b0442a; stroke-width: 1.2; }
+</style>
+<rect x="-230.245" y="-18" width="812" height="486" style="fill: #fdfcf9; stroke: none"/>
+<polyline points="220,90 220,109 0,109 0,150" stroke-dasharray="5 4"/>
+<polyline points="220,90 220,109 440,109 440,150" stroke-dasharray="5 4"/>
+<polyline points="315.9,206 148.638,206"/>
+<polyline points="0,312 0,331 -112,331 -112,360"/>
+<polyline points="0,312 0,331 112,331 112,360"/>
+<rect class="hueco" x="115.335" y="0" width="209.33" height="75"/>
+<rect class="cabecera" x="115.335" y="0" width="209.33" height="46"/>
+<rect class="hueco" x="-148.638" y="150" width="297.275" height="147"/>
+<rect class="cabecera" x="-148.638" y="150" width="297.275" height="32"/>
+<line x1="-148.638" y1="230" x2="148.638" y2="230"/>
+<rect class="hueco" x="315.9" y="150" width="248.2" height="128"/>
+<rect class="cabecera" x="315.9" y="150" width="248.2" height="32"/>
+<line x1="315.9" y1="230" x2="564.1" y2="230"/>
+<polygon class="hueco" points="220,75 229,90 211,90"/>
+<polygon class="hueco" points="315.9,206 304.9,199.5 293.9,206 304.9,212.5"/>
+<rect class="hueco" x="-212.245" y="360" width="200.49" height="90"/>
+<rect class="cabecera" x="-212.245" y="360" width="200.49" height="32"/>
+<line x1="-212.245" y1="421" x2="-11.755" y2="421"/>
+<rect class="hueco" x="11.755" y="360" width="200.49" height="90"/>
+<rect class="cabecera" x="11.755" y="360" width="200.49" height="32"/>
+<line x1="11.755" y1="421" x2="212.245" y2="421"/>
+<polygon class="hueco" points="0,297 9,312 -9,312"/>
+<text x="220" y="18" text-anchor="middle" font-size="12" class="cursiva">«interface»</text>
+<text x="220" y="35" text-anchor="middle" font-size="14" class="nombre">Localizable</text>
+<text x="125.335" y="64" text-anchor="start" font-size="13">+ obtenerPosicion(): String</text>
+<text x="0" y="171" text-anchor="middle" font-size="14" class="nombre">Envio</text>
+<text x="-138.638" y="200" text-anchor="start" font-size="13">- codigo: String</text>
+<text x="-138.638" y="219" text-anchor="start" font-size="13">- peso: double</text>
+<text x="-138.638" y="248" text-anchor="start" font-size="13">+ cargarEn(furgoneta: Furgoneta): void</text>
+<text x="-138.638" y="267" text-anchor="start" font-size="13">+ calcularPrecio(): double</text>
+<text x="-138.638" y="286" text-anchor="start" font-size="13">+ obtenerPosicion(): String</text>
+<text x="440" y="171" text-anchor="middle" font-size="14" class="nombre">Furgoneta</text>
+<text x="325.9" y="200" text-anchor="start" font-size="13">- matricula: String</text>
+<text x="325.9" y="219" text-anchor="start" font-size="13">- posicion: String</text>
+<text x="325.9" y="248" text-anchor="start" font-size="13">+ moverA(posicion: String): void</text>
+<text x="325.9" y="267" text-anchor="start" font-size="13">+ obtenerPosicion(): String</text>
+<text x="308.9" y="224" text-anchor="end" font-size="13" class="numero">0..1</text>
+<text x="155.638" y="224" text-anchor="start" font-size="13" class="numero">0..*</text>
+<text x="-112" y="381" text-anchor="middle" font-size="14" class="nombre">EnvioUrgente</text>
+<text x="-202.245" y="410" text-anchor="start" font-size="13">- horaLimite: int</text>
+<text x="-202.245" y="439" text-anchor="start" font-size="13">+ calcularPrecio(): double</text>
+<text x="112" y="381" text-anchor="middle" font-size="14" class="nombre">EnvioFragil</text>
+<text x="21.755" y="410" text-anchor="start" font-size="13">- valorSeguro: double</text>
+<text x="21.755" y="439" text-anchor="start" font-size="13">+ calcularPrecio(): double</text>
+</svg>

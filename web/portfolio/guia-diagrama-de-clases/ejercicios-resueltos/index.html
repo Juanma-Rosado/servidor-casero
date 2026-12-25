@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagrama de clases UML: 6 ejercicios resueltos</title>
+<meta name="description" content="Seis ejercicios resueltos de diagramas de clases UML, de fácil a difícil, con el diagrama y el porqué: biblioteca, hotel, mensajería, liga y más. Uno en Java.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-diagrama-de-clases/ejercicios-resueltos/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Diagrama de clases UML: 6 ejercicios resueltos">
+<meta property="og:description" content="Seis ejercicios resueltos de diagramas de clases UML, de fácil a difícil, con el diagrama y el porqué: biblioteca, hotel, mensajería, liga y más. Uno en Java.">
+<meta property="og:url" content="https://juanmarosado.com/guia-diagrama-de-clases/ejercicios-resueltos/">
+<meta property="og:image" content="https://juanmarosado.com/guia-diagrama-de-clases/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: diagrama de clases UML, del enunciado a Java">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Diagrama de clases UML: 6 ejercicios resueltos",
+      "description": "Seis ejercicios resueltos de diagramas de clases UML, de fácil a difícil, con el diagrama y el porqué: biblioteca, hotel, mensajería, liga y más. Uno en Java.",
+      "image": "https://juanmarosado.com/guia-diagrama-de-clases/img/og.png",
+      "url": "https://juanmarosado.com/guia-diagrama-de-clases/ejercicios-resueltos/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-diagrama-de-clases/ejercicios-resueltos/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Diagrama de clases",
+          "item": "https://juanmarosado.com/guia-diagrama-de-clases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Ejercicios resueltos",
+          "item": "https://juanmarosado.com/guia-diagrama-de-clases/ejercicios-resueltos/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Ejercicios resueltos</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Diagrama de clases</p>
+    <p class="lateral__subtitulo">Del enunciado a Java</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-diagrama-de-clases/"><span class="numero">00</span><span>Símbolos y pasos</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/clases-y-visibilidad/"><span class="numero">01</span><span>Clases, atributos y métodos</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/multiplicidad/"><span class="numero">02</span><span>Asociación y multiplicidad</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/agregacion-y-composicion/"><span class="numero">03</span><span>Agregación y composición</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/herencia/"><span class="numero">04</span><span>Herencia e interfaces</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/clase-asociativa/"><span class="numero">05</span><span>Clase asociativa</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/de-entidad-relacion-a-clases/"><span class="numero">06</span><span>Del entidad-relación a clases</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/modelio/"><span class="numero">07</span><span>Modelio paso a paso</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/ejercicios-resueltos/" aria-current="page"><span class="numero">08</span><span>Ejercicios resueltos</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#los-seis-ejercicios">Los seis ejercicios</a></li>
+          <li><a href="#ej-musica">8.1 · Aplicación de música</a></li>
+          <li><a href="#ej-biblioteca">8.2 · Sistema de biblioteca</a></li>
+          <li><a href="#ej-hotel">8.3 · Reservas de un hotel</a></li>
+          <li><a href="#ej-mensajeria">8.4 · Empresa de mensajería, con el código en Java</a></li>
+          <li><a href="#ej-liga">8.5 · Liga de baloncesto</a></li>
+          <li><a href="#ej-clinica">8.6 · La clínica veterinaria completa</a></li>
+          <li><a href="#antes-de-dar-un-diagrama-por-terminado">Antes de dar un diagrama por terminado</a></li>
+        </ol></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-diagrama-de-clases/">Diagrama de clases</a> › Ejercicios resueltos</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 8</p>
+  <h1>Ejercicios resueltos de diagramas de clases</h1>
+  <p class="entradilla">Seis enunciados, del más fácil al más difícil. Cada solución tiene el diagrama y las decisiones que no están claras a la primera. Haz el tuyo en papel antes de abrirla.</p>
+  <p>Tu diagrama puede ser distinto y estar bien. Si el enunciado no aclara algo, lo que cuenta es que tus suposiciones estén escritas y que el diagrama las cumpla.</p>
+
+  <h2 id="los-seis-ejercicios">Los seis ejercicios</h2>
+  <section class="ejercicio" id="ej-musica">
+    <h3>Ejercicio 8.1 · Aplicación de música</h3>
+    <p>Una aplicación guarda de cada canción el título y los segundos que dura, y de cada artista, el nombre y el país. Una canción es de uno o varios artistas, y solo están los artistas que tienen alguna canción.</p>
+    <p>Los usuarios se registran con un alias y un correo, y crean las listas de reproducción que quieran. Cada lista tiene un nombre y es de un usuario. Una lista puede estar vacía y una canción puede estar en muchas listas. Si un usuario se da de baja se borran sus listas, pero no las canciones.</p>
+    <p>Se quiere saber cuánto dura una lista y cuántos minutos dura una canción.</p>
+    <details class="solucion">
+      <summary>Ver mi solución <span>los dos rombos</span></summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/ejercicio-musica.svg" width="589" height="335" alt="Aplicación de música: Usuario se compone de ListaReproduccion, que agrupa Canciones, y cada Cancion es de uno o varios Artistas" loading="lazy"></figure>
+        <ul>
+          <li><b>Usuario y lista, composición.</b> Una lista es de un solo usuario y se borra con él.</li>
+          <li><b>Lista y canción, agregación.</b> La canción está en muchas listas y sigue ahí cuando se borra una.</li>
+          <li><b><code>calcularDuracion</code> va en la lista</b>, que es la que tiene las canciones para sumarlas.</li>
+          <li><b>El usuario no se une a la canción.</b> Llega a ellas por sus listas.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-biblioteca">
+    <h3>Ejercicio 8.2 · Sistema de biblioteca</h3>
+    <p>De cada libro se guarda el ISBN y el título, y de cada autor, el nombre y el país. Un libro tiene uno o varios autores. La biblioteca tiene uno o varios ejemplares de cada libro, con un código y su estado: nuevo, usado o roto.</p>
+    <p>Los socios, con número y nombre, se llevan ejemplares en préstamo. De cada préstamo se guarda el día en que se lo lleva y el día en que lo devuelve. Un socio puede llevarse el mismo ejemplar más de una vez.</p>
+    <p>El programa tiene que decir si un ejemplar está prestado, apuntar una devolución y calcular los días de retraso.</p>
+    <details class="solucion">
+      <summary>Ver mi solución <span>clase normal en medio</span></summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/ejercicio-biblioteca.svg" width="651" height="516" alt="Biblioteca: Autor escribe Libro, Libro se compone de Ejemplar, y Prestamo une Ejemplar y Socio" loading="lazy"></figure>
+        <ul>
+          <li><b>Libro y ejemplar son dos clases.</b> El libro es el título. El ejemplar es el objeto que te llevas a casa, y el que está nuevo o roto.</li>
+          <li><b><code>Prestamo</code> es una clase normal.</b> El mismo socio puede llevarse el mismo ejemplar varias veces, así que la pareja se repite y no vale una <a href="/guia-diagrama-de-clases/clase-asociativa/">clase asociativa</a>.</li>
+          <li><b><code>estaPrestado</code> va en <code>Ejemplar</code></b> y <code>calcularRetraso</code>, en <code>Prestamo</code>. Cada método, donde están sus datos.</li>
+          <li><b>El estado es un atributo.</b> Un ejemplar nuevo acaba siendo usado, y un objeto no puede cambiar de clase.</li>
+        </ul>
+        <p>El mismo problema, visto como base de datos, está en los <a href="/guia-entidad-relacion/ejercicios-resueltos/#ej-biblioteca">ejercicios del modelo entidad-relación</a>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-hotel">
+    <h3>Ejercicio 8.3 · Reservas de un hotel</h3>
+    <p>De un hotel se guarda el nombre y las estrellas. Tiene habitaciones, de las que interesa el número, si son individuales o dobles y el precio por noche. También ofrece servicios, como el parking o el desayuno, cada uno con su precio.</p>
+    <p>Un cliente se guarda, con su DNI y su nombre, la primera vez que reserva. Cada reserva es de un cliente, tiene una fecha de entrada y un número de noches, y puede ser de varias habitaciones. Al final se apunta cuántas veces se ha usado cada servicio en esa reserva. Hay que calcular lo que cuesta en total.</p>
+    <details class="solucion">
+      <summary>Ver mi solución <span>clase asociativa</span></summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/ejercicio-hotel.svg" width="600" height="506" alt="Hotel: Hotel se compone de Habitacion y ofrece Servicio; Reserva une Cliente y Habitacion, y la clase asociativa Uso cuenta los servicios de cada reserva" loading="lazy"></figure>
+        <ul>
+          <li><b>Individual o doble es un atributo.</b> De las dos se guarda lo mismo, así que la herencia sobra.</li>
+          <li><b>El número de veces es de la pareja</b> reserva y servicio: cuántas veces se ha usado el parking en esta reserva. Va en la clase asociativa <code>Uso</code>.</li>
+          <li><b>El precio se queda en <code>Servicio</code>.</b> Es el mismo para todas las reservas.</li>
+          <li><b>Una reserva tiene al menos una habitación</b>, y el cliente, al menos una reserva, porque se guarda al hacer la primera.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-mensajeria">
+    <h3>Ejercicio 8.4 · Empresa de mensajería, con el código en Java</h3>
+    <p>Una empresa reparte envíos. De todos se guarda el código y el peso. Un envío normal cuesta 3 € más 1 € por kilo. Los urgentes tienen una hora límite y cuestan 5 € más. De los frágiles se guarda el valor asegurado, y se cobra un 2 % de ese valor además del precio normal.</p>
+    <p>Las furgonetas tienen una matrícula y se van moviendo. Cada envío está en el almacén o en una furgoneta. Se tiene que poder pedir la posición de una furgoneta y también la de un envío.</p>
+    <details class="solucion">
+      <summary>Ver mi solución <span>herencia e interfaz</span></summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/ejercicio-mensajeria.svg" width="812" height="486" alt="Mensajería: Envio y Furgoneta implementan Localizable, una Furgoneta lleva Envios, y EnvioUrgente y EnvioFragil heredan de Envio" loading="lazy"></figure>
+        <ul>
+          <li><b>El envío normal es la superclase.</b> No hace falta una tercera subclase: un <code>Envio</code> sin más es un envío normal.</li>
+          <li><b><code>calcularPrecio</code> está en las tres clases.</b> Cuando una subclase repite un método es que lo cambia. Si no lo cambiara, no se pondría.</li>
+          <li><b>La posición es una interfaz.</b> Un envío y una furgoneta no comparten datos, pero de los dos se puede preguntar dónde están.</li>
+          <li><b>Furgoneta y envío, agregación.</b> El envío sigue existiendo cuando sale de la furgoneta.</li>
+        </ul>
+        <p>En Java, el envío guarda en qué furgoneta va. Su posición es la de ella, así que no hay que actualizarla en dos sitios.</p>
+      </div>
+    </details>
+    <details class="solucion">
+      <summary>Ver mi solución <span>Localizable.java</span></summary>
+      <pre data-lenguaje="java"><code>public interface Localizable {
+
+  // El sitio en el que está ahora
+  String obtenerPosicion();
+}</code></pre>
+    </details>
+    <details class="solucion">
+      <summary>Ver mi solución <span>Envio.java</span></summary>
+      <pre data-lenguaje="java"><code>public class Envio implements Localizable {
+
+  private static final double PRECIO_FIJO = 3;
+
+  private final String codigo;
+  private final double peso;
+  // Vale null mientras el envío está en el almacén
+  private Furgoneta furgoneta;
+
+  public Envio(String codigo, double peso) {
+    this.codigo = codigo;
+    this.peso = peso;
+  }
+
+  public void cargarEn(Furgoneta furgoneta) {
+    this.furgoneta = furgoneta;
+  }
+
+  // 3 € fijos y 1 € por kilo
+  public double calcularPrecio() {
+    return PRECIO_FIJO + peso;
+  }
+
+  // Un envío está donde esté su furgoneta
+  @Override
+  public String obtenerPosicion() {
+    if (furgoneta == null) {
+      return "almacén";
+    }
+    return furgoneta.obtenerPosicion();
+  }
+}</code></pre>
+    </details>
+    <details class="solucion">
+      <summary>Ver mi solución <span>EnvioUrgente.java</span></summary>
+      <pre data-lenguaje="java"><code>public class EnvioUrgente extends Envio {
+
+  private static final double SUPLEMENTO = 5;
+
+  private final int horaLimite;
+
+  public EnvioUrgente(String codigo, double peso, int horaLimite) {
+    super(codigo, peso);
+    this.horaLimite = horaLimite;
+  }
+
+  @Override
+  public double calcularPrecio() {
+    return super.calcularPrecio() + SUPLEMENTO;
+  }
+}</code></pre>
+    </details>
+    <details class="solucion">
+      <summary>Ver mi solución <span>EnvioFragil.java</span></summary>
+      <pre data-lenguaje="java"><code>public class EnvioFragil extends Envio {
+
+  private final double valorSeguro;
+
+  public EnvioFragil(String codigo, double peso, double valorSeguro) {
+    super(codigo, peso);
+    this.valorSeguro = valorSeguro;
+  }
+
+  // El seguro cuesta un 2 % de lo que vale el envío
+  @Override
+  public double calcularPrecio() {
+    return super.calcularPrecio() + valorSeguro * 0.02;
+  }
+}</code></pre>
+    </details>
+    <details class="solucion">
+      <summary>Ver mi solución <span>Furgoneta.java</span></summary>
+      <pre data-lenguaje="java"><code>public class Furgoneta implements Localizable {
+
+  private final String matricula;
+  private String posicion;
+
+  public Furgoneta(String matricula) {
+    this.matricula = matricula;
+    posicion = "almacén";
+  }
+
+  public void moverA(String nuevaPosicion) {
+    posicion = nuevaPosicion;
+  }
+
+  @Override
+  public String obtenerPosicion() {
+    return posicion;
+  }
+}</code></pre>
+    </details>
+    <p>Para probarlo:</p>
+    <pre data-lenguaje="java"><code>void main() {
+  Furgoneta furgoneta = new Furgoneta("1234 BCD");
+  Envio paquete = new EnvioUrgente("A-1", 2, 12);
+  Envio jarron = new EnvioFragil("A-2", 4, 200);
+  paquete.cargarEn(furgoneta);
+  furgoneta.moverA("calle Larios");
+  IO.println(paquete.obtenerPosicion() + ", " + paquete.calcularPrecio() + " €");
+  IO.println(jarron.obtenerPosicion() + ", " + jarron.calcularPrecio() + " €");
+}</code></pre>
+    <pre class="salida"><code>calle Larios, 10.0 €
+almacén, 11.0 €</code></pre>
+  </section>
+
+  <section class="ejercicio" id="ej-liga">
+    <h3>Ejercicio 8.5 · Liga de baloncesto</h3>
+    <p>Una liga guarda de cada equipo el nombre y la ciudad, y de cada jugador, el dorsal y el nombre. Un equipo tiene entre 5 y 15 jugadores. Un jugador está en un equipo como mucho, y si se va puede fichar por otro.</p>
+    <p>Cada partido lo juegan dos equipos, uno en casa y otro fuera. Se guarda la fecha y los puntos de cada uno. También se apuntan los puntos y las faltas de cada jugador en cada partido que juega. Se quiere saber cuántos partidos ha ganado un equipo.</p>
+    <details class="solucion">
+      <summary>Ver mi solución <span>dos relaciones entre las mismas clases</span></summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/ejercicio-liga.svg" width="637" height="414" alt="Liga de baloncesto: Equipo y Partido tienen dos relaciones, local y visitante; Equipo agrupa Jugadores y la clase asociativa Actuacion guarda sus puntos en cada Partido" loading="lazy"></figure>
+        <ul>
+          <li><b>Hay dos relaciones entre equipo y partido.</b> Con una sola y un <code>2</code> se sabría quién juega, pero no quién lo hace en casa.</li>
+          <li><b>La liga no es una clase.</b> El programa solo lleva una y no se guarda nada de ella.</li>
+          <li><b>Los puntos de cada jugador son de la pareja</b> jugador y partido. Van en la clase asociativa <code>Actuacion</code>.</li>
+          <li><b>El resultado se guarda en el partido</b>, aunque parezca que se puede sumar. Si un jugador cambia de equipo, al sumar los puntos de los de ahora no saldría el resultado de entonces.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-clinica">
+    <h3>Ejercicio 8.6 · La clínica veterinaria completa</h3>
+    <p>Es el ejemplo de toda la guía, junto. En la clínica trabajan veterinarios, con su nombre y su número de colegiado. Los clientes, con DNI, nombre y teléfono, traen una o varias mascotas, de las que se guarda el nombre y el peso. De los perros se apunta el número de chip y de las aves, el de la anilla.</p>
+    <p>Cada consulta la pasa un veterinario a una mascota, y tiene fecha, motivo y precio. La clínica también vende productos, con código y precio, que le suministran uno o varios proveedores. Cada proveedor vende cada producto a un precio y tarda unos días en traerlo.</p>
+    <p>A los clientes se les hacen facturas, con número y fecha. Cada línea de la factura cobra una consulta o un producto, y dice cuántas unidades son. Hay que calcular el total.</p>
+    <details class="solucion">
+      <summary>Ver mi solución <span>todo lo anterior</span></summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/ejercicio-clinica.svg" width="883" height="894" alt="Diagrama de clases completo de una clínica veterinaria: Clinica, Veterinario, Consulta, Cliente, Mascota, Perro, Ave, Factura, LineaFactura, Proveedor, Producto, Suministro y la interfaz Facturable" loading="lazy"></figure>
+        <p>Si se ve pequeño, <a href="/guia-diagrama-de-clases/img/ejercicio-clinica.svg" target="_blank" rel="noopener">ábrelo en otra pestaña</a>.</p>
+        <ul>
+          <li><b>La interfaz <code>Facturable</code> es lo que lo une todo.</b> Una línea puede cobrar una consulta o un producto, y no le importa cuál: le pide <code>getImporte()</code>. Si mañana la clínica hace análisis, basta con que <code>Analisis</code> implemente la interfaz.</li>
+          <li><b><code>calcularImporte</code></b> multiplica la cantidad por lo que cuesta lo que cobra, y <code>calcularTotal</code> suma las líneas.</li>
+          <li><b><code>Consulta</code> es una clase normal</b> y <code>Suministro</code>, una asociativa. Una mascota vuelve muchas veces al mismo veterinario. Un proveedor tiene un solo precio para cada producto.</li>
+          <li><b>He supuesto</b> que todas las mascotas son perros o aves y que un veterinario puede no haber pasado consulta todavía.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <h2 id="antes-de-dar-un-diagrama-por-terminado">Antes de dar un diagrama por terminado</h2>
+  <ul>
+    <li>Todas las relaciones tienen su número en los dos lados. La herencia y las interfaces no llevan.</li>
+    <li>Los triángulos apuntan a la clase general y los rombos están pegados al todo.</li>
+    <li>Ninguna clase tiene un atributo que ya esté dicho con una línea.</li>
+    <li>Cada método está en la clase que tiene los datos que necesita.</li>
+    <li>Cada frase del enunciado está en el diagrama o apuntada debajo.</li>
+  </ul>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-diagrama-de-clases/modelio/"><small>← Anterior</small>Modelio paso a paso</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Diagrama de clases UML con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase en UML: atributos, métodos y visibilidad (+ - # ~)</title>
+<meta name="description" content="Cómo se dibuja una clase en UML: el nombre, los atributos con su tipo, los métodos con sus parámetros y qué significan +, -, # y ~. Con 2 ejercicios en Java.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-diagrama-de-clases/clases-y-visibilidad/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Clase en UML: atributos, métodos y visibilidad (+ - # ~)">
+<meta property="og:description" content="Cómo se dibuja una clase en UML: el nombre, los atributos con su tipo, los métodos con sus parámetros y qué significan +, -, # y ~. Con 2 ejercicios en Java.">
+<meta property="og:url" content="https://juanmarosado.com/guia-diagrama-de-clases/clases-y-visibilidad/">
+<meta property="og:image" content="https://juanmarosado.com/guia-diagrama-de-clases/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: diagrama de clases UML, del enunciado a Java">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Clase en UML: atributos, métodos y visibilidad (+ - # ~)",
+      "description": "Cómo se dibuja una clase en UML: el nombre, los atributos con su tipo, los métodos con sus parámetros y qué significan +, -, # y ~. Con 2 ejercicios en Java.",
+      "image": "https://juanmarosado.com/guia-diagrama-de-clases/img/og.png",
+      "url": "https://juanmarosado.com/guia-diagrama-de-clases/clases-y-visibilidad/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-diagrama-de-clases/clases-y-visibilidad/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Diagrama de clases",
+          "item": "https://juanmarosado.com/guia-diagrama-de-clases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Clases, atributos y métodos",
+          "item": "https://juanmarosado.com/guia-diagrama-de-clases/clases-y-visibilidad/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Clases, atributos y métodos</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Diagrama de clases</p>
+    <p class="lateral__subtitulo">Del enunciado a Java</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-diagrama-de-clases/"><span class="numero">00</span><span>Símbolos y pasos</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/clases-y-visibilidad/" aria-current="page"><span class="numero">01</span><span>Clases, atributos y métodos</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#las-tres-partes">Las tres partes</a></li>
+          <li><a href="#como-se-escribe-un-atributo">Cómo se escribe un atributo</a></li>
+          <li><a href="#como-se-escribe-un-metodo">Cómo se escribe un método</a></li>
+          <li><a href="#visibilidad-que-significan-y">Visibilidad: qué significan +, -, # y ~</a></li>
+          <li><a href="#los-tipos-de-datos">Los tipos de datos</a></li>
+          <li><a href="#de-la-clase-en-uml-a-java">De la clase en UML a Java</a></li>
+          <li><a href="#se-ponen-el-constructor-los-get-y-los-set">¿Se ponen el constructor, los get y los set?</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-patinete">1.1 · Patinete de alquiler</a></li>
+          <li><a href="#ej-entrada">1.2 · De Java a UML</a></li>
+        </ol></li>
+      <li><a href="/guia-diagrama-de-clases/multiplicidad/"><span class="numero">02</span><span>Asociación y multiplicidad</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/agregacion-y-composicion/"><span class="numero">03</span><span>Agregación y composición</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/herencia/"><span class="numero">04</span><span>Herencia e interfaces</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/clase-asociativa/"><span class="numero">05</span><span>Clase asociativa</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/de-entidad-relacion-a-clases/"><span class="numero">06</span><span>Del entidad-relación a clases</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/modelio/"><span class="numero">07</span><span>Modelio paso a paso</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/ejercicios-resueltos/"><span class="numero">08</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-diagrama-de-clases/">Diagrama de clases</a> › Clases, atributos y métodos</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 1</p>
+  <h1>Cómo se dibuja una clase en UML</h1>
+  <p class="entradilla">Una clase es un rectángulo con tres partes: el nombre, los atributos y los métodos. Delante de cada atributo y de cada método va un signo que dice quién puede usarlo.</p>
+
+  <h2 id="las-tres-partes">Las tres partes</h2>
+  <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/partes-de-una-clase.svg" width="496" height="168" alt="Las tres partes de una clase en UML: arriba el nombre, en medio los atributos y abajo los métodos"></figure>
+  <p>El nombre va en singular porque la clase describe cómo es <b>una</b> mascota. Cada mascota concreta, con su nombre y su peso, es un objeto de esa clase.</p>
+  <p>En los nombres es mejor no poner tildes ni eñes. Java las admite, pero si el fichero se guarda con otra codificación salen símbolos raros.</p>
+  <p>Al principio basta con el nombre de los atributos y de los métodos. Los tipos y los parámetros se añaden cuando ya está claro qué clases hacen falta.</p>
+
+  <h2 id="como-se-escribe-un-atributo">Cómo se escribe un atributo</h2>
+  <pre data-lenguaje="uml"><code>visibilidad nombre: tipo</code></pre>
+  <p>El tipo va detrás, al contrario que en Java:</p>
+  <div class="tabla"><table>
+    <tr><th>UML</th><th>Java</th></tr>
+    <tr><td><code>- peso: double</code></td><td><code>private double peso;</code></td></tr>
+    <tr><td><code>- nombre: String</code></td><td><code>private String nombre;</code></td></tr>
+    <tr><td><code>- vacunada: boolean</code></td><td><code>private boolean vacunada;</code></td></tr>
+  </table></div>
+
+  <h2 id="como-se-escribe-un-metodo">Cómo se escribe un método</h2>
+  <pre data-lenguaje="uml"><code>visibilidad nombre(parametro: tipo): tipoDevuelto</code></pre>
+  <div class="tabla"><table>
+    <tr><th>UML</th><th>Java</th></tr>
+    <tr><td><code>+ getPeso(): double</code></td><td><code>public double getPeso()</code></td></tr>
+    <tr><td><code>+ pesar(kilos: double): void</code></td><td><code>public void pesar(double kilos)</code></td></tr>
+    <tr><td><code>+ recetar(nombre: String, dias: int): boolean</code></td><td><code>public boolean recetar(String nombre, int dias)</code></td></tr>
+  </table></div>
+  <p>Si el método no devuelve nada, se pone <code>void</code> o se deja sin tipo.</p>
+
+  <h2 id="visibilidad-que-significan-y">Visibilidad: qué significan +, -, # y ~</h2>
+  <div class="tabla"><table>
+    <tr><th>Signo</th><th>Se llama</th><th>En Java</th><th>Quién puede usarlo</th></tr>
+    <tr><td><code>-</code></td><td>Privado</td><td><code>private</code></td><td>Solo la propia clase</td></tr>
+    <tr><td><code>+</code></td><td>Público</td><td><code>public</code></td><td>Cualquier clase</td></tr>
+    <tr><td><code>#</code></td><td>Protegido</td><td><code>protected</code></td><td>La clase y sus subclases. En Java, también las del mismo paquete</td></tr>
+    <tr><td><code>~</code></td><td>De paquete</td><td>No se pone nada</td><td>Las clases del mismo paquete</td></tr>
+  </table></div>
+  <p>Para empezar, pon todos los atributos privados y todos los métodos públicos. Después, si un método solo lo usa su propia clase, cámbialo a privado.</p>
+
+  <h2 id="los-tipos-de-datos">Los tipos de datos</h2>
+  <p>Si el programa va a ser en Java, se usan los de Java: <code>int</code>, <code>double</code>, <code>boolean</code>, <code>char</code>, <code>String</code> y <code>Date</code> para las fechas. Cada programa de dibujo los llama a su manera. En Modelio son <code>integer</code>, <code>string</code> y <code>date</code>, y al generar el código salen como <code>int</code>, <code>String</code> y <code>Date</code>.</p>
+
+  <h2 id="de-la-clase-en-uml-a-java">De la clase en UML a Java</h2>
+  <p>La clase del primer dibujo, escrita en Java:</p>
+  <pre data-lenguaje="java"><code>public class Mascota {
+
+  private String nombre;
+  private double peso;
+
+  public void pesar(double kilos) {
+    peso = kilos;
+  }
+
+  public double getPeso() {
+    return peso;
+  }
+}</code></pre>
+  <p>Del diagrama sale todo menos lo que hay dentro de los métodos. UML dice qué hace la clase, y cómo lo hace lo decides al programar. Si esa parte es la que te cuesta, la explico en <a href="/guia-java/crear-clases/">crear tus clases en Java</a>.</p>
+
+  <h2 id="se-ponen-el-constructor-los-get-y-los-set">¿Se ponen el constructor, los get y los set?</h2>
+  <p>Depende de lo que te pidan. Si los pones todos, una clase con cuatro atributos pasa a tener nueve métodos y cuesta encontrar los que importan. Si el enunciado no los pide, mejor dejarlos fuera.</p>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-patinete">
+    <h3>Ejercicio 1.1 · Patinete de alquiler</h3>
+    <p>Un patinete eléctrico tiene un código, un nivel de batería de 0 a 100 y puede estar alquilado o libre. Se puede alquilar, devolver y cargar una cantidad de batería. Al alquilarlo hay que saber si se ha podido: tiene que estar libre y con un 10 % de batería como mínimo. También se quiere consultar la batería.</p>
+    <p>Dibuja la clase y escríbela en Java.</p>
+    <details class="solucion">
+      <summary>Ver mi solución <span>diagrama</span></summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/ejercicio-patinete.svg" width="460" height="221" alt="Clase Patinete con tres atributos privados y cuatro métodos públicos" loading="lazy"></figure>
+        <ul>
+          <li><b><code>alquilar</code> devuelve un <code>boolean</code></b>, porque hay que saber si se ha podido.</li>
+          <li><b><code>cargar</code> necesita un parámetro</b>: la cantidad. Los demás trabajan con lo que ya guarda el patinete.</li>
+          <li><b>El 10 % no sale en el diagrama.</b> Es una regla de dentro del método. Si quieres que se vea, apúntala debajo.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="solucion">
+      <summary>Ver mi solución <span>Patinete.java</span></summary>
+      <pre data-lenguaje="java"><code>public class Patinete {
+
+  private static final int BATERIA_MINIMA = 10;
+
+  private final String codigo;
+  private int bateria;
+  private boolean alquilado;
+
+  public Patinete(String codigo, int bateria) {
+    this.codigo = codigo;
+    this.bateria = bateria;
+    alquilado = false;
+  }
+
+  // Devuelve false si no se puede alquilar
+  public boolean alquilar() {
+    if (alquilado || bateria &lt; BATERIA_MINIMA) {
+      return false;
+    }
+    alquilado = true;
+    return true;
+  }
+
+  public void devolver() {
+    alquilado = false;
+  }
+
+  // La batería nunca pasa del 100 %
+  public void cargar(int cantidad) {
+    bateria = Math.min(bateria + cantidad, 100);
+  }
+
+  public int getBateria() {
+    return bateria;
+  }
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-entrada">
+    <h3>Ejercicio 1.2 · De Java a UML</h3>
+    <p>Dibuja esta clase:</p>
+    <pre data-lenguaje="java"><code>public class Entrada {
+
+  private String pelicula;
+  private int fila;
+  protected double precio;
+
+  public Entrada(String pelicula, int fila, double precio) {
+    this.pelicula = pelicula;
+    this.fila = fila;
+    this.precio = precio;
+  }
+
+  public void aplicarDescuento(double porcentaje) {
+    if (!estaEnPrimeraFila()) {
+      precio -= precio * porcentaje / 100;
+    }
+  }
+
+  private boolean estaEnPrimeraFila() {
+    return fila == 1;
+  }
+}</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/ejercicio-entrada.svg" width="460" height="202" alt="Clase Entrada con dos atributos privados, uno protegido, el constructor, un método público y uno privado" loading="lazy"></figure>
+        <p>El constructor se escribe como un método más, con el nombre de la clase y sin tipo devuelto. <code>precio</code> lleva <code>#</code> por ser <code>protected</code>, y <code>estaEnPrimeraFila</code> lleva <code>-</code> aunque sea un método.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-diagrama-de-clases/"><small>← Anterior</small>Símbolos y pasos</a>
+    <a class="siguiente" href="/guia-diagrama-de-clases/multiplicidad/"><small>Siguiente →</small>Asociación y multiplicidad</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Diagrama de clases UML con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

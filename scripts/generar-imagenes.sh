@@ -5,6 +5,8 @@
 #  - web/portfolio/guia-dual-w11-mint/img/og.png  la de la guía de dual boot (1200 × 630)
 #  - web/portfolio/guia-active-directory/img/og.png  la de la guía de Active Directory (1200 × 630)
 #  - web/portfolio/guia-entidad-relacion/img/og.png  la del modelo entidad-relación (1200 × 630)
+#  - web/portfolio/guia-diagrama-de-clases/img/og.png  la de los diagramas de clases (1200 × 630)
+#  - web/portfolio/guia-subredes/img/og.png  la de subredes y VLSM (1200 × 630)
 #  - web/portfolio/guia-git/img/og.png     la de la guía de Git (1200 × 630)
 #  - web/portfolio/guia-ubuntu-server/img/og.png  la de Ubuntu Server (1200 × 630)
 #  - web/portfolio/guia-java/img/og.png    la de la guía de Java (1200 × 630)
@@ -111,6 +113,10 @@ mkdir -p "$raiz/web/portfolio/guia-active-directory/img"
 capturar "og-guia-active-directory.html" 1200 630 "$raiz/web/portfolio/guia-active-directory/img/og.png"
 mkdir -p "$raiz/web/portfolio/guia-entidad-relacion/img"
 capturar "og-guia-entidad-relacion.html" 1200 630 "$raiz/web/portfolio/guia-entidad-relacion/img/og.png"
+mkdir -p "$raiz/web/portfolio/guia-diagrama-de-clases/img"
+capturar "og-guia-diagrama-de-clases.html" 1200 630 "$raiz/web/portfolio/guia-diagrama-de-clases/img/og.png"
+mkdir -p "$raiz/web/portfolio/guia-subredes/img"
+capturar "og-guia-subredes.html" 1200 630 "$raiz/web/portfolio/guia-subredes/img/og.png"
 mkdir -p "$raiz/web/portfolio/guia-git/img"
 capturar "og-guia-git.html" 1200 630 "$raiz/web/portfolio/guia-git/img/og.png"
 mkdir -p "$raiz/web/portfolio/guia-ubuntu-server/img"

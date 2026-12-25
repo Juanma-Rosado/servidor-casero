@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagrama de clases UML: símbolos, flechas y ejemplos</title>
+<meta name="description" content="Qué es un diagrama de clases, qué significa cada flecha de UML (asociación, agregación, composición y herencia) y los pasos para sacarlo de un enunciado.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-diagrama-de-clases/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Diagrama de clases UML: símbolos, flechas y ejemplos">
+<meta property="og:description" content="Qué es un diagrama de clases, qué significa cada flecha de UML (asociación, agregación, composición y herencia) y los pasos para sacarlo de un enunciado.">
+<meta property="og:url" content="https://juanmarosado.com/guia-diagrama-de-clases/">
+<meta property="og:image" content="https://juanmarosado.com/guia-diagrama-de-clases/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: diagrama de clases UML, del enunciado a Java">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Diagrama de clases UML: símbolos, flechas y ejemplos",
+      "description": "Qué es un diagrama de clases, qué significa cada flecha de UML (asociación, agregación, composición y herencia) y los pasos para sacarlo de un enunciado.",
+      "image": "https://juanmarosado.com/guia-diagrama-de-clases/img/og.png",
+      "url": "https://juanmarosado.com/guia-diagrama-de-clases/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-diagrama-de-clases/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Diagrama de clases",
+          "item": "https://juanmarosado.com/guia-diagrama-de-clases/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Símbolos y pasos</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Diagrama de clases</p>
+    <p class="lateral__subtitulo">Del enunciado a Java</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-diagrama-de-clases/" aria-current="page"><span class="numero">00</span><span>Símbolos y pasos</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#un-diagrama-de-clases-de-ejemplo">Un diagrama de clases de ejemplo</a></li>
+          <li><a href="#que-significa-cada-flecha">Qué significa cada flecha</a></li>
+          <li><a href="#los-pasos-para-hacer-un-diagrama-de-clases">Los pasos para hacer un diagrama de clases</a></li>
+          <li><a href="#capitulos">Capítulos</a></li>
+          <li><a href="#fuentes">Fuentes</a></li>
+        </ol></li>
+      <li><a href="/guia-diagrama-de-clases/clases-y-visibilidad/"><span class="numero">01</span><span>Clases, atributos y métodos</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/multiplicidad/"><span class="numero">02</span><span>Asociación y multiplicidad</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/agregacion-y-composicion/"><span class="numero">03</span><span>Agregación y composición</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/herencia/"><span class="numero">04</span><span>Herencia e interfaces</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/clase-asociativa/"><span class="numero">05</span><span>Clase asociativa</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/de-entidad-relacion-a-clases/"><span class="numero">06</span><span>Del entidad-relación a clases</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/modelio/"><span class="numero">07</span><span>Modelio paso a paso</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/ejercicios-resueltos/"><span class="numero">08</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › Diagrama de clases</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Entornos de Desarrollo · 1.º DAW</p>
+  <h1>Diagrama de clases UML: símbolos, flechas y ejemplos</h1>
+  <p class="entradilla">Un diagrama de clases es el plano de un programa. Dice qué clases va a tener, qué guarda cada una y cómo se relacionan. Se dibuja antes de programar, porque mover una flecha cuesta mucho menos que cambiar diez ficheros.</p>
+  <ul class="ficha">
+    <li><b>Notación:</b> UML</li>
+    <li><b>Programa para dibujar:</b> Modelio, que es gratis y genera el código Java</li>
+    <li><b>Última revisión:</b> 25 de diciembre de 2026</li>
+  </ul>
+
+  <h2 id="un-diagrama-de-clases-de-ejemplo">Un diagrama de clases de ejemplo</h2>
+  <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/ejemplo.svg" width="658" height="293" alt="Diagrama de clases: un Cliente tiene una o varias Mascotas, y una Mascota puede ser un Perro o un Ave"></figure>
+  <p>Es una parte del programa de una clínica veterinaria, el ejemplo que va creciendo en toda la guía. Se lee así: un cliente tiene una o varias mascotas, cada mascota es de un cliente, y una mascota puede ser un perro o un ave.</p>
+  <ul>
+    <li><b>Cada rectángulo es una clase.</b> Arriba va el nombre, en medio lo que guarda y abajo <a href="/guia-diagrama-de-clases/clases-y-visibilidad/">lo que sabe hacer</a>.</li>
+    <li><b>La línea es una relación.</b> Los números de los extremos dicen <a href="/guia-diagrama-de-clases/multiplicidad/">cuántos objetos hay en cada lado</a>.</li>
+    <li><b>El triángulo blanco es la herencia.</b> Un perro <a href="/guia-diagrama-de-clases/herencia/">es una mascota</a>, así que también tiene nombre y peso.</li>
+  </ul>
+
+  <h2 id="que-significa-cada-flecha">Qué significa cada flecha</h2>
+  <div class="tabla"><table>
+    <tr><th>Símbolo</th><th>Nombre</th><th>Qué significa</th><th>Ejemplo</th></tr>
+    <tr><td><img src="/guia-diagrama-de-clases/img/flecha-asociacion.svg" width="155" height="50" alt="Línea sin adornos entre A y B" loading="lazy"></td><td><a href="/guia-diagrama-de-clases/multiplicidad/">Asociación</a></td><td>A y B están relacionadas</td><td>Cliente y mascota</td></tr>
+    <tr><td><img src="/guia-diagrama-de-clases/img/flecha-navegable.svg" width="155" height="50" alt="Línea con una flecha abierta que apunta a B" loading="lazy"></td><td><a href="/guia-diagrama-de-clases/multiplicidad/#navegabilidad">Asociación navegable</a></td><td>Desde A se llega a B, pero al revés no</td><td>El cliente conoce sus mascotas</td></tr>
+    <tr><td><img src="/guia-diagrama-de-clases/img/flecha-agregacion.svg" width="155" height="50" alt="Línea con un rombo blanco pegado a A" loading="lazy"></td><td><a href="/guia-diagrama-de-clases/agregacion-y-composicion/">Agregación</a></td><td>B es parte de A y puede existir sin ella</td><td>Clínica y veterinario</td></tr>
+    <tr><td><img src="/guia-diagrama-de-clases/img/flecha-composicion.svg" width="155" height="50" alt="Línea con un rombo negro pegado a A" loading="lazy"></td><td><a href="/guia-diagrama-de-clases/agregacion-y-composicion/">Composición</a></td><td>B es parte de A y desaparece con ella</td><td>Factura y sus líneas</td></tr>
+    <tr><td><img src="/guia-diagrama-de-clases/img/flecha-herencia.svg" width="155" height="50" alt="Línea con un triángulo blanco que apunta a B" loading="lazy"></td><td><a href="/guia-diagrama-de-clases/herencia/">Herencia</a> o generalización</td><td>A es un tipo de B</td><td>Perro y mascota</td></tr>
+    <tr><td><img src="/guia-diagrama-de-clases/img/flecha-realizacion.svg" width="155" height="50" alt="Línea discontinua con un triángulo blanco que apunta a B" loading="lazy"></td><td><a href="/guia-diagrama-de-clases/herencia/#interfaces-linea-discontinua">Realización</a></td><td>A cumple lo que pide la interfaz B</td><td>Producto y Facturable</td></tr>
+    <tr><td><img src="/guia-diagrama-de-clases/img/flecha-asociativa.svg" width="155" height="85" alt="Línea discontinua que une la clase C con la relación entre A y B" loading="lazy"></td><td><a href="/guia-diagrama-de-clases/clase-asociativa/">Clase asociativa</a></td><td>C guarda datos de la relación entre A y B</td><td>El precio al que vende cada proveedor</td></tr>
+  </table></div>
+  <p>Para no equivocarte de lado: el triángulo apunta a la clase general y el rombo va pegado al todo.</p>
+
+  <h2 id="los-pasos-para-hacer-un-diagrama-de-clases">Los pasos para hacer un diagrama de clases</h2>
+  <p>Se lee el enunciado varias veces y en cada una se busca una cosa:</p>
+  <ol>
+    <li><b>Clases.</b> Subraya los nombres. Son clases los que tienen varios datos propios. Si de algo solo guardas un dato, es un atributo de otra clase.</li>
+    <li><b>Atributos y métodos.</b> Los datos son atributos. Los verbos que hace el programa, como «calcular el total» o «devolver el libro», son métodos. Cada método va en la clase que tiene los datos que necesita.</li>
+    <li><b>Herencia.</b> Busca cosas que puedan ser de varios tipos, y mira si cada tipo tiene algo propio.</li>
+    <li><b>Relaciones.</b> Busca los verbos que unen dos clases y decide si es una asociación, una agregación o una composición.</li>
+    <li><b>Multiplicidad.</b> Haz las dos preguntas de cada relación, una desde cada lado.</li>
+    <li><b>Clases asociativas.</b> Mira si queda algún dato que no sea de ninguna clase, sino de una pareja.</li>
+  </ol>
+  <p>Al terminar, lee el diagrama en voz alta y compáralo con el enunciado frase por frase. Si una frase no está en el dibujo, falta algo.</p>
+
+  <h2 id="capitulos">Capítulos</h2>
+  <div class="tabla"><table>
+    <tr><th>Capítulo</th><th>Qué explica</th></tr>
+    <tr><td><a href="/guia-diagrama-de-clases/clases-y-visibilidad/">1. Clases, atributos y métodos</a></td><td>Cómo se escribe una clase y qué significan +, -, # y ~</td></tr>
+    <tr><td><a href="/guia-diagrama-de-clases/multiplicidad/">2. Asociación y multiplicidad</a></td><td>Los números de las relaciones, las reflexivas y la navegabilidad</td></tr>
+    <tr><td><a href="/guia-diagrama-de-clases/agregacion-y-composicion/">3. Agregación y composición</a></td><td>En qué se diferencian y cómo decidir</td></tr>
+    <tr><td><a href="/guia-diagrama-de-clases/herencia/">4. Herencia e interfaces</a></td><td>Cuándo hacen falta y cuándo sobran</td></tr>
+    <tr><td><a href="/guia-diagrama-de-clases/clase-asociativa/">5. Clase asociativa</a></td><td>Los datos que son de la relación, y las relaciones de tres clases</td></tr>
+    <tr><td><a href="/guia-diagrama-de-clases/de-entidad-relacion-a-clases/">6. Del entidad-relación a clases</a></td><td>Las diferencias y cómo se pasa de uno a otro</td></tr>
+    <tr><td><a href="/guia-diagrama-de-clases/modelio/">7. Modelio paso a paso</a></td><td>Dibujar, generar el Java y arreglar los errores que salen</td></tr>
+    <tr><td><a href="/guia-diagrama-de-clases/ejercicios-resueltos/">8. Ejercicios resueltos</a></td><td>Seis enunciados con su diagrama</td></tr>
+  </table></div>
+
+  <h2 id="fuentes">Fuentes</h2>
+  <ul>
+    <li>Lo que he dado en Entornos de Desarrollo, 1.º de DAW, IES Belén (Málaga). Los ejemplos y los enunciados de los ejercicios son míos.</li>
+    <li><a href="https://www.omg.org/spec/UML/2.5.1" target="_blank" rel="noopener">UML 2.5.1</a>, el documento oficial de la notación. Está en inglés.</li>
+    <li><a href="https://www.modelio.org/" target="_blank" rel="noopener">Modelio</a>, el programa que usamos en clase.</li>
+  </ul>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <span></span>
+    <a class="siguiente" href="/guia-diagrama-de-clases/clases-y-visibilidad/"><small>Siguiente →</small>Clases, atributos y métodos</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Diagrama de clases UML con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

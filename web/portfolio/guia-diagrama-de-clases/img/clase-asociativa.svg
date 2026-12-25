@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-86.07 -18 549 256" width="549" height="256" role="img">
+<title>Clase asociativa: Suministro cuelga de la relación entre Proveedor y Producto y guarda el precio de compra y los días de entrega</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .cabecera { fill: #efe6d8; }
+  .hueco { fill: #fdfcf9; }
+  .nombre { font-weight: bold; }
+  .numero { fill: #b0442a; font-weight: bold; }
+  .cursiva { font-style: italic; }
+  .aviso { stroke: #b0442a; stroke-width: 1.2; }
+</style>
+<rect x="-86.07" y="-18" width="549" height="256" style="fill: #fdfcf9; stroke: none"/>
+<polyline points="68.07,44 314.985,44"/>
+<line x1="191.528" y1="44" x2="191.528" y2="122" stroke-dasharray="5 4"/>
+<rect class="hueco" x="-68.07" y="0" width="136.14" height="97.6"/>
+<rect class="cabecera" x="-68.07" y="0" width="136.14" height="32"/>
+<line x1="-68.07" y1="80" x2="68.07" y2="80"/>
+<rect class="hueco" x="314.985" y="0" width="130.03" height="97.6"/>
+<rect class="cabecera" x="314.985" y="0" width="130.03" height="32"/>
+<line x1="314.985" y1="80" x2="445.015" y2="80"/>
+<rect class="hueco" x="100.025" y="122" width="183.005" height="97.6"/>
+<rect class="cabecera" x="100.025" y="122" width="183.005" height="32"/>
+<line x1="100.025" y1="202" x2="283.03" y2="202"/>
+<text x="0" y="21" text-anchor="middle" font-size="14" class="nombre">Proveedor</text>
+<text x="-58.07" y="50" text-anchor="start" font-size="13">- cif: String</text>
+<text x="-58.07" y="69" text-anchor="start" font-size="13">- nombre: String</text>
+<text x="380" y="21" text-anchor="middle" font-size="14" class="nombre">Producto</text>
+<text x="324.985" y="50" text-anchor="start" font-size="13">- codigo: String</text>
+<text x="324.985" y="69" text-anchor="start" font-size="13">- precio: double</text>
+<text x="75.07" y="62" text-anchor="start" font-size="13" class="numero">1..*</text>
+<text x="307.985" y="62" text-anchor="end" font-size="13" class="numero">1..*</text>
+<text x="191.528" y="35" text-anchor="middle" font-size="13">suministra</text>
+<text x="191.528" y="143" text-anchor="middle" font-size="14" class="nombre">Suministro</text>
+<text x="110.025" y="172" text-anchor="start" font-size="13">- precioCompra: double</text>
+<text x="110.025" y="191" text-anchor="start" font-size="13">- diasEntrega: int</text>
+</svg>

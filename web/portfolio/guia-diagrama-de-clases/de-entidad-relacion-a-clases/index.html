@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Del modelo entidad-relación al diagrama de clases</title>
+<meta name="description" content="Diferencias entre el modelo entidad-relación y el diagrama de clases, y una tabla para pasar de uno a otro: cardinalidades, entidad débil y jerarquías.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-diagrama-de-clases/de-entidad-relacion-a-clases/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Del modelo entidad-relación al diagrama de clases">
+<meta property="og:description" content="Diferencias entre el modelo entidad-relación y el diagrama de clases, y una tabla para pasar de uno a otro: cardinalidades, entidad débil y jerarquías.">
+<meta property="og:url" content="https://juanmarosado.com/guia-diagrama-de-clases/de-entidad-relacion-a-clases/">
+<meta property="og:image" content="https://juanmarosado.com/guia-diagrama-de-clases/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: diagrama de clases UML, del enunciado a Java">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Del modelo entidad-relación al diagrama de clases",
+      "description": "Diferencias entre el modelo entidad-relación y el diagrama de clases, y una tabla para pasar de uno a otro: cardinalidades, entidad débil y jerarquías.",
+      "image": "https://juanmarosado.com/guia-diagrama-de-clases/img/og.png",
+      "url": "https://juanmarosado.com/guia-diagrama-de-clases/de-entidad-relacion-a-clases/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-diagrama-de-clases/de-entidad-relacion-a-clases/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Diagrama de clases",
+          "item": "https://juanmarosado.com/guia-diagrama-de-clases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Del entidad-relación a clases",
+          "item": "https://juanmarosado.com/guia-diagrama-de-clases/de-entidad-relacion-a-clases/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Del entidad-relación a clases</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Diagrama de clases</p>
+    <p class="lateral__subtitulo">Del enunciado a Java</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-diagrama-de-clases/"><span class="numero">00</span><span>Símbolos y pasos</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/clases-y-visibilidad/"><span class="numero">01</span><span>Clases, atributos y métodos</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/multiplicidad/"><span class="numero">02</span><span>Asociación y multiplicidad</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/agregacion-y-composicion/"><span class="numero">03</span><span>Agregación y composición</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/herencia/"><span class="numero">04</span><span>Herencia e interfaces</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/clase-asociativa/"><span class="numero">05</span><span>Clase asociativa</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/de-entidad-relacion-a-clases/" aria-current="page"><span class="numero">06</span><span>Del entidad-relación a clases</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#en-que-se-diferencian">En qué se diferencian</a></li>
+          <li><a href="#como-se-pasa-cada-cosa">Cómo se pasa cada cosa</a></li>
+          <li><a href="#un-ejemplo-completo-el-taller-de-bicicletas">Un ejemplo completo: el taller de bicicletas</a></li>
+          <li><a href="#y-al-reves">Y al revés</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-cines">6.1 · La cadena de cines</a></li>
+        </ol></li>
+      <li><a href="/guia-diagrama-de-clases/modelio/"><span class="numero">07</span><span>Modelio paso a paso</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/ejercicios-resueltos/"><span class="numero">08</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-diagrama-de-clases/">Diagrama de clases</a> › Del entidad-relación a clases</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 6</p>
+  <h1>Del modelo <span class="junto">entidad-relación</span> al diagrama de clases</h1>
+  <p class="entradilla">Los dos diagramas se parecen mucho. El modelo entidad-relación describe lo que guarda la base de datos, y el de clases añade lo que hace el programa. Si ya tienes uno, el otro sale casi solo.</p>
+
+  <h2 id="en-que-se-diferencian">En qué se diferencian</h2>
+  <div class="tabla"><table>
+    <tr><th></th><th>Entidad-relación</th><th>Diagrama de clases</th></tr>
+    <tr><td>Para qué sirve</td><td>Diseñar la base de datos</td><td>Diseñar el programa</td></tr>
+    <tr><td>Lo que se hace con los datos</td><td>No sale</td><td>Son los métodos</td></tr>
+    <tr><td>Clave</td><td>La lleva cada entidad fuerte</td><td>No hay. Dos objetos son distintos aunque guarden lo mismo</td></tr>
+    <tr><td>Relación</td><td>Un rombo con un verbo</td><td>Una línea con un verbo</td></tr>
+    <tr><td>Cuántos</td><td><code>(0,1)</code>, <code>(1,N)</code>…</td><td><code>0..1</code>, <code>1..*</code>…</td></tr>
+    <tr><td>Tipos de datos</td><td>No se ponen</td><td>Se ponen</td></tr>
+  </table></div>
+
+  <h2 id="como-se-pasa-cada-cosa">Cómo se pasa cada cosa</h2>
+  <div class="tabla"><table>
+    <tr><th>En el entidad-relación</th><th>En el diagrama de clases</th></tr>
+    <tr><td>Entidad</td><td>Clase</td></tr>
+    <tr><td>Atributo</td><td>Atributo privado, con su tipo</td></tr>
+    <tr><td>Atributo derivado, como la edad</td><td>Un método que lo calcula: <code>calcularEdad()</code></td></tr>
+    <tr><td>Atributo compuesto, como la dirección</td><td>Una clase aparte, o un atributo por cada parte</td></tr>
+    <tr><td>Atributo multivaluado, como los correos</td><td>Una lista</td></tr>
+    <tr><td><code>(1,1)</code> <code>(0,1)</code> <code>(0,N)</code> <code>(1,N)</code></td><td><code>1</code> <code>0..1</code> <code>0..*</code> <code>1..*</code></td></tr>
+    <tr><td>Relación sin atributos</td><td><a href="/guia-diagrama-de-clases/multiplicidad/">Asociación</a></td></tr>
+    <tr><td>Relación con atributos</td><td><a href="/guia-diagrama-de-clases/clase-asociativa/">Clase asociativa</a></td></tr>
+    <tr><td>Relación con la fecha multivaluada</td><td>Clase normal en medio, porque la pareja se repite</td></tr>
+    <tr><td><a href="/guia-entidad-relacion/entidad-debil/">Entidad débil</a></td><td><a href="/guia-diagrama-de-clases/agregacion-y-composicion/">Composición</a></td></tr>
+    <tr><td><a href="/guia-entidad-relacion/modelo-extendido/">Jerarquía</a></td><td><a href="/guia-diagrama-de-clases/herencia/">Herencia</a></td></tr>
+  </table></div>
+  <p>Los números no cambian de sitio. En los dos diagramas se escriben al lado de lo que cuentas: si un cliente tiene varias bicicletas, el «varias» va junto a la bicicleta. Si en tu clase ponéis los pares del entidad-relación en el otro lado, aquí tendrás que darles la vuelta.</p>
+
+  <h2 id="un-ejemplo-completo-el-taller-de-bicicletas">Un ejemplo completo: el taller de bicicletas</h2>
+  <p>Este es el diagrama de uno de los ejercicios de la <a href="/guia-entidad-relacion/ejercicios-resueltos/#ej-taller">guía del modelo entidad-relación</a>:</p>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/ejercicio-taller.svg" width="646" height="480" alt="Taller de bicicletas en entidad-relación: CLIENTE tiene BICICLETA (1:N), BICICLETA recibe REPARACIÓN (1:N) y REPARACIÓN usa PIEZA (N:M, con cantidad)" loading="lazy"></figure>
+  <p>Y este es el de clases:</p>
+  <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/taller.svg" width="604" height="433" alt="El taller de bicicletas en un diagrama de clases: Cliente, Bicicleta, Reparacion, Pieza y la clase asociativa PiezaUsada" loading="lazy"></figure>
+  <ul>
+    <li><b>Cuatro entidades, cuatro clases.</b> Las claves siguen ahí como atributos normales, porque el DNI y el número de bastidor hacen falta igual. Lo que ya no se pone es la marca de clave.</li>
+    <li><b>La relación <code>Usa</code> tenía la cantidad</b>, así que sale una clase asociativa. Le he puesto <code>PiezaUsada</code>, porque una clase se llama con un nombre y no con un verbo.</li>
+    <li><b>El método nuevo es <code>calcularCoste</code>.</b> Va en <code>Reparacion</code>, que es la que llega a las piezas y a sus cantidades.</li>
+  </ul>
+
+  <h2 id="y-al-reves">Y al revés</h2>
+  <p>De un diagrama de clases también se puede sacar la base de datos. Los métodos desaparecen, y a cada clase hay que buscarle una clave. Si no tiene ningún dato que la identifique, se le inventa un código. Desde ahí, las reglas para <a href="/guia-entidad-relacion/pasar-a-tablas/">pasar a tablas</a> son las de siempre.</p>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-cines">
+    <h3>Ejercicio 6.1 · La cadena de cines</h3>
+    <p>Pasa este modelo entidad-relación a un diagrama de clases:</p>
+    <figure class="diagrama"><img src="/guia-entidad-relacion/img/ejercicio-cine.svg" width="619" height="419" alt="Cadena de cines: CINE tiene SALA, débil por identificación; SALA proyecta PELÍCULA (N:M) y una PELÍCULA es secuela de otra (1:1)" loading="lazy"></figure>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/ejercicio-cines.svg" width="575" height="309" alt="Cadena de cines en un diagrama de clases: Cine se compone de Sala, Proyeccion une Sala y Pelicula, y una Pelicula puede ser secuela de otra" loading="lazy"></figure>
+        <ul>
+          <li><b>La sala era débil</b>, así que es una composición: si se borra el cine, se borran sus salas.</li>
+          <li><b><code>Proyeccion</code> es una clase normal.</b> La fecha y hora era multivaluada, porque la misma película se pone muchas veces en la misma sala.</li>
+          <li><b>La secuela</b> sigue siendo una reflexiva, y los papeles dicen cuál es cuál.</li>
+          <li><b>He quitado los códigos</b> del cine y de la película. Estaban para tener una clave, y a los objetos no les hace falta.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-diagrama-de-clases/clase-asociativa/"><small>← Anterior</small>Clase asociativa</a>
+    <a class="siguiente" href="/guia-diagrama-de-clases/modelio/"><small>Siguiente →</small>Modelio paso a paso</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Diagrama de clases UML con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -18 636 130" width="636" height="130" role="img">
+<title>Las cuatro redes /26 de 192.168.10.0: empiezan en 0, 64, 128 y 192, y la dirección .77 está en la segunda</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .red { fill: #efe6d8; }
+  .subred { fill: #e9bfb0; }
+  .host { fill: #fdfcf9; }
+  .libre { fill: #fdfcf9; stroke-dasharray: 4 3; }
+  .nombre { font-weight: bold; }
+  .numero { fill: #b0442a; font-weight: bold; }
+  .cifra { font-family: Consolas, 'DejaVu Sans Mono', monospace; }
+  .senal { stroke: #b0442a; stroke-width: 1.2; }
+</style>
+<rect x="-18" y="-18" width="636" height="130" style="fill: #fdfcf9; stroke: none"/>
+<line class="senal" x1="180.469" y1="48" x2="180.469" y2="74"/>
+<rect class="red" x="0" y="0" width="150" height="48"/>
+<rect class="subred" x="150" y="0" width="150" height="48"/>
+<rect class="red" x="300" y="0" width="150" height="48"/>
+<rect class="red" x="450" y="0" width="150" height="48"/>
+<text x="75" y="20" text-anchor="middle" font-size="13" class="nombre">192.168.10.0</text>
+<text x="75" y="38" text-anchor="middle" font-size="13">del 0 al 63</text>
+<text x="225" y="20" text-anchor="middle" font-size="13" class="nombre">192.168.10.64</text>
+<text x="225" y="38" text-anchor="middle" font-size="13">del 64 al 127</text>
+<text x="375" y="20" text-anchor="middle" font-size="13" class="nombre">192.168.10.128</text>
+<text x="375" y="38" text-anchor="middle" font-size="13">del 128 al 191</text>
+<text x="525" y="20" text-anchor="middle" font-size="13" class="nombre">192.168.10.192</text>
+<text x="525" y="38" text-anchor="middle" font-size="13">del 192 al 255</text>
+<text x="180.469" y="90" text-anchor="middle" font-size="13" class="numero">aquí está la .77</text>
+</svg>

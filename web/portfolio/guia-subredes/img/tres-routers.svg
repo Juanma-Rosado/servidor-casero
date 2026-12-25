@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-89.11 -55 687 219" width="687" height="219" role="img">
+<title>Tres routers en línea: R1 con la red del almacén, R2 con la de oficinas y R3 con la de la tienda, unidos por dos enlaces /30</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .red { fill: #efe6d8; }
+  .subred { fill: #e9bfb0; }
+  .host { fill: #fdfcf9; }
+  .libre { fill: #fdfcf9; stroke-dasharray: 4 3; }
+  .nombre { font-weight: bold; }
+  .numero { fill: #b0442a; font-weight: bold; }
+  .cifra { font-family: Consolas, 'DejaVu Sans Mono', monospace; }
+  .senal { stroke: #b0442a; stroke-width: 1.2; }
+</style>
+<rect x="-89.11" y="-55" width="687" height="219" style="fill: #fdfcf9; stroke: none"/>
+<line x1="24" y1="0" x2="226" y2="0"/>
+<line x1="274" y1="0" x2="476" y2="0"/>
+<line x1="0" y1="24" x2="0" y2="96"/>
+<line x1="250" y1="24" x2="250" y2="96"/>
+<line x1="500" y1="24" x2="500" y2="96"/>
+<circle class="subred" cx="0" cy="0" r="24"/>
+<circle class="subred" cx="250" cy="0" r="24"/>
+<circle class="subred" cx="500" cy="0" r="24"/>
+<rect class="red" x="-71.11" y="96" width="142.22" height="50"/>
+<rect class="red" x="170.31" y="96" width="159.38" height="50"/>
+<rect class="red" x="420.31" y="96" width="159.38" height="50"/>
+<text x="0" y="5" text-anchor="middle" font-size="14" class="nombre">R1</text>
+<text x="250" y="5" text-anchor="middle" font-size="14" class="nombre">R2</text>
+<text x="500" y="5" text-anchor="middle" font-size="14" class="nombre">R3</text>
+<text x="0" y="117" text-anchor="middle" font-size="13" class="nombre">Almacén</text>
+<text x="0" y="135" text-anchor="middle" font-size="13">192.168.10.0/25</text>
+<text x="250" y="117" text-anchor="middle" font-size="13" class="nombre">Oficinas</text>
+<text x="250" y="135" text-anchor="middle" font-size="13">192.168.10.128/26</text>
+<text x="500" y="117" text-anchor="middle" font-size="13" class="nombre">Tienda</text>
+<text x="500" y="135" text-anchor="middle" font-size="13">192.168.10.192/27</text>
+<text x="125" y="-24" text-anchor="middle" font-size="13">192.168.10.224/30</text>
+<text x="29" y="-6" text-anchor="start" font-size="13" class="numero">.225</text>
+<text x="221" y="-6" text-anchor="end" font-size="13" class="numero">.226</text>
+<text x="375" y="-24" text-anchor="middle" font-size="13">192.168.10.228/30</text>
+<text x="279" y="-6" text-anchor="start" font-size="13" class="numero">.229</text>
+<text x="471" y="-6" text-anchor="end" font-size="13" class="numero">.230</text>
+<text x="8" y="40" text-anchor="start" font-size="13" class="numero">.1</text>
+<text x="258" y="40" text-anchor="start" font-size="13" class="numero">.129</text>
+<text x="508" y="40" text-anchor="start" font-size="13" class="numero">.193</text>
+</svg>

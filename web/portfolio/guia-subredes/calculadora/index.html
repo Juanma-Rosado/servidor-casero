@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de subredes IPv4 y VLSM, con los pasos</title>
+<meta name="description" content="Calcula la red, el broadcast y el rango de una IP con su máscara, divide una red en subredes iguales o repártela con VLSM. Con las cuentas en binario.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-subredes/calculadora/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Calculadora de subredes IPv4 y VLSM, con los pasos">
+<meta property="og:description" content="Calcula la red, el broadcast y el rango de una IP con su máscara, divide una red en subredes iguales o repártela con VLSM. Con las cuentas en binario.">
+<meta property="og:url" content="https://juanmarosado.com/guia-subredes/calculadora/">
+<meta property="og:image" content="https://juanmarosado.com/guia-subredes/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: subredes y VLSM paso a paso, con calculadora y ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Calculadora de subredes IPv4 y VLSM, con los pasos",
+      "description": "Calcula la red, el broadcast y el rango de una IP con su máscara, divide una red en subredes iguales o repártela con VLSM. Con las cuentas en binario.",
+      "image": "https://juanmarosado.com/guia-subredes/img/og.png",
+      "url": "https://juanmarosado.com/guia-subredes/calculadora/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-subredes/calculadora/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Subredes y VLSM",
+          "item": "https://juanmarosado.com/guia-subredes/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Calculadora",
+          "item": "https://juanmarosado.com/guia-subredes/calculadora/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-subredes/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Calculadora</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Subredes y VLSM</p>
+    <p class="lateral__subtitulo">Con calculadora y ejercicios</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-subredes/"><span class="numero">00</span><span>Qué son y pasos</span></a></li>
+      <li><a href="/guia-subredes/direccion-de-red-y-broadcast/"><span class="numero">01</span><span>Dirección de red y broadcast</span></a></li>
+      <li><a href="/guia-subredes/tabla-cidr/"><span class="numero">02</span><span>Tabla CIDR</span></a></li>
+      <li><a href="/guia-subredes/clases-de-direcciones-ip/"><span class="numero">03</span><span>Clases de direcciones IP</span></a></li>
+      <li><a href="/guia-subredes/dividir-una-red/"><span class="numero">04</span><span>Dividir una red</span></a></li>
+      <li><a href="/guia-subredes/vlsm/"><span class="numero">05</span><span>VLSM</span></a></li>
+      <li><a href="/guia-subredes/enrutamiento-estatico/"><span class="numero">06</span><span>Enrutamiento estático</span></a></li>
+      <li><a href="/guia-subredes/ipv6/"><span class="numero">07</span><span>Direcciones IPv6</span></a></li>
+      <li><a href="/guia-subredes/ejercicios-resueltos/"><span class="numero">08</span><span>Ejercicios resueltos</span></a></li>
+      <li><a href="/guia-subredes/calculadora/" aria-current="page"><span class="numero">09</span><span>Calculadora</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#datos-de-una-red">Datos de una red</a></li>
+          <li><a href="#dividir-en-subredes-iguales">Dividir en subredes iguales</a></li>
+          <li><a href="#repartir-con-vlsm">Repartir con VLSM</a></li>
+        </ol></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-subredes/">Subredes y VLSM</a> › Calculadora</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 9</p>
+  <h1>Calculadora de subredes y VLSM</h1>
+  <p class="entradilla">Son tres calculadoras para comprobar tus cuentas. Hazlas antes a mano, que en el examen no la vas a tener. Al cambiar un dato, el resultado se actualiza solo.</p>
+  <noscript><div class="aviso cuidado"><strong>Hace falta JavaScript</strong><p>Sin él solo se ve el resultado del ejemplo.</p></div></noscript>
+
+  <h2 id="datos-de-una-red">Datos de una red</h2>
+  <p>Escribe una IP y elige la máscara. También puedes pegar las dos juntas, como <code>192.168.10.77/26</code>. Cómo se hace a mano está en el <a href="/guia-subredes/direccion-de-red-y-broadcast/">capítulo 1</a>.</p>
+  <form class="calculadora" id="datos">
+    <p><label for="datos-ip">Dirección IP</label><input id="datos-ip" name="ip" value="192.168.10.77" inputmode="decimal" autocomplete="off"></p>
+    <p><label for="datos-mascara">Máscara</label><select id="datos-mascara" name="mascara" data-elegida="26"></select></p>
+    <p class="calculadora__error" role="alert" hidden></p>
+  </form>
+  <div id="datos-resultado">
+    <div class="tabla"><table id="datos-tabla">
+      <tr><th>Dato</th><th>Resultado</th></tr>
+      <tr><td>Dirección de red</td><td>192.168.10.64/26</td></tr>
+      <tr><td>Primera IP</td><td>192.168.10.65</td></tr>
+      <tr><td>Última IP</td><td>192.168.10.126</td></tr>
+      <tr><td>Broadcast</td><td>192.168.10.127</td></tr>
+      <tr><td>Hosts</td><td>62</td></tr>
+      <tr><td>Máscara</td><td>255.255.255.192</td></tr>
+      <tr><td>Clase</td><td>C</td></tr>
+      <tr><td>Tipo</td><td>Privada</td></tr>
+    </table></div>
+    <pre class="salida bits"><code id="datos-bits">IP         <b>11000000.10101000.00001010.01</b>001101   192.168.10.77
+Máscara    <b>11111111.11111111.11111111.11</b>000000   255.255.255.192
+Red        <b>11000000.10101000.00001010.01</b>000000   192.168.10.64
+Broadcast  <b>11000000.10101000.00001010.01</b>111111   192.168.10.127
+</code></pre>
+    <p id="datos-salto" role="status">Quedan 6 bits de host. Las redes /26 van de 64 en 64 en el cuarto número.</p>
+  </div>
+
+  <h2 id="dividir-en-subredes-iguales">Dividir en subredes iguales</h2>
+  <p>Pon la red y cuántas subredes quieres. Es el método del <a href="/guia-subredes/dividir-una-red/">capítulo 4</a>.</p>
+  <form class="calculadora" id="iguales">
+    <p><label for="iguales-ip">Red</label><input id="iguales-ip" name="ip" value="192.168.10.0" inputmode="decimal" autocomplete="off"></p>
+    <p><label for="iguales-mascara">Máscara</label><select id="iguales-mascara" name="mascara" data-elegida="24"></select></p>
+    <p><label for="iguales-cantidad">Subredes</label><input id="iguales-cantidad" name="cantidad" type="number" min="2" value="5"></p>
+    <p class="calculadora__error" role="alert" hidden></p>
+  </form>
+  <div id="iguales-resultado">
+    <p id="iguales-cuentas" role="status">Bits que se cogen: 3. Salen 8 subredes /27 (255.255.255.224) de 30 hosts.</p>
+    <div class="tabla"><table id="iguales-tabla">
+      <tr><th>Subred</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
+      <tr><td>1</td><td>192.168.10.0/27</td><td>192.168.10.1</td><td>192.168.10.30</td><td>192.168.10.31</td></tr>
+      <tr><td>2</td><td>192.168.10.32/27</td><td>192.168.10.33</td><td>192.168.10.62</td><td>192.168.10.63</td></tr>
+      <tr><td>3</td><td>192.168.10.64/27</td><td>192.168.10.65</td><td>192.168.10.94</td><td>192.168.10.95</td></tr>
+      <tr><td>4</td><td>192.168.10.96/27</td><td>192.168.10.97</td><td>192.168.10.126</td><td>192.168.10.127</td></tr>
+      <tr><td>5</td><td>192.168.10.128/27</td><td>192.168.10.129</td><td>192.168.10.158</td><td>192.168.10.159</td></tr>
+      <tr><td>6</td><td>192.168.10.160/27</td><td>192.168.10.161</td><td>192.168.10.190</td><td>192.168.10.191</td></tr>
+      <tr><td>7</td><td>192.168.10.192/27</td><td>192.168.10.193</td><td>192.168.10.222</td><td>192.168.10.223</td></tr>
+      <tr><td>8</td><td>192.168.10.224/27</td><td>192.168.10.225</td><td>192.168.10.254</td><td>192.168.10.255</td></tr>
+    </table></div>
+  </div>
+
+  <h2 id="repartir-con-vlsm">Repartir con VLSM</h2>
+  <p>Escribe los hosts de cada subred separados por comas, en el orden que quieras. La calculadora los ordena de más a menos, como en el <a href="/guia-subredes/vlsm/">capítulo 5</a>.</p>
+  <form class="calculadora" id="vlsm">
+    <p><label for="vlsm-ip">Red</label><input id="vlsm-ip" name="ip" value="192.168.10.0" inputmode="decimal" autocomplete="off"></p>
+    <p><label for="vlsm-mascara">Máscara</label><select id="vlsm-mascara" name="mascara" data-elegida="24"></select></p>
+    <p><label for="vlsm-hosts">Hosts de cada subred</label><input id="vlsm-hosts" name="hosts" value="110, 50, 25, 2, 2" autocomplete="off"></p>
+    <p class="calculadora__error" role="alert" hidden></p>
+  </form>
+  <div id="vlsm-resultado">
+    <p id="vlsm-cuentas" role="status">Se ocupan 232 direcciones de 256. Quedan 24 libres.</p>
+    <div class="tabla"><table id="vlsm-tabla">
+      <tr><th>Piden</th><th>Caben</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
+      <tr><td>110</td><td>126</td><td>192.168.10.0/25</td><td>192.168.10.1</td><td>192.168.10.126</td><td>192.168.10.127</td></tr>
+      <tr><td>50</td><td>62</td><td>192.168.10.128/26</td><td>192.168.10.129</td><td>192.168.10.190</td><td>192.168.10.191</td></tr>
+      <tr><td>25</td><td>30</td><td>192.168.10.192/27</td><td>192.168.10.193</td><td>192.168.10.222</td><td>192.168.10.223</td></tr>
+      <tr><td>2</td><td>2</td><td>192.168.10.224/30</td><td>192.168.10.225</td><td>192.168.10.226</td><td>192.168.10.227</td></tr>
+      <tr><td>2</td><td>2</td><td>192.168.10.228/30</td><td>192.168.10.229</td><td>192.168.10.230</td><td>192.168.10.231</td></tr>
+    </table></div>
+  </div>
+
+  <p class="nota">Las cuentas las hace tu navegador. Lo que escribes no se manda a ningún sitio.</p>
+  <script src="/guia-subredes/js/calculadora.js?v=20261225" defer></script>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-subredes/ejercicios-resueltos/"><small>← Anterior</small>Ejercicios resueltos</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Subredes y VLSM paso a paso</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

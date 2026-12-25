@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herencia e interfaces en un diagrama de clases UML</title>
+<meta name="description" content="Cómo se dibuja la herencia en UML y hacia dónde apunta el triángulo, qué es la realización de una interfaz, cuándo no usar herencia y 2 ejercicios resueltos.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-diagrama-de-clases/herencia/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Herencia e interfaces en un diagrama de clases UML">
+<meta property="og:description" content="Cómo se dibuja la herencia en UML y hacia dónde apunta el triángulo, qué es la realización de una interfaz, cuándo no usar herencia y 2 ejercicios resueltos.">
+<meta property="og:url" content="https://juanmarosado.com/guia-diagrama-de-clases/herencia/">
+<meta property="og:image" content="https://juanmarosado.com/guia-diagrama-de-clases/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: diagrama de clases UML, del enunciado a Java">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Herencia e interfaces en un diagrama de clases UML",
+      "description": "Cómo se dibuja la herencia en UML y hacia dónde apunta el triángulo, qué es la realización de una interfaz, cuándo no usar herencia y 2 ejercicios resueltos.",
+      "image": "https://juanmarosado.com/guia-diagrama-de-clases/img/og.png",
+      "url": "https://juanmarosado.com/guia-diagrama-de-clases/herencia/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-diagrama-de-clases/herencia/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Diagrama de clases",
+          "item": "https://juanmarosado.com/guia-diagrama-de-clases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Herencia e interfaces",
+          "item": "https://juanmarosado.com/guia-diagrama-de-clases/herencia/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Herencia e interfaces</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Diagrama de clases</p>
+    <p class="lateral__subtitulo">Del enunciado a Java</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-diagrama-de-clases/"><span class="numero">00</span><span>Símbolos y pasos</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/clases-y-visibilidad/"><span class="numero">01</span><span>Clases, atributos y métodos</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/multiplicidad/"><span class="numero">02</span><span>Asociación y multiplicidad</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/agregacion-y-composicion/"><span class="numero">03</span><span>Agregación y composición</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/herencia/" aria-current="page"><span class="numero">04</span><span>Herencia e interfaces</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#dos-clases-que-se-repiten">Dos clases que se repiten</a></li>
+          <li><a href="#como-se-dibuja-la-herencia">Cómo se dibuja la herencia</a></li>
+          <li><a href="#cuando-no-usar-herencia">Cuándo no usar herencia</a></li>
+          <li><a href="#interfaces-linea-discontinua">Interfaces: la línea discontinua</a></li>
+          <li><a href="#herencia-o-interfaz">Herencia o interfaz</a></li>
+          <li><a href="#como-queda-en-java">Cómo queda en Java</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-eventos">4.1 · Conciertos y obras de teatro</a></li>
+          <li><a href="#ej-herencia-o-que">4.2 · ¿Herencia, interfaz o atributo?</a></li>
+        </ol></li>
+      <li><a href="/guia-diagrama-de-clases/clase-asociativa/"><span class="numero">05</span><span>Clase asociativa</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/de-entidad-relacion-a-clases/"><span class="numero">06</span><span>Del entidad-relación a clases</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/modelio/"><span class="numero">07</span><span>Modelio paso a paso</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/ejercicios-resueltos/"><span class="numero">08</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-diagrama-de-clases/">Diagrama de clases</a> › Herencia e interfaces</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 4</p>
+  <h1>Herencia e interfaces en un diagrama de clases</h1>
+  <p class="entradilla">La herencia junta en una clase lo que tienen en común varias. En el diagrama es una línea con un triángulo blanco que apunta a la clase general.</p>
+
+  <h2 id="dos-clases-que-se-repiten">Dos clases que se repiten</h2>
+  <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/sin-herencia.svg" width="520" height="164" alt="Las clases Perro y Ave sin herencia: el nombre, el peso y el método pesar están repetidos"></figure>
+  <p>El nombre, el peso y <code>pesar</code> están dos veces. Si mañana el peso se guarda en gramos, hay que cambiarlo en las dos clases, y en las que vengan después.</p>
+
+  <h2 id="como-se-dibuja-la-herencia">Cómo se dibuja la herencia</h2>
+  <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/herencia.svg" width="460" height="285" alt="Herencia: Perro y Ave salen de Mascota, que tiene lo común a las dos" loading="lazy"></figure>
+  <p>Lo común sube a <code>Mascota</code>, que es la <b>superclase</b>. <code>Perro</code> y <code>Ave</code> son las <b>subclases</b> y solo tienen lo suyo. Un perro sigue teniendo nombre y peso, aunque no salgan en su rectángulo, porque los hereda.</p>
+  <p>El triángulo apunta siempre a la superclase. Si miras el dibujo de abajo arriba se llama <b>generalización</b>, y de arriba abajo, <b>especialización</b>. Es la misma línea.</p>
+  <p>Antes de dibujarla, di la frase en voz alta: un perro <b>es una</b> mascota. Si no suena bien, no es herencia.</p>
+
+  <h2 id="cuando-no-usar-herencia">Cuándo no usar herencia</h2>
+  <ul>
+    <li><b>Si los tipos no tienen nada propio.</b> Una habitación de hotel puede ser individual o doble, pero de las dos se guarda lo mismo. Basta con un atributo <code>tipo</code>.</li>
+    <li><b>Si el objeto puede cambiar de tipo.</b> Un empleado empieza de becario y luego pasa a fijo. En Java un objeto no cambia de clase, así que va mejor un atributo.</li>
+    <li><b>Si la frase es «tiene un».</b> Un coche tiene un motor. Eso es una <a href="/guia-diagrama-de-clases/agregacion-y-composicion/">composición o una agregación</a>.</li>
+  </ul>
+
+  <h2 id="interfaces-linea-discontinua">Interfaces: la línea discontinua</h2>
+  <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/interfaz.svg" width="477" height="306" alt="Realización: las clases Consulta y Producto implementan la interfaz Facturable, con línea discontinua" loading="lazy"></figure>
+  <p>Una consulta y un bote de champú no se parecen en nada, pero los dos se cobran. Para eso está la <b>interfaz</b>: dice qué métodos hay que tener, y cada clase los escribe a su manera. Lleva <code>«interface»</code> encima del nombre.</p>
+  <p>La relación se llama <b>realización</b>. El triángulo es el mismo que en la herencia, pero la línea es discontinua.</p>
+
+  <h2 id="herencia-o-interfaz">Herencia o interfaz</h2>
+  <div class="tabla"><table>
+    <tr><th></th><th>Herencia</th><th>Interfaz</th></tr>
+    <tr><td>La frase</td><td>Es una mascota</td><td>Se puede cobrar</td></tr>
+    <tr><td>Línea</td><td>Continua</td><td>Discontinua</td></tr>
+    <tr><td>Qué se comparte</td><td>Atributos y métodos ya hechos</td><td>Los métodos que hay que tener</td></tr>
+    <tr><td>Cuántas por clase, en Java</td><td>Una</td><td>Las que quieras</td></tr>
+    <tr><td>En Java</td><td><code>extends</code></td><td><code>implements</code></td></tr>
+  </table></div>
+
+  <h2 id="como-queda-en-java">Cómo queda en Java</h2>
+  <pre data-lenguaje="java"><code>public class Perro extends Mascota {
+
+  private String numChip;
+}</code></pre>
+  <pre data-lenguaje="java"><code>public class Producto implements Facturable {
+
+  private String codigo;
+  private double precio;
+
+  @Override
+  public double getImporte() {
+    return precio;
+  }
+}</code></pre>
+  <p>Cómo se usan las subclases dentro de un programa está en <a href="/guia-java/herencia/">herencia e interfaces en Java</a>.</p>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-eventos">
+    <h3>Ejercicio 4.1 · Conciertos y obras de teatro</h3>
+    <p>Una empresa organiza conciertos y obras de teatro. De los dos se guarda el título, la fecha y el precio, y los dos se pueden cancelar. De los conciertos interesa además el grupo y el telonero, que se puede poner más tarde. De las obras, el director y el número de actos.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/ejercicio-eventos.svg" width="550" height="333" alt="Herencia: Concierto y ObraTeatro salen de Evento" loading="lazy"></figure>
+        <p>El enunciado no nombra la superclase. Se le pone un nombre que valga para las dos: un concierto <b>es un</b> evento y una obra de teatro también. <code>ponerTelonero</code> va en <code>Concierto</code>, porque una obra no tiene.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-herencia-o-que">
+    <h3>Ejercicio 4.2 · ¿Herencia, interfaz o atributo?</h3>
+    <ol>
+      <li>Los coches y las motos tienen matrícula y marca. De las motos se guarda la cilindrada y de los coches, el número de puertas.</li>
+      <li>Los clientes pueden ser VIP. La única diferencia es que tienen un descuento.</li>
+      <li>Las fotos y los documentos se pueden imprimir. Por lo demás, no tienen nada que ver.</li>
+      <li>Un pedido está pendiente, enviado o entregado.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ol>
+          <li><b>Herencia.</b> Hay datos comunes y cada tipo tiene uno propio. La superclase puede ser <code>Vehiculo</code>.</li>
+          <li><b>Atributo.</b> Con <code>descuento: double</code> en <code>Cliente</code> basta. Los que no son VIP tienen un 0.</li>
+          <li><b>Interfaz.</b> Comparten algo que se puede hacer con ellos: <code>Imprimible</code>, con un método <code>imprimir()</code>.</li>
+          <li><b>Atributo.</b> El pedido va cambiando de estado, y un objeto no puede cambiar de clase.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-diagrama-de-clases/agregacion-y-composicion/"><small>← Anterior</small>Agregación y composición</a>
+    <a class="siguiente" href="/guia-diagrama-de-clases/clase-asociativa/"><small>Siguiente →</small>Clase asociativa</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Diagrama de clases UML con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

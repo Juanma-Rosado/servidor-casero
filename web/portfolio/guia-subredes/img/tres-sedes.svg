@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-84.82 -148 860 319" width="860" height="319" role="img">
+<title>Empresa con tres sedes: R1 en la central une Internet, la sede norte por R2 y la sede sur por R3</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .red { fill: #efe6d8; }
+  .subred { fill: #e9bfb0; }
+  .host { fill: #fdfcf9; }
+  .libre { fill: #fdfcf9; stroke-dasharray: 4 3; }
+  .nombre { font-weight: bold; }
+  .numero { fill: #b0442a; font-weight: bold; }
+  .cifra { font-family: Consolas, 'DejaVu Sans Mono', monospace; }
+  .senal { stroke: #b0442a; stroke-width: 1.2; }
+</style>
+<rect x="-84.82" y="-148" width="860" height="319" style="fill: #fdfcf9; stroke: none"/>
+<line x1="66.82" y1="0" x2="226" y2="0"/>
+<line x1="274" y1="0" x2="476" y2="0"/>
+<line x1="524" y1="0" x2="623.18" y2="0"/>
+<line x1="274" y1="128" x2="364.6" y2="128"/>
+<line x1="250" y1="-80" x2="250" y2="-24"/>
+<line x1="250" y1="24" x2="250" y2="104"/>
+<rect class="libre" x="-66.82" y="-25" width="133.64" height="50"/>
+<circle class="subred" cx="250" cy="0" r="24"/>
+<circle class="subred" cx="500" cy="0" r="24"/>
+<circle class="subred" cx="250" cy="128" r="24"/>
+<rect class="red" x="183.18" y="-130" width="133.64" height="50"/>
+<rect class="red" x="623.18" y="-25" width="133.64" height="50"/>
+<rect class="red" x="364.6" y="103" width="150.8" height="50"/>
+<text x="0" y="-4" text-anchor="middle" font-size="13" class="nombre">Internet</text>
+<text x="0" y="14" text-anchor="middle" font-size="13">203.0.113.0/30</text>
+<text x="250" y="5" text-anchor="middle" font-size="14" class="nombre">R1</text>
+<text x="500" y="5" text-anchor="middle" font-size="14" class="nombre">R2</text>
+<text x="250" y="133" text-anchor="middle" font-size="14" class="nombre">R3</text>
+<text x="250" y="-109" text-anchor="middle" font-size="13" class="nombre">Central</text>
+<text x="250" y="-91" text-anchor="middle" font-size="13">172.16.20.0/24</text>
+<text x="690" y="-4" text-anchor="middle" font-size="13" class="nombre">Norte</text>
+<text x="690" y="14" text-anchor="middle" font-size="13">172.16.21.0/25</text>
+<text x="440" y="124" text-anchor="middle" font-size="13" class="nombre">Sur</text>
+<text x="440" y="142" text-anchor="middle" font-size="13">172.16.21.128/26</text>
+<text x="71.82" y="-6" text-anchor="start" font-size="13" class="numero">.1</text>
+<text x="221" y="-6" text-anchor="end" font-size="13" class="numero">.2</text>
+<text x="375" y="-24" text-anchor="middle" font-size="13">172.16.21.192/30</text>
+<text x="279" y="-6" text-anchor="start" font-size="13" class="numero">.193</text>
+<text x="471" y="-6" text-anchor="end" font-size="13" class="numero">.194</text>
+<text x="529" y="-6" text-anchor="start" font-size="13" class="numero">.1</text>
+<text x="618.18" y="-6" text-anchor="end" font-size="13" class="numero"></text>
+<text x="279" y="122" text-anchor="start" font-size="13" class="numero">.129</text>
+<text x="359.6" y="122" text-anchor="end" font-size="13" class="numero"></text>
+<text x="258" y="-34" text-anchor="start" font-size="13" class="numero">.1</text>
+<text x="258" y="40" text-anchor="start" font-size="13" class="numero">.197</text>
+<text x="258" y="97" text-anchor="start" font-size="13" class="numero">.198</text>
+<text x="258" y="69" text-anchor="start" font-size="13">172.16.21.196/30</text>
+</svg>

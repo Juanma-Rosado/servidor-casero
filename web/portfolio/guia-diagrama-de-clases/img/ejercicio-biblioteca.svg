@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-131.635 -18 651 516" width="651" height="516" role="img">
+<title>Biblioteca: Autor escribe Libro, Libro se compone de Ejemplar, y Prestamo une Ejemplar y Socio</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .cabecera { fill: #efe6d8; }
+  .hueco { fill: #fdfcf9; }
+  .nombre { font-weight: bold; }
+  .numero { fill: #b0442a; font-weight: bold; }
+  .cursiva { font-style: italic; }
+  .aviso { stroke: #b0442a; stroke-width: 1.2; }
+</style>
+<rect x="-131.635" y="-18" width="651" height="516" style="fill: #fdfcf9; stroke: none"/>
+<polyline points="68.07,48 340.965,48"/>
+<polyline points="400,97.6 400,172"/>
+<polyline points="113.635,226 298.455,226"/>
+<polyline points="0,300 0,382"/>
+<rect class="hueco" x="-68.07" y="0" width="136.14" height="97.6"/>
+<rect class="cabecera" x="-68.07" y="0" width="136.14" height="32"/>
+<line x1="-68.07" y1="80" x2="68.07" y2="80"/>
+<rect class="hueco" x="340.965" y="0" width="118.07" height="97.6"/>
+<rect class="cabecera" x="340.965" y="0" width="118.07" height="32"/>
+<line x1="340.965" y1="80" x2="459.035" y2="80"/>
+<rect class="hueco" x="298.455" y="172" width="203.09" height="109"/>
+<rect class="cabecera" x="298.455" y="172" width="203.09" height="32"/>
+<line x1="298.455" y1="252" x2="501.545" y2="252"/>
+<rect class="hueco" x="-113.635" y="172" width="227.27" height="128"/>
+<rect class="cabecera" x="-113.635" y="172" width="227.27" height="32"/>
+<line x1="-113.635" y1="252" x2="113.635" y2="252"/>
+<rect class="hueco" x="-68.07" y="382" width="136.14" height="97.6"/>
+<rect class="cabecera" x="-68.07" y="382" width="136.14" height="32"/>
+<line x1="-68.07" y1="462" x2="68.07" y2="462"/>
+<polygon class="lleno" points="400,97.6 393.5,108.6 400,119.6 406.5,108.6"/>
+<text x="0" y="21" text-anchor="middle" font-size="14" class="nombre">Autor</text>
+<text x="-58.07" y="50" text-anchor="start" font-size="13">- nombre: String</text>
+<text x="-58.07" y="69" text-anchor="start" font-size="13">- pais: String</text>
+<text x="400" y="21" text-anchor="middle" font-size="14" class="nombre">Libro</text>
+<text x="350.965" y="50" text-anchor="start" font-size="13">- isbn: String</text>
+<text x="350.965" y="69" text-anchor="start" font-size="13">- titulo: String</text>
+<text x="400" y="193" text-anchor="middle" font-size="14" class="nombre">Ejemplar</text>
+<text x="308.455" y="222" text-anchor="start" font-size="13">- codigo: String</text>
+<text x="308.455" y="241" text-anchor="start" font-size="13">- estado: String</text>
+<text x="308.455" y="270" text-anchor="start" font-size="13">+ estaPrestado(): boolean</text>
+<text x="0" y="193" text-anchor="middle" font-size="14" class="nombre">Prestamo</text>
+<text x="-103.635" y="222" text-anchor="start" font-size="13">- fechaPrestamo: Date</text>
+<text x="-103.635" y="241" text-anchor="start" font-size="13">- fechaDevolucion: Date</text>
+<text x="-103.635" y="270" text-anchor="start" font-size="13">+ devolver(fecha: Date): void</text>
+<text x="-103.635" y="289" text-anchor="start" font-size="13">+ calcularRetraso(): int</text>
+<text x="0" y="403" text-anchor="middle" font-size="14" class="nombre">Socio</text>
+<text x="-58.07" y="432" text-anchor="start" font-size="13">- numero: int</text>
+<text x="-58.07" y="451" text-anchor="start" font-size="13">- nombre: String</text>
+<text x="75.07" y="66" text-anchor="start" font-size="13" class="numero">1..*</text>
+<text x="333.965" y="66" text-anchor="end" font-size="13" class="numero">1..*</text>
+<text x="204.517" y="39" text-anchor="middle" font-size="13">escribe</text>
+<text x="411" y="116.6" text-anchor="start" font-size="13" class="numero">1</text>
+<text x="411" y="162" text-anchor="start" font-size="13" class="numero">1..*</text>
+<text x="120.635" y="244" text-anchor="start" font-size="13" class="numero">0..*</text>
+<text x="291.455" y="244" text-anchor="end" font-size="13" class="numero">1</text>
+<text x="11" y="319" text-anchor="start" font-size="13" class="numero">0..*</text>
+<text x="11" y="372" text-anchor="start" font-size="13" class="numero">1</text>
+</svg>

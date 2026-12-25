@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -18 692 112" width="692" height="112" role="img">
+<title>La red 192.168.10.0/24 dividida en ocho subredes /27: se usan cinco y quedan tres libres</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .red { fill: #efe6d8; }
+  .subred { fill: #e9bfb0; }
+  .host { fill: #fdfcf9; }
+  .libre { fill: #fdfcf9; stroke-dasharray: 4 3; }
+  .nombre { font-weight: bold; }
+  .numero { fill: #b0442a; font-weight: bold; }
+  .cifra { font-family: Consolas, 'DejaVu Sans Mono', monospace; }
+  .senal { stroke: #b0442a; stroke-width: 1.2; }
+</style>
+<rect x="-18" y="-18" width="692" height="112" style="fill: #fdfcf9; stroke: none"/>
+<rect class="red" x="0" y="0" width="82" height="48"/>
+<rect class="red" x="82" y="0" width="82" height="48"/>
+<rect class="red" x="164" y="0" width="82" height="48"/>
+<rect class="red" x="246" y="0" width="82" height="48"/>
+<rect class="red" x="328" y="0" width="82" height="48"/>
+<rect class="libre" x="410" y="0" width="82" height="48"/>
+<rect class="libre" x="492" y="0" width="82" height="48"/>
+<rect class="libre" x="574" y="0" width="82" height="48"/>
+<text x="41" y="20" text-anchor="middle" font-size="13" class="nombre">.0</text>
+<text x="41" y="38" text-anchor="middle" font-size="13">30 hosts</text>
+<text x="123" y="20" text-anchor="middle" font-size="13" class="nombre">.32</text>
+<text x="123" y="38" text-anchor="middle" font-size="13">30 hosts</text>
+<text x="205" y="20" text-anchor="middle" font-size="13" class="nombre">.64</text>
+<text x="205" y="38" text-anchor="middle" font-size="13">30 hosts</text>
+<text x="287" y="20" text-anchor="middle" font-size="13" class="nombre">.96</text>
+<text x="287" y="38" text-anchor="middle" font-size="13">30 hosts</text>
+<text x="369" y="20" text-anchor="middle" font-size="13" class="nombre">.128</text>
+<text x="369" y="38" text-anchor="middle" font-size="13">30 hosts</text>
+<text x="451" y="20" text-anchor="middle" font-size="13" class="nombre">.160</text>
+<text x="451" y="38" text-anchor="middle" font-size="13">30 hosts</text>
+<text x="533" y="20" text-anchor="middle" font-size="13" class="nombre">.192</text>
+<text x="533" y="38" text-anchor="middle" font-size="13">30 hosts</text>
+<text x="615" y="20" text-anchor="middle" font-size="13" class="nombre">.224</text>
+<text x="615" y="38" text-anchor="middle" font-size="13">30 hosts</text>
+<text x="205" y="72" text-anchor="middle" font-size="13">las 5 que se piden</text>
+<text x="533" y="72" text-anchor="middle" font-size="13">3 libres</text>
+</svg>

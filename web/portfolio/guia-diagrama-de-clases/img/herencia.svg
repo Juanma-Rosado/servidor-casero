@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-228.145 -18 460 285" width="460" height="285" role="img">
+<title>Herencia: Perro y Ave salen de Mascota, que tiene lo común a las dos</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .cabecera { fill: #efe6d8; }
+  .hueco { fill: #fdfcf9; }
+  .nombre { font-weight: bold; }
+  .numero { fill: #b0442a; font-weight: bold; }
+  .cursiva { font-style: italic; }
+  .aviso { stroke: #b0442a; stroke-width: 1.2; }
+</style>
+<rect x="-228.145" y="-18" width="460" height="285" style="fill: #fdfcf9; stroke: none"/>
+<polyline points="0,124 0,143 -100,143 -100,170"/>
+<polyline points="0,124 0,143 100,143 100,170"/>
+<rect class="hueco" x="-106.907" y="0" width="213.815" height="109"/>
+<rect class="cabecera" x="-106.907" y="0" width="213.815" height="32"/>
+<line x1="-106.907" y1="80" x2="106.907" y2="80"/>
+<rect class="hueco" x="-171.645" y="170" width="143.29" height="78.6"/>
+<rect class="cabecera" x="-171.645" y="170" width="143.29" height="32"/>
+<line x1="-171.645" y1="231" x2="-28.355" y2="231"/>
+<rect class="hueco" x="24.715" y="170" width="150.57" height="78.6"/>
+<rect class="cabecera" x="24.715" y="170" width="150.57" height="32"/>
+<line x1="24.715" y1="231" x2="175.285" y2="231"/>
+<polygon class="hueco" points="0,109 9,124 -9,124"/>
+<text x="0" y="21" text-anchor="middle" font-size="14" class="nombre">Mascota</text>
+<text x="-96.9075" y="50" text-anchor="start" font-size="13">- nombre: String</text>
+<text x="-96.9075" y="69" text-anchor="start" font-size="13">- peso: double</text>
+<text x="-96.9075" y="98" text-anchor="start" font-size="13">+ pesar(kilos: double): void</text>
+<text x="-100" y="191" text-anchor="middle" font-size="14" class="nombre">Perro</text>
+<text x="-161.645" y="220" text-anchor="start" font-size="13">- numChip: String</text>
+<text x="100" y="191" text-anchor="middle" font-size="14" class="nombre">Ave</text>
+<text x="34.715" y="220" text-anchor="start" font-size="13">- numAnilla: String</text>
+</svg>

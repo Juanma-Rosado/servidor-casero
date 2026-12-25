@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -18 616 104" width="616" height="104" role="img">
+<title>Una dirección IPv6 tiene 8 grupos de 4 cifras hexadecimales: los 4 primeros son la red y los 4 últimos, el host</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .red { fill: #efe6d8; }
+  .subred { fill: #e9bfb0; }
+  .host { fill: #fdfcf9; }
+  .libre { fill: #fdfcf9; stroke-dasharray: 4 3; }
+  .nombre { font-weight: bold; }
+  .numero { fill: #b0442a; font-weight: bold; }
+  .cifra { font-family: Consolas, 'DejaVu Sans Mono', monospace; }
+  .senal { stroke: #b0442a; stroke-width: 1.2; }
+</style>
+<rect x="-18" y="-18" width="616" height="104" style="fill: #fdfcf9; stroke: none"/>
+<polyline points="1,40 1,47 283,47 283,40"/>
+<polyline points="297,40 297,47 579,47 579,40"/>
+<rect class="red" x="0" y="0" width="62" height="34"/>
+<rect class="red" x="74" y="0" width="62" height="34"/>
+<rect class="red" x="148" y="0" width="62" height="34"/>
+<rect class="red" x="222" y="0" width="62" height="34"/>
+<rect class="host" x="296" y="0" width="62" height="34"/>
+<rect class="host" x="370" y="0" width="62" height="34"/>
+<rect class="host" x="444" y="0" width="62" height="34"/>
+<rect class="host" x="518" y="0" width="62" height="34"/>
+<text class="cifra" x="31" y="22" text-anchor="middle" font-size="16">2001</text>
+<text x="68" y="22" text-anchor="middle" font-size="14" class="nombre">:</text>
+<text class="cifra" x="105" y="22" text-anchor="middle" font-size="16">0db8</text>
+<text x="142" y="22" text-anchor="middle" font-size="14" class="nombre">:</text>
+<text class="cifra" x="179" y="22" text-anchor="middle" font-size="16">0000</text>
+<text x="216" y="22" text-anchor="middle" font-size="14" class="nombre">:</text>
+<text class="cifra" x="253" y="22" text-anchor="middle" font-size="16">0a10</text>
+<text x="290" y="22" text-anchor="middle" font-size="14" class="nombre">:</text>
+<text class="cifra" x="327" y="22" text-anchor="middle" font-size="16">0000</text>
+<text x="364" y="22" text-anchor="middle" font-size="14" class="nombre">:</text>
+<text class="cifra" x="401" y="22" text-anchor="middle" font-size="16">0000</text>
+<text x="438" y="22" text-anchor="middle" font-size="14" class="nombre">:</text>
+<text class="cifra" x="475" y="22" text-anchor="middle" font-size="16">0000</text>
+<text x="512" y="22" text-anchor="middle" font-size="14" class="nombre">:</text>
+<text class="cifra" x="549" y="22" text-anchor="middle" font-size="16">0025</text>
+<text x="142" y="64" text-anchor="middle" font-size="13">64 bits de red</text>
+<text x="438" y="64" text-anchor="middle" font-size="13">64 bits de host</text>
+</svg>

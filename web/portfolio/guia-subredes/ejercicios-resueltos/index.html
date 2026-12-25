@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejercicios de subredes y VLSM resueltos paso a paso</title>
+<meta name="description" content="Nueve ejercicios de subredes resueltos paso a paso: red y broadcast, dividir una red, VLSM, encontrar fallos, IPv6 y una empresa entera con sus rutas.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-subredes/ejercicios-resueltos/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Ejercicios de subredes y VLSM resueltos paso a paso">
+<meta property="og:description" content="Nueve ejercicios de subredes resueltos paso a paso: red y broadcast, dividir una red, VLSM, encontrar fallos, IPv6 y una empresa entera con sus rutas.">
+<meta property="og:url" content="https://juanmarosado.com/guia-subredes/ejercicios-resueltos/">
+<meta property="og:image" content="https://juanmarosado.com/guia-subredes/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: subredes y VLSM paso a paso, con calculadora y ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Ejercicios de subredes y VLSM resueltos paso a paso",
+      "description": "Nueve ejercicios de subredes resueltos paso a paso: red y broadcast, dividir una red, VLSM, encontrar fallos, IPv6 y una empresa entera con sus rutas.",
+      "image": "https://juanmarosado.com/guia-subredes/img/og.png",
+      "url": "https://juanmarosado.com/guia-subredes/ejercicios-resueltos/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-subredes/ejercicios-resueltos/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Subredes y VLSM",
+          "item": "https://juanmarosado.com/guia-subredes/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Ejercicios resueltos",
+          "item": "https://juanmarosado.com/guia-subredes/ejercicios-resueltos/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-subredes/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Ejercicios resueltos</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Subredes y VLSM</p>
+    <p class="lateral__subtitulo">Con calculadora y ejercicios</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-subredes/"><span class="numero">00</span><span>Qué son y pasos</span></a></li>
+      <li><a href="/guia-subredes/direccion-de-red-y-broadcast/"><span class="numero">01</span><span>Dirección de red y broadcast</span></a></li>
+      <li><a href="/guia-subredes/tabla-cidr/"><span class="numero">02</span><span>Tabla CIDR</span></a></li>
+      <li><a href="/guia-subredes/clases-de-direcciones-ip/"><span class="numero">03</span><span>Clases de direcciones IP</span></a></li>
+      <li><a href="/guia-subredes/dividir-una-red/"><span class="numero">04</span><span>Dividir una red</span></a></li>
+      <li><a href="/guia-subredes/vlsm/"><span class="numero">05</span><span>VLSM</span></a></li>
+      <li><a href="/guia-subredes/enrutamiento-estatico/"><span class="numero">06</span><span>Enrutamiento estático</span></a></li>
+      <li><a href="/guia-subredes/ipv6/"><span class="numero">07</span><span>Direcciones IPv6</span></a></li>
+      <li><a href="/guia-subredes/ejercicios-resueltos/" aria-current="page"><span class="numero">08</span><span>Ejercicios resueltos</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#con-una-direccion">Con una dirección</a></li>
+          <li><a href="#ej-tres-direcciones">8.1 · Tres direcciones</a></li>
+          <li><a href="#ej-sin-router">8.2 · ¿Se ven sin router?</a></li>
+          <li><a href="#dividir-una-red">Dividir una red</a></li>
+          <li><a href="#ej-diez-aulas">8.3 · Diez aulas</a></li>
+          <li><a href="#ej-doce-hosts">8.4 · Subredes de 12 hosts</a></li>
+          <li><a href="#vlsm">VLSM</a></li>
+          <li><a href="#ej-hotel">8.5 · La red de un hotel</a></li>
+          <li><a href="#ej-supermercados">8.6 · Subredes de más de 254 hosts</a></li>
+          <li><a href="#ej-tres-fallos">8.7 · Tres fallos</a></li>
+          <li><a href="#ipv6">IPv6</a></li>
+          <li><a href="#ej-subredes-ipv6">8.8 · Subredes IPv6</a></li>
+          <li><a href="#todo-junto">Todo junto</a></li>
+          <li><a href="#ej-tres-sedes">8.9 · Una empresa con tres sedes</a></li>
+        </ol></li>
+      <li><a href="/guia-subredes/calculadora/"><span class="numero">09</span><span>Calculadora</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-subredes/">Subredes y VLSM</a> › Ejercicios resueltos</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 8</p>
+  <h1>Ejercicios de subredes y VLSM resueltos</h1>
+  <p class="entradilla">Van de menos a más. Hazlos en papel antes de abrir la solución. Si no te sale igual, busca el primer paso en el que cambia.</p>
+
+  <h2 id="con-una-direccion">Con una dirección</h2>
+  <section class="ejercicio" id="ej-tres-direcciones">
+    <h3>Ejercicio 8.1 · Tres direcciones</h3>
+    <p>Saca la red, el rango, el broadcast y los hosts de <b>192.168.77.140/27</b>, de <b>10.200.33.7</b> con máscara <b>255.255.254.0</b> y de <b>172.19.250.3/18</b>.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ul>
+          <li><b>La /27</b> tiene 5 bits de host y va de 32 en 32: 128 ≤ 140 &lt; 160.</li>
+          <li><b>255.255.254.0 es /23.</b> En el tercer número queda 1 bit de host y va de 2 en 2: 32 ≤ 33 &lt; 34.</li>
+          <li><b>La /18</b> deja 6 bits en el tercer número y va de 64 en 64: 192 ≤ 250. Es la última.</li>
+        </ul>
+        <div class="tabla"><table>
+          <tr><th>IP</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th><th>Hosts</th></tr>
+          <tr><td>192.168.77.140</td><td>192.168.77.128/27</td><td>192.168.77.129</td><td>192.168.77.158</td><td>192.168.77.159</td><td>30</td></tr>
+          <tr><td>10.200.33.7</td><td>10.200.32.0/23</td><td>10.200.32.1</td><td>10.200.33.254</td><td>10.200.33.255</td><td>510</td></tr>
+          <tr><td>172.19.250.3</td><td>172.19.192.0/18</td><td>172.19.192.1</td><td>172.19.255.254</td><td>172.19.255.255</td><td>16.382</td></tr>
+        </table></div>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-sin-router">
+    <h3>Ejercicio 8.2 · ¿Se ven sin router?</h3>
+    <ol>
+      <li>192.168.1.30/27 y 192.168.1.33/27</li>
+      <li>10.1.15.200/20 y 10.1.2.7/20</li>
+      <li>172.16.64.1/18 y 172.16.127.254/18</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ol>
+          <li><b>No.</b> El 30 está en la red 192.168.1.0 y el 33, en la 192.168.1.32.</li>
+          <li><b>Sí.</b> Con /20 el tercer número va de 16 en 16. El 15 y el 2 están entre 0 y 16, así que los dos son de la 10.1.0.0.</li>
+          <li><b>Sí.</b> Con /18 va de 64 en 64. Son la primera y la última IP de la 172.16.64.0.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <h2 id="dividir-una-red">Dividir una red</h2>
+  <section class="ejercicio" id="ej-diez-aulas">
+    <h3>Ejercicio 8.3 · Diez aulas</h3>
+    <p>Un centro tiene la red <b>172.30.0.0</b> y quiere una subred para cada una de sus 10 aulas. Haz la tabla completa.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>Es de clase B, así que se parte de /16. 2<sup>3</sup> = 8 no llega a 10 y 2<sup>4</sup> = 16 sí. La máscara es <b>/20</b>, 255.255.240.0. En el tercer número quedan 4 bits de host y va de 16 en 16. En cada aula caben 2<sup>12</sup> − 2 = 4094 hosts.</p>
+        <div class="tabla"><table>
+          <tr><th>Aula</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
+          <tr><td>1</td><td>172.30.0.0/20</td><td>172.30.0.1</td><td>172.30.15.254</td><td>172.30.15.255</td></tr>
+          <tr><td>2</td><td>172.30.16.0/20</td><td>172.30.16.1</td><td>172.30.31.254</td><td>172.30.31.255</td></tr>
+          <tr><td>3</td><td>172.30.32.0/20</td><td>172.30.32.1</td><td>172.30.47.254</td><td>172.30.47.255</td></tr>
+          <tr><td>4</td><td>172.30.48.0/20</td><td>172.30.48.1</td><td>172.30.63.254</td><td>172.30.63.255</td></tr>
+          <tr><td>5</td><td>172.30.64.0/20</td><td>172.30.64.1</td><td>172.30.79.254</td><td>172.30.79.255</td></tr>
+          <tr><td>6</td><td>172.30.80.0/20</td><td>172.30.80.1</td><td>172.30.95.254</td><td>172.30.95.255</td></tr>
+          <tr><td>7</td><td>172.30.96.0/20</td><td>172.30.96.1</td><td>172.30.111.254</td><td>172.30.111.255</td></tr>
+          <tr><td>8</td><td>172.30.112.0/20</td><td>172.30.112.1</td><td>172.30.127.254</td><td>172.30.127.255</td></tr>
+          <tr><td>9</td><td>172.30.128.0/20</td><td>172.30.128.1</td><td>172.30.143.254</td><td>172.30.143.255</td></tr>
+          <tr><td>10</td><td>172.30.144.0/20</td><td>172.30.144.1</td><td>172.30.159.254</td><td>172.30.159.255</td></tr>
+        </table></div>
+        <p>Quedan 6 subredes libres, de la 172.30.160.0 en adelante.</p>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-doce-hosts">
+    <h3>Ejercicio 8.4 · Subredes de 12 hosts</h3>
+    <p>Divide la <b>192.168.15.0/24</b> en subredes de 12 hosts. ¿Cuántas salen? ¿En cuál está la 192.168.15.100?</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>2<sup>3</sup> − 2 = 6 no llega y 2<sup>4</sup> − 2 = 14 sí. Con 4 bits de host la máscara es <b>/28</b>. Quedan 4 bits para subredes, así que salen <b>16</b>, de 16 en 16.</p>
+        <p>El 100 está entre 96 y 112. Es la <b>192.168.15.96/28</b>, y es la número 7: 0, 16, 32, 48, 64, 80 y 96. Su broadcast es la 192.168.15.111.</p>
+      </div>
+    </details>
+  </section>
+
+  <h2 id="vlsm">VLSM</h2>
+  <section class="ejercicio" id="ej-hotel">
+    <h3>Ejercicio 8.5 · La red de un hotel</h3>
+    <p>Un hotel tiene la <b>10.0.50.0/24</b>. Necesita una subred para las cámaras (40 hosts), otra para dirección (5), otra para las habitaciones (100), otra para recepción (12) y un enlace entre dos routers.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>Lo primero es ordenarlas: 100, 40, 12, 5 y 2.</p>
+        <div class="tabla"><table>
+          <tr><th>Subred</th><th>Piden</th><th>Caben</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
+          <tr><td>Habitaciones</td><td>100</td><td>126</td><td>10.0.50.0/25</td><td>10.0.50.1</td><td>10.0.50.126</td><td>10.0.50.127</td></tr>
+          <tr><td>Cámaras</td><td>40</td><td>62</td><td>10.0.50.128/26</td><td>10.0.50.129</td><td>10.0.50.190</td><td>10.0.50.191</td></tr>
+          <tr><td>Recepción</td><td>12</td><td>14</td><td>10.0.50.192/28</td><td>10.0.50.193</td><td>10.0.50.206</td><td>10.0.50.207</td></tr>
+          <tr><td>Dirección</td><td>5</td><td>6</td><td>10.0.50.208/29</td><td>10.0.50.209</td><td>10.0.50.214</td><td>10.0.50.215</td></tr>
+          <tr><td>Enlace</td><td>2</td><td>2</td><td>10.0.50.216/30</td><td>10.0.50.217</td><td>10.0.50.218</td><td>10.0.50.219</td></tr>
+        </table></div>
+        <p>Quedan 36 direcciones libres, de la 220 a la 255.</p>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-supermercados">
+    <h3>Ejercicio 8.6 · Subredes de más de 254 hosts</h3>
+    <p>Una cadena de supermercados tiene la <b>172.16.8.0/21</b>. Necesita subredes para las tiendas (900 hosts), el almacén (450), las oficinas (200), las cámaras (100) y las cajas (60), y dos enlaces.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>Una /21 tiene 2048 direcciones, y el tercer número va del 8 al 15. Las tiendas necesitan 10 bits de host y se llevan cuatro de esos números. El almacén necesita 9 y se lleva dos.</p>
+        <div class="tabla"><table>
+          <tr><th>Subred</th><th>Piden</th><th>Caben</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
+          <tr><td>Tiendas</td><td>900</td><td>1022</td><td>172.16.8.0/22</td><td>172.16.8.1</td><td>172.16.11.254</td><td>172.16.11.255</td></tr>
+          <tr><td>Almacén</td><td>450</td><td>510</td><td>172.16.12.0/23</td><td>172.16.12.1</td><td>172.16.13.254</td><td>172.16.13.255</td></tr>
+          <tr><td>Oficinas</td><td>200</td><td>254</td><td>172.16.14.0/24</td><td>172.16.14.1</td><td>172.16.14.254</td><td>172.16.14.255</td></tr>
+          <tr><td>Cámaras</td><td>100</td><td>126</td><td>172.16.15.0/25</td><td>172.16.15.1</td><td>172.16.15.126</td><td>172.16.15.127</td></tr>
+          <tr><td>Cajas</td><td>60</td><td>62</td><td>172.16.15.128/26</td><td>172.16.15.129</td><td>172.16.15.190</td><td>172.16.15.191</td></tr>
+          <tr><td>Enlace 1</td><td>2</td><td>2</td><td>172.16.15.192/30</td><td>172.16.15.193</td><td>172.16.15.194</td><td>172.16.15.195</td></tr>
+          <tr><td>Enlace 2</td><td>2</td><td>2</td><td>172.16.15.196/30</td><td>172.16.15.197</td><td>172.16.15.198</td><td>172.16.15.199</td></tr>
+        </table></div>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-tres-fallos">
+    <h3>Ejercicio 8.7 · Tres fallos</h3>
+    <p>En este reparto de la <b>192.168.60.0/24</b> hay tres errores. Encuéntralos y hazlo bien.</p>
+    <div class="tabla"><table>
+      <tr><th>Subred</th><th>Hosts</th><th>Red que ha puesto</th><th>IP de los routers</th></tr>
+      <tr><td>Ventas</td><td>70</td><td>192.168.60.0/26</td><td>192.168.60.1</td></tr>
+      <tr><td>Taller</td><td>30</td><td>192.168.60.64/27</td><td>192.168.60.65</td></tr>
+      <tr><td>Oficina</td><td>10</td><td>192.168.60.100/28</td><td>192.168.60.101</td></tr>
+      <tr><td>Enlace</td><td>2</td><td>192.168.60.120/30</td><td>192.168.60.120 y 192.168.60.121</td></tr>
+    </table></div>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ol>
+          <li><b>En ventas no caben.</b> Una /26 tiene 62 hosts y hacen falta 70. Tiene que ser /25.</li>
+          <li><b>La oficina no empieza donde toca.</b> Una /28 va de 16 en 16, y 100 no es múltiplo de 16.</li>
+          <li><b>En el enlace se ha usado la dirección de red.</b> La 192.168.60.120 es la red. Los routers tendrían que llevar la 121 y la 122.</li>
+        </ol>
+        <p>Como ventas pasa a ocupar más, hay que mover todas las demás:</p>
+        <div class="tabla"><table>
+          <tr><th>Subred</th><th>Piden</th><th>Caben</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
+          <tr><td>Ventas</td><td>70</td><td>126</td><td>192.168.60.0/25</td><td>192.168.60.1</td><td>192.168.60.126</td><td>192.168.60.127</td></tr>
+          <tr><td>Taller</td><td>30</td><td>30</td><td>192.168.60.128/27</td><td>192.168.60.129</td><td>192.168.60.158</td><td>192.168.60.159</td></tr>
+          <tr><td>Oficina</td><td>10</td><td>14</td><td>192.168.60.160/28</td><td>192.168.60.161</td><td>192.168.60.174</td><td>192.168.60.175</td></tr>
+          <tr><td>Enlace</td><td>2</td><td>2</td><td>192.168.60.176/30</td><td>192.168.60.177</td><td>192.168.60.178</td><td>192.168.60.179</td></tr>
+        </table></div>
+      </div>
+    </details>
+  </section>
+
+  <h2 id="ipv6">IPv6</h2>
+  <section class="ejercicio" id="ej-subredes-ipv6">
+    <h3>Ejercicio 8.8 · Subredes IPv6</h3>
+    <p>A una empresa le dan la <b>2001:db8:abcd::/48</b>. Escribe las tres primeras subredes /64, la décima y la número 17.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <pre class="salida"><code>1    2001:db8:abcd::/64
+2    2001:db8:abcd:1::/64
+3    2001:db8:abcd:2::/64
+10   2001:db8:abcd:9::/64
+17   2001:db8:abcd:10::/64</code></pre>
+        <p>La primera es la 0, por eso la décima es la 9. La 17 es la 16, que en hexadecimal se escribe <code>10</code>. Entre medias van de la <code>a</code> a la <code>f</code>.</p>
+      </div>
+    </details>
+  </section>
+
+  <h2 id="todo-junto">Todo junto</h2>
+  <section class="ejercicio" id="ej-tres-sedes">
+    <h3>Ejercicio 8.9 · Una empresa con tres sedes</h3>
+    <p>Una empresa tiene la red <b>172.16.20.0/23</b>. En la central hay 200 hosts, en la sede norte 100 y en la sur 50. El router de la central, R1, está unido con un cable a R2, el de la norte, y con otro a R3, el de la sur.</p>
+    <p>La salida a Internet está en R1. El operador le ha dado la IP 203.0.113.2/30 y su router es el 203.0.113.1.</p>
+    <p>Haz el reparto con VLSM y las tablas de los tres routers.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p><b>El reparto.</b> Una /23 son dos números enteros, el 20 y el 21. La central se queda con el 20.</p>
+        <div class="tabla"><table>
+          <tr><th>Subred</th><th>Piden</th><th>Caben</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
+          <tr><td>Central</td><td>200</td><td>254</td><td>172.16.20.0/24</td><td>172.16.20.1</td><td>172.16.20.254</td><td>172.16.20.255</td></tr>
+          <tr><td>Norte</td><td>100</td><td>126</td><td>172.16.21.0/25</td><td>172.16.21.1</td><td>172.16.21.126</td><td>172.16.21.127</td></tr>
+          <tr><td>Sur</td><td>50</td><td>62</td><td>172.16.21.128/26</td><td>172.16.21.129</td><td>172.16.21.190</td><td>172.16.21.191</td></tr>
+          <tr><td>R1 con R2</td><td>2</td><td>2</td><td>172.16.21.192/30</td><td>172.16.21.193</td><td>172.16.21.194</td><td>172.16.21.195</td></tr>
+          <tr><td>R1 con R3</td><td>2</td><td>2</td><td>172.16.21.196/30</td><td>172.16.21.197</td><td>172.16.21.198</td><td>172.16.21.199</td></tr>
+        </table></div>
+        <figure class="diagrama"><img src="/guia-subredes/img/tres-sedes.svg" width="860" height="319" alt="R1 une Internet, la central, R2 y R3. De R2 cuelga la sede norte y de R3, la sede sur" loading="lazy"></figure>
+        <p><b>Las rutas.</b> Solo escribo las que hay que añadir, porque las redes conectadas ya las conoce cada router.</p>
+        <div class="tabla"><table>
+          <tr><th>Router</th><th>Destino</th><th>Siguiente salto</th><th>Para llegar a</th></tr>
+          <tr><td>R1</td><td>172.16.21.0/25</td><td>172.16.21.194</td><td>Norte</td></tr>
+          <tr><td>R1</td><td>172.16.21.128/26</td><td>172.16.21.198</td><td>Sur</td></tr>
+          <tr><td>R1</td><td>0.0.0.0/0</td><td>203.0.113.1</td><td>Internet</td></tr>
+          <tr><td>R2</td><td>0.0.0.0/0</td><td>172.16.21.193</td><td>Todo lo demás</td></tr>
+          <tr><td>R3</td><td>0.0.0.0/0</td><td>172.16.21.197</td><td>Todo lo demás</td></tr>
+        </table></div>
+        <p>De la sede norte a la sur el paquete pasa por R2, R1 y R3. R2 no necesita saber dónde está la sur, porque se lo manda todo a R1.</p>
+        <p>Para salir a Internet falta que R1 haga <a href="/guia-subredes/clases-de-direcciones-ip/#direcciones-ip-privadas">NAT</a>. Las 172.16 son privadas, y el operador no sabe devolver las respuestas a una dirección privada.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-subredes/ipv6/"><small>← Anterior</small>Direcciones IPv6</a>
+    <a class="siguiente" href="/guia-subredes/calculadora/"><small>Siguiente →</small>Calculadora</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Subredes y VLSM paso a paso</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

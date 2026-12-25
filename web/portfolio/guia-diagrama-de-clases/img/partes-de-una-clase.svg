@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-124.907 -18 496 168" width="496" height="168" role="img">
+<title>Las tres partes de una clase en UML: arriba el nombre, en medio los atributos y abajo los métodos</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .cabecera { fill: #efe6d8; }
+  .hueco { fill: #fdfcf9; }
+  .nombre { font-weight: bold; }
+  .numero { fill: #b0442a; font-weight: bold; }
+  .cursiva { font-style: italic; }
+  .aviso { stroke: #b0442a; stroke-width: 1.2; }
+</style>
+<rect x="-124.907" y="-18" width="496" height="168" style="fill: #fdfcf9; stroke: none"/>
+<line class="aviso" x1="106.907" y1="16" x2="152.907" y2="16"/>
+<line class="aviso" x1="106.907" y1="58" x2="152.907" y2="58"/>
+<line class="aviso" x1="106.907" y1="106" x2="152.907" y2="106"/>
+<rect class="hueco" x="-106.907" y="0" width="213.815" height="128"/>
+<rect class="cabecera" x="-106.907" y="0" width="213.815" height="32"/>
+<line x1="-106.907" y1="80" x2="106.907" y2="80"/>
+<text x="0" y="21" text-anchor="middle" font-size="14" class="nombre">Mascota</text>
+<text x="-96.9075" y="50" text-anchor="start" font-size="13">- nombre: String</text>
+<text x="-96.9075" y="69" text-anchor="start" font-size="13">- peso: double</text>
+<text x="-96.9075" y="98" text-anchor="start" font-size="13">+ pesar(kilos: double): void</text>
+<text x="-96.9075" y="117" text-anchor="start" font-size="13">+ getPeso(): double</text>
+<text x="160.907" y="21" text-anchor="start" font-size="13" class="nombre">Nombre</text>
+<text x="160.907" y="38" text-anchor="start" font-size="13">en singular y con mayúscula</text>
+<text x="160.907" y="63" text-anchor="start" font-size="13" class="nombre">Atributos</text>
+<text x="160.907" y="80" text-anchor="start" font-size="13">lo que guarda cada objeto</text>
+<text x="160.907" y="111" text-anchor="start" font-size="13" class="nombre">Métodos</text>
+<text x="160.907" y="128" text-anchor="start" font-size="13">lo que puede hacer</text>
+</svg>

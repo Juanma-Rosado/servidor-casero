@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diferencia entre agregación y composición en UML</title>
+<meta name="description" content="Agregación (rombo blanco) y composición (rombo negro) en UML: en qué se diferencian, tres preguntas para decidir, ejemplos y qué cambia en el código Java.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-diagrama-de-clases/agregacion-y-composicion/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Diferencia entre agregación y composición en UML">
+<meta property="og:description" content="Agregación (rombo blanco) y composición (rombo negro) en UML: en qué se diferencian, tres preguntas para decidir, ejemplos y qué cambia en el código Java.">
+<meta property="og:url" content="https://juanmarosado.com/guia-diagrama-de-clases/agregacion-y-composicion/">
+<meta property="og:image" content="https://juanmarosado.com/guia-diagrama-de-clases/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: diagrama de clases UML, del enunciado a Java">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Diferencia entre agregación y composición en UML",
+      "description": "Agregación (rombo blanco) y composición (rombo negro) en UML: en qué se diferencian, tres preguntas para decidir, ejemplos y qué cambia en el código Java.",
+      "image": "https://juanmarosado.com/guia-diagrama-de-clases/img/og.png",
+      "url": "https://juanmarosado.com/guia-diagrama-de-clases/agregacion-y-composicion/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-diagrama-de-clases/agregacion-y-composicion/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Diagrama de clases",
+          "item": "https://juanmarosado.com/guia-diagrama-de-clases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Agregación y composición",
+          "item": "https://juanmarosado.com/guia-diagrama-de-clases/agregacion-y-composicion/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Agregación y composición</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Diagrama de clases</p>
+    <p class="lateral__subtitulo">Del enunciado a Java</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-diagrama-de-clases/"><span class="numero">00</span><span>Símbolos y pasos</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/clases-y-visibilidad/"><span class="numero">01</span><span>Clases, atributos y métodos</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/multiplicidad/"><span class="numero">02</span><span>Asociación y multiplicidad</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/agregacion-y-composicion/" aria-current="page"><span class="numero">03</span><span>Agregación y composición</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#agregacion-rombo-blanco">Agregación: rombo blanco</a></li>
+          <li><a href="#composicion-rombo-negro">Composición: rombo negro</a></li>
+          <li><a href="#las-diferencias">Las diferencias</a></li>
+          <li><a href="#tres-preguntas-para-decidir">Tres preguntas para decidir</a></li>
+          <li><a href="#cambia-algo-en-el-codigo-java">¿Cambia algo en el código Java?</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-que-rombo">3.1 · ¿Qué rombo lleva?</a></li>
+        </ol></li>
+      <li><a href="/guia-diagrama-de-clases/herencia/"><span class="numero">04</span><span>Herencia e interfaces</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/clase-asociativa/"><span class="numero">05</span><span>Clase asociativa</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/de-entidad-relacion-a-clases/"><span class="numero">06</span><span>Del entidad-relación a clases</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/modelio/"><span class="numero">07</span><span>Modelio paso a paso</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/ejercicios-resueltos/"><span class="numero">08</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-diagrama-de-clases/">Diagrama de clases</a> › Agregación y composición</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 3</p>
+  <h1>Agregación y composición: en qué se diferencian</h1>
+  <p class="entradilla">Las dos dicen que una clase es parte de otra. En la agregación, la parte puede existir por su cuenta. En la composición, si desaparece el todo, desaparece la parte.</p>
+
+  <h2 id="agregacion-rombo-blanco">Agregación: rombo blanco</h2>
+  <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/agregacion.svg" width="471" height="74" alt="Agregación: una Clinica tiene uno o varios Veterinarios, con un rombo blanco en Clinica"></figure>
+  <p>Una clínica tiene veterinarios. Si la clínica cierra, los veterinarios siguen existiendo y se pueden ir a otra. El rombo va pegado al todo, que es la clínica.</p>
+
+  <h2 id="composicion-rombo-negro">Composición: rombo negro</h2>
+  <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/composicion.svg" width="480" height="74" alt="Composición: una Factura tiene una o varias LineaFactura, con un rombo negro en Factura" loading="lazy"></figure>
+  <p>Una factura tiene líneas. Cada línea es de una sola factura y, si borras la factura, sus líneas ya no sirven para nada. Al lado del todo siempre va un <code>1</code>.</p>
+
+  <h2 id="las-diferencias">Las diferencias</h2>
+  <div class="tabla"><table>
+    <tr><th></th><th>Agregación</th><th>Composición</th></tr>
+    <tr><td>Rombo</td><td>Blanco</td><td>Negro</td></tr>
+    <tr><td>Si se borra el todo</td><td>La parte se queda</td><td>La parte se borra</td></tr>
+    <tr><td>¿La parte puede estar en varios?</td><td>Sí</td><td>No, en uno solo</td></tr>
+    <tr><td>Número junto al todo</td><td>El que haga falta</td><td><code>1</code></td></tr>
+    <tr><td>Quién crea la parte</td><td>Se crea fuera y se añade</td><td>La crea el todo</td></tr>
+    <tr><td>Otro ejemplo</td><td>Una lista de reproducción y sus canciones</td><td>Un libro y sus capítulos</td></tr>
+  </table></div>
+
+  <h2 id="tres-preguntas-para-decidir">Tres preguntas para decidir</h2>
+  <ol>
+    <li><b>¿Es una parte?</b> Una línea es parte de una factura. Una mascota no es parte de un cliente, aunque digamos que el cliente «tiene» mascotas. Si no es una parte, es una <a href="/guia-diagrama-de-clases/multiplicidad/">asociación</a> normal, sin rombo.</li>
+    <li><b>¿Puede estar en varios a la vez?</b> Una canción está en muchas listas. Si puede, es una agregación.</li>
+    <li><b>¿Sirve de algo si borro el todo?</b> Si sirve, es una agregación. Si no, es una composición.</li>
+  </ol>
+  <p>La respuesta depende del programa. En una tienda de coches, el motor va siempre con su coche y es una composición. En un desguace, donde los motores se venden sueltos, es una agregación.</p>
+
+  <h2 id="cambia-algo-en-el-codigo-java">¿Cambia algo en el código Java?</h2>
+  <p>He generado las dos con <a href="/guia-diagrama-de-clases/modelio/">Modelio</a> para comprobarlo, y el atributo sale igual:</p>
+  <pre data-lenguaje="java"><code>// En Clinica, con el rombo blanco
+private List&lt;Veterinario&gt; veterinarios = new ArrayList&lt;Veterinario&gt;();
+
+// En Factura, con el rombo negro
+private List&lt;LineaFactura&gt; lineas = new ArrayList&lt;LineaFactura&gt;();</code></pre>
+  <p>La diferencia la tienes que programar tú. En una composición, el todo crea sus partes y no se las da a nadie. En una agregación, la parte llega ya creada:</p>
+  <pre data-lenguaje="java"><code>public class Coche {
+
+  // Composición: el motor nace con el coche
+  private Motor motor = new Motor();
+
+  // Agregación: el conductor ya existía
+  private Conductor conductor;
+
+  public void asignarConductor(Conductor conductor) {
+    this.conductor = conductor;
+  }
+}</code></pre>
+  <div class="aviso consejo"><strong>Si dudas entre asociación y agregación</strong><p>No te quedes atascado, porque el programa sale igual con las dos. En un examen, escribe al lado por qué has elegido una. Donde sí hay que afinar es en la composición, porque decide qué se borra.</p></div>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-que-rombo">
+    <h3>Ejercicio 3.1 · ¿Qué rombo lleva?</h3>
+    <p>Di si es una agregación, una composición o una asociación sin rombo:</p>
+    <ol>
+      <li>Un edificio y sus plantas.</li>
+      <li>Un equipo de fútbol y sus jugadores.</li>
+      <li>Una encuesta y sus preguntas.</li>
+      <li>Un cliente y sus pedidos.</li>
+      <li>Un menú del día y sus platos.</li>
+      <li>Un pedido y sus líneas.</li>
+      <li>Un paciente y su médico.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <div class="tabla"><table>
+          <tr><th>Pareja</th><th>Tipo</th><th>Por qué</th></tr>
+          <tr><td>1. Edificio y planta</td><td>Composición</td><td>Una planta no existe sin su edificio</td></tr>
+          <tr><td>2. Equipo y jugador</td><td>Agregación</td><td>El jugador sigue ahí y puede fichar por otro equipo</td></tr>
+          <tr><td>3. Encuesta y pregunta</td><td>Composición</td><td>Cada pregunta es de una encuesta y se borra con ella</td></tr>
+          <tr><td>4. Cliente y pedido</td><td>Asociación</td><td>Un pedido no es una parte de una persona</td></tr>
+          <tr><td>5. Menú y plato</td><td>Agregación</td><td>El mismo plato sale en varios menús</td></tr>
+          <tr><td>6. Pedido y línea</td><td>Composición</td><td>Igual que la factura</td></tr>
+          <tr><td>7. Paciente y médico</td><td>Asociación</td><td>Ninguno es parte del otro</td></tr>
+        </table></div>
+        <p>En la 3 sería una agregación si hubiera un banco de preguntas y la misma se pudiera poner en varias encuestas.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-diagrama-de-clases/multiplicidad/"><small>← Anterior</small>Asociación y multiplicidad</a>
+    <a class="siguiente" href="/guia-diagrama-de-clases/herencia/"><small>Siguiente →</small>Herencia e interfaces</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Diagrama de clases UML con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

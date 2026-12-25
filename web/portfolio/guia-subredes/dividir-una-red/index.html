@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dividir una red en subredes iguales: paso a paso</title>
+<meta name="description" content="Cómo dividir una red en subredes del mismo tamaño cuando te piden un número de subredes, un número de hosts o las dos cosas. Con ejemplos y tablas.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-subredes/dividir-una-red/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Dividir una red en subredes iguales: paso a paso">
+<meta property="og:description" content="Cómo dividir una red en subredes del mismo tamaño cuando te piden un número de subredes, un número de hosts o las dos cosas. Con ejemplos y tablas.">
+<meta property="og:url" content="https://juanmarosado.com/guia-subredes/dividir-una-red/">
+<meta property="og:image" content="https://juanmarosado.com/guia-subredes/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: subredes y VLSM paso a paso, con calculadora y ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Dividir una red en subredes iguales: paso a paso",
+      "description": "Cómo dividir una red en subredes del mismo tamaño cuando te piden un número de subredes, un número de hosts o las dos cosas. Con ejemplos y tablas.",
+      "image": "https://juanmarosado.com/guia-subredes/img/og.png",
+      "url": "https://juanmarosado.com/guia-subredes/dividir-una-red/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-subredes/dividir-una-red/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Subredes y VLSM",
+          "item": "https://juanmarosado.com/guia-subredes/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Dividir una red",
+          "item": "https://juanmarosado.com/guia-subredes/dividir-una-red/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-subredes/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Dividir una red</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Subredes y VLSM</p>
+    <p class="lateral__subtitulo">Con calculadora y ejercicios</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-subredes/"><span class="numero">00</span><span>Qué son y pasos</span></a></li>
+      <li><a href="/guia-subredes/direccion-de-red-y-broadcast/"><span class="numero">01</span><span>Dirección de red y broadcast</span></a></li>
+      <li><a href="/guia-subredes/tabla-cidr/"><span class="numero">02</span><span>Tabla CIDR</span></a></li>
+      <li><a href="/guia-subredes/clases-de-direcciones-ip/"><span class="numero">03</span><span>Clases de direcciones IP</span></a></li>
+      <li><a href="/guia-subredes/dividir-una-red/" aria-current="page"><span class="numero">04</span><span>Dividir una red</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#de-donde-salen-los-bits">De dónde salen los bits</a></li>
+          <li><a href="#te-piden-un-numero-de-subredes">Te piden un número de subredes</a></li>
+          <li><a href="#te-piden-un-numero-de-hosts">Te piden un número de hosts</a></li>
+          <li><a href="#te-piden-las-dos-cosas">Te piden las dos cosas</a></li>
+          <li><a href="#la-primera-y-la-ultima-subred-tambien-se-usan">La primera y la última subred también se usan</a></li>
+          <li><a href="#errores-que-se-repiten">Errores que se repiten</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-veinte-subredes">4.1 · Veinte subredes</a></li>
+          <li><a href="#ej-partir-una-25">4.2 · Una red que ya venía partida</a></li>
+          <li><a href="#ej-camaras">4.3 · Cámaras por planta</a></li>
+        </ol></li>
+      <li><a href="/guia-subredes/vlsm/"><span class="numero">05</span><span>VLSM</span></a></li>
+      <li><a href="/guia-subredes/enrutamiento-estatico/"><span class="numero">06</span><span>Enrutamiento estático</span></a></li>
+      <li><a href="/guia-subredes/ipv6/"><span class="numero">07</span><span>Direcciones IPv6</span></a></li>
+      <li><a href="/guia-subredes/ejercicios-resueltos/"><span class="numero">08</span><span>Ejercicios resueltos</span></a></li>
+      <li><a href="/guia-subredes/calculadora/"><span class="numero">09</span><span>Calculadora</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-subredes/">Subredes y VLSM</a> › Dividir una red</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 4</p>
+  <h1>Dividir una red en subredes iguales</h1>
+  <p class="entradilla">Hacer subredes es alargar la máscara. Los bits que se le quitan a la parte de host sirven para numerar las subredes.</p>
+
+  <h2 id="de-donde-salen-los-bits">De dónde salen los bits</h2>
+  <figure class="diagrama"><img src="/guia-subredes/img/bits-prestados.svg" width="651" height="167" alt="La red 192.168.10.0 en binario con /24 y con /27. Al pasar a /27, los tres primeros bits de host son ahora de subred"></figure>
+  <p>De /24 a /27 se cogen 3 bits. Con 3 bits hay 8 combinaciones, de la <code>000</code> a la <code>111</code>, y cada una es una subred.</p>
+
+  <h2 id="te-piden-un-numero-de-subredes">Te piden un número de subredes</h2>
+  <p>«Divide la red 172.20.0.0 en 6 subredes.»</p>
+  <ol>
+    <li><b>Máscara de partida.</b> El enunciado no la da, así que es la de su clase. La 172 es de clase B: /16.</li>
+    <li><b>Bits.</b> 2<sup>2</sup> = 4 no llega a 6. 2<sup>3</sup> = 8 sí. Se cogen 3.</li>
+    <li><b>Máscara nueva.</b> 16 + 3 = /19, que es 255.255.224.0.</li>
+    <li><b>Tamaño.</b> Quedan 32 − 19 = 13 bits de host: 2<sup>13</sup> − 2 = 8190 hosts en cada subred.</li>
+    <li><b>De cuánto en cuánto van.</b> Los 3 bits se cogen del tercer número y ahí quedan 5. Como 2<sup>5</sup> = 32, el tercer número va de 32 en 32.</li>
+  </ol>
+  <pre class="salida bits"><code>Subred 1   <b>10101100.00010100.000</b>00000.00000000   172.20.0.0
+Subred 2   <b>10101100.00010100.001</b>00000.00000000   172.20.32.0
+Subred 3   <b>10101100.00010100.010</b>00000.00000000   172.20.64.0
+Subred 4   <b>10101100.00010100.011</b>00000.00000000   172.20.96.0
+Subred 5   <b>10101100.00010100.100</b>00000.00000000   172.20.128.0
+Subred 6   <b>10101100.00010100.101</b>00000.00000000   172.20.160.0</code></pre>
+  <div class="tabla"><table>
+    <tr><th>Subred</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
+    <tr><td>1</td><td>172.20.0.0/19</td><td>172.20.0.1</td><td>172.20.31.254</td><td>172.20.31.255</td></tr>
+    <tr><td>2</td><td>172.20.32.0/19</td><td>172.20.32.1</td><td>172.20.63.254</td><td>172.20.63.255</td></tr>
+    <tr><td>3</td><td>172.20.64.0/19</td><td>172.20.64.1</td><td>172.20.95.254</td><td>172.20.95.255</td></tr>
+    <tr><td>4</td><td>172.20.96.0/19</td><td>172.20.96.1</td><td>172.20.127.254</td><td>172.20.127.255</td></tr>
+    <tr><td>5</td><td>172.20.128.0/19</td><td>172.20.128.1</td><td>172.20.159.254</td><td>172.20.159.255</td></tr>
+    <tr><td>6</td><td>172.20.160.0/19</td><td>172.20.160.1</td><td>172.20.191.254</td><td>172.20.191.255</td></tr>
+  </table></div>
+  <p>Sobran dos: la 172.20.192.0/19 y la 172.20.224.0/19.</p>
+
+  <h2 id="te-piden-un-numero-de-hosts">Te piden un número de hosts</h2>
+  <p>«Divide la red 192.168.50.0/24 en subredes de 25 hosts.» Se empieza por el otro lado, por los bits de host:</p>
+  <ol>
+    <li><b>Bits de host.</b> 2<sup>4</sup> − 2 = 14 no llega a 25. 2<sup>5</sup> − 2 = 30 sí. Hacen falta 5.</li>
+    <li><b>Máscara nueva.</b> 32 − 5 = /27.</li>
+    <li><b>Subredes que salen.</b> 27 − 24 = 3 bits, y 2<sup>3</sup> = 8 subredes.</li>
+  </ol>
+  <p>Van de 32 en 32: 192.168.50.0, 192.168.50.32, 192.168.50.64 y así hasta la 192.168.50.224.</p>
+
+  <h2 id="te-piden-las-dos-cosas">Te piden las dos cosas</h2>
+  <p>Se calculan los bits para las subredes y se mira si con los que quedan caben los hosts. Con la red 192.168.50.0/24:</p>
+  <div class="tabla"><table>
+    <tr><th>Piden</th><th>Bits de subred</th><th>Bits de host que quedan</th><th>Hosts que caben</th><th>¿Se puede?</th></tr>
+    <tr><td>4 subredes de 50 hosts</td><td>2</td><td>6</td><td>62</td><td>Sí, con /26</td></tr>
+    <tr><td>6 subredes de 40 hosts</td><td>3</td><td>5</td><td>30</td><td>No</td></tr>
+  </table></div>
+  <p>La segunda necesita una red más grande. Hacen falta 3 bits para las 6 subredes y 6 para los 40 hosts, que son 9 bits. Eso lo tiene una /23.</p>
+
+  <h2 id="la-primera-y-la-ultima-subred-tambien-se-usan">La primera y la última subred también se usan</h2>
+  <p>En algunos ejercicios no dejan coger la subred 0. Viene de los equipos antiguos, que se liaban porque la primera subred tiene la misma dirección que la red entera, y la última, el mismo broadcast. Hoy se usan todas. Si el enunciado dice que te saltes la subred 0, hazle caso y empieza por la siguiente.</p>
+
+  <h2 id="errores-que-se-repiten">Errores que se repiten</h2>
+  <div class="tabla"><table>
+    <tr><th>Error</th><th>Por qué está mal</th></tr>
+    <tr><td>Restar 2 también a las subredes</td><td>El − 2 es por la dirección de red y la de broadcast que hay dentro de cada subred. Con 3 bits salen 8 subredes, no 6</td></tr>
+    <tr><td>Poner la 172.20.1.0 como segunda subred</td><td>Con /19 el tercer número va de 32 en 32. La segunda es la 172.20.32.0</td></tr>
+    <tr><td>Dejar la máscara antigua en los equipos</td><td>Un equipo con 172.20.40.5 y máscara /16 cree que toda la 172.20 es su red. Para hablar con las otras subredes no usa el router, y no llega</td></tr>
+  </table></div>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-veinte-subredes">
+    <h3>Ejercicio 4.1 · Veinte subredes</h3>
+    <p>Divide la red <b>10.0.0.0</b> en 20 subredes. Di la máscara, los hosts de cada una y los datos de la primera, la segunda y la número 20.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>Es de clase A, así que se parte de /8. 2<sup>4</sup> = 16 no llega a 20 y 2<sup>5</sup> = 32 sí. La máscara nueva es 8 + 5 = <b>/13</b>, 255.248.0.0. Quedan 19 bits de host: 2<sup>19</sup> − 2 = 524.286.</p>
+        <p>En el segundo número quedan 3 bits de host, y va de 8 en 8. La número 20 empieza en 19 × 8 = 152, porque la primera es la 0.</p>
+        <div class="tabla"><table>
+          <tr><th>Subred</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
+          <tr><td>1</td><td>10.0.0.0/13</td><td>10.0.0.1</td><td>10.7.255.254</td><td>10.7.255.255</td></tr>
+          <tr><td>2</td><td>10.8.0.0/13</td><td>10.8.0.1</td><td>10.15.255.254</td><td>10.15.255.255</td></tr>
+          <tr><td>20</td><td>10.152.0.0/13</td><td>10.152.0.1</td><td>10.159.255.254</td><td>10.159.255.255</td></tr>
+        </table></div>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-partir-una-25">
+    <h3>Ejercicio 4.2 · Una red que ya venía partida</h3>
+    <p>Te dan la <b>192.168.200.0/25</b> y tienes que sacar 4 subredes.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>El enunciado da la máscara, así que se parte de /25 y no de /24. Para 4 subredes hacen falta 2 bits: 25 + 2 = <b>/27</b>, con 30 hosts en cada una.</p>
+        <div class="tabla"><table>
+          <tr><th>Subred</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
+          <tr><td>1</td><td>192.168.200.0/27</td><td>192.168.200.1</td><td>192.168.200.30</td><td>192.168.200.31</td></tr>
+          <tr><td>2</td><td>192.168.200.32/27</td><td>192.168.200.33</td><td>192.168.200.62</td><td>192.168.200.63</td></tr>
+          <tr><td>3</td><td>192.168.200.64/27</td><td>192.168.200.65</td><td>192.168.200.94</td><td>192.168.200.95</td></tr>
+          <tr><td>4</td><td>192.168.200.96/27</td><td>192.168.200.97</td><td>192.168.200.126</td><td>192.168.200.127</td></tr>
+        </table></div>
+        <p>De la 128 en adelante no se puede coger nada: es de la otra /25.</p>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-camaras">
+    <h3>Ejercicio 4.3 · Cámaras por planta</h3>
+    <p>Un edificio tiene la red <b>192.168.7.0/26</b> para sus cámaras. En cada planta hay 10 cámaras y un grabador, y el router necesita otra IP. ¿Cuántas plantas se pueden poner, cada una en su subred?</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>En cada planta son 10 + 1 + 1 = 12 hosts. 2<sup>3</sup> − 2 = 6 no llega y 2<sup>4</sup> − 2 = 14 sí: 4 bits de host y máscara <b>/28</b>.</p>
+        <p>De /26 a /28 hay 2 bits, así que salen <b>4 plantas</b>: 192.168.7.0, 192.168.7.16, 192.168.7.32 y 192.168.7.48.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-subredes/clases-de-direcciones-ip/"><small>← Anterior</small>Clases de direcciones IP</a>
+    <a class="siguiente" href="/guia-subredes/vlsm/"><small>Siguiente →</small>VLSM</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Subredes y VLSM paso a paso</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

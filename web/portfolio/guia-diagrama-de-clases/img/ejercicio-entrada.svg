@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-230.09 -18 460 202" width="460" height="202" role="img">
+<title>Clase Entrada con dos atributos privados, uno protegido, el constructor, un método público y uno privado</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .cabecera { fill: #efe6d8; }
+  .hueco { fill: #fdfcf9; }
+  .nombre { font-weight: bold; }
+  .numero { fill: #b0442a; font-weight: bold; }
+  .cursiva { font-style: italic; }
+  .aviso { stroke: #b0442a; stroke-width: 1.2; }
+</style>
+<rect x="-230.09" y="-18" width="460" height="202" style="fill: #fdfcf9; stroke: none"/>
+<rect class="hueco" x="-185.59" y="0" width="371.18" height="166"/>
+<rect class="cabecera" x="-185.59" y="0" width="371.18" height="32"/>
+<line x1="-185.59" y1="99" x2="185.59" y2="99"/>
+<text x="0" y="21" text-anchor="middle" font-size="14" class="nombre">Entrada</text>
+<text x="-175.59" y="50" text-anchor="start" font-size="13">- pelicula: String</text>
+<text x="-175.59" y="69" text-anchor="start" font-size="13">- fila: int</text>
+<text x="-175.59" y="88" text-anchor="start" font-size="13"># precio: double</text>
+<text x="-175.59" y="117" text-anchor="start" font-size="13">+ Entrada(pelicula: String, fila: int, precio: double)</text>
+<text x="-175.59" y="136" text-anchor="start" font-size="13">+ aplicarDescuento(porcentaje: double): void</text>
+<text x="-175.59" y="155" text-anchor="start" font-size="13">- estaEnPrimeraFila(): boolean</text>
+</svg>

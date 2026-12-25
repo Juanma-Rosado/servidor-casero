@@ -7,6 +7,7 @@
 from pathlib import Path
 
 from dibujo import Diagrama
+from lienzo import dibujarTodos
 
 DESTINO = Path(__file__).resolve().parents[3] / "web" / "portfolio" / "guia-entidad-relacion" / "img"
 
@@ -384,14 +385,4 @@ DIAGRAMAS = {
 }
 
 
-def main():
-  DESTINO.mkdir(parents=True, exist_ok=True)
-  for nombre, dibujar in DIAGRAMAS.items():
-    diagrama = Diagrama()
-    titulo = dibujar(diagrama)
-    svg, ancho, alto = diagrama.crearSvg(titulo)
-    (DESTINO / (nombre + ".svg")).write_text(svg, encoding="utf-8", newline="\n")
-    print("  %-26s %4d x %d" % (nombre, ancho, alto))
-
-
-main()
+dibujarTodos(DIAGRAMAS, Diagrama, DESTINO)

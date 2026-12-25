@@ -1,0 +1,907 @@
+<!-- Capítulos de la guía de diagramas de clases, uno por página. Los monta scripts/guias/montar.py -->
+<!-- Los diagramas los dibuja diagramas.py, en esta misma carpeta -->
+
+<!-- Página principal: qué es, qué significa cada flecha y los pasos -->
+<article data-ruta="" data-nombre="Símbolos y pasos"
+  data-titulo="Diagrama de clases UML: símbolos, flechas y ejemplos"
+  data-descripcion="Qué es un diagrama de clases, qué significa cada flecha de UML (asociación, agregación, composición y herencia) y los pasos para sacarlo de un enunciado.">
+  <p class="antetitulo">Entornos de Desarrollo · 1.º DAW</p>
+  <h1>Diagrama de clases UML: símbolos, flechas y ejemplos</h1>
+  <p class="entradilla">Un diagrama de clases es el plano de un programa. Dice qué clases va a tener, qué guarda cada una y cómo se relacionan. Se dibuja antes de programar, porque mover una flecha cuesta mucho menos que cambiar diez ficheros.</p>
+  <ul class="ficha">
+    <li><b>Notación:</b> UML</li>
+    <li><b>Programa para dibujar:</b> Modelio, que es gratis y genera el código Java</li>
+    <li><b>Última revisión:</b> {{REVISION}}</li>
+  </ul>
+
+  <h2>Un diagrama de clases de ejemplo</h2>
+  <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/ejemplo.svg" width="658" height="293" alt="Diagrama de clases: un Cliente tiene una o varias Mascotas, y una Mascota puede ser un Perro o un Ave"></figure>
+  <p>Es una parte del programa de una clínica veterinaria, el ejemplo que va creciendo en toda la guía. Se lee así: un cliente tiene una o varias mascotas, cada mascota es de un cliente, y una mascota puede ser un perro o un ave.</p>
+  <ul>
+    <li><b>Cada rectángulo es una clase.</b> Arriba va el nombre, en medio lo que guarda y abajo <a href="/guia-diagrama-de-clases/clases-y-visibilidad/">lo que sabe hacer</a>.</li>
+    <li><b>La línea es una relación.</b> Los números de los extremos dicen <a href="/guia-diagrama-de-clases/multiplicidad/">cuántos objetos hay en cada lado</a>.</li>
+    <li><b>El triángulo blanco es la herencia.</b> Un perro <a href="/guia-diagrama-de-clases/herencia/">es una mascota</a>, así que también tiene nombre y peso.</li>
+  </ul>
+
+  <h2>Qué significa cada flecha</h2>
+  <div class="tabla"><table>
+    <tr><th>Símbolo</th><th>Nombre</th><th>Qué significa</th><th>Ejemplo</th></tr>
+    <tr><td><img src="/guia-diagrama-de-clases/img/flecha-asociacion.svg" width="155" height="50" alt="Línea sin adornos entre A y B" loading="lazy"></td><td><a href="/guia-diagrama-de-clases/multiplicidad/">Asociación</a></td><td>A y B están relacionadas</td><td>Cliente y mascota</td></tr>
+    <tr><td><img src="/guia-diagrama-de-clases/img/flecha-navegable.svg" width="155" height="50" alt="Línea con una flecha abierta que apunta a B" loading="lazy"></td><td><a href="/guia-diagrama-de-clases/multiplicidad/#navegabilidad">Asociación navegable</a></td><td>Desde A se llega a B, pero al revés no</td><td>El cliente conoce sus mascotas</td></tr>
+    <tr><td><img src="/guia-diagrama-de-clases/img/flecha-agregacion.svg" width="155" height="50" alt="Línea con un rombo blanco pegado a A" loading="lazy"></td><td><a href="/guia-diagrama-de-clases/agregacion-y-composicion/">Agregación</a></td><td>B es parte de A y puede existir sin ella</td><td>Clínica y veterinario</td></tr>
+    <tr><td><img src="/guia-diagrama-de-clases/img/flecha-composicion.svg" width="155" height="50" alt="Línea con un rombo negro pegado a A" loading="lazy"></td><td><a href="/guia-diagrama-de-clases/agregacion-y-composicion/">Composición</a></td><td>B es parte de A y desaparece con ella</td><td>Factura y sus líneas</td></tr>
+    <tr><td><img src="/guia-diagrama-de-clases/img/flecha-herencia.svg" width="155" height="50" alt="Línea con un triángulo blanco que apunta a B" loading="lazy"></td><td><a href="/guia-diagrama-de-clases/herencia/">Herencia</a> o generalización</td><td>A es un tipo de B</td><td>Perro y mascota</td></tr>
+    <tr><td><img src="/guia-diagrama-de-clases/img/flecha-realizacion.svg" width="155" height="50" alt="Línea discontinua con un triángulo blanco que apunta a B" loading="lazy"></td><td><a href="/guia-diagrama-de-clases/herencia/#interfaces-linea-discontinua">Realización</a></td><td>A cumple lo que pide la interfaz B</td><td>Producto y Facturable</td></tr>
+    <tr><td><img src="/guia-diagrama-de-clases/img/flecha-asociativa.svg" width="155" height="85" alt="Línea discontinua que une la clase C con la relación entre A y B" loading="lazy"></td><td><a href="/guia-diagrama-de-clases/clase-asociativa/">Clase asociativa</a></td><td>C guarda datos de la relación entre A y B</td><td>El precio al que vende cada proveedor</td></tr>
+  </table></div>
+  <p>Para no equivocarte de lado: el triángulo apunta a la clase general y el rombo va pegado al todo.</p>
+
+  <h2>Los pasos para hacer un diagrama de clases</h2>
+  <p>Se lee el enunciado varias veces y en cada una se busca una cosa:</p>
+  <ol>
+    <li><b>Clases.</b> Subraya los nombres. Son clases los que tienen varios datos propios. Si de algo solo guardas un dato, es un atributo de otra clase.</li>
+    <li><b>Atributos y métodos.</b> Los datos son atributos. Los verbos que hace el programa, como «calcular el total» o «devolver el libro», son métodos. Cada método va en la clase que tiene los datos que necesita.</li>
+    <li><b>Herencia.</b> Busca cosas que puedan ser de varios tipos, y mira si cada tipo tiene algo propio.</li>
+    <li><b>Relaciones.</b> Busca los verbos que unen dos clases y decide si es una asociación, una agregación o una composición.</li>
+    <li><b>Multiplicidad.</b> Haz las dos preguntas de cada relación, una desde cada lado.</li>
+    <li><b>Clases asociativas.</b> Mira si queda algún dato que no sea de ninguna clase, sino de una pareja.</li>
+  </ol>
+  <p>Al terminar, lee el diagrama en voz alta y compáralo con el enunciado frase por frase. Si una frase no está en el dibujo, falta algo.</p>
+
+  <h2>Capítulos</h2>
+  <div class="tabla"><table>
+    <tr><th>Capítulo</th><th>Qué explica</th></tr>
+    <tr><td><a href="/guia-diagrama-de-clases/clases-y-visibilidad/">1. Clases, atributos y métodos</a></td><td>Cómo se escribe una clase y qué significan +, -, # y ~</td></tr>
+    <tr><td><a href="/guia-diagrama-de-clases/multiplicidad/">2. Asociación y multiplicidad</a></td><td>Los números de las relaciones, las reflexivas y la navegabilidad</td></tr>
+    <tr><td><a href="/guia-diagrama-de-clases/agregacion-y-composicion/">3. Agregación y composición</a></td><td>En qué se diferencian y cómo decidir</td></tr>
+    <tr><td><a href="/guia-diagrama-de-clases/herencia/">4. Herencia e interfaces</a></td><td>Cuándo hacen falta y cuándo sobran</td></tr>
+    <tr><td><a href="/guia-diagrama-de-clases/clase-asociativa/">5. Clase asociativa</a></td><td>Los datos que son de la relación, y las relaciones de tres clases</td></tr>
+    <tr><td><a href="/guia-diagrama-de-clases/de-entidad-relacion-a-clases/">6. Del entidad-relación a clases</a></td><td>Las diferencias y cómo se pasa de uno a otro</td></tr>
+    <tr><td><a href="/guia-diagrama-de-clases/modelio/">7. Modelio paso a paso</a></td><td>Dibujar, generar el Java y arreglar los errores que salen</td></tr>
+    <tr><td><a href="/guia-diagrama-de-clases/ejercicios-resueltos/">8. Ejercicios resueltos</a></td><td>Seis enunciados con su diagrama</td></tr>
+  </table></div>
+
+  <h2>Fuentes</h2>
+  <ul>
+    <li>Lo que he dado en Entornos de Desarrollo, 1.º de DAW, IES Belén (Málaga). Los ejemplos y los enunciados de los ejercicios son míos.</li>
+    <li><a href="https://www.omg.org/spec/UML/2.5.1" target="_blank" rel="noopener">UML 2.5.1</a>, el documento oficial de la notación. Está en inglés.</li>
+    <li><a href="https://www.modelio.org/" target="_blank" rel="noopener">Modelio</a>, el programa que usamos en clase.</li>
+  </ul>
+</article>
+
+<!-- Capítulo 1: el rectángulo de una clase -->
+<article data-ruta="clases-y-visibilidad" data-nombre="Clases, atributos y métodos"
+  data-titulo="Clase en UML: atributos, métodos y visibilidad (+ - # ~)"
+  data-descripcion="Cómo se dibuja una clase en UML: el nombre, los atributos con su tipo, los métodos con sus parámetros y qué significan +, -, # y ~. Con 2 ejercicios en Java.">
+  <p class="antetitulo">Capítulo 1</p>
+  <h1>Cómo se dibuja una clase en UML</h1>
+  <p class="entradilla">Una clase es un rectángulo con tres partes: el nombre, los atributos y los métodos. Delante de cada atributo y de cada método va un signo que dice quién puede usarlo.</p>
+
+  <h2>Las tres partes</h2>
+  <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/partes-de-una-clase.svg" width="496" height="168" alt="Las tres partes de una clase en UML: arriba el nombre, en medio los atributos y abajo los métodos"></figure>
+  <p>El nombre va en singular porque la clase describe cómo es <b>una</b> mascota. Cada mascota concreta, con su nombre y su peso, es un objeto de esa clase.</p>
+  <p>En los nombres es mejor no poner tildes ni eñes. Java las admite, pero si el fichero se guarda con otra codificación salen símbolos raros.</p>
+  <p>Al principio basta con el nombre de los atributos y de los métodos. Los tipos y los parámetros se añaden cuando ya está claro qué clases hacen falta.</p>
+
+  <h2>Cómo se escribe un atributo</h2>
+  <pre data-lenguaje="uml"><code>visibilidad nombre: tipo</code></pre>
+  <p>El tipo va detrás, al contrario que en Java:</p>
+  <div class="tabla"><table>
+    <tr><th>UML</th><th>Java</th></tr>
+    <tr><td><code>- peso: double</code></td><td><code>private double peso;</code></td></tr>
+    <tr><td><code>- nombre: String</code></td><td><code>private String nombre;</code></td></tr>
+    <tr><td><code>- vacunada: boolean</code></td><td><code>private boolean vacunada;</code></td></tr>
+  </table></div>
+
+  <h2>Cómo se escribe un método</h2>
+  <pre data-lenguaje="uml"><code>visibilidad nombre(parametro: tipo): tipoDevuelto</code></pre>
+  <div class="tabla"><table>
+    <tr><th>UML</th><th>Java</th></tr>
+    <tr><td><code>+ getPeso(): double</code></td><td><code>public double getPeso()</code></td></tr>
+    <tr><td><code>+ pesar(kilos: double): void</code></td><td><code>public void pesar(double kilos)</code></td></tr>
+    <tr><td><code>+ recetar(nombre: String, dias: int): boolean</code></td><td><code>public boolean recetar(String nombre, int dias)</code></td></tr>
+  </table></div>
+  <p>Si el método no devuelve nada, se pone <code>void</code> o se deja sin tipo.</p>
+
+  <h2>Visibilidad: qué significan +, -, # y ~</h2>
+  <div class="tabla"><table>
+    <tr><th>Signo</th><th>Se llama</th><th>En Java</th><th>Quién puede usarlo</th></tr>
+    <tr><td><code>-</code></td><td>Privado</td><td><code>private</code></td><td>Solo la propia clase</td></tr>
+    <tr><td><code>+</code></td><td>Público</td><td><code>public</code></td><td>Cualquier clase</td></tr>
+    <tr><td><code>#</code></td><td>Protegido</td><td><code>protected</code></td><td>La clase y sus subclases. En Java, también las del mismo paquete</td></tr>
+    <tr><td><code>~</code></td><td>De paquete</td><td>No se pone nada</td><td>Las clases del mismo paquete</td></tr>
+  </table></div>
+  <p>Para empezar, pon todos los atributos privados y todos los métodos públicos. Después, si un método solo lo usa su propia clase, cámbialo a privado.</p>
+
+  <h2>Los tipos de datos</h2>
+  <p>Si el programa va a ser en Java, se usan los de Java: <code>int</code>, <code>double</code>, <code>boolean</code>, <code>char</code>, <code>String</code> y <code>Date</code> para las fechas. Cada programa de dibujo los llama a su manera. En Modelio son <code>integer</code>, <code>string</code> y <code>date</code>, y al generar el código salen como <code>int</code>, <code>String</code> y <code>Date</code>.</p>
+
+  <h2>De la clase en UML a Java</h2>
+  <p>La clase del primer dibujo, escrita en Java:</p>
+  <pre data-lenguaje="java"><code>public class Mascota {
+
+  private String nombre;
+  private double peso;
+
+  public void pesar(double kilos) {
+    peso = kilos;
+  }
+
+  public double getPeso() {
+    return peso;
+  }
+}</code></pre>
+  <p>Del diagrama sale todo menos lo que hay dentro de los métodos. UML dice qué hace la clase, y cómo lo hace lo decides al programar. Si esa parte es la que te cuesta, la explico en <a href="/guia-java/crear-clases/">crear tus clases en Java</a>.</p>
+
+  <h2>¿Se ponen el constructor, los get y los set?</h2>
+  <p>Depende de lo que te pidan. Si los pones todos, una clase con cuatro atributos pasa a tener nueve métodos y cuesta encontrar los que importan. Si el enunciado no los pide, mejor dejarlos fuera.</p>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-patinete">
+    <h3>Ejercicio 1.1 · Patinete de alquiler</h3>
+    <p>Un patinete eléctrico tiene un código, un nivel de batería de 0 a 100 y puede estar alquilado o libre. Se puede alquilar, devolver y cargar una cantidad de batería. Al alquilarlo hay que saber si se ha podido: tiene que estar libre y con un 10 % de batería como mínimo. También se quiere consultar la batería.</p>
+    <p>Dibuja la clase y escríbela en Java.</p>
+    <details class="solucion">
+      <summary>Ver mi solución <span>diagrama</span></summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/ejercicio-patinete.svg" width="460" height="221" alt="Clase Patinete con tres atributos privados y cuatro métodos públicos" loading="lazy"></figure>
+        <ul>
+          <li><b><code>alquilar</code> devuelve un <code>boolean</code></b>, porque hay que saber si se ha podido.</li>
+          <li><b><code>cargar</code> necesita un parámetro</b>: la cantidad. Los demás trabajan con lo que ya guarda el patinete.</li>
+          <li><b>El 10 % no sale en el diagrama.</b> Es una regla de dentro del método. Si quieres que se vea, apúntala debajo.</li>
+        </ul>
+      </div>
+    </details>
+    {{CODIGO:Patinete}}
+  </section>
+
+  <section class="ejercicio" id="ej-entrada">
+    <h3>Ejercicio 1.2 · De Java a UML</h3>
+    <p>Dibuja esta clase:</p>
+    <pre data-lenguaje="java"><code>public class Entrada {
+
+  private String pelicula;
+  private int fila;
+  protected double precio;
+
+  public Entrada(String pelicula, int fila, double precio) {
+    this.pelicula = pelicula;
+    this.fila = fila;
+    this.precio = precio;
+  }
+
+  public void aplicarDescuento(double porcentaje) {
+    if (!estaEnPrimeraFila()) {
+      precio -= precio * porcentaje / 100;
+    }
+  }
+
+  private boolean estaEnPrimeraFila() {
+    return fila == 1;
+  }
+}</code></pre>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/ejercicio-entrada.svg" width="460" height="202" alt="Clase Entrada con dos atributos privados, uno protegido, el constructor, un método público y uno privado" loading="lazy"></figure>
+        <p>El constructor se escribe como un método más, con el nombre de la clase y sin tipo devuelto. <code>precio</code> lleva <code>#</code> por ser <code>protected</code>, y <code>estaEnPrimeraFila</code> lleva <code>-</code> aunque sea un método.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 2: la línea y sus números -->
+<article data-ruta="multiplicidad" data-nombre="Asociación y multiplicidad"
+  data-titulo="Multiplicidad en UML: 1, 0..1, 0..* y 1..* con ejemplos"
+  data-descripcion="Cómo sacar la multiplicidad de una asociación en un diagrama de clases, de qué lado va cada número, las relaciones reflexivas y qué cambia la navegabilidad en Java.">
+  <p class="antetitulo">Capítulo 2</p>
+  <h1>Asociación y multiplicidad en un diagrama de clases</h1>
+  <p class="entradilla">Una asociación es una línea que une dos clases. La multiplicidad son los números de sus extremos, y dice con cuántos objetos de una clase se relaciona cada objeto de la otra.</p>
+
+  <h2>Cómo sacar la multiplicidad</h2>
+  <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/asociacion.svg" width="460" height="80" alt="Asociación tiene entre Cliente y Mascota: un cliente tiene una o varias mascotas y una mascota es de un solo cliente"></figure>
+  <p>Se hacen dos preguntas, una desde cada lado, y siempre empezando por <b>uno solo</b>:</p>
+  <ol>
+    <li><b>Un</b> cliente, ¿cuántas mascotas tiene? Una o varias. Se escribe <code>1..*</code> al lado de <code>Mascota</code>.</li>
+    <li><b>Una</b> mascota, ¿de cuántos clientes es? De uno. Se escribe <code>1</code> al lado de <code>Cliente</code>.</li>
+  </ol>
+  <p>El número va al lado de la clase que estás contando. Encima de la línea se pone un verbo, que es el nombre de la asociación.</p>
+
+  <h2>Los números que se usan</h2>
+  <div class="tabla"><table>
+    <tr><th>Se escribe</th><th>Se lee</th><th>En el enunciado suele poner</th></tr>
+    <tr><td><code>1</code></td><td>Uno y solo uno</td><td>«es de un», «siempre tiene un»</td></tr>
+    <tr><td><code>0..1</code></td><td>Ninguno o uno</td><td>«puede tener un», «como mucho uno»</td></tr>
+    <tr><td><code>0..*</code> o <code>*</code></td><td>Los que sean, o ninguno</td><td>«puede tener varios»</td></tr>
+    <tr><td><code>1..*</code></td><td>Uno por lo menos</td><td>«uno o varios», «al menos uno»</td></tr>
+    <tr><td><code>2</code></td><td>Dos exactos</td><td>«tiene dos pilotos»</td></tr>
+    <tr><td><code>5..15</code></td><td>De 5 a 15</td><td>«entre 5 y 15 jugadores»</td></tr>
+  </table></div>
+  <p>Si el enunciado no dice nada del mínimo, piensa en el momento en que se crea el objeto. A un cliente se le da de alta cuando trae a su primera mascota, así que es <code>1..*</code>. Si se pudiera registrar antes por teléfono, sería <code>0..*</code>. Escribe debajo lo que hayas supuesto.</p>
+  <div class="aviso cuidado"><strong>No guardes la relación dos veces</strong><p>Si hay una línea entre <code>Cliente</code> y <code>Mascota</code>, no escribas también <code>- cliente: Cliente</code> dentro de <code>Mascota</code>. La línea ya lo dice. El atributo aparecerá en el código, no en el dibujo.</p></div>
+
+  <h2>Asociación reflexiva</h2>
+  <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/reflexiva.svg" width="460" height="192" alt="Asociación reflexiva: una Mascota es madre de ninguna o varias, y tiene una madre o ninguna" loading="lazy"></figure>
+  <p>Une una clase con ella misma. Aquí hay que poner los <b>papeles</b> (<i>madre</i> y <i>crías</i>), porque si no, no se sabe de quién es cada número:</p>
+  <ul>
+    <li>Una mascota tiene una madre registrada o ninguna: <code>0..1</code> en el lado de <i>madre</i>.</li>
+    <li>Una mascota tiene ninguna, una o varias crías: <code>0..*</code> en el lado de <i>crías</i>.</li>
+  </ul>
+  <p>Los dos mínimos son 0. Si toda mascota tuviera que tener madre en el programa, esa madre necesitaría otra, y no acabarías nunca.</p>
+
+  <h2 id="navegabilidad">Navegabilidad: las flechas abiertas</h2>
+  <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/navegabilidad.svg" width="652" height="222" alt="Navegabilidad: la flecha apunta a la clase a la que se puede llegar desde la otra" loading="lazy"></figure>
+  <p>La flecha dice desde qué clase se puede llegar a la otra. En Java se nota en qué clase está el atributo. Si apunta a <code>Mascota</code>, el cliente guarda sus mascotas:</p>
+  <pre data-lenguaje="java"><code>public class Cliente {
+
+  private List&lt;Mascota&gt; mascotas = new ArrayList&lt;Mascota&gt;();
+}</code></pre>
+  <p>Si apunta a <code>Cliente</code>, la mascota guarda a su dueño:</p>
+  <pre data-lenguaje="java"><code>public class Mascota {
+
+  private Cliente duenio;
+}</code></pre>
+  <p>Con las dos puntas salen los dos atributos. El máximo decide el tipo: si es 1, basta con un atributo de esa clase. Si es <code>*</code>, hace falta una lista, y Modelio pone un <code>ArrayList</code>.</p>
+  <p>Sin flechas depende del programa: unos entienden que se puede ir en los dos sentidos y otros, que aún no está decidido. En el resto de la guía no las pongo, para que los diagramas se lean mejor.</p>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-leer">
+    <h3>Ejercicio 2.1 · Lee el diagrama</h3>
+    <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/ejercicio-autobuses.svg" width="667" height="74" alt="Una Linea tiene uno o varios Autobuses, y un Autobus lleva uno o dos Conductores" loading="lazy"></figure>
+    <ol>
+      <li>¿Puede haber una línea sin autobuses?</li>
+      <li>¿Un autobús puede hacer dos líneas?</li>
+      <li>¿Puede haber un conductor sin autobús?</li>
+      <li>¿Cuántos conductores lleva un autobús?</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ol>
+          <li>No. Al lado de <code>Autobus</code> pone <code>1..*</code>, así que hay uno por lo menos.</li>
+          <li>No. Al lado de <code>Linea</code> pone <code>1</code>.</li>
+          <li>Sí. Al lado de <code>Autobus</code>, en la segunda relación, pone <code>0..1</code>.</li>
+          <li>Uno o dos: <code>1..2</code>.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-multiplicidades">
+    <h3>Ejercicio 2.2 · Cinco relaciones</h3>
+    <p>Saca la multiplicidad de los dos lados. Lo que no diga el enunciado, supónlo tú.</p>
+    <ol>
+      <li>Un vuelo lleva dos pilotos. Un piloto hace muchos vuelos, y si es nuevo todavía no ha hecho ninguno.</li>
+      <li>Una película tiene de uno a tres directores. En el programa solo están los directores que tienen alguna película.</li>
+      <li>En cada plaza de garaje cabe un coche. Un coche tiene una plaza como mucho.</li>
+      <li>Un alumno entrega varias tareas. Cada entrega es de un alumno.</li>
+      <li>Un usuario puede invitar a otros a la aplicación. A cada usuario lo invita uno como mucho.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <div class="tabla"><table>
+          <tr><th>Relación</th><th>Un lado</th><th>El otro</th></tr>
+          <tr><td>1. Vuelo y Piloto</td><td>Vuelo <code>0..*</code></td><td>Piloto <code>2</code></td></tr>
+          <tr><td>2. Pelicula y Director</td><td>Pelicula <code>1..*</code></td><td>Director <code>1..3</code></td></tr>
+          <tr><td>3. Plaza y Coche</td><td>Plaza <code>0..1</code></td><td>Coche <code>0..1</code></td></tr>
+          <tr><td>4. Alumno y Entrega</td><td>Alumno <code>1</code></td><td>Entrega <code>0..*</code></td></tr>
+          <tr><td>5. Usuario invita a Usuario</td><td>El que invita <code>0..1</code></td><td>Los invitados <code>0..*</code></td></tr>
+        </table></div>
+        <p>El número que pone junto a cada clase es el que se escribe a su lado en el diagrama. En la 3 he supuesto que una plaza puede estar vacía, y en la 4, que un alumno puede no haber entregado nada todavía.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 3: los dos rombos -->
+<article data-ruta="agregacion-y-composicion" data-nombre="Agregación y composición"
+  data-titulo="Diferencia entre agregación y composición en UML"
+  data-descripcion="Agregación (rombo blanco) y composición (rombo negro) en UML: en qué se diferencian, tres preguntas para decidir, ejemplos y qué cambia en el código Java.">
+  <p class="antetitulo">Capítulo 3</p>
+  <h1>Agregación y composición: en qué se diferencian</h1>
+  <p class="entradilla">Las dos dicen que una clase es parte de otra. En la agregación, la parte puede existir por su cuenta. En la composición, si desaparece el todo, desaparece la parte.</p>
+
+  <h2>Agregación: rombo blanco</h2>
+  <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/agregacion.svg" width="471" height="74" alt="Agregación: una Clinica tiene uno o varios Veterinarios, con un rombo blanco en Clinica"></figure>
+  <p>Una clínica tiene veterinarios. Si la clínica cierra, los veterinarios siguen existiendo y se pueden ir a otra. El rombo va pegado al todo, que es la clínica.</p>
+
+  <h2>Composición: rombo negro</h2>
+  <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/composicion.svg" width="480" height="74" alt="Composición: una Factura tiene una o varias LineaFactura, con un rombo negro en Factura" loading="lazy"></figure>
+  <p>Una factura tiene líneas. Cada línea es de una sola factura y, si borras la factura, sus líneas ya no sirven para nada. Al lado del todo siempre va un <code>1</code>.</p>
+
+  <h2>Las diferencias</h2>
+  <div class="tabla"><table>
+    <tr><th></th><th>Agregación</th><th>Composición</th></tr>
+    <tr><td>Rombo</td><td>Blanco</td><td>Negro</td></tr>
+    <tr><td>Si se borra el todo</td><td>La parte se queda</td><td>La parte se borra</td></tr>
+    <tr><td>¿La parte puede estar en varios?</td><td>Sí</td><td>No, en uno solo</td></tr>
+    <tr><td>Número junto al todo</td><td>El que haga falta</td><td><code>1</code></td></tr>
+    <tr><td>Quién crea la parte</td><td>Se crea fuera y se añade</td><td>La crea el todo</td></tr>
+    <tr><td>Otro ejemplo</td><td>Una lista de reproducción y sus canciones</td><td>Un libro y sus capítulos</td></tr>
+  </table></div>
+
+  <h2>Tres preguntas para decidir</h2>
+  <ol>
+    <li><b>¿Es una parte?</b> Una línea es parte de una factura. Una mascota no es parte de un cliente, aunque digamos que el cliente «tiene» mascotas. Si no es una parte, es una <a href="/guia-diagrama-de-clases/multiplicidad/">asociación</a> normal, sin rombo.</li>
+    <li><b>¿Puede estar en varios a la vez?</b> Una canción está en muchas listas. Si puede, es una agregación.</li>
+    <li><b>¿Sirve de algo si borro el todo?</b> Si sirve, es una agregación. Si no, es una composición.</li>
+  </ol>
+  <p>La respuesta depende del programa. En una tienda de coches, el motor va siempre con su coche y es una composición. En un desguace, donde los motores se venden sueltos, es una agregación.</p>
+
+  <h2>¿Cambia algo en el código Java?</h2>
+  <p>He generado las dos con <a href="/guia-diagrama-de-clases/modelio/">Modelio</a> para comprobarlo, y el atributo sale igual:</p>
+  <pre data-lenguaje="java"><code>// En Clinica, con el rombo blanco
+private List&lt;Veterinario&gt; veterinarios = new ArrayList&lt;Veterinario&gt;();
+
+// En Factura, con el rombo negro
+private List&lt;LineaFactura&gt; lineas = new ArrayList&lt;LineaFactura&gt;();</code></pre>
+  <p>La diferencia la tienes que programar tú. En una composición, el todo crea sus partes y no se las da a nadie. En una agregación, la parte llega ya creada:</p>
+  <pre data-lenguaje="java"><code>public class Coche {
+
+  // Composición: el motor nace con el coche
+  private Motor motor = new Motor();
+
+  // Agregación: el conductor ya existía
+  private Conductor conductor;
+
+  public void asignarConductor(Conductor conductor) {
+    this.conductor = conductor;
+  }
+}</code></pre>
+  <div class="aviso consejo"><strong>Si dudas entre asociación y agregación</strong><p>No te quedes atascado, porque el programa sale igual con las dos. En un examen, escribe al lado por qué has elegido una. Donde sí hay que afinar es en la composición, porque decide qué se borra.</p></div>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-que-rombo">
+    <h3>Ejercicio 3.1 · ¿Qué rombo lleva?</h3>
+    <p>Di si es una agregación, una composición o una asociación sin rombo:</p>
+    <ol>
+      <li>Un edificio y sus plantas.</li>
+      <li>Un equipo de fútbol y sus jugadores.</li>
+      <li>Una encuesta y sus preguntas.</li>
+      <li>Un cliente y sus pedidos.</li>
+      <li>Un menú del día y sus platos.</li>
+      <li>Un pedido y sus líneas.</li>
+      <li>Un paciente y su médico.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <div class="tabla"><table>
+          <tr><th>Pareja</th><th>Tipo</th><th>Por qué</th></tr>
+          <tr><td>1. Edificio y planta</td><td>Composición</td><td>Una planta no existe sin su edificio</td></tr>
+          <tr><td>2. Equipo y jugador</td><td>Agregación</td><td>El jugador sigue ahí y puede fichar por otro equipo</td></tr>
+          <tr><td>3. Encuesta y pregunta</td><td>Composición</td><td>Cada pregunta es de una encuesta y se borra con ella</td></tr>
+          <tr><td>4. Cliente y pedido</td><td>Asociación</td><td>Un pedido no es una parte de una persona</td></tr>
+          <tr><td>5. Menú y plato</td><td>Agregación</td><td>El mismo plato sale en varios menús</td></tr>
+          <tr><td>6. Pedido y línea</td><td>Composición</td><td>Igual que la factura</td></tr>
+          <tr><td>7. Paciente y médico</td><td>Asociación</td><td>Ninguno es parte del otro</td></tr>
+        </table></div>
+        <p>En la 3 sería una agregación si hubiera un banco de preguntas y la misma se pudiera poner en varias encuestas.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 4: el triángulo blanco -->
+<article data-ruta="herencia" data-nombre="Herencia e interfaces"
+  data-titulo="Herencia e interfaces en un diagrama de clases UML"
+  data-descripcion="Cómo se dibuja la herencia en UML y hacia dónde apunta el triángulo, qué es la realización de una interfaz, cuándo no usar herencia y 2 ejercicios resueltos.">
+  <p class="antetitulo">Capítulo 4</p>
+  <h1>Herencia e interfaces en un diagrama de clases</h1>
+  <p class="entradilla">La herencia junta en una clase lo que tienen en común varias. En el diagrama es una línea con un triángulo blanco que apunta a la clase general.</p>
+
+  <h2>Dos clases que se repiten</h2>
+  <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/sin-herencia.svg" width="520" height="164" alt="Las clases Perro y Ave sin herencia: el nombre, el peso y el método pesar están repetidos"></figure>
+  <p>El nombre, el peso y <code>pesar</code> están dos veces. Si mañana el peso se guarda en gramos, hay que cambiarlo en las dos clases, y en las que vengan después.</p>
+
+  <h2>Cómo se dibuja la herencia</h2>
+  <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/herencia.svg" width="460" height="285" alt="Herencia: Perro y Ave salen de Mascota, que tiene lo común a las dos" loading="lazy"></figure>
+  <p>Lo común sube a <code>Mascota</code>, que es la <b>superclase</b>. <code>Perro</code> y <code>Ave</code> son las <b>subclases</b> y solo tienen lo suyo. Un perro sigue teniendo nombre y peso, aunque no salgan en su rectángulo, porque los hereda.</p>
+  <p>El triángulo apunta siempre a la superclase. Si miras el dibujo de abajo arriba se llama <b>generalización</b>, y de arriba abajo, <b>especialización</b>. Es la misma línea.</p>
+  <p>Antes de dibujarla, di la frase en voz alta: un perro <b>es una</b> mascota. Si no suena bien, no es herencia.</p>
+
+  <h2>Cuándo no usar herencia</h2>
+  <ul>
+    <li><b>Si los tipos no tienen nada propio.</b> Una habitación de hotel puede ser individual o doble, pero de las dos se guarda lo mismo. Basta con un atributo <code>tipo</code>.</li>
+    <li><b>Si el objeto puede cambiar de tipo.</b> Un empleado empieza de becario y luego pasa a fijo. En Java un objeto no cambia de clase, así que va mejor un atributo.</li>
+    <li><b>Si la frase es «tiene un».</b> Un coche tiene un motor. Eso es una <a href="/guia-diagrama-de-clases/agregacion-y-composicion/">composición o una agregación</a>.</li>
+  </ul>
+
+  <h2 id="interfaces-linea-discontinua">Interfaces: la línea discontinua</h2>
+  <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/interfaz.svg" width="477" height="306" alt="Realización: las clases Consulta y Producto implementan la interfaz Facturable, con línea discontinua" loading="lazy"></figure>
+  <p>Una consulta y un bote de champú no se parecen en nada, pero los dos se cobran. Para eso está la <b>interfaz</b>: dice qué métodos hay que tener, y cada clase los escribe a su manera. Lleva <code>«interface»</code> encima del nombre.</p>
+  <p>La relación se llama <b>realización</b>. El triángulo es el mismo que en la herencia, pero la línea es discontinua.</p>
+
+  <h2>Herencia o interfaz</h2>
+  <div class="tabla"><table>
+    <tr><th></th><th>Herencia</th><th>Interfaz</th></tr>
+    <tr><td>La frase</td><td>Es una mascota</td><td>Se puede cobrar</td></tr>
+    <tr><td>Línea</td><td>Continua</td><td>Discontinua</td></tr>
+    <tr><td>Qué se comparte</td><td>Atributos y métodos ya hechos</td><td>Los métodos que hay que tener</td></tr>
+    <tr><td>Cuántas por clase, en Java</td><td>Una</td><td>Las que quieras</td></tr>
+    <tr><td>En Java</td><td><code>extends</code></td><td><code>implements</code></td></tr>
+  </table></div>
+
+  <h2>Cómo queda en Java</h2>
+  <pre data-lenguaje="java"><code>public class Perro extends Mascota {
+
+  private String numChip;
+}</code></pre>
+  <pre data-lenguaje="java"><code>public class Producto implements Facturable {
+
+  private String codigo;
+  private double precio;
+
+  @Override
+  public double getImporte() {
+    return precio;
+  }
+}</code></pre>
+  <p>Cómo se usan las subclases dentro de un programa está en <a href="/guia-java/herencia/">herencia e interfaces en Java</a>.</p>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-eventos">
+    <h3>Ejercicio 4.1 · Conciertos y obras de teatro</h3>
+    <p>Una empresa organiza conciertos y obras de teatro. De los dos se guarda el título, la fecha y el precio, y los dos se pueden cancelar. De los conciertos interesa además el grupo y el telonero, que se puede poner más tarde. De las obras, el director y el número de actos.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/ejercicio-eventos.svg" width="550" height="333" alt="Herencia: Concierto y ObraTeatro salen de Evento" loading="lazy"></figure>
+        <p>El enunciado no nombra la superclase. Se le pone un nombre que valga para las dos: un concierto <b>es un</b> evento y una obra de teatro también. <code>ponerTelonero</code> va en <code>Concierto</code>, porque una obra no tiene.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-herencia-o-que">
+    <h3>Ejercicio 4.2 · ¿Herencia, interfaz o atributo?</h3>
+    <ol>
+      <li>Los coches y las motos tienen matrícula y marca. De las motos se guarda la cilindrada y de los coches, el número de puertas.</li>
+      <li>Los clientes pueden ser VIP. La única diferencia es que tienen un descuento.</li>
+      <li>Las fotos y los documentos se pueden imprimir. Por lo demás, no tienen nada que ver.</li>
+      <li>Un pedido está pendiente, enviado o entregado.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ol>
+          <li><b>Herencia.</b> Hay datos comunes y cada tipo tiene uno propio. La superclase puede ser <code>Vehiculo</code>.</li>
+          <li><b>Atributo.</b> Con <code>descuento: double</code> en <code>Cliente</code> basta. Los que no son VIP tienen un 0.</li>
+          <li><b>Interfaz.</b> Comparten algo que se puede hacer con ellos: <code>Imprimible</code>, con un método <code>imprimir()</code>.</li>
+          <li><b>Atributo.</b> El pedido va cambiando de estado, y un objeto no puede cambiar de clase.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 5: datos que son de la relación -->
+<article data-ruta="clase-asociativa" data-nombre="Clase asociativa"
+  data-titulo="Clase asociativa en UML: qué es y cuándo usarla"
+  data-descripcion="Qué es una clase asociativa en UML, cómo se dibuja, cuándo es mejor una clase normal, cómo queda en Java y qué es una relación ternaria. Con un ejercicio.">
+  <p class="antetitulo">Capítulo 5</p>
+  <h1>Clase asociativa: los datos que son de la relación</h1>
+  <p class="entradilla">Hay datos que no son de una clase ni de la otra, sino de la pareja. Se guardan en una clase que cuelga de la relación con una línea discontinua.</p>
+
+  <h2>Un ejemplo de clase asociativa</h2>
+  <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/clase-asociativa.svg" width="549" height="256" alt="Clase asociativa: Suministro cuelga de la relación entre Proveedor y Producto y guarda el precio de compra y los días de entrega"></figure>
+  <p>La clínica compra el mismo producto a varios proveedores, y cada uno se lo vende a un precio. ¿Dónde se guarda ese precio?</p>
+  <ul>
+    <li>En <code>Producto</code> no puede ir, porque tiene uno distinto con cada proveedor.</li>
+    <li>En <code>Proveedor</code> tampoco, porque vende muchos productos.</li>
+    <li>Es de la pareja: el precio de <b>ese producto</b> con <b>ese proveedor</b>.</li>
+  </ul>
+  <p>Ese es el truco para reconocerla. Si para decir de quién es un dato necesitas nombrar las dos clases, va en una clase asociativa.</p>
+
+  <h2>Cuándo es mejor una clase normal</h2>
+  <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/clase-normal.svg" width="744" height="134" alt="Consulta como clase normal entre Veterinario y Mascota: una mascota puede volver a la consulta del mismo veterinario" loading="lazy"></figure>
+  <p>Un veterinario atiende a muchas mascotas y a una mascota la atienden varios veterinarios. La fecha es de la pareja, así que parece otra clase asociativa. Pero la misma mascota vuelve al mismo veterinario otro día, y entonces hay varias fechas para una sola pareja.</p>
+  <p>En ese caso, <code>Consulta</code> es una clase normal con una relación a cada lado. La regla es esta:</p>
+  <ul>
+    <li>Cada pareja sale <b>una vez</b>: clase asociativa.</li>
+    <li>La misma pareja <b>se puede repetir</b>: clase normal en medio.</li>
+  </ul>
+  <p>Los números cambian de sitio. Cada consulta es de un veterinario y de una mascota, así que junto a ellos va un <code>1</code>, y el <code>0..*</code> queda en los dos lados de <code>Consulta</code>.</p>
+
+  <h2>En una relación reflexiva</h2>
+  <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/reflexiva-asociativa.svg" width="533" height="192" alt="Asociación reflexiva de Medicamento con la clase asociativa Incompatibilidad, que guarda el efecto y la gravedad" loading="lazy"></figure>
+  <p>Hay medicamentos que no se pueden mezclar. El efecto que produce la mezcla no es de uno ni del otro, sino de los dos juntos. La clase asociativa cuelga de la línea que une <code>Medicamento</code> con él mismo.</p>
+
+  <h2>Relación ternaria: tres clases a la vez</h2>
+  <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/ternaria.svg" width="541" height="324" alt="Relación ternaria entre Veterinario, Sala y Dia, con la clase asociativa Turno" loading="lazy"></figure>
+  <p>Cada día se reparten las salas de la clínica entre los veterinarios, y se apunta a qué hora entra y sale cada uno. Hacen falta los tres datos a la vez: quién, dónde y qué día. Se unen con un rombo, y la clase asociativa cuelga de él.</p>
+  <p>Para sacar los números se fijan dos y se pregunta por la tercera:</p>
+  <div class="tabla"><table>
+    <tr><th>Fijas</th><th>Preguntas</th><th>Respuesta</th><th>Se escribe junto a</th></tr>
+    <tr><td>Un veterinario y un día</td><td>¿En cuántas salas está?</td><td><code>0..1</code></td><td><code>Sala</code></td></tr>
+    <tr><td>Una sala y un día</td><td>¿Cuántos veterinarios tiene?</td><td><code>0..1</code></td><td><code>Veterinario</code></td></tr>
+    <tr><td>Un veterinario y una sala</td><td>¿Cuántos días han coincidido?</td><td><code>0..*</code></td><td><code>Dia</code></td></tr>
+  </table></div>
+  <p>Es lo mismo que en el modelo entidad-relación. Ahí lo explico con más ejemplos: <a href="/guia-entidad-relacion/relacion-ternaria/">relación ternaria</a>.</p>
+
+  <h2>Cómo queda en Java</h2>
+  <p>Java no tiene clases asociativas. Se escribe una clase normal que guarda un objeto de cada lado:</p>
+  <pre data-lenguaje="java"><code>public class Suministro {
+
+  private Proveedor proveedor;
+  private Producto producto;
+  private double precioCompra;
+  private int diasEntrega;
+}</code></pre>
+  <p>Si generas el código con Modelio, los dos primeros atributos no salen. Solo escribe <code>precioCompra</code> y <code>diasEntrega</code>, y los otros hay que añadirlos a mano.</p>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-donde-va">
+    <h3>Ejercicio 5.1 · ¿Dónde va el dato?</h3>
+    <ol>
+      <li>La nota de un alumno en un módulo.</li>
+      <li>El precio de un menú, que es el mismo para todos.</li>
+      <li>El puesto en el que llega cada ciclista en cada etapa.</li>
+      <li>El día en que un usuario empieza a seguir a otro.</li>
+      <li>La hora a la que un empleado entra cada día por una de las puertas de la empresa.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <div class="tabla"><table>
+          <tr><th>Dato</th><th>Dónde va</th></tr>
+          <tr><td>1. Nota</td><td>Clase asociativa <code>Matricula</code>, entre <code>Alumno</code> y <code>Modulo</code></td></tr>
+          <tr><td>2. Precio del menú</td><td>Atributo de <code>Menu</code></td></tr>
+          <tr><td>3. Puesto</td><td>Clase asociativa <code>Clasificacion</code>, entre <code>Ciclista</code> y <code>Etapa</code></td></tr>
+          <tr><td>4. Día en que empieza a seguirlo</td><td>Clase asociativa <code>Seguimiento</code>, en la reflexiva de <code>Usuario</code></td></tr>
+          <tr><td>5. Hora de entrada</td><td>Clase normal <code>Fichaje</code>, entre <code>Empleado</code> y <code>Puerta</code></td></tr>
+        </table></div>
+        <p>La 5 es una clase normal porque el mismo empleado pasa por la misma puerta muchos días.</p>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 6: comparación con el modelo entidad-relación -->
+<article data-ruta="de-entidad-relacion-a-clases" data-nombre="Del entidad-relación a clases"
+  data-titulo="Del modelo entidad-relación al diagrama de clases"
+  data-descripcion="Diferencias entre el modelo entidad-relación y el diagrama de clases, y una tabla para pasar de uno a otro: cardinalidades, entidad débil y jerarquías.">
+  <p class="antetitulo">Capítulo 6</p>
+  <h1>Del modelo <span class="junto">entidad-relación</span> al diagrama de clases</h1>
+  <p class="entradilla">Los dos diagramas se parecen mucho. El modelo entidad-relación describe lo que guarda la base de datos, y el de clases añade lo que hace el programa. Si ya tienes uno, el otro sale casi solo.</p>
+
+  <h2>En qué se diferencian</h2>
+  <div class="tabla"><table>
+    <tr><th></th><th>Entidad-relación</th><th>Diagrama de clases</th></tr>
+    <tr><td>Para qué sirve</td><td>Diseñar la base de datos</td><td>Diseñar el programa</td></tr>
+    <tr><td>Lo que se hace con los datos</td><td>No sale</td><td>Son los métodos</td></tr>
+    <tr><td>Clave</td><td>La lleva cada entidad fuerte</td><td>No hay. Dos objetos son distintos aunque guarden lo mismo</td></tr>
+    <tr><td>Relación</td><td>Un rombo con un verbo</td><td>Una línea con un verbo</td></tr>
+    <tr><td>Cuántos</td><td><code>(0,1)</code>, <code>(1,N)</code>…</td><td><code>0..1</code>, <code>1..*</code>…</td></tr>
+    <tr><td>Tipos de datos</td><td>No se ponen</td><td>Se ponen</td></tr>
+  </table></div>
+
+  <h2>Cómo se pasa cada cosa</h2>
+  <div class="tabla"><table>
+    <tr><th>En el entidad-relación</th><th>En el diagrama de clases</th></tr>
+    <tr><td>Entidad</td><td>Clase</td></tr>
+    <tr><td>Atributo</td><td>Atributo privado, con su tipo</td></tr>
+    <tr><td>Atributo derivado, como la edad</td><td>Un método que lo calcula: <code>calcularEdad()</code></td></tr>
+    <tr><td>Atributo compuesto, como la dirección</td><td>Una clase aparte, o un atributo por cada parte</td></tr>
+    <tr><td>Atributo multivaluado, como los correos</td><td>Una lista</td></tr>
+    <tr><td><code>(1,1)</code> <code>(0,1)</code> <code>(0,N)</code> <code>(1,N)</code></td><td><code>1</code> <code>0..1</code> <code>0..*</code> <code>1..*</code></td></tr>
+    <tr><td>Relación sin atributos</td><td><a href="/guia-diagrama-de-clases/multiplicidad/">Asociación</a></td></tr>
+    <tr><td>Relación con atributos</td><td><a href="/guia-diagrama-de-clases/clase-asociativa/">Clase asociativa</a></td></tr>
+    <tr><td>Relación con la fecha multivaluada</td><td>Clase normal en medio, porque la pareja se repite</td></tr>
+    <tr><td><a href="/guia-entidad-relacion/entidad-debil/">Entidad débil</a></td><td><a href="/guia-diagrama-de-clases/agregacion-y-composicion/">Composición</a></td></tr>
+    <tr><td><a href="/guia-entidad-relacion/modelo-extendido/">Jerarquía</a></td><td><a href="/guia-diagrama-de-clases/herencia/">Herencia</a></td></tr>
+  </table></div>
+  <p>Los números no cambian de sitio. En los dos diagramas se escriben al lado de lo que cuentas: si un cliente tiene varias bicicletas, el «varias» va junto a la bicicleta. Si en tu clase ponéis los pares del entidad-relación en el otro lado, aquí tendrás que darles la vuelta.</p>
+
+  <h2>Un ejemplo completo: el taller de bicicletas</h2>
+  <p>Este es el diagrama de uno de los ejercicios de la <a href="/guia-entidad-relacion/ejercicios-resueltos/#ej-taller">guía del modelo entidad-relación</a>:</p>
+  <figure class="diagrama"><img src="/guia-entidad-relacion/img/ejercicio-taller.svg" width="646" height="480" alt="Taller de bicicletas en entidad-relación: CLIENTE tiene BICICLETA (1:N), BICICLETA recibe REPARACIÓN (1:N) y REPARACIÓN usa PIEZA (N:M, con cantidad)" loading="lazy"></figure>
+  <p>Y este es el de clases:</p>
+  <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/taller.svg" width="604" height="433" alt="El taller de bicicletas en un diagrama de clases: Cliente, Bicicleta, Reparacion, Pieza y la clase asociativa PiezaUsada" loading="lazy"></figure>
+  <ul>
+    <li><b>Cuatro entidades, cuatro clases.</b> Las claves siguen ahí como atributos normales, porque el DNI y el número de bastidor hacen falta igual. Lo que ya no se pone es la marca de clave.</li>
+    <li><b>La relación <code>Usa</code> tenía la cantidad</b>, así que sale una clase asociativa. Le he puesto <code>PiezaUsada</code>, porque una clase se llama con un nombre y no con un verbo.</li>
+    <li><b>El método nuevo es <code>calcularCoste</code>.</b> Va en <code>Reparacion</code>, que es la que llega a las piezas y a sus cantidades.</li>
+  </ul>
+
+  <h2>Y al revés</h2>
+  <p>De un diagrama de clases también se puede sacar la base de datos. Los métodos desaparecen, y a cada clase hay que buscarle una clave. Si no tiene ningún dato que la identifique, se le inventa un código. Desde ahí, las reglas para <a href="/guia-entidad-relacion/pasar-a-tablas/">pasar a tablas</a> son las de siempre.</p>
+
+  <h2>Ejercicios</h2>
+  <section class="ejercicio" id="ej-cines">
+    <h3>Ejercicio 6.1 · La cadena de cines</h3>
+    <p>Pasa este modelo entidad-relación a un diagrama de clases:</p>
+    <figure class="diagrama"><img src="/guia-entidad-relacion/img/ejercicio-cine.svg" width="619" height="419" alt="Cadena de cines: CINE tiene SALA, débil por identificación; SALA proyecta PELÍCULA (N:M) y una PELÍCULA es secuela de otra (1:1)" loading="lazy"></figure>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/ejercicio-cines.svg" width="575" height="309" alt="Cadena de cines en un diagrama de clases: Cine se compone de Sala, Proyeccion une Sala y Pelicula, y una Pelicula puede ser secuela de otra" loading="lazy"></figure>
+        <ul>
+          <li><b>La sala era débil</b>, así que es una composición: si se borra el cine, se borran sus salas.</li>
+          <li><b><code>Proyeccion</code> es una clase normal.</b> La fecha y hora era multivaluada, porque la misma película se pone muchas veces en la misma sala.</li>
+          <li><b>La secuela</b> sigue siendo una reflexiva, y los papeles dicen cuál es cuál.</li>
+          <li><b>He quitado los códigos</b> del cine y de la película. Estaban para tener una clave, y a los objetos no les hace falta.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+</article>
+
+<!-- Capítulo 7: Modelio, con capturas y errores reales -->
+<article data-ruta="modelio" data-nombre="Modelio paso a paso"
+  data-titulo="Modelio: del diagrama de clases al código Java"
+  data-descripcion="Tutorial de Modelio con capturas: crear el proyecto, dibujar el diagrama de clases, generar el código Java, hacer la ingeniería inversa y arreglar los errores.">
+  <p class="antetitulo">Capítulo 7</p>
+  <h1>Modelio: del diagrama de clases al código Java</h1>
+  <p class="entradilla">Modelio es gratis y, además de dibujar, escribe las clases en Java a partir del diagrama. Para que el código compile hay que cambiar un par de opciones que vienen mal puestas para clase.</p>
+  <ul class="ficha">
+    <li><b>Probado en:</b> Modelio 4.1 y Windows 11</li>
+    <li><b>En clase usamos:</b> Modelio 5.4</li>
+    <li><b>Última revisión:</b> {{REVISION}}</li>
+  </ul>
+  <p>He comparado los menús de la 4.1 con los de la 6.2, que es la última, y se llaman igual. El programa está en inglés, así que pongo los nombres como salen.</p>
+
+  <h2>Instalar Modelio</h2>
+  <p>Las descargas están en la <a href="https://github.com/ModelioOpenSource/Modelio/releases" target="_blank" rel="noopener">página de versiones de Modelio</a>. La 6.2 para Windows es un <code>.zip</code> de unos 400 MB: se descomprime y se abre <code>modelio.exe</code>, sin instalar nada. La 5.4 y la 4.1 llevan instalador.</p>
+
+  <h2>Dibujar el diagrama</h2>
+  <ol class="pasos">
+    <li><strong>Crea el proyecto</strong>
+      <p>En <b>File → Create a project...</b> escribe el nombre y marca <b>Java project</b>.</p>
+      <figure class="captura"><img src="/guia-diagrama-de-clases/img/modelio-proyecto.webp" width="434" height="342" alt="Ventana Create a project de Modelio con el nombre ClinicaVeterinaria y la casilla Java project marcada" loading="lazy"><figcaption>La casilla <b>Java project</b> es la que añade el generador de código.</figcaption></figure>
+    </li>
+    <li><strong>Crea el diagrama</strong>
+      <p>Despliega el proyecto en el árbol de la izquierda hasta llegar al paquete, que se llama como el proyecto pero en minúsculas. Botón derecho, <b>Create diagram...</b></p>
+      <figure class="captura"><img src="/guia-diagrama-de-clases/img/modelio-diagrama.webp" width="883" height="600" alt="Ventana Creation wizard de Modelio con Class diagram elegido" loading="lazy"><figcaption>Elige <b>Class diagram</b> y ponle un nombre.</figcaption></figure>
+    </li>
+    <li><strong>Añade las clases</strong>
+      <p>En la paleta <b>Class model</b>, pulsa el icono de la clase y después el sitio del diagrama donde la quieres. Los atributos y los métodos se añaden igual, pulsando dentro de la clase. El nombre, el tipo y la visibilidad se cambian abajo, en la pestaña <b>Properties</b>.</p>
+    </li>
+    <li><strong>Une las clases</strong>
+      <p>Pulsa el tipo de relación en la paleta, luego la primera clase y luego la segunda. Con la relación elegida, en <b>Properties</b> hay una columna para cada lado:</p>
+      <figure class="captura"><img src="/guia-diagrama-de-clases/img/modelio-ventana.webp" width="1343" height="851" alt="Ventana de Modelio con el árbol del proyecto, la paleta Class model, el diagrama de la clínica y la pestaña Properties con las multiplicidades" loading="lazy"><figcaption>A la izquierda, el proyecto. En medio, la paleta. Abajo, las propiedades de la relación: la columna <b>To: Mascota</b> tiene mínimo 1 y máximo *.</figcaption></figure>
+      <p><b>Multiplicity min</b> y <b>max</b> son los dos números. <b>Navigable</b> pone la flecha, <b>Role</b> es el nombre del papel y también el del atributo en Java, y <b>Association type</b> cambia el rombo.</p>
+    </li>
+  </ol>
+  <figure class="captura"><img src="/guia-diagrama-de-clases/img/modelio-relaciones.webp" width="854" height="454" alt="Diagrama exportado de Modelio con agregación, composición, clase asociativa y una interfaz" loading="lazy"><figcaption>Otras relaciones dibujadas en Modelio: agregación, composición, clase asociativa y realización.</figcaption></figure>
+  <p>Para guardar el dibujo como imagen, usa el botón <b>Save diagram in a file</b>, encima del diagrama.</p>
+
+  <h2>Generar el código Java</h2>
+  <ol class="pasos">
+    <li><strong>Marca cada clase como Java</strong>
+      <p>Elige la clase, abre la pestaña <b>Java</b> y marca <b>Java element</b>. En la 4.1 hay que hacerlo en todas. Si marcas también el paquete, los ficheros salen con su línea <code>package</code>.</p>
+      <figure class="captura"><img src="/guia-diagrama-de-clases/img/modelio-java.webp" width="1000" height="295" alt="Pestaña Java de Modelio con la casilla Java element marcada en la clase Mascota" loading="lazy"><figcaption>La pestaña <b>Java</b>, con la clase <code>Mascota</code> elegida en el árbol. Al marcarla cambia su icono.</figcaption></figure>
+    </li>
+    <li><strong>Cambia dos opciones</strong>
+      <p>En <b>Configuration → Modules...</b> elige <b>Java Designer</b> y mira la tabla de abajo. En <b>Generation mode</b> pon <b>Release</b>, y en <b>Accessor generation</b>, <b>Never</b>. Más abajo explico qué pasa si no las cambias.</p>
+      <figure class="captura"><img src="/guia-diagrama-de-clases/img/modelio-modulos.webp" width="1007" height="748" alt="Configuración de Java Designer con Generation mode en Release y Accessor generation en Never" loading="lazy"><figcaption>Las dos opciones están en los grupos <b>General</b> y <b>Automation</b>.</figcaption></figure>
+    </li>
+    <li><strong>Genera</strong>
+      <p>Botón derecho en el paquete, <b>Java Designer → Generate</b>. Los ficheros quedan en la carpeta <code>src</code> del proyecto, dentro del espacio de trabajo de Modelio.</p>
+    </li>
+  </ol>
+  <p>Esto es lo que escribe para <code>Cliente</code>:</p>
+  <pre data-lenguaje="java"><code>import java.util.ArrayList;
+import java.util.List;
+
+public class Cliente {
+    private String dni;
+
+    private String nombre;
+
+    private String telefono;
+
+    private List&lt;Mascota&gt; mascotas = new ArrayList&lt;Mascota&gt; ();
+
+    public void cambiarTelefono(String nuevoTelefono) {
+    }
+
+    public int contarMascotas() {
+    }
+
+}</code></pre>
+  <p>Los atributos están completos y los métodos, vacíos. Lo de dentro lo pones tú.</p>
+
+  <h2>Qué sale de cada relación</h2>
+  <div class="tabla"><table>
+    <tr><th>En el diagrama</th><th>En el código</th></tr>
+    <tr><td>Navegable, con máximo 1</td><td><code>private Cliente duenio;</code></td></tr>
+    <tr><td>Navegable, con máximo *</td><td><code>private List&lt;Mascota&gt; mascotas = …</code></td></tr>
+    <tr><td>Sin navegar</td><td>Nada en ese lado</td></tr>
+    <tr><td>Agregación o composición</td><td>Lo mismo que una asociación</td></tr>
+    <tr><td>Herencia</td><td><code>extends</code></td></tr>
+    <tr><td>Interfaz</td><td><code>implements</code></td></tr>
+    <tr><td>Clase asociativa</td><td>Una clase con sus atributos, pero sin los de las dos clases que une</td></tr>
+  </table></div>
+  <p>Con las interfaces sale una pregunta, que conviene contestar con <b>Yes</b>:</p>
+  <figure class="captura"><img src="/guia-diagrama-de-clases/img/modelio-interfaz.webp" width="516" height="140" alt="Pregunta de Modelio: Update model from the interface relaciones.Facturable?" loading="lazy"><figcaption>Si contestas que sí, añade a la clase el método de la interfaz.</figcaption></figure>
+
+  <h2>Del código al diagrama</h2>
+  <p>También funciona al revés, y se llama <b>ingeniería inversa</b>. Lo he probado con la interfaz y las dos clases del <a href="/guia-java/herencia/#ej-reproductor">ejercicio del reproductor</a>.</p>
+  <ol class="pasos">
+    <li><strong>Importa los ficheros</strong>
+      <p>Botón derecho en el paquete, <b>Java Designer → Reverse → Reverse Java application from sources</b>.</p>
+      <figure class="captura"><img src="/guia-diagrama-de-clases/img/modelio-inversa.webp" width="508" height="460" alt="Ventana Java Reverse de Modelio con los ficheros Cancion.java, Podcast.java y Reproducible.java marcados" loading="lazy"><figcaption>Se elige la carpeta y se marcan los ficheros.</figcaption></figure>
+    </li>
+    <li><strong>Arrastra las clases</strong>
+      <p>Aparecen en el árbol, pero no en el dibujo. Crea un diagrama y arrástralas desde el árbol. Después despliega cada clase y arrastra también sus atributos, sus métodos y sus relaciones.</p>
+      <figure class="captura"><img src="/guia-diagrama-de-clases/img/modelio-inversa-resultado.webp" width="947" height="358" alt="Diagrama creado por Modelio a partir del código: Cancion y Podcast implementan la interfaz Reproducible" loading="lazy"><figcaption>El diagrama de tres clases que ya estaban programadas.</figcaption></figure>
+    </li>
+  </ol>
+
+  <h2>Los errores que salen y cómo se arreglan</h2>
+  <div class="aviso error"><strong>0 elements generated</strong>
+    <p>No crea ningún fichero. Falta marcar <b>Java element</b> en las clases. En la 4.1 no basta con marcar el paquete: probé así y siguió saliendo 0.</p>
+  </div>
+  <div class="aviso error"><strong>package com.modeliosoft.modelio.javadesigner.annotations does not exist</strong>
+    <p>El código sale lleno de líneas <code>@objid</code> y no compila. Son marcas para poder llevar al diagrama los cambios que hagas después en el código. Si no lo vas a hacer, pon <b>Generation mode</b> en <b>Release</b> y vuelve a generar.</p>
+  </div>
+  <div class="aviso error"><strong>Aparecen get y set que no has puesto</strong>
+    <p>Es <b>Accessor generation</b>, que viene en <b>Smart</b>. Con <b>Never</b> deja de hacerlo. Los que ya han salido se borran del diagrama con la tecla Supr.</p>
+  </div>
+  <div class="aviso error"><strong>missing return statement</strong>
+    <p>Un método que devuelve algo está vacío. No es un fallo de Modelio: le falta el código, que lo escribes tú.</p>
+  </div>
+  <div class="aviso error"><strong>Producto is not abstract and does not override abstract method getImporte()</strong>
+    <p>La clase implementa la interfaz, pero no tiene su método. Añádelo en el diagrama o contesta que sí a la pregunta de antes.</p>
+  </div>
+  <div class="aviso error"><strong>Type not found: String</strong>
+    <p>Sale en la ingeniería inversa. Las clases se importan igual, pero los atributos <code>String</code> se quedan sin tipo. Modelio busca las clases de Java en un fichero, <code>rt.jar</code>, que las versiones de ahora ya no traen. El programa lleva uno dentro. En <b>Configuration → Modules... → Java Designer → General</b>, cambia <b>Accessible classes (classpath)</b> por la ruta completa y repite la importación:</p>
+    <pre data-lenguaje="ruta"><code>C:\Program Files\Modelio Open Source 4.1\jre\lib\rt.jar</code></pre>
+  </div>
+  <figure class="captura"><img src="/guia-diagrama-de-clases/img/modelio-inversa-error.webp" width="546" height="460" alt="Ventana Problems de Modelio con el aviso Type not found: String repetido nueve veces" loading="lazy"><figcaption>Un aviso por cada <code>String</code> que hay en los tres ficheros.</figcaption></figure>
+
+  <h2>Y si solo quieres dibujar</h2>
+  <p><a href="https://app.diagrams.net/" target="_blank" rel="noopener">diagrams.net</a> funciona en el navegador, sin instalar nada, y tiene las figuras de UML. Lo malo es que no comprueba nada: te deja dibujar un diagrama que en UML no vale, y no genera código.</p>
+</article>
+
+<!-- Capítulo 8: seis enunciados con su diagrama -->
+<article data-ruta="ejercicios-resueltos" data-nombre="Ejercicios resueltos"
+  data-titulo="Diagrama de clases UML: 6 ejercicios resueltos"
+  data-descripcion="Seis ejercicios resueltos de diagramas de clases UML, de fácil a difícil, con el diagrama y el porqué: biblioteca, hotel, mensajería, liga y más. Uno en Java.">
+  <p class="antetitulo">Capítulo 8</p>
+  <h1>Ejercicios resueltos de diagramas de clases</h1>
+  <p class="entradilla">Seis enunciados, del más fácil al más difícil. Cada solución tiene el diagrama y las decisiones que no están claras a la primera. Haz el tuyo en papel antes de abrirla.</p>
+  <p>Tu diagrama puede ser distinto y estar bien. Si el enunciado no aclara algo, lo que cuenta es que tus suposiciones estén escritas y que el diagrama las cumpla.</p>
+
+  <h2>Los seis ejercicios</h2>
+  <section class="ejercicio" id="ej-musica">
+    <h3>Ejercicio 8.1 · Aplicación de música</h3>
+    <p>Una aplicación guarda de cada canción el título y los segundos que dura, y de cada artista, el nombre y el país. Una canción es de uno o varios artistas, y solo están los artistas que tienen alguna canción.</p>
+    <p>Los usuarios se registran con un alias y un correo, y crean las listas de reproducción que quieran. Cada lista tiene un nombre y es de un usuario. Una lista puede estar vacía y una canción puede estar en muchas listas. Si un usuario se da de baja se borran sus listas, pero no las canciones.</p>
+    <p>Se quiere saber cuánto dura una lista y cuántos minutos dura una canción.</p>
+    <details class="solucion">
+      <summary>Ver mi solución <span>los dos rombos</span></summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/ejercicio-musica.svg" width="589" height="335" alt="Aplicación de música: Usuario se compone de ListaReproduccion, que agrupa Canciones, y cada Cancion es de uno o varios Artistas" loading="lazy"></figure>
+        <ul>
+          <li><b>Usuario y lista, composición.</b> Una lista es de un solo usuario y se borra con él.</li>
+          <li><b>Lista y canción, agregación.</b> La canción está en muchas listas y sigue ahí cuando se borra una.</li>
+          <li><b><code>calcularDuracion</code> va en la lista</b>, que es la que tiene las canciones para sumarlas.</li>
+          <li><b>El usuario no se une a la canción.</b> Llega a ellas por sus listas.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-biblioteca">
+    <h3>Ejercicio 8.2 · Sistema de biblioteca</h3>
+    <p>De cada libro se guarda el ISBN y el título, y de cada autor, el nombre y el país. Un libro tiene uno o varios autores. La biblioteca tiene uno o varios ejemplares de cada libro, con un código y su estado: nuevo, usado o roto.</p>
+    <p>Los socios, con número y nombre, se llevan ejemplares en préstamo. De cada préstamo se guarda el día en que se lo lleva y el día en que lo devuelve. Un socio puede llevarse el mismo ejemplar más de una vez.</p>
+    <p>El programa tiene que decir si un ejemplar está prestado, apuntar una devolución y calcular los días de retraso.</p>
+    <details class="solucion">
+      <summary>Ver mi solución <span>clase normal en medio</span></summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/ejercicio-biblioteca.svg" width="651" height="516" alt="Biblioteca: Autor escribe Libro, Libro se compone de Ejemplar, y Prestamo une Ejemplar y Socio" loading="lazy"></figure>
+        <ul>
+          <li><b>Libro y ejemplar son dos clases.</b> El libro es el título. El ejemplar es el objeto que te llevas a casa, y el que está nuevo o roto.</li>
+          <li><b><code>Prestamo</code> es una clase normal.</b> El mismo socio puede llevarse el mismo ejemplar varias veces, así que la pareja se repite y no vale una <a href="/guia-diagrama-de-clases/clase-asociativa/">clase asociativa</a>.</li>
+          <li><b><code>estaPrestado</code> va en <code>Ejemplar</code></b> y <code>calcularRetraso</code>, en <code>Prestamo</code>. Cada método, donde están sus datos.</li>
+          <li><b>El estado es un atributo.</b> Un ejemplar nuevo acaba siendo usado, y un objeto no puede cambiar de clase.</li>
+        </ul>
+        <p>El mismo problema, visto como base de datos, está en los <a href="/guia-entidad-relacion/ejercicios-resueltos/#ej-biblioteca">ejercicios del modelo entidad-relación</a>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-hotel">
+    <h3>Ejercicio 8.3 · Reservas de un hotel</h3>
+    <p>De un hotel se guarda el nombre y las estrellas. Tiene habitaciones, de las que interesa el número, si son individuales o dobles y el precio por noche. También ofrece servicios, como el parking o el desayuno, cada uno con su precio.</p>
+    <p>Un cliente se guarda, con su DNI y su nombre, la primera vez que reserva. Cada reserva es de un cliente, tiene una fecha de entrada y un número de noches, y puede ser de varias habitaciones. Al final se apunta cuántas veces se ha usado cada servicio en esa reserva. Hay que calcular lo que cuesta en total.</p>
+    <details class="solucion">
+      <summary>Ver mi solución <span>clase asociativa</span></summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/ejercicio-hotel.svg" width="600" height="506" alt="Hotel: Hotel se compone de Habitacion y ofrece Servicio; Reserva une Cliente y Habitacion, y la clase asociativa Uso cuenta los servicios de cada reserva" loading="lazy"></figure>
+        <ul>
+          <li><b>Individual o doble es un atributo.</b> De las dos se guarda lo mismo, así que la herencia sobra.</li>
+          <li><b>El número de veces es de la pareja</b> reserva y servicio: cuántas veces se ha usado el parking en esta reserva. Va en la clase asociativa <code>Uso</code>.</li>
+          <li><b>El precio se queda en <code>Servicio</code>.</b> Es el mismo para todas las reservas.</li>
+          <li><b>Una reserva tiene al menos una habitación</b>, y el cliente, al menos una reserva, porque se guarda al hacer la primera.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-mensajeria">
+    <h3>Ejercicio 8.4 · Empresa de mensajería, con el código en Java</h3>
+    <p>Una empresa reparte envíos. De todos se guarda el código y el peso. Un envío normal cuesta 3 € más 1 € por kilo. Los urgentes tienen una hora límite y cuestan 5 € más. De los frágiles se guarda el valor asegurado, y se cobra un 2 % de ese valor además del precio normal.</p>
+    <p>Las furgonetas tienen una matrícula y se van moviendo. Cada envío está en el almacén o en una furgoneta. Se tiene que poder pedir la posición de una furgoneta y también la de un envío.</p>
+    <details class="solucion">
+      <summary>Ver mi solución <span>herencia e interfaz</span></summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/ejercicio-mensajeria.svg" width="812" height="486" alt="Mensajería: Envio y Furgoneta implementan Localizable, una Furgoneta lleva Envios, y EnvioUrgente y EnvioFragil heredan de Envio" loading="lazy"></figure>
+        <ul>
+          <li><b>El envío normal es la superclase.</b> No hace falta una tercera subclase: un <code>Envio</code> sin más es un envío normal.</li>
+          <li><b><code>calcularPrecio</code> está en las tres clases.</b> Cuando una subclase repite un método es que lo cambia. Si no lo cambiara, no se pondría.</li>
+          <li><b>La posición es una interfaz.</b> Un envío y una furgoneta no comparten datos, pero de los dos se puede preguntar dónde están.</li>
+          <li><b>Furgoneta y envío, agregación.</b> El envío sigue existiendo cuando sale de la furgoneta.</li>
+        </ul>
+        <p>En Java, el envío guarda en qué furgoneta va. Su posición es la de ella, así que no hay que actualizarla en dos sitios.</p>
+      </div>
+    </details>
+    {{CODIGO:Localizable}}
+    {{CODIGO:Envio}}
+    {{CODIGO:EnvioUrgente}}
+    {{CODIGO:EnvioFragil}}
+    {{CODIGO:Furgoneta}}
+    <p>Para probarlo:</p>
+    <pre data-lenguaje="java"><code>void main() {
+  Furgoneta furgoneta = new Furgoneta("1234 BCD");
+  Envio paquete = new EnvioUrgente("A-1", 2, 12);
+  Envio jarron = new EnvioFragil("A-2", 4, 200);
+  paquete.cargarEn(furgoneta);
+  furgoneta.moverA("calle Larios");
+  IO.println(paquete.obtenerPosicion() + ", " + paquete.calcularPrecio() + " €");
+  IO.println(jarron.obtenerPosicion() + ", " + jarron.calcularPrecio() + " €");
+}</code></pre>
+    <pre class="salida"><code>calle Larios, 10.0 €
+almacén, 11.0 €</code></pre>
+  </section>
+
+  <section class="ejercicio" id="ej-liga">
+    <h3>Ejercicio 8.5 · Liga de baloncesto</h3>
+    <p>Una liga guarda de cada equipo el nombre y la ciudad, y de cada jugador, el dorsal y el nombre. Un equipo tiene entre 5 y 15 jugadores. Un jugador está en un equipo como mucho, y si se va puede fichar por otro.</p>
+    <p>Cada partido lo juegan dos equipos, uno en casa y otro fuera. Se guarda la fecha y los puntos de cada uno. También se apuntan los puntos y las faltas de cada jugador en cada partido que juega. Se quiere saber cuántos partidos ha ganado un equipo.</p>
+    <details class="solucion">
+      <summary>Ver mi solución <span>dos relaciones entre las mismas clases</span></summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/ejercicio-liga.svg" width="637" height="414" alt="Liga de baloncesto: Equipo y Partido tienen dos relaciones, local y visitante; Equipo agrupa Jugadores y la clase asociativa Actuacion guarda sus puntos en cada Partido" loading="lazy"></figure>
+        <ul>
+          <li><b>Hay dos relaciones entre equipo y partido.</b> Con una sola y un <code>2</code> se sabría quién juega, pero no quién lo hace en casa.</li>
+          <li><b>La liga no es una clase.</b> El programa solo lleva una y no se guarda nada de ella.</li>
+          <li><b>Los puntos de cada jugador son de la pareja</b> jugador y partido. Van en la clase asociativa <code>Actuacion</code>.</li>
+          <li><b>El resultado se guarda en el partido</b>, aunque parezca que se puede sumar. Si un jugador cambia de equipo, al sumar los puntos de los de ahora no saldría el resultado de entonces.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="ejercicio" id="ej-clinica">
+    <h3>Ejercicio 8.6 · La clínica veterinaria completa</h3>
+    <p>Es el ejemplo de toda la guía, junto. En la clínica trabajan veterinarios, con su nombre y su número de colegiado. Los clientes, con DNI, nombre y teléfono, traen una o varias mascotas, de las que se guarda el nombre y el peso. De los perros se apunta el número de chip y de las aves, el de la anilla.</p>
+    <p>Cada consulta la pasa un veterinario a una mascota, y tiene fecha, motivo y precio. La clínica también vende productos, con código y precio, que le suministran uno o varios proveedores. Cada proveedor vende cada producto a un precio y tarda unos días en traerlo.</p>
+    <p>A los clientes se les hacen facturas, con número y fecha. Cada línea de la factura cobra una consulta o un producto, y dice cuántas unidades son. Hay que calcular el total.</p>
+    <details class="solucion">
+      <summary>Ver mi solución <span>todo lo anterior</span></summary>
+      <div class="respuesta">
+        <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/ejercicio-clinica.svg" width="883" height="894" alt="Diagrama de clases completo de una clínica veterinaria: Clinica, Veterinario, Consulta, Cliente, Mascota, Perro, Ave, Factura, LineaFactura, Proveedor, Producto, Suministro y la interfaz Facturable" loading="lazy"></figure>
+        <p>Si se ve pequeño, <a href="/guia-diagrama-de-clases/img/ejercicio-clinica.svg" target="_blank" rel="noopener">ábrelo en otra pestaña</a>.</p>
+        <ul>
+          <li><b>La interfaz <code>Facturable</code> es lo que lo une todo.</b> Una línea puede cobrar una consulta o un producto, y no le importa cuál: le pide <code>getImporte()</code>. Si mañana la clínica hace análisis, basta con que <code>Analisis</code> implemente la interfaz.</li>
+          <li><b><code>calcularImporte</code></b> multiplica la cantidad por lo que cuesta lo que cobra, y <code>calcularTotal</code> suma las líneas.</li>
+          <li><b><code>Consulta</code> es una clase normal</b> y <code>Suministro</code>, una asociativa. Una mascota vuelve muchas veces al mismo veterinario. Un proveedor tiene un solo precio para cada producto.</li>
+          <li><b>He supuesto</b> que todas las mascotas son perros o aves y que un veterinario puede no haber pasado consulta todavía.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <h2>Antes de dar un diagrama por terminado</h2>
+  <ul>
+    <li>Todas las relaciones tienen su número en los dos lados. La herencia y las interfaces no llevan.</li>
+    <li>Los triángulos apuntan a la clase general y los rombos están pegados al todo.</li>
+    <li>Ninguna clase tiene un atributo que ya esté dicho con una línea.</li>
+    <li>Cada método está en la clase que tiene los datos que necesita.</li>
+    <li>Cada frase del enunciado está en el diagrama o apuntada debajo.</li>
+  </ul>
+</article>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-105.19 -55 460 219" width="460" height="219" role="img">
+<title>R3, con la red de la tienda, unido por un enlace /30 a R4, con la red del garaje</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .red { fill: #efe6d8; }
+  .subred { fill: #e9bfb0; }
+  .host { fill: #fdfcf9; }
+  .libre { fill: #fdfcf9; stroke-dasharray: 4 3; }
+  .nombre { font-weight: bold; }
+  .numero { fill: #b0442a; font-weight: bold; }
+  .cifra { font-family: Consolas, 'DejaVu Sans Mono', monospace; }
+  .senal { stroke: #b0442a; stroke-width: 1.2; }
+</style>
+<rect x="-105.19" y="-55" width="460" height="219" style="fill: #fdfcf9; stroke: none"/>
+<line x1="24" y1="0" x2="226" y2="0"/>
+<line x1="0" y1="24" x2="0" y2="96"/>
+<line x1="250" y1="24" x2="250" y2="96"/>
+<circle class="subred" cx="0" cy="0" r="24"/>
+<circle class="subred" cx="250" cy="0" r="24"/>
+<rect class="red" x="-79.69" y="96" width="159.38" height="50"/>
+<rect class="red" x="170.31" y="96" width="159.38" height="50"/>
+<text x="0" y="5" text-anchor="middle" font-size="14" class="nombre">R3</text>
+<text x="250" y="5" text-anchor="middle" font-size="14" class="nombre">R4</text>
+<text x="0" y="117" text-anchor="middle" font-size="13" class="nombre">Tienda</text>
+<text x="0" y="135" text-anchor="middle" font-size="13">192.168.10.192/27</text>
+<text x="250" y="117" text-anchor="middle" font-size="13" class="nombre">Garaje</text>
+<text x="250" y="135" text-anchor="middle" font-size="13">192.168.10.240/28</text>
+<text x="125" y="-24" text-anchor="middle" font-size="13">192.168.10.232/30</text>
+<text x="29" y="-6" text-anchor="start" font-size="13" class="numero">.233</text>
+<text x="221" y="-6" text-anchor="end" font-size="13" class="numero">.234</text>
+<text x="8" y="40" text-anchor="start" font-size="13" class="numero">.193</text>
+<text x="258" y="40" text-anchor="start" font-size="13" class="numero">.241</text>
+</svg>

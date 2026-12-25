@@ -2,6 +2,10 @@
 
 Un resumen de lo que voy cambiando en el servidor y en la web. Cómo está montado cada paso lo explico en la guía: https://juanmarosado.com/servidor/
 
+## 2026-12-25 · Guías de subredes y de diagramas de clases
+- Guía nueva de subredes y VLSM, con ejercicios resueltos y una calculadora para comprobar las cuentas.
+- Guía nueva de diagramas de clases UML: qué significa cada flecha, ejercicios resueltos y cómo sacar el código Java con Modelio.
+
 ## 2026-12-24 · Menos anuncios en la tele
 - AdGuard bloquea también dos direcciones de anuncios y estadísticas de la tele.
 

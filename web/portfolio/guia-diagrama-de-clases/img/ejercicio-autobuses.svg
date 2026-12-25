@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-64 -18 667 74" width="667" height="74" role="img">
+<title>Una Linea tiene uno o varios Autobuses, y un Autobus lleva uno o dos Conductores</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .cabecera { fill: #efe6d8; }
+  .hueco { fill: #fdfcf9; }
+  .nombre { font-weight: bold; }
+  .numero { fill: #b0442a; font-weight: bold; }
+  .cursiva { font-style: italic; }
+  .aviso { stroke: #b0442a; stroke-width: 1.2; }
+</style>
+<rect x="-64" y="-18" width="667" height="74" style="fill: #fdfcf9; stroke: none"/>
+<polyline points="46,16 213.229,16"/>
+<polyline points="306.771,16 474.644,16"/>
+<rect class="hueco" x="-46" y="0" width="92" height="32"/>
+<rect class="cabecera" x="-46" y="0" width="92" height="32"/>
+<rect class="hueco" x="213.229" y="0" width="93.5424" height="32"/>
+<rect class="cabecera" x="213.229" y="0" width="93.5424" height="32"/>
+<rect class="hueco" x="474.644" y="0" width="110.712" height="32"/>
+<rect class="cabecera" x="474.644" y="0" width="110.712" height="32"/>
+<text x="0" y="21" text-anchor="middle" font-size="14" class="nombre">Linea</text>
+<text x="260" y="21" text-anchor="middle" font-size="14" class="nombre">Autobus</text>
+<text x="530" y="21" text-anchor="middle" font-size="14" class="nombre">Conductor</text>
+<text x="53" y="34" text-anchor="start" font-size="13" class="numero">1</text>
+<text x="206.229" y="34" text-anchor="end" font-size="13" class="numero">1..*</text>
+<text x="313.771" y="34" text-anchor="start" font-size="13" class="numero">0..1</text>
+<text x="467.644" y="34" text-anchor="end" font-size="13" class="numero">1..2</text>
+</svg>

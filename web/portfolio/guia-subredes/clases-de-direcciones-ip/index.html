@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clases de direcciones IP: rangos, máscaras y privadas</title>
+<meta name="description" content="Las clases A, B, C, D y E con su rango, su máscara por defecto y cuántos hosts caben. Las direcciones IP privadas y cómo saber si una IP es válida.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-subredes/clases-de-direcciones-ip/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Clases de direcciones IP: rangos, máscaras y privadas">
+<meta property="og:description" content="Las clases A, B, C, D y E con su rango, su máscara por defecto y cuántos hosts caben. Las direcciones IP privadas y cómo saber si una IP es válida.">
+<meta property="og:url" content="https://juanmarosado.com/guia-subredes/clases-de-direcciones-ip/">
+<meta property="og:image" content="https://juanmarosado.com/guia-subredes/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: subredes y VLSM paso a paso, con calculadora y ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Clases de direcciones IP: rangos, máscaras y privadas",
+      "description": "Las clases A, B, C, D y E con su rango, su máscara por defecto y cuántos hosts caben. Las direcciones IP privadas y cómo saber si una IP es válida.",
+      "image": "https://juanmarosado.com/guia-subredes/img/og.png",
+      "url": "https://juanmarosado.com/guia-subredes/clases-de-direcciones-ip/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-subredes/clases-de-direcciones-ip/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Subredes y VLSM",
+          "item": "https://juanmarosado.com/guia-subredes/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Clases de direcciones IP",
+          "item": "https://juanmarosado.com/guia-subredes/clases-de-direcciones-ip/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-subredes/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Clases de direcciones IP</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Subredes y VLSM</p>
+    <p class="lateral__subtitulo">Con calculadora y ejercicios</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-subredes/"><span class="numero">00</span><span>Qué son y pasos</span></a></li>
+      <li><a href="/guia-subredes/direccion-de-red-y-broadcast/"><span class="numero">01</span><span>Dirección de red y broadcast</span></a></li>
+      <li><a href="/guia-subredes/tabla-cidr/"><span class="numero">02</span><span>Tabla CIDR</span></a></li>
+      <li><a href="/guia-subredes/clases-de-direcciones-ip/" aria-current="page"><span class="numero">03</span><span>Clases de direcciones IP</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#tabla-de-clases">Tabla de clases</a></li>
+          <li><a href="#como-saber-la-clase-de-una-ip">Cómo saber la clase de una IP</a></li>
+          <li><a href="#direcciones-ip-privadas">Direcciones IP privadas</a></li>
+          <li><a href="#otras-direcciones-especiales">Otras direcciones especiales</a></li>
+          <li><a href="#se-le-puede-poner-esta-ip-a-un-equipo">¿Se le puede poner esta IP a un equipo?</a></li>
+          <li><a href="#se-siguen-usando-las-clases">¿Se siguen usando las clases?</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-clases">3.1 · Clase, máscara y tipo</a></li>
+          <li><a href="#ej-validas">3.2 · ¿Valen para un equipo?</a></li>
+        </ol></li>
+      <li><a href="/guia-subredes/dividir-una-red/"><span class="numero">04</span><span>Dividir una red</span></a></li>
+      <li><a href="/guia-subredes/vlsm/"><span class="numero">05</span><span>VLSM</span></a></li>
+      <li><a href="/guia-subredes/enrutamiento-estatico/"><span class="numero">06</span><span>Enrutamiento estático</span></a></li>
+      <li><a href="/guia-subredes/ipv6/"><span class="numero">07</span><span>Direcciones IPv6</span></a></li>
+      <li><a href="/guia-subredes/ejercicios-resueltos/"><span class="numero">08</span><span>Ejercicios resueltos</span></a></li>
+      <li><a href="/guia-subredes/calculadora/"><span class="numero">09</span><span>Calculadora</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-subredes/">Subredes y VLSM</a> › Clases de direcciones IP</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 3</p>
+  <h1>Clases de direcciones IP</h1>
+  <p class="entradilla">Al principio la máscara no se escribía: se sabía mirando el primer número de la IP. Esos grupos son las clases, y en los ejercicios siguen saliendo.</p>
+
+  <h2 id="tabla-de-clases">Tabla de clases</h2>
+  <div class="tabla"><table>
+    <tr><th>Clase</th><th>Primer número</th><th>En binario empieza por</th><th>Máscara por defecto</th><th>Redes</th><th>Hosts en cada red</th></tr>
+    <tr><td><b>A</b></td><td>De 1 a 126</td><td><code>0</code></td><td>255.0.0.0 (/8)</td><td>126</td><td>16.777.214</td></tr>
+    <tr><td><b>B</b></td><td>De 128 a 191</td><td><code>10</code></td><td>255.255.0.0 (/16)</td><td>16.384</td><td>65.534</td></tr>
+    <tr><td><b>C</b></td><td>De 192 a 223</td><td><code>110</code></td><td>255.255.255.0 (/24)</td><td>2.097.152</td><td>254</td></tr>
+    <tr><td><b>D</b></td><td>De 224 a 239</td><td><code>1110</code></td><td colspan="3">No tiene. Es para multicast, mensajes a un grupo de equipos</td></tr>
+    <tr><td><b>E</b></td><td>De 240 a 255</td><td><code>1111</code></td><td colspan="3">No tiene. Está reservada para pruebas</td></tr>
+  </table></div>
+  <p>El 0 y el 127 también empiezan por <code>0</code>, pero no se reparten. El 0 está reservado y el 127 es para que un equipo hable consigo mismo.</p>
+
+  <h2 id="como-saber-la-clase-de-una-ip">Cómo saber la clase de una IP</h2>
+  <p>Con la tabla basta mirar el primer número. Si te lo piden en binario, cuenta los unos que hay antes del primer cero: ninguno es clase A, uno es B, dos es C, tres es D y cuatro es E.</p>
+  <ul>
+    <li>10 es <code>00001010</code>. Empieza por cero, clase <b>A</b>.</li>
+    <li>172 es <code>10101100</code>. Un uno y un cero, clase <b>B</b>.</li>
+    <li>200 es <code>11001000</code>. Dos unos y un cero, clase <b>C</b>.</li>
+  </ul>
+
+  <h2 id="direcciones-ip-privadas">Direcciones IP privadas</h2>
+  <div class="tabla"><table>
+    <tr><th>Clase</th><th>Desde</th><th>Hasta</th><th>En CIDR</th></tr>
+    <tr><td>A</td><td>10.0.0.0</td><td>10.255.255.255</td><td>10.0.0.0/8</td></tr>
+    <tr><td>B</td><td>172.16.0.0</td><td>172.31.255.255</td><td>172.16.0.0/12</td></tr>
+    <tr><td>C</td><td>192.168.0.0</td><td>192.168.255.255</td><td>192.168.0.0/16</td></tr>
+  </table></div>
+  <p>Son las que se usan dentro de las casas y las empresas. Se pueden repetir en todas, porque no salen a Internet. Cuando un equipo quiere salir, el router cambia su IP privada por la pública. A eso se le llama NAT.</p>
+  <p>La privada de tu ordenador se ve con <code>ipconfig</code> en Windows y con <code>ip a</code> en Linux. La pública se ve en una página como <a href="https://www.whatismyip.com/" target="_blank" rel="noopener">whatismyip.com</a>.</p>
+  <div class="aviso cuidado"><strong>Con las que empiezan por 172</strong><p>Solo son privadas de la 172.16 a la 172.31. La 172.15.0.1 y la 172.32.0.1 ya son públicas.</p></div>
+
+  <h2 id="otras-direcciones-especiales">Otras direcciones especiales</h2>
+  <div class="tabla"><table>
+    <tr><th>Dirección</th><th>Qué es</th></tr>
+    <tr><td>127.0.0.1</td><td>El propio equipo, <code>localhost</code>. Si le haces ping y no contesta, el problema está en tu ordenador y no en el cable</td></tr>
+    <tr><td>0.0.0.0</td><td>Ninguna dirección todavía. En una tabla de rutas, 0.0.0.0/0 es «cualquier destino»</td></tr>
+    <tr><td>255.255.255.255</td><td>Todos los equipos de la red en la que estás</td></tr>
+    <tr><td>169.254.x.x</td><td>La que se pone un equipo solo cuando no le contesta ningún <a href="/guia-ubuntu-server/dhcp/">servidor DHCP</a></td></tr>
+  </table></div>
+
+  <h2 id="se-le-puede-poner-esta-ip-a-un-equipo">¿Se le puede poner esta IP a un equipo?</h2>
+  <p>Estas preguntas, en orden, descartan cualquier dirección mala:</p>
+  <ol>
+    <li>¿Tiene cuatro números?</li>
+    <li>¿Están los cuatro entre 0 y 255?</li>
+    <li>¿El primero es distinto de 0 y de 127?</li>
+    <li>¿El primero es menor que 224?</li>
+    <li>¿Hay algún 1 en la parte de host? Si son todo ceros, es la dirección de la red.</li>
+    <li>¿Hay algún 0 en la parte de host? Si son todo unos, es la de broadcast.</li>
+  </ol>
+  <p>Si a todo es que sí, la dirección vale. Con la máscara de su clase:</p>
+  <div class="tabla"><table>
+    <tr><th>Dirección</th><th>¿Vale?</th><th>Por qué</th></tr>
+    <tr><td>10.20.30</td><td>No</td><td>Le falta un número</td></tr>
+    <tr><td>192.168.300.5</td><td>No</td><td>300 no cabe en 8 bits</td></tr>
+    <tr><td>127.0.0.9</td><td>No</td><td>Todas las que empiezan por 127 son del propio equipo</td></tr>
+    <tr><td>224.0.0.9</td><td>No</td><td>Es de clase D</td></tr>
+    <tr><td>172.18.0.0</td><td>No</td><td>Clase B. Los dos últimos números son de host y están a 0: es la red</td></tr>
+    <tr><td>192.168.7.255</td><td>No</td><td>Clase C. El último número es de host y es todo unos: es el broadcast</td></tr>
+    <tr><td>172.18.0.255</td><td>Sí</td><td>Clase B. La parte de host es 0.255, que no es todo unos</td></tr>
+    <tr><td>10.0.255.0</td><td>Sí</td><td>Clase A. La parte de host es 0.255.0, que no es todo ceros</td></tr>
+  </table></div>
+  <p>Las dos últimas engañan. Que una IP acabe en 0 o en 255 no quiere decir nada si la parte de host es más larga que el último número.</p>
+
+  <h2 id="se-siguen-usando-las-clases">¿Se siguen usando las clases?</h2>
+  <p>Para repartir direcciones en Internet, no. Desde 1993 se usa CIDR, que permite poner cualquier máscara a cualquier red. En los ejercicios sí: si el enunciado no da la máscara, se empieza con la de su clase.</p>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-clases">
+    <h3>Ejercicio 3.1 · Clase, máscara y tipo</h3>
+    <p>Di la clase, la máscara por defecto y si es pública o privada: <b>10.4.5.6</b>, <b>172.31.200.1</b>, <b>172.40.1.1</b> y <b>200.10.20.30</b>.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <div class="tabla"><table>
+          <tr><th>Dirección</th><th>Clase</th><th>Máscara por defecto</th><th>Tipo</th></tr>
+          <tr><td>10.4.5.6</td><td>A</td><td>255.0.0.0</td><td>Privada</td></tr>
+          <tr><td>172.31.200.1</td><td>B</td><td>255.255.0.0</td><td>Privada, está en el último bloque</td></tr>
+          <tr><td>172.40.1.1</td><td>B</td><td>255.255.0.0</td><td>Pública, ya pasa de la 172.31</td></tr>
+          <tr><td>200.10.20.30</td><td>C</td><td>255.255.255.0</td><td>Pública</td></tr>
+        </table></div>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-validas">
+    <h3>Ejercicio 3.2 · ¿Valen para un equipo?</h3>
+    <p>Con la máscara de su clase: <b>150.10.0.0</b>, <b>191.255.255.254</b>, <b>223.1.1.0</b>, <b>126.255.255.255</b> y <b>1.0.0.1</b>.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ul>
+          <li><b>150.10.0.0 no.</b> Es de clase B y es la dirección de la red.</li>
+          <li><b>191.255.255.254 sí.</b> Es de clase B y es la última IP de su red. El broadcast es 191.255.255.255.</li>
+          <li><b>223.1.1.0 no.</b> Es de clase C y es la dirección de la red.</li>
+          <li><b>126.255.255.255 no.</b> Es de clase A y es el broadcast.</li>
+          <li><b>1.0.0.1 sí.</b> Es de clase A y es la primera IP de su red.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-subredes/tabla-cidr/"><small>← Anterior</small>Tabla CIDR</a>
+    <a class="siguiente" href="/guia-subredes/dividir-una-red/"><small>Siguiente →</small>Dividir una red</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Subredes y VLSM paso a paso</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

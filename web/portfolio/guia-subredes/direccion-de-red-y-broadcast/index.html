@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo calcular la dirección de red y el broadcast</title>
+<meta name="description" content="Cómo sacar la dirección de red, el broadcast, la primera IP y la última a partir de una IP y su máscara: en binario y sin pasar a binario. Con ejercicios.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-subredes/direccion-de-red-y-broadcast/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Cómo calcular la dirección de red y el broadcast">
+<meta property="og:description" content="Cómo sacar la dirección de red, el broadcast, la primera IP y la última a partir de una IP y su máscara: en binario y sin pasar a binario. Con ejercicios.">
+<meta property="og:url" content="https://juanmarosado.com/guia-subredes/direccion-de-red-y-broadcast/">
+<meta property="og:image" content="https://juanmarosado.com/guia-subredes/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: subredes y VLSM paso a paso, con calculadora y ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Cómo calcular la dirección de red y el broadcast",
+      "description": "Cómo sacar la dirección de red, el broadcast, la primera IP y la última a partir de una IP y su máscara: en binario y sin pasar a binario. Con ejercicios.",
+      "image": "https://juanmarosado.com/guia-subredes/img/og.png",
+      "url": "https://juanmarosado.com/guia-subredes/direccion-de-red-y-broadcast/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-subredes/direccion-de-red-y-broadcast/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Subredes y VLSM",
+          "item": "https://juanmarosado.com/guia-subredes/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Dirección de red y broadcast",
+          "item": "https://juanmarosado.com/guia-subredes/direccion-de-red-y-broadcast/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-subredes/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Dirección de red y broadcast</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Subredes y VLSM</p>
+    <p class="lateral__subtitulo">Con calculadora y ejercicios</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-subredes/"><span class="numero">00</span><span>Qué son y pasos</span></a></li>
+      <li><a href="/guia-subredes/direccion-de-red-y-broadcast/" aria-current="page"><span class="numero">01</span><span>Dirección de red y broadcast</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#pasar-un-numero-a-binario">Pasar un número a binario</a></li>
+          <li><a href="#que-parte-es-de-red-y-cual-de-host">Qué parte es de red y cuál de host</a></li>
+          <li><a href="#la-direccion-de-red-hacer-un-and">La dirección de red: hacer un AND</a></li>
+          <li><a href="#broadcast-primera-ip-y-ultima-ip">Broadcast, primera IP y última IP</a></li>
+          <li><a href="#el-camino-corto-sin-binario">El camino corto, sin binario</a></li>
+          <li><a href="#saber-si-dos-equipos-estan-en-la-misma-red">Saber si dos equipos están en la misma red</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-datos">1.1 · Saca todos los datos</a></li>
+          <li><a href="#ej-tercer-octeto">1.2 · Con la máscara en decimal</a></li>
+          <li><a href="#ej-puerta-de-enlace">1.3 · No sale a Internet</a></li>
+        </ol></li>
+      <li><a href="/guia-subredes/tabla-cidr/"><span class="numero">02</span><span>Tabla CIDR</span></a></li>
+      <li><a href="/guia-subredes/clases-de-direcciones-ip/"><span class="numero">03</span><span>Clases de direcciones IP</span></a></li>
+      <li><a href="/guia-subredes/dividir-una-red/"><span class="numero">04</span><span>Dividir una red</span></a></li>
+      <li><a href="/guia-subredes/vlsm/"><span class="numero">05</span><span>VLSM</span></a></li>
+      <li><a href="/guia-subredes/enrutamiento-estatico/"><span class="numero">06</span><span>Enrutamiento estático</span></a></li>
+      <li><a href="/guia-subredes/ipv6/"><span class="numero">07</span><span>Direcciones IPv6</span></a></li>
+      <li><a href="/guia-subredes/ejercicios-resueltos/"><span class="numero">08</span><span>Ejercicios resueltos</span></a></li>
+      <li><a href="/guia-subredes/calculadora/"><span class="numero">09</span><span>Calculadora</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-subredes/">Subredes y VLSM</a> › Dirección de red y broadcast</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 1</p>
+  <h1>Cómo calcular la dirección de red y el broadcast</h1>
+  <p class="entradilla">Con una IP y su máscara se saca todo lo demás: a qué red pertenece, cuál es el broadcast y qué direcciones se pueden usar. Primero va en binario, que es como se entiende, y después el camino corto.</p>
+
+  <h2 id="pasar-un-numero-a-binario">Pasar un número a binario</h2>
+  <p>Una IP son cuatro números de 8 bits, por eso se llaman octetos y van del 0 al 255. Cada bit vale el doble que el de su derecha:</p>
+  <div class="tabla"><table>
+    <tr><th>Número</th><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr>
+    <tr><td><b>77</b></td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+    <tr><td><b>192</b></td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td><b>10</b></td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+  </table></div>
+  <p>Se empieza por la izquierda y se va restando. En el 77 no cabe el 128, así que va un 0. Cabe el 64 y quedan 13. No caben el 32 ni el 16. Cabe el 8 y quedan 5, cabe el 4 y queda 1, no cabe el 2 y cabe el 1. Sale <code>01001101</code>.</p>
+  <p>Para volver a decimal se suman los que tienen un 1: 64 + 8 + 4 + 1 = 77.</p>
+  <p>Escribe siempre los 8 bits, aunque los primeros sean ceros. Si al 10 le pones solo <code>1010</code>, después no cuadra con la máscara.</p>
+
+  <h2 id="que-parte-es-de-red-y-cual-de-host">Qué parte es de red y cuál de host</h2>
+  <p>La máscara también tiene 32 bits: primero todos los unos y después todos los ceros. Los unos marcan la parte de red y los ceros, la de host. El <code>/26</code> dice que hay 26 unos, que en decimal es 255.255.255.192.</p>
+  <figure class="diagrama"><img src="/guia-subredes/img/ip-y-mascara.svg" width="684" height="149" alt="La IP 192.168.10.77 y la máscara /26 en binario, una encima de la otra: 26 bits de red y 6 de host"></figure>
+
+  <h2 id="la-direccion-de-red-hacer-un-and">La dirección de red: hacer un AND</h2>
+  <p>Se ponen la IP y la máscara una encima de la otra y se va bit a bit. Donde la máscara tiene un 1, se copia el bit de la IP. Donde tiene un 0, va un 0.</p>
+  <pre class="salida bits"><code>IP         <b>11000000.10101000.00001010.01</b>001101   192.168.10.77
+Máscara    <b>11111111.11111111.11111111.11</b>000000   255.255.255.192
+Red        <b>11000000.10101000.00001010.01</b>000000   192.168.10.64</code></pre>
+  <p>La IP 192.168.10.77/26 está en la red 192.168.10.64/26.</p>
+
+  <h2 id="broadcast-primera-ip-y-ultima-ip">Broadcast, primera IP y última IP</h2>
+  <p>La parte de red ya no se toca. Solo cambian los 6 bits de host:</p>
+  <pre class="salida bits"><code>Red        <b>11000000.10101000.00001010.01</b>000000   192.168.10.64    todo ceros
+Primera    <b>11000000.10101000.00001010.01</b>000001   192.168.10.65    ceros y un 1 al final
+Última     <b>11000000.10101000.00001010.01</b>111110   192.168.10.126   unos y un 0 al final
+Broadcast  <b>11000000.10101000.00001010.01</b>111111   192.168.10.127   todo unos</code></pre>
+  <p>De la 65 a la 126 hay 62 direcciones, lo mismo que da la fórmula: 2<sup>6</sup> − 2 = 62.</p>
+
+  <h2 id="el-camino-corto-sin-binario">El camino corto, sin binario</h2>
+  <p>Con 6 bits de host cada red ocupa 2<sup>6</sup> = 64 direcciones, así que las redes /26 empiezan en 0, 64, 128 y 192. El 77 está entre 64 y 128. Su red es la 64 y el broadcast es el número de antes de la siguiente, el 127.</p>
+  <figure class="diagrama"><img src="/guia-subredes/img/redes-de-64.svg" width="636" height="130" alt="Las cuatro redes /26 de 192.168.10.0: del 0 al 63, del 64 al 127, del 128 al 191 y del 192 al 255. La 77 cae en la segunda" loading="lazy"></figure>
+  <p>Si la máscara se queda a medias en otro número, se hace la misma cuenta en ese. Por ejemplo, con <b>172.20.150.9/20</b>:</p>
+  <ol>
+    <li>20 son 8 + 8 + 4. Los dos primeros números son de red enteros y el tercero está a medias.</li>
+    <li>En el tercero quedan 4 bits de host, y 2<sup>4</sup> = 16. Las redes van de 16 en 16: 0, 16, 32... 128, 144, 160.</li>
+    <li>El 150 está entre 144 y 160. La red es <b>172.20.144.0</b>.</li>
+    <li>El broadcast es la última dirección antes de la red siguiente: <b>172.20.159.255</b>.</li>
+  </ol>
+  <p>El rango va de 172.20.144.1 a 172.20.159.254, y caben 2<sup>12</sup> − 2 = 4094 hosts.</p>
+  <div class="aviso error"><strong>El fallo de siempre: 172.20.144.255</strong><p>Ese no es el broadcast. La red no acaba en la 144: sigue por la 145, la 146 y así hasta la 159. Con una /20, la 172.20.144.255 y la 172.20.145.0 son direcciones normales y se le pueden poner a un ordenador.</p></div>
+
+  <h2 id="saber-si-dos-equipos-estan-en-la-misma-red">Saber si dos equipos están en la misma red</h2>
+  <p>Se calcula la red de cada uno. Si es la misma, se hablan directamente. Si no, el paquete va a la puerta de enlace, que es el router.</p>
+  <div class="tabla"><table>
+    <tr><th>Equipo</th><th>Su red</th></tr>
+    <tr><td>192.168.10.77/26</td><td>192.168.10.64/26</td></tr>
+    <tr><td>192.168.10.120/26</td><td>192.168.10.64/26</td></tr>
+    <tr><td>192.168.10.130/26</td><td>192.168.10.128/26</td></tr>
+  </table></div>
+  <p>Los dos primeros se ven entre ellos. El tercero está en otra red, aunque el número se parezca, y para llegar hasta él hace falta un router.</p>
+  <p>Con la puerta de enlace pasa lo mismo: tiene que estar en la red del equipo. Si al 192.168.10.77/26 le pones la 192.168.10.1, no sale a ningún sitio, porque la 1 está en la red 192.168.10.0/26.</p>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-datos">
+    <h3>Ejercicio 1.1 · Saca todos los datos</h3>
+    <p>Calcula la red, la primera IP, la última, el broadcast y los hosts que caben con la IP <b>192.168.4.203/28</b>.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>Quedan 32 − 28 = 4 bits de host, y 2<sup>4</sup> = 16. Las redes van de 16 en 16: ... 176, 192, 208. El 203 está entre 192 y 208.</p>
+        <div class="tabla"><table>
+          <tr><th>Dato</th><th>Resultado</th></tr>
+          <tr><td>Red</td><td>192.168.4.192/28</td></tr>
+          <tr><td>Primera IP</td><td>192.168.4.193</td></tr>
+          <tr><td>Última IP</td><td>192.168.4.206</td></tr>
+          <tr><td>Broadcast</td><td>192.168.4.207</td></tr>
+          <tr><td>Hosts</td><td>2<sup>4</sup> − 2 = 14</td></tr>
+        </table></div>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-tercer-octeto">
+    <h3>Ejercicio 1.2 · Con la máscara en decimal</h3>
+    <p>Lo mismo con <b>10.77.140.9</b> y la máscara <b>255.255.248.0</b>.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>248 en binario es <code>11111000</code>. Son 8 + 8 + 5 = 21 bits de red, y en el tercer número quedan 3 de host. 2<sup>3</sup> = 8, así que las redes van de 8 en 8: ... 128, 136, 144. El 140 está entre 136 y 144.</p>
+        <div class="tabla"><table>
+          <tr><th>Dato</th><th>Resultado</th></tr>
+          <tr><td>Red</td><td>10.77.136.0/21</td></tr>
+          <tr><td>Primera IP</td><td>10.77.136.1</td></tr>
+          <tr><td>Última IP</td><td>10.77.143.254</td></tr>
+          <tr><td>Broadcast</td><td>10.77.143.255</td></tr>
+          <tr><td>Hosts</td><td>2<sup>11</sup> − 2 = 2046</td></tr>
+        </table></div>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-puerta-de-enlace">
+    <h3>Ejercicio 1.3 · No sale a Internet</h3>
+    <p>Un ordenador tiene la IP 172.16.5.100, la máscara 255.255.255.128 y la puerta de enlace 172.16.5.129. Ve la impresora de al lado, pero no tiene Internet. ¿Qué está mal?</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>La máscara es /25 y las redes empiezan en 0 y en 128. El ordenador está en la 172.16.5.0/25 y la puerta de enlace, en la 172.16.5.128/25. Como están en redes distintas, el ordenador no llega hasta el router.</p>
+        <p>La puerta de enlace tiene que ser la IP que tenga el router en esa red, entre 172.16.5.1 y 172.16.5.126.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-subredes/"><small>← Anterior</small>Qué son y pasos</a>
+    <a class="siguiente" href="/guia-subredes/tabla-cidr/"><small>Siguiente →</small>Tabla CIDR</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Subredes y VLSM paso a paso</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

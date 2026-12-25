@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-86.07 -18 589 335" width="589" height="335" role="img">
+<title>Aplicación de música: Usuario se compone de ListaReproduccion, que agrupa Canciones, y cada Cancion es de uno o varios Artistas</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .cabecera { fill: #efe6d8; }
+  .hueco { fill: #fdfcf9; }
+  .nombre { font-weight: bold; }
+  .numero { fill: #b0442a; font-weight: bold; }
+  .cursiva { font-style: italic; }
+  .aviso { stroke: #b0442a; stroke-width: 1.2; }
+</style>
+<rect x="-86.07" y="-18" width="589" height="335" style="fill: #fdfcf9; stroke: none"/>
+<polyline points="64.0075,50 295.54,50"/>
+<polyline points="390,90 390,190"/>
+<polyline points="68.07,242 300.35,242"/>
+<rect class="hueco" x="-64.0075" y="0" width="128.015" height="97.6"/>
+<rect class="cabecera" x="-64.0075" y="0" width="128.015" height="32"/>
+<line x1="-64.0075" y1="80" x2="64.0075" y2="80"/>
+<rect class="hueco" x="295.54" y="0" width="188.92" height="90"/>
+<rect class="cabecera" x="295.54" y="0" width="188.92" height="32"/>
+<line x1="295.54" y1="61" x2="484.46" y2="61"/>
+<rect class="hueco" x="300.35" y="190" width="179.3" height="109"/>
+<rect class="cabecera" x="300.35" y="190" width="179.3" height="32"/>
+<line x1="300.35" y1="270" x2="479.65" y2="270"/>
+<rect class="hueco" x="-68.07" y="190" width="136.14" height="97.6"/>
+<rect class="cabecera" x="-68.07" y="190" width="136.14" height="32"/>
+<line x1="-68.07" y1="270" x2="68.07" y2="270"/>
+<polygon class="lleno" points="64.0075,50 75.0075,56.5 86.0075,50 75.0075,43.5"/>
+<polygon class="hueco" points="390,90 383.5,101 390,112 396.5,101"/>
+<text x="0" y="21" text-anchor="middle" font-size="14" class="nombre">Usuario</text>
+<text x="-54.0075" y="50" text-anchor="start" font-size="13">- alias: String</text>
+<text x="-54.0075" y="69" text-anchor="start" font-size="13">- correo: String</text>
+<text x="390" y="21" text-anchor="middle" font-size="14" class="nombre">ListaReproduccion</text>
+<text x="305.54" y="50" text-anchor="start" font-size="13">- nombre: String</text>
+<text x="305.54" y="79" text-anchor="start" font-size="13">+ calcularDuracion(): int</text>
+<text x="390" y="211" text-anchor="middle" font-size="14" class="nombre">Cancion</text>
+<text x="310.35" y="240" text-anchor="start" font-size="13">- titulo: String</text>
+<text x="310.35" y="259" text-anchor="start" font-size="13">- segundos: int</text>
+<text x="310.35" y="288" text-anchor="start" font-size="13">+ getMinutos(): double</text>
+<text x="0" y="211" text-anchor="middle" font-size="14" class="nombre">Artista</text>
+<text x="-58.07" y="240" text-anchor="start" font-size="13">- nombre: String</text>
+<text x="-58.07" y="259" text-anchor="start" font-size="13">- pais: String</text>
+<text x="71.0075" y="68" text-anchor="start" font-size="13" class="numero">1</text>
+<text x="288.54" y="68" text-anchor="end" font-size="13" class="numero">0..*</text>
+<text x="179.774" y="41" text-anchor="middle" font-size="13">crea</text>
+<text x="401" y="109" text-anchor="start" font-size="13" class="numero">0..*</text>
+<text x="401" y="180" text-anchor="start" font-size="13" class="numero">0..*</text>
+<text x="75.07" y="260" text-anchor="start" font-size="13" class="numero">1..*</text>
+<text x="293.35" y="260" text-anchor="end" font-size="13" class="numero">1..*</text>
+<text x="184.21" y="233" text-anchor="middle" font-size="13">canta</text>
+</svg>

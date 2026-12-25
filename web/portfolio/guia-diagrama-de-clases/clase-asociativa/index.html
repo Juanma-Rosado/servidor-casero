@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase asociativa en UML: qué es y cuándo usarla</title>
+<meta name="description" content="Qué es una clase asociativa en UML, cómo se dibuja, cuándo es mejor una clase normal, cómo queda en Java y qué es una relación ternaria. Con un ejercicio.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-diagrama-de-clases/clase-asociativa/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Clase asociativa en UML: qué es y cuándo usarla">
+<meta property="og:description" content="Qué es una clase asociativa en UML, cómo se dibuja, cuándo es mejor una clase normal, cómo queda en Java y qué es una relación ternaria. Con un ejercicio.">
+<meta property="og:url" content="https://juanmarosado.com/guia-diagrama-de-clases/clase-asociativa/">
+<meta property="og:image" content="https://juanmarosado.com/guia-diagrama-de-clases/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: diagrama de clases UML, del enunciado a Java">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Clase asociativa en UML: qué es y cuándo usarla",
+      "description": "Qué es una clase asociativa en UML, cómo se dibuja, cuándo es mejor una clase normal, cómo queda en Java y qué es una relación ternaria. Con un ejercicio.",
+      "image": "https://juanmarosado.com/guia-diagrama-de-clases/img/og.png",
+      "url": "https://juanmarosado.com/guia-diagrama-de-clases/clase-asociativa/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-diagrama-de-clases/clase-asociativa/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Diagrama de clases",
+          "item": "https://juanmarosado.com/guia-diagrama-de-clases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Clase asociativa",
+          "item": "https://juanmarosado.com/guia-diagrama-de-clases/clase-asociativa/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Clase asociativa</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Diagrama de clases</p>
+    <p class="lateral__subtitulo">Del enunciado a Java</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-diagrama-de-clases/"><span class="numero">00</span><span>Símbolos y pasos</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/clases-y-visibilidad/"><span class="numero">01</span><span>Clases, atributos y métodos</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/multiplicidad/"><span class="numero">02</span><span>Asociación y multiplicidad</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/agregacion-y-composicion/"><span class="numero">03</span><span>Agregación y composición</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/herencia/"><span class="numero">04</span><span>Herencia e interfaces</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/clase-asociativa/" aria-current="page"><span class="numero">05</span><span>Clase asociativa</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#un-ejemplo-de-clase-asociativa">Un ejemplo de clase asociativa</a></li>
+          <li><a href="#cuando-es-mejor-una-clase-normal">Cuándo es mejor una clase normal</a></li>
+          <li><a href="#en-una-relacion-reflexiva">En una relación reflexiva</a></li>
+          <li><a href="#relacion-ternaria-tres-clases-a-la-vez">Relación ternaria: tres clases a la vez</a></li>
+          <li><a href="#como-queda-en-java">Cómo queda en Java</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-donde-va">5.1 · ¿Dónde va el dato?</a></li>
+        </ol></li>
+      <li><a href="/guia-diagrama-de-clases/de-entidad-relacion-a-clases/"><span class="numero">06</span><span>Del entidad-relación a clases</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/modelio/"><span class="numero">07</span><span>Modelio paso a paso</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/ejercicios-resueltos/"><span class="numero">08</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-diagrama-de-clases/">Diagrama de clases</a> › Clase asociativa</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 5</p>
+  <h1>Clase asociativa: los datos que son de la relación</h1>
+  <p class="entradilla">Hay datos que no son de una clase ni de la otra, sino de la pareja. Se guardan en una clase que cuelga de la relación con una línea discontinua.</p>
+
+  <h2 id="un-ejemplo-de-clase-asociativa">Un ejemplo de clase asociativa</h2>
+  <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/clase-asociativa.svg" width="549" height="256" alt="Clase asociativa: Suministro cuelga de la relación entre Proveedor y Producto y guarda el precio de compra y los días de entrega"></figure>
+  <p>La clínica compra el mismo producto a varios proveedores, y cada uno se lo vende a un precio. ¿Dónde se guarda ese precio?</p>
+  <ul>
+    <li>En <code>Producto</code> no puede ir, porque tiene uno distinto con cada proveedor.</li>
+    <li>En <code>Proveedor</code> tampoco, porque vende muchos productos.</li>
+    <li>Es de la pareja: el precio de <b>ese producto</b> con <b>ese proveedor</b>.</li>
+  </ul>
+  <p>Ese es el truco para reconocerla. Si para decir de quién es un dato necesitas nombrar las dos clases, va en una clase asociativa.</p>
+
+  <h2 id="cuando-es-mejor-una-clase-normal">Cuándo es mejor una clase normal</h2>
+  <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/clase-normal.svg" width="744" height="134" alt="Consulta como clase normal entre Veterinario y Mascota: una mascota puede volver a la consulta del mismo veterinario" loading="lazy"></figure>
+  <p>Un veterinario atiende a muchas mascotas y a una mascota la atienden varios veterinarios. La fecha es de la pareja, así que parece otra clase asociativa. Pero la misma mascota vuelve al mismo veterinario otro día, y entonces hay varias fechas para una sola pareja.</p>
+  <p>En ese caso, <code>Consulta</code> es una clase normal con una relación a cada lado. La regla es esta:</p>
+  <ul>
+    <li>Cada pareja sale <b>una vez</b>: clase asociativa.</li>
+    <li>La misma pareja <b>se puede repetir</b>: clase normal en medio.</li>
+  </ul>
+  <p>Los números cambian de sitio. Cada consulta es de un veterinario y de una mascota, así que junto a ellos va un <code>1</code>, y el <code>0..*</code> queda en los dos lados de <code>Consulta</code>.</p>
+
+  <h2 id="en-una-relacion-reflexiva">En una relación reflexiva</h2>
+  <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/reflexiva-asociativa.svg" width="533" height="192" alt="Asociación reflexiva de Medicamento con la clase asociativa Incompatibilidad, que guarda el efecto y la gravedad" loading="lazy"></figure>
+  <p>Hay medicamentos que no se pueden mezclar. El efecto que produce la mezcla no es de uno ni del otro, sino de los dos juntos. La clase asociativa cuelga de la línea que une <code>Medicamento</code> con él mismo.</p>
+
+  <h2 id="relacion-ternaria-tres-clases-a-la-vez">Relación ternaria: tres clases a la vez</h2>
+  <figure class="diagrama"><img src="/guia-diagrama-de-clases/img/ternaria.svg" width="541" height="324" alt="Relación ternaria entre Veterinario, Sala y Dia, con la clase asociativa Turno" loading="lazy"></figure>
+  <p>Cada día se reparten las salas de la clínica entre los veterinarios, y se apunta a qué hora entra y sale cada uno. Hacen falta los tres datos a la vez: quién, dónde y qué día. Se unen con un rombo, y la clase asociativa cuelga de él.</p>
+  <p>Para sacar los números se fijan dos y se pregunta por la tercera:</p>
+  <div class="tabla"><table>
+    <tr><th>Fijas</th><th>Preguntas</th><th>Respuesta</th><th>Se escribe junto a</th></tr>
+    <tr><td>Un veterinario y un día</td><td>¿En cuántas salas está?</td><td><code>0..1</code></td><td><code>Sala</code></td></tr>
+    <tr><td>Una sala y un día</td><td>¿Cuántos veterinarios tiene?</td><td><code>0..1</code></td><td><code>Veterinario</code></td></tr>
+    <tr><td>Un veterinario y una sala</td><td>¿Cuántos días han coincidido?</td><td><code>0..*</code></td><td><code>Dia</code></td></tr>
+  </table></div>
+  <p>Es lo mismo que en el modelo entidad-relación. Ahí lo explico con más ejemplos: <a href="/guia-entidad-relacion/relacion-ternaria/">relación ternaria</a>.</p>
+
+  <h2 id="como-queda-en-java">Cómo queda en Java</h2>
+  <p>Java no tiene clases asociativas. Se escribe una clase normal que guarda un objeto de cada lado:</p>
+  <pre data-lenguaje="java"><code>public class Suministro {
+
+  private Proveedor proveedor;
+  private Producto producto;
+  private double precioCompra;
+  private int diasEntrega;
+}</code></pre>
+  <p>Si generas el código con Modelio, los dos primeros atributos no salen. Solo escribe <code>precioCompra</code> y <code>diasEntrega</code>, y los otros hay que añadirlos a mano.</p>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-donde-va">
+    <h3>Ejercicio 5.1 · ¿Dónde va el dato?</h3>
+    <ol>
+      <li>La nota de un alumno en un módulo.</li>
+      <li>El precio de un menú, que es el mismo para todos.</li>
+      <li>El puesto en el que llega cada ciclista en cada etapa.</li>
+      <li>El día en que un usuario empieza a seguir a otro.</li>
+      <li>La hora a la que un empleado entra cada día por una de las puertas de la empresa.</li>
+    </ol>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <div class="tabla"><table>
+          <tr><th>Dato</th><th>Dónde va</th></tr>
+          <tr><td>1. Nota</td><td>Clase asociativa <code>Matricula</code>, entre <code>Alumno</code> y <code>Modulo</code></td></tr>
+          <tr><td>2. Precio del menú</td><td>Atributo de <code>Menu</code></td></tr>
+          <tr><td>3. Puesto</td><td>Clase asociativa <code>Clasificacion</code>, entre <code>Ciclista</code> y <code>Etapa</code></td></tr>
+          <tr><td>4. Día en que empieza a seguirlo</td><td>Clase asociativa <code>Seguimiento</code>, en la reflexiva de <code>Usuario</code></td></tr>
+          <tr><td>5. Hora de entrada</td><td>Clase normal <code>Fichaje</code>, entre <code>Empleado</code> y <code>Puerta</code></td></tr>
+        </table></div>
+        <p>La 5 es una clase normal porque el mismo empleado pasa por la misma puerta muchos días.</p>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-diagrama-de-clases/herencia/"><small>← Anterior</small>Herencia e interfaces</a>
+    <a class="siguiente" href="/guia-diagrama-de-clases/de-entidad-relacion-a-clases/"><small>Siguiente →</small>Del entidad-relación a clases</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Diagrama de clases UML con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

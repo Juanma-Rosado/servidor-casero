@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-64 -18 652 222" width="652" height="222" role="img">
+<title>Navegabilidad: la flecha apunta a la clase a la que se puede llegar desde la otra</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .cabecera { fill: #efe6d8; }
+  .hueco { fill: #fdfcf9; }
+  .nombre { font-weight: bold; }
+  .numero { fill: #b0442a; font-weight: bold; }
+  .cursiva { font-style: italic; }
+  .aviso { stroke: #b0442a; stroke-width: 1.2; }
+</style>
+<rect x="-64" y="-18" width="652" height="222" style="fill: #fdfcf9; stroke: none"/>
+<polyline points="46,16 242.876,16"/>
+<polyline points="46,90 242.876,90"/>
+<polyline points="46,164 242.876,164"/>
+<rect class="hueco" x="-46" y="0" width="92" height="32"/>
+<rect class="cabecera" x="-46" y="0" width="92" height="32"/>
+<rect class="hueco" x="242.876" y="0" width="94.248" height="32"/>
+<rect class="cabecera" x="242.876" y="0" width="94.248" height="32"/>
+<polyline points="231.876,22 242.876,16 231.876,10"/>
+<rect class="hueco" x="-46" y="74" width="92" height="32"/>
+<rect class="cabecera" x="-46" y="74" width="92" height="32"/>
+<rect class="hueco" x="242.876" y="74" width="94.248" height="32"/>
+<rect class="cabecera" x="242.876" y="74" width="94.248" height="32"/>
+<polyline points="57,84 46,90 57,96"/>
+<rect class="hueco" x="-46" y="148" width="92" height="32"/>
+<rect class="cabecera" x="-46" y="148" width="92" height="32"/>
+<rect class="hueco" x="242.876" y="148" width="94.248" height="32"/>
+<rect class="cabecera" x="242.876" y="148" width="94.248" height="32"/>
+<polyline points="57,158 46,164 57,170"/>
+<polyline points="231.876,170 242.876,164 231.876,158"/>
+<text x="0" y="21" text-anchor="middle" font-size="14" class="nombre">Cliente</text>
+<text x="290" y="21" text-anchor="middle" font-size="14" class="nombre">Mascota</text>
+<text x="53" y="34" text-anchor="start" font-size="13" class="numero">1</text>
+<text x="235.876" y="34" text-anchor="end" font-size="13" class="numero">1..*</text>
+<text x="360" y="21" text-anchor="start" font-size="13">El cliente conoce sus mascotas</text>
+<text x="0" y="95" text-anchor="middle" font-size="14" class="nombre">Cliente</text>
+<text x="290" y="95" text-anchor="middle" font-size="14" class="nombre">Mascota</text>
+<text x="53" y="108" text-anchor="start" font-size="13" class="numero">1</text>
+<text x="235.876" y="108" text-anchor="end" font-size="13" class="numero">1..*</text>
+<text x="360" y="95" text-anchor="start" font-size="13">La mascota conoce a su dueño</text>
+<text x="0" y="169" text-anchor="middle" font-size="14" class="nombre">Cliente</text>
+<text x="290" y="169" text-anchor="middle" font-size="14" class="nombre">Mascota</text>
+<text x="53" y="182" text-anchor="start" font-size="13" class="numero">1</text>
+<text x="235.876" y="182" text-anchor="end" font-size="13" class="numero">1..*</text>
+<text x="360" y="169" text-anchor="start" font-size="13">Se conocen los dos</text>
+</svg>

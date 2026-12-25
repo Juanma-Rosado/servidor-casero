@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VLSM paso a paso, con ejercicios resueltos</title>
+<meta name="description" content="Cómo repartir una red con VLSM y darle a cada subred la máscara que necesita. El método, un ejemplo completo con su tabla y ejercicios resueltos.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-subredes/vlsm/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="VLSM paso a paso, con ejercicios resueltos">
+<meta property="og:description" content="Cómo repartir una red con VLSM y darle a cada subred la máscara que necesita. El método, un ejemplo completo con su tabla y ejercicios resueltos.">
+<meta property="og:url" content="https://juanmarosado.com/guia-subredes/vlsm/">
+<meta property="og:image" content="https://juanmarosado.com/guia-subredes/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: subredes y VLSM paso a paso, con calculadora y ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "VLSM paso a paso, con ejercicios resueltos",
+      "description": "Cómo repartir una red con VLSM y darle a cada subred la máscara que necesita. El método, un ejemplo completo con su tabla y ejercicios resueltos.",
+      "image": "https://juanmarosado.com/guia-subredes/img/og.png",
+      "url": "https://juanmarosado.com/guia-subredes/vlsm/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-subredes/vlsm/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Subredes y VLSM",
+          "item": "https://juanmarosado.com/guia-subredes/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "VLSM",
+          "item": "https://juanmarosado.com/guia-subredes/vlsm/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-subredes/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">VLSM</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Subredes y VLSM</p>
+    <p class="lateral__subtitulo">Con calculadora y ejercicios</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-subredes/"><span class="numero">00</span><span>Qué son y pasos</span></a></li>
+      <li><a href="/guia-subredes/direccion-de-red-y-broadcast/"><span class="numero">01</span><span>Dirección de red y broadcast</span></a></li>
+      <li><a href="/guia-subredes/tabla-cidr/"><span class="numero">02</span><span>Tabla CIDR</span></a></li>
+      <li><a href="/guia-subredes/clases-de-direcciones-ip/"><span class="numero">03</span><span>Clases de direcciones IP</span></a></li>
+      <li><a href="/guia-subredes/dividir-una-red/"><span class="numero">04</span><span>Dividir una red</span></a></li>
+      <li><a href="/guia-subredes/vlsm/" aria-current="page"><span class="numero">05</span><span>VLSM</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#cuando-hace-falta">Cuándo hace falta</a></li>
+          <li><a href="#el-metodo">El método</a></li>
+          <li><a href="#el-ejemplo-subred-a-subred">El ejemplo, subred a subred</a></li>
+          <li><a href="#por-que-se-empieza-por-la-mas-grande">Por qué se empieza por la más grande</a></li>
+          <li><a href="#como-comprobar-el-reparto">Cómo comprobar el reparto</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-vlsm-instituto">5.1 · La red de un instituto</a></li>
+          <li><a href="#ej-vlsm-caben">5.2 · ¿Caben?</a></li>
+          <li><a href="#ej-vlsm-fallo">5.3 · Encuentra el fallo</a></li>
+        </ol></li>
+      <li><a href="/guia-subredes/enrutamiento-estatico/"><span class="numero">06</span><span>Enrutamiento estático</span></a></li>
+      <li><a href="/guia-subredes/ipv6/"><span class="numero">07</span><span>Direcciones IPv6</span></a></li>
+      <li><a href="/guia-subredes/ejercicios-resueltos/"><span class="numero">08</span><span>Ejercicios resueltos</span></a></li>
+      <li><a href="/guia-subredes/calculadora/"><span class="numero">09</span><span>Calculadora</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-subredes/">Subredes y VLSM</a> › VLSM</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 5</p>
+  <h1>VLSM paso a paso</h1>
+  <p class="entradilla">Con VLSM cada subred tiene la máscara que necesita. Así, de la misma red salen una subred para 110 equipos y otra de 2 para un cable entre routers. Las siglas son de <i lang="en">Variable Length Subnet Mask</i>, máscara de subred de longitud variable.</p>
+
+  <h2 id="cuando-hace-falta">Cuándo hace falta</h2>
+  <p>Una empresa tiene la red <b>192.168.10.0/24</b> y necesita esto:</p>
+  <div class="tabla"><table>
+    <tr><th>Subred</th><th>Hosts</th></tr>
+    <tr><td>Almacén</td><td>110</td></tr>
+    <tr><td>Oficinas</td><td>50</td></tr>
+    <tr><td>Tienda</td><td>25</td></tr>
+    <tr><td>Enlace 1, entre el router del almacén y el de las oficinas</td><td>2</td></tr>
+    <tr><td>Enlace 2, entre el router de las oficinas y el de la tienda</td><td>2</td></tr>
+  </table></div>
+  <p>Son 5 subredes. Si se hacen iguales salen /27, con 30 hosts cada una. En la del almacén no caben, y en cada enlace sobran 28.</p>
+
+  <h2 id="el-metodo">El método</h2>
+  <ol>
+    <li>Ordena las subredes de más hosts a menos.</li>
+    <li>Coge la primera y busca sus bits de host: el primer m con el que 2<sup>m</sup> − 2 llega a los hosts que pide.</li>
+    <li>Su máscara es 32 − m.</li>
+    <li>Ponla en la primera dirección que esté libre.</li>
+    <li>La siguiente empieza justo después de su broadcast. Vuelve al paso 2.</li>
+  </ol>
+
+  <h2 id="el-ejemplo-subred-a-subred">El ejemplo, subred a subred</h2>
+  <ul>
+    <li><b>Almacén, 110 hosts.</b> Con 7 bits caben 2<sup>7</sup> − 2 = 126. Máscara /25. Va de la 192.168.10.0 a la 192.168.10.127.</li>
+    <li><b>Oficinas, 50 hosts.</b> Con 6 bits caben 62. Máscara /26. Empieza en la 128 y acaba en la 191.</li>
+    <li><b>Tienda, 25 hosts.</b> Con 5 bits caben 30. Máscara /27. De la 192 a la 223.</li>
+    <li><b>Enlace 1, 2 hosts.</b> Con 2 bits caben 2. Máscara /30. De la 224 a la 227.</li>
+    <li><b>Enlace 2, 2 hosts.</b> Otra /30, de la 228 a la 231.</li>
+  </ul>
+  <figure class="diagrama"><img src="/guia-subredes/img/vlsm.svg" width="702" height="148" alt="La red 192.168.10.0/24 repartida: almacén /25, oficinas /26, tienda /27, dos enlaces /30 y 24 direcciones libres"></figure>
+  <div class="tabla"><table>
+    <tr><th>Subred</th><th>Piden</th><th>Caben</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
+    <tr><td>Almacén</td><td>110</td><td>126</td><td>192.168.10.0/25</td><td>192.168.10.1</td><td>192.168.10.126</td><td>192.168.10.127</td></tr>
+    <tr><td>Oficinas</td><td>50</td><td>62</td><td>192.168.10.128/26</td><td>192.168.10.129</td><td>192.168.10.190</td><td>192.168.10.191</td></tr>
+    <tr><td>Tienda</td><td>25</td><td>30</td><td>192.168.10.192/27</td><td>192.168.10.193</td><td>192.168.10.222</td><td>192.168.10.223</td></tr>
+    <tr><td>Enlace 1</td><td>2</td><td>2</td><td>192.168.10.224/30</td><td>192.168.10.225</td><td>192.168.10.226</td><td>192.168.10.227</td></tr>
+    <tr><td>Enlace 2</td><td>2</td><td>2</td><td>192.168.10.228/30</td><td>192.168.10.229</td><td>192.168.10.230</td><td>192.168.10.231</td></tr>
+  </table></div>
+  <p>Quedan 24 direcciones libres, de la 232 a la 255.</p>
+
+  <h2 id="por-que-se-empieza-por-la-mas-grande">Por qué se empieza por la más grande</h2>
+  <p>Una red no puede empezar en cualquier número: tiene que ser un múltiplo de su tamaño. Una /25 ocupa 128, así que solo puede empezar en 0 o en 128.</p>
+  <p>Si pones primero un enlace, ocupa de la 0 a la 3 y lo siguiente libre es la 4. El almacén no puede empezar ahí. Tendrías que saltar a la 128 y dejar un hueco en medio. Si empiezas por la más grande, cada subred cae justo donde acaba la anterior y lo que sobra se queda todo junto al final.</p>
+
+  <h2 id="como-comprobar-el-reparto">Cómo comprobar el reparto</h2>
+  <ul>
+    <li><b>Cada red empieza en un múltiplo de su tamaño.</b> 128 es múltiplo de 64, 192 lo es de 32, y 224 y 228 lo son de 4.</li>
+    <li><b>No se pisan.</b> El broadcast de una es el número de antes de la red siguiente.</li>
+    <li><b>La suma cabe.</b> 128 + 64 + 32 + 4 + 4 = 232, y hay 256.</li>
+  </ul>
+  <p>También puedes meter los números en la <a href="/guia-subredes/calculadora/#repartir-con-vlsm">calculadora</a> y ver si sale lo mismo.</p>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-vlsm-instituto">
+    <h3>Ejercicio 5.1 · La red de un instituto</h3>
+    <p>Con la red <b>10.10.0.0/22</b>, haz una subred para las aulas (400 hosts), otra para la wifi (200), otra para los departamentos (100), otra para secretaría (50) y tres enlaces entre routers.</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>Una /22 tiene 1024 direcciones y el tercer número va del 0 al 3. Las aulas necesitan 9 bits de host y ocupan dos números enteros, el 0 y el 1.</p>
+        <div class="tabla"><table>
+          <tr><th>Subred</th><th>Piden</th><th>Caben</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
+          <tr><td>Aulas</td><td>400</td><td>510</td><td>10.10.0.0/23</td><td>10.10.0.1</td><td>10.10.1.254</td><td>10.10.1.255</td></tr>
+          <tr><td>Wifi</td><td>200</td><td>254</td><td>10.10.2.0/24</td><td>10.10.2.1</td><td>10.10.2.254</td><td>10.10.2.255</td></tr>
+          <tr><td>Departamentos</td><td>100</td><td>126</td><td>10.10.3.0/25</td><td>10.10.3.1</td><td>10.10.3.126</td><td>10.10.3.127</td></tr>
+          <tr><td>Secretaría</td><td>50</td><td>62</td><td>10.10.3.128/26</td><td>10.10.3.129</td><td>10.10.3.190</td><td>10.10.3.191</td></tr>
+          <tr><td>Enlace 1</td><td>2</td><td>2</td><td>10.10.3.192/30</td><td>10.10.3.193</td><td>10.10.3.194</td><td>10.10.3.195</td></tr>
+          <tr><td>Enlace 2</td><td>2</td><td>2</td><td>10.10.3.196/30</td><td>10.10.3.197</td><td>10.10.3.198</td><td>10.10.3.199</td></tr>
+          <tr><td>Enlace 3</td><td>2</td><td>2</td><td>10.10.3.200/30</td><td>10.10.3.201</td><td>10.10.3.202</td><td>10.10.3.203</td></tr>
+        </table></div>
+        <p>Se ocupan 972 direcciones y quedan 52 libres.</p>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-vlsm-caben">
+    <h3>Ejercicio 5.2 · ¿Caben?</h3>
+    <p>Una empresa tiene la <b>192.168.30.0/24</b> y quiere cuatro oficinas de 60 hosts y dos enlaces. En total son 244 hosts y en la red caben 254. ¿Se puede?</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p><b>No.</b> Cada oficina necesita una /26, que ocupa 64 direcciones. Las cuatro ocupan 4 × 64 = 256, la red entera, y para los enlaces no queda ninguna.</p>
+        <p>No se suman los hosts que piden, sino lo que ocupa cada subred. Aquí hacen falta 256 + 4 + 4 = 264 direcciones, así que hay que partir de una /23.</p>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-vlsm-fallo">
+    <h3>Ejercicio 5.3 · Encuentra el fallo</h3>
+    <p>Alguien ha repartido así la <b>192.168.5.0/24</b>. Hay algo mal. Encuéntralo y corrígelo.</p>
+    <div class="tabla"><table>
+      <tr><th>Subred</th><th>Hosts</th><th>Red que ha puesto</th></tr>
+      <tr><td>Taller</td><td>60</td><td>192.168.5.0/26</td></tr>
+      <tr><td>Oficina</td><td>25</td><td>192.168.5.64/27</td></tr>
+      <tr><td>Almacén</td><td>100</td><td>192.168.5.96/25</td></tr>
+    </table></div>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>Las máscaras están bien. Lo que falla es el almacén: una /25 solo puede empezar en 0 o en 128. Si haces el AND, la 192.168.5.96/25 está dentro de la red 192.168.5.0/25, y se pisa con las otras dos.</p>
+        <p>No ha empezado por la más grande. En orden sale bien:</p>
+        <div class="tabla"><table>
+          <tr><th>Subred</th><th>Piden</th><th>Caben</th><th>Red</th><th>Primera IP</th><th>Última IP</th><th>Broadcast</th></tr>
+          <tr><td>Almacén</td><td>100</td><td>126</td><td>192.168.5.0/25</td><td>192.168.5.1</td><td>192.168.5.126</td><td>192.168.5.127</td></tr>
+          <tr><td>Taller</td><td>60</td><td>62</td><td>192.168.5.128/26</td><td>192.168.5.129</td><td>192.168.5.190</td><td>192.168.5.191</td></tr>
+          <tr><td>Oficina</td><td>25</td><td>30</td><td>192.168.5.192/27</td><td>192.168.5.193</td><td>192.168.5.222</td><td>192.168.5.223</td></tr>
+        </table></div>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-subredes/dividir-una-red/"><small>← Anterior</small>Dividir una red</a>
+    <a class="siguiente" href="/guia-subredes/enrutamiento-estatico/"><small>Siguiente →</small>Enrutamiento estático</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Subredes y VLSM paso a paso</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

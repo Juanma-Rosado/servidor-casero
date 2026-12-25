@@ -153,7 +153,7 @@ sudo nano /etc/netplan/00-installer-config.yaml</code></pre>
   <ul>
     <li><code>renderer: networkd</code> es el servicio que lleva la red en los servidores.</li>
     <li><code>enp0s3</code> es la tarjeta. Tiene que ser el nombre exacto.</li>
-    <li><code>addresses</code> es la IP con su máscara. El <code>/24</code> es lo mismo que 255.255.255.0.</li>
+    <li><code>addresses</code> es la IP con su máscara. El <code>/24</code> es lo mismo que 255.255.255.0, y las demás están en la <a href="/guia-subredes/tabla-cidr/">tabla de máscaras</a>.</li>
     <li><code>routes</code> dice que todo lo que no sea de tu red salga por el router.</li>
     <li><code>nameservers</code> son los DNS.</li>
   </ul>
@@ -671,7 +671,7 @@ systemctl status isc-dhcp-server</code></pre>
   option domain-name-servers 8.8.8.8;
 }</code></pre>
   <ul>
-    <li><code>subnet</code> es la red. Tiene que ser la misma de <code>enp0s8</code>.</li>
+    <li><code>subnet</code> es la red. Tiene que ser la misma de <code>enp0s8</code>. Se <a href="/guia-subredes/direccion-de-red-y-broadcast/">saca con la IP y la máscara</a>.</li>
     <li><code>range</code> son las direcciones que reparte: de la 10 a la 20, once en total.</li>
     <li><code>option routers</code> es la puerta de enlace que les da a los clientes, o sea, el servidor.</li>
     <li><code>option domain-name-servers</code> es el DNS.</li>

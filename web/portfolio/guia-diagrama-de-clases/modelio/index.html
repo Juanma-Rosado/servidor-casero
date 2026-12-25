@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelio: del diagrama de clases al código Java</title>
+<meta name="description" content="Tutorial de Modelio con capturas: crear el proyecto, dibujar el diagrama de clases, generar el código Java, hacer la ingeniería inversa y arreglar los errores.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-diagrama-de-clases/modelio/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Modelio: del diagrama de clases al código Java">
+<meta property="og:description" content="Tutorial de Modelio con capturas: crear el proyecto, dibujar el diagrama de clases, generar el código Java, hacer la ingeniería inversa y arreglar los errores.">
+<meta property="og:url" content="https://juanmarosado.com/guia-diagrama-de-clases/modelio/">
+<meta property="og:image" content="https://juanmarosado.com/guia-diagrama-de-clases/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: diagrama de clases UML, del enunciado a Java">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Modelio: del diagrama de clases al código Java",
+      "description": "Tutorial de Modelio con capturas: crear el proyecto, dibujar el diagrama de clases, generar el código Java, hacer la ingeniería inversa y arreglar los errores.",
+      "image": "https://juanmarosado.com/guia-diagrama-de-clases/img/og.png",
+      "url": "https://juanmarosado.com/guia-diagrama-de-clases/modelio/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-diagrama-de-clases/modelio/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Diagrama de clases",
+          "item": "https://juanmarosado.com/guia-diagrama-de-clases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Modelio paso a paso",
+          "item": "https://juanmarosado.com/guia-diagrama-de-clases/modelio/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<script src="/js/tema.js?v=20261126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Modelio paso a paso</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Diagrama de clases</p>
+    <p class="lateral__subtitulo">Del enunciado a Java</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-diagrama-de-clases/"><span class="numero">00</span><span>Símbolos y pasos</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/clases-y-visibilidad/"><span class="numero">01</span><span>Clases, atributos y métodos</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/multiplicidad/"><span class="numero">02</span><span>Asociación y multiplicidad</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/agregacion-y-composicion/"><span class="numero">03</span><span>Agregación y composición</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/herencia/"><span class="numero">04</span><span>Herencia e interfaces</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/clase-asociativa/"><span class="numero">05</span><span>Clase asociativa</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/de-entidad-relacion-a-clases/"><span class="numero">06</span><span>Del entidad-relación a clases</span></a></li>
+      <li><a href="/guia-diagrama-de-clases/modelio/" aria-current="page"><span class="numero">07</span><span>Modelio paso a paso</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#instalar-modelio">Instalar Modelio</a></li>
+          <li><a href="#dibujar-el-diagrama">Dibujar el diagrama</a></li>
+          <li><a href="#generar-el-codigo-java">Generar el código Java</a></li>
+          <li><a href="#que-sale-de-cada-relacion">Qué sale de cada relación</a></li>
+          <li><a href="#del-codigo-al-diagrama">Del código al diagrama</a></li>
+          <li><a href="#los-errores-que-salen-y-como-se-arreglan">Los errores que salen y cómo se arreglan</a></li>
+          <li><a href="#y-si-solo-quieres-dibujar">Y si solo quieres dibujar</a></li>
+        </ol></li>
+      <li><a href="/guia-diagrama-de-clases/ejercicios-resueltos/"><span class="numero">08</span><span>Ejercicios resueltos</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-diagrama-de-clases/">Diagrama de clases</a> › Modelio paso a paso</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 7</p>
+  <h1>Modelio: del diagrama de clases al código Java</h1>
+  <p class="entradilla">Modelio es gratis y, además de dibujar, escribe las clases en Java a partir del diagrama. Para que el código compile hay que cambiar un par de opciones que vienen mal puestas para clase.</p>
+  <ul class="ficha">
+    <li><b>Probado en:</b> Modelio 4.1 y Windows 11</li>
+    <li><b>En clase usamos:</b> Modelio 5.4</li>
+    <li><b>Última revisión:</b> 25 de diciembre de 2026</li>
+  </ul>
+  <p>He comparado los menús de la 4.1 con los de la 6.2, que es la última, y se llaman igual. El programa está en inglés, así que pongo los nombres como salen.</p>
+
+  <h2 id="instalar-modelio">Instalar Modelio</h2>
+  <p>Las descargas están en la <a href="https://github.com/ModelioOpenSource/Modelio/releases" target="_blank" rel="noopener">página de versiones de Modelio</a>. La 6.2 para Windows es un <code>.zip</code> de unos 400 MB: se descomprime y se abre <code>modelio.exe</code>, sin instalar nada. La 5.4 y la 4.1 llevan instalador.</p>
+
+  <h2 id="dibujar-el-diagrama">Dibujar el diagrama</h2>
+  <ol class="pasos">
+    <li><strong>Crea el proyecto</strong>
+      <p>En <b>File → Create a project...</b> escribe el nombre y marca <b>Java project</b>.</p>
+      <figure class="captura"><img src="/guia-diagrama-de-clases/img/modelio-proyecto.webp" width="434" height="342" alt="Ventana Create a project de Modelio con el nombre ClinicaVeterinaria y la casilla Java project marcada" loading="lazy"><figcaption>La casilla <b>Java project</b> es la que añade el generador de código.</figcaption></figure>
+    </li>
+    <li><strong>Crea el diagrama</strong>
+      <p>Despliega el proyecto en el árbol de la izquierda hasta llegar al paquete, que se llama como el proyecto pero en minúsculas. Botón derecho, <b>Create diagram...</b></p>
+      <figure class="captura"><img src="/guia-diagrama-de-clases/img/modelio-diagrama.webp" width="883" height="600" alt="Ventana Creation wizard de Modelio con Class diagram elegido" loading="lazy"><figcaption>Elige <b>Class diagram</b> y ponle un nombre.</figcaption></figure>
+    </li>
+    <li><strong>Añade las clases</strong>
+      <p>En la paleta <b>Class model</b>, pulsa el icono de la clase y después el sitio del diagrama donde la quieres. Los atributos y los métodos se añaden igual, pulsando dentro de la clase. El nombre, el tipo y la visibilidad se cambian abajo, en la pestaña <b>Properties</b>.</p>
+    </li>
+    <li><strong>Une las clases</strong>
+      <p>Pulsa el tipo de relación en la paleta, luego la primera clase y luego la segunda. Con la relación elegida, en <b>Properties</b> hay una columna para cada lado:</p>
+      <figure class="captura"><img src="/guia-diagrama-de-clases/img/modelio-ventana.webp" width="1343" height="851" alt="Ventana de Modelio con el árbol del proyecto, la paleta Class model, el diagrama de la clínica y la pestaña Properties con las multiplicidades" loading="lazy"><figcaption>A la izquierda, el proyecto. En medio, la paleta. Abajo, las propiedades de la relación: la columna <b>To: Mascota</b> tiene mínimo 1 y máximo *.</figcaption></figure>
+      <p><b>Multiplicity min</b> y <b>max</b> son los dos números. <b>Navigable</b> pone la flecha, <b>Role</b> es el nombre del papel y también el del atributo en Java, y <b>Association type</b> cambia el rombo.</p>
+    </li>
+  </ol>
+  <figure class="captura"><img src="/guia-diagrama-de-clases/img/modelio-relaciones.webp" width="854" height="454" alt="Diagrama exportado de Modelio con agregación, composición, clase asociativa y una interfaz" loading="lazy"><figcaption>Otras relaciones dibujadas en Modelio: agregación, composición, clase asociativa y realización.</figcaption></figure>
+  <p>Para guardar el dibujo como imagen, usa el botón <b>Save diagram in a file</b>, encima del diagrama.</p>
+
+  <h2 id="generar-el-codigo-java">Generar el código Java</h2>
+  <ol class="pasos">
+    <li><strong>Marca cada clase como Java</strong>
+      <p>Elige la clase, abre la pestaña <b>Java</b> y marca <b>Java element</b>. En la 4.1 hay que hacerlo en todas. Si marcas también el paquete, los ficheros salen con su línea <code>package</code>.</p>
+      <figure class="captura"><img src="/guia-diagrama-de-clases/img/modelio-java.webp" width="1000" height="295" alt="Pestaña Java de Modelio con la casilla Java element marcada en la clase Mascota" loading="lazy"><figcaption>La pestaña <b>Java</b>, con la clase <code>Mascota</code> elegida en el árbol. Al marcarla cambia su icono.</figcaption></figure>
+    </li>
+    <li><strong>Cambia dos opciones</strong>
+      <p>En <b>Configuration → Modules...</b> elige <b>Java Designer</b> y mira la tabla de abajo. En <b>Generation mode</b> pon <b>Release</b>, y en <b>Accessor generation</b>, <b>Never</b>. Más abajo explico qué pasa si no las cambias.</p>
+      <figure class="captura"><img src="/guia-diagrama-de-clases/img/modelio-modulos.webp" width="1007" height="748" alt="Configuración de Java Designer con Generation mode en Release y Accessor generation en Never" loading="lazy"><figcaption>Las dos opciones están en los grupos <b>General</b> y <b>Automation</b>.</figcaption></figure>
+    </li>
+    <li><strong>Genera</strong>
+      <p>Botón derecho en el paquete, <b>Java Designer → Generate</b>. Los ficheros quedan en la carpeta <code>src</code> del proyecto, dentro del espacio de trabajo de Modelio.</p>
+    </li>
+  </ol>
+  <p>Esto es lo que escribe para <code>Cliente</code>:</p>
+  <pre data-lenguaje="java"><code>import java.util.ArrayList;
+import java.util.List;
+
+public class Cliente {
+    private String dni;
+
+    private String nombre;
+
+    private String telefono;
+
+    private List&lt;Mascota&gt; mascotas = new ArrayList&lt;Mascota&gt; ();
+
+    public void cambiarTelefono(String nuevoTelefono) {
+    }
+
+    public int contarMascotas() {
+    }
+
+}</code></pre>
+  <p>Los atributos están completos y los métodos, vacíos. Lo de dentro lo pones tú.</p>
+
+  <h2 id="que-sale-de-cada-relacion">Qué sale de cada relación</h2>
+  <div class="tabla"><table>
+    <tr><th>En el diagrama</th><th>En el código</th></tr>
+    <tr><td>Navegable, con máximo 1</td><td><code>private Cliente duenio;</code></td></tr>
+    <tr><td>Navegable, con máximo *</td><td><code>private List&lt;Mascota&gt; mascotas = …</code></td></tr>
+    <tr><td>Sin navegar</td><td>Nada en ese lado</td></tr>
+    <tr><td>Agregación o composición</td><td>Lo mismo que una asociación</td></tr>
+    <tr><td>Herencia</td><td><code>extends</code></td></tr>
+    <tr><td>Interfaz</td><td><code>implements</code></td></tr>
+    <tr><td>Clase asociativa</td><td>Una clase con sus atributos, pero sin los de las dos clases que une</td></tr>
+  </table></div>
+  <p>Con las interfaces sale una pregunta, que conviene contestar con <b>Yes</b>:</p>
+  <figure class="captura"><img src="/guia-diagrama-de-clases/img/modelio-interfaz.webp" width="516" height="140" alt="Pregunta de Modelio: Update model from the interface relaciones.Facturable?" loading="lazy"><figcaption>Si contestas que sí, añade a la clase el método de la interfaz.</figcaption></figure>
+
+  <h2 id="del-codigo-al-diagrama">Del código al diagrama</h2>
+  <p>También funciona al revés, y se llama <b>ingeniería inversa</b>. Lo he probado con la interfaz y las dos clases del <a href="/guia-java/herencia/#ej-reproductor">ejercicio del reproductor</a>.</p>
+  <ol class="pasos">
+    <li><strong>Importa los ficheros</strong>
+      <p>Botón derecho en el paquete, <b>Java Designer → Reverse → Reverse Java application from sources</b>.</p>
+      <figure class="captura"><img src="/guia-diagrama-de-clases/img/modelio-inversa.webp" width="508" height="460" alt="Ventana Java Reverse de Modelio con los ficheros Cancion.java, Podcast.java y Reproducible.java marcados" loading="lazy"><figcaption>Se elige la carpeta y se marcan los ficheros.</figcaption></figure>
+    </li>
+    <li><strong>Arrastra las clases</strong>
+      <p>Aparecen en el árbol, pero no en el dibujo. Crea un diagrama y arrástralas desde el árbol. Después despliega cada clase y arrastra también sus atributos, sus métodos y sus relaciones.</p>
+      <figure class="captura"><img src="/guia-diagrama-de-clases/img/modelio-inversa-resultado.webp" width="947" height="358" alt="Diagrama creado por Modelio a partir del código: Cancion y Podcast implementan la interfaz Reproducible" loading="lazy"><figcaption>El diagrama de tres clases que ya estaban programadas.</figcaption></figure>
+    </li>
+  </ol>
+
+  <h2 id="los-errores-que-salen-y-como-se-arreglan">Los errores que salen y cómo se arreglan</h2>
+  <div class="aviso error"><strong>0 elements generated</strong>
+    <p>No crea ningún fichero. Falta marcar <b>Java element</b> en las clases. En la 4.1 no basta con marcar el paquete: probé así y siguió saliendo 0.</p>
+  </div>
+  <div class="aviso error"><strong>package com.modeliosoft.modelio.javadesigner.annotations does not exist</strong>
+    <p>El código sale lleno de líneas <code>@objid</code> y no compila. Son marcas para poder llevar al diagrama los cambios que hagas después en el código. Si no lo vas a hacer, pon <b>Generation mode</b> en <b>Release</b> y vuelve a generar.</p>
+  </div>
+  <div class="aviso error"><strong>Aparecen get y set que no has puesto</strong>
+    <p>Es <b>Accessor generation</b>, que viene en <b>Smart</b>. Con <b>Never</b> deja de hacerlo. Los que ya han salido se borran del diagrama con la tecla Supr.</p>
+  </div>
+  <div class="aviso error"><strong>missing return statement</strong>
+    <p>Un método que devuelve algo está vacío. No es un fallo de Modelio: le falta el código, que lo escribes tú.</p>
+  </div>
+  <div class="aviso error"><strong>Producto is not abstract and does not override abstract method getImporte()</strong>
+    <p>La clase implementa la interfaz, pero no tiene su método. Añádelo en el diagrama o contesta que sí a la pregunta de antes.</p>
+  </div>
+  <div class="aviso error"><strong>Type not found: String</strong>
+    <p>Sale en la ingeniería inversa. Las clases se importan igual, pero los atributos <code>String</code> se quedan sin tipo. Modelio busca las clases de Java en un fichero, <code>rt.jar</code>, que las versiones de ahora ya no traen. El programa lleva uno dentro. En <b>Configuration → Modules... → Java Designer → General</b>, cambia <b>Accessible classes (classpath)</b> por la ruta completa y repite la importación:</p>
+    <pre data-lenguaje="ruta"><code>C:\Program Files\Modelio Open Source 4.1\jre\lib\rt.jar</code></pre>
+  </div>
+  <figure class="captura"><img src="/guia-diagrama-de-clases/img/modelio-inversa-error.webp" width="546" height="460" alt="Ventana Problems de Modelio con el aviso Type not found: String repetido nueve veces" loading="lazy"><figcaption>Un aviso por cada <code>String</code> que hay en los tres ficheros.</figcaption></figure>
+
+  <h2 id="y-si-solo-quieres-dibujar">Y si solo quieres dibujar</h2>
+  <p><a href="https://app.diagrams.net/" target="_blank" rel="noopener">diagrams.net</a> funciona en el navegador, sin instalar nada, y tiene las figuras de UML. Lo malo es que no comprueba nada: te deja dibujar un diagrama que en UML no vale, y no genera código.</p>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-diagrama-de-clases/de-entidad-relacion-a-clases/"><small>← Anterior</small>Del entidad-relación a clases</a>
+    <a class="siguiente" href="/guia-diagrama-de-clases/ejercicios-resueltos/"><small>Siguiente →</small>Ejercicios resueltos</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Diagrama de clases UML con ejercicios resueltos</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/guia-subredes/">subredes y VLSM paso a paso</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

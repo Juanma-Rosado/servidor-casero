@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-124.907 -18 520 164" width="520" height="164" role="img">
+<title>Las clases Perro y Ave sin herencia: el nombre, el peso y el método pesar están repetidos</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .cabecera { fill: #efe6d8; }
+  .hueco { fill: #fdfcf9; }
+  .nombre { font-weight: bold; }
+  .numero { fill: #b0442a; font-weight: bold; }
+  .cursiva { font-style: italic; }
+  .aviso { stroke: #b0442a; stroke-width: 1.2; }
+</style>
+<rect x="-124.907" y="-18" width="520" height="164" style="fill: #fdfcf9; stroke: none"/>
+<rect class="hueco" x="-106.907" y="0" width="213.815" height="128"/>
+<rect class="cabecera" x="-106.907" y="0" width="213.815" height="32"/>
+<line x1="-106.907" y1="99" x2="106.907" y2="99"/>
+<rect class="hueco" x="163.093" y="0" width="213.815" height="128"/>
+<rect class="cabecera" x="163.093" y="0" width="213.815" height="32"/>
+<line x1="163.093" y1="99" x2="376.908" y2="99"/>
+<text x="0" y="21" text-anchor="middle" font-size="14" class="nombre">Perro</text>
+<text x="-96.9075" y="50" text-anchor="start" font-size="13">- nombre: String</text>
+<text x="-96.9075" y="69" text-anchor="start" font-size="13">- peso: double</text>
+<text x="-96.9075" y="88" text-anchor="start" font-size="13">- numChip: String</text>
+<text x="-96.9075" y="117" text-anchor="start" font-size="13">+ pesar(kilos: double): void</text>
+<text x="270" y="21" text-anchor="middle" font-size="14" class="nombre">Ave</text>
+<text x="173.093" y="50" text-anchor="start" font-size="13">- nombre: String</text>
+<text x="173.093" y="69" text-anchor="start" font-size="13">- peso: double</text>
+<text x="173.093" y="88" text-anchor="start" font-size="13">- numAnilla: String</text>
+<text x="173.093" y="117" text-anchor="start" font-size="13">+ pesar(kilos: double): void</text>
+</svg>

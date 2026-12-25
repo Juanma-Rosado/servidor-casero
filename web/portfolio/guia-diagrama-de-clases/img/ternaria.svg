@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-77.1976 -58 541 324" width="541" height="324" role="img">
+<title>Relación ternaria entre Veterinario, Sala y Dia, con la clase asociativa Turno</title>
+<style>
+  line, polyline, path { fill: none; stroke: #1f1d1a; stroke-width: 1.6; }
+  rect, polygon, circle { fill: #fdfcf9; stroke: #1f1d1a; stroke-width: 1.6; }
+  .lleno { fill: #1f1d1a; stroke: #1f1d1a; }
+  text { fill: #1f1d1a; font-family: Verdana, 'DejaVu Sans', Arial, sans-serif; }
+  .cabecera { fill: #efe6d8; }
+  .hueco { fill: #fdfcf9; }
+  .nombre { font-weight: bold; }
+  .numero { fill: #b0442a; font-weight: bold; }
+  .cursiva { font-style: italic; }
+  .aviso { stroke: #b0442a; stroke-width: 1.2; }
+</style>
+<rect x="-77.1976" y="-58" width="541" height="324" style="fill: #fdfcf9; stroke: none"/>
+<polyline points="176,78 59.1976,78"/>
+<polyline points="224,78 354,78"/>
+<polyline points="200,61 200,-8"/>
+<line x1="200" y1="95" x2="200" y2="150" stroke-dasharray="5 4"/>
+<rect class="hueco" x="-59.1976" y="62" width="118.395" height="32"/>
+<rect class="cabecera" x="-59.1976" y="62" width="118.395" height="32"/>
+<rect class="hueco" x="354" y="62" width="92" height="32"/>
+<rect class="cabecera" x="354" y="62" width="92" height="32"/>
+<rect class="hueco" x="154" y="-40" width="92" height="32"/>
+<rect class="cabecera" x="154" y="-40" width="92" height="32"/>
+<polygon class="hueco" points="176,78 200,61 224,78 200,95"/>
+<rect class="hueco" x="115.712" y="150" width="168.575" height="97.6"/>
+<rect class="cabecera" x="115.712" y="150" width="168.575" height="32"/>
+<line x1="115.712" y1="230" x2="284.288" y2="230"/>
+<text x="0" y="83" text-anchor="middle" font-size="14" class="nombre">Veterinario</text>
+<text x="400" y="83" text-anchor="middle" font-size="14" class="nombre">Sala</text>
+<text x="200" y="-19" text-anchor="middle" font-size="14" class="nombre">Dia</text>
+<text x="200" y="171" text-anchor="middle" font-size="14" class="nombre">Turno</text>
+<text x="125.712" y="200" text-anchor="start" font-size="13">- horaEntrada: String</text>
+<text x="125.712" y="219" text-anchor="start" font-size="13">- horaSalida: String</text>
+<text x="66.1976" y="96" text-anchor="start" font-size="13" class="numero">0..1</text>
+<text x="347" y="96" text-anchor="end" font-size="13" class="numero">0..1</text>
+<text x="211" y="11" text-anchor="start" font-size="13" class="numero">0..*</text>
+</svg>

@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enrutamiento estático con 3 routers: tablas y rutas</title>
+<meta name="description" content="Cómo se escriben las tablas de enrutamiento de tres routers, con la ruta por defecto, en Packet Tracer y en Linux. Y qué falla según lo que conteste el ping.">
+<!-- Google puede enseñar las capturas en grande -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://juanmarosado.com/guia-subredes/enrutamiento-estatico/">
+<!-- Color de la barra del navegador en el móvil, el mismo que el fondo -->
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Juanma Rosado">
+<meta property="og:title" content="Enrutamiento estático con 3 routers: tablas y rutas">
+<meta property="og:description" content="Cómo se escriben las tablas de enrutamiento de tres routers, con la ruta por defecto, en Packet Tracer y en Linux. Y qué falla según lo que conteste el ping.">
+<meta property="og:url" content="https://juanmarosado.com/guia-subredes/enrutamiento-estatico/">
+<meta property="og:image" content="https://juanmarosado.com/guia-subredes/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guía: subredes y VLSM paso a paso, con calculadora y ejercicios resueltos">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Datos estructurados: la página como artículo técnico y las migas de pan -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Enrutamiento estático con 3 routers: tablas y rutas",
+      "description": "Cómo se escriben las tablas de enrutamiento de tres routers, con la ruta por defecto, en Packet Tracer y en Linux. Y qué falla según lo que conteste el ping.",
+      "image": "https://juanmarosado.com/guia-subredes/img/og.png",
+      "url": "https://juanmarosado.com/guia-subredes/enrutamiento-estatico/",
+      "mainEntityOfPage": "https://juanmarosado.com/guia-subredes/enrutamiento-estatico/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "@id": "https://juanmarosado.com/#persona",
+        "name": "Juanma Rosado Trujillo",
+        "url": "https://juanmarosado.com/sobre-mi.html"
+      },
+      "publisher": {
+        "@id": "https://juanmarosado.com/#persona"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://juanmarosado.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Subredes y VLSM",
+          "item": "https://juanmarosado.com/guia-subredes/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Enrutamiento estático",
+          "item": "https://juanmarosado.com/guia-subredes/enrutamiento-estatico/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- La fuente del texto se pide antes, para que no cambie la letra al cargar -->
+<link rel="preload" href="/comun/css/fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/css/fonts.css">
+<link rel="stylesheet" href="/comun/css/guia.css?v=20261225">
+<script src="/js/tema.js?v=20261126"></script>
+<link rel="stylesheet" href="/guia-subredes/css/propio.css?v=20261225">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-movil"><button id="boton-menu" type="button" aria-expanded="false">☰ Capítulos</button><span id="titulo-movil">Enrutamiento estático</span></div>
+<div class="maqueta">
+  <aside class="lateral" aria-label="Capítulos">
+    <div class="lateral__arriba">
+      <a href="/">← Juanma Rosado</a>
+      <button type="button" class="boton-tema"></button>
+    </div>
+    <p class="lateral__titulo">Subredes y VLSM</p>
+    <p class="lateral__subtitulo">Con calculadora y ejercicios</p>
+    <ol class="indice" id="indice">
+      <li><a href="/guia-subredes/"><span class="numero">00</span><span>Qué son y pasos</span></a></li>
+      <li><a href="/guia-subredes/direccion-de-red-y-broadcast/"><span class="numero">01</span><span>Dirección de red y broadcast</span></a></li>
+      <li><a href="/guia-subredes/tabla-cidr/"><span class="numero">02</span><span>Tabla CIDR</span></a></li>
+      <li><a href="/guia-subredes/clases-de-direcciones-ip/"><span class="numero">03</span><span>Clases de direcciones IP</span></a></li>
+      <li><a href="/guia-subredes/dividir-una-red/"><span class="numero">04</span><span>Dividir una red</span></a></li>
+      <li><a href="/guia-subredes/vlsm/"><span class="numero">05</span><span>VLSM</span></a></li>
+      <li><a href="/guia-subredes/enrutamiento-estatico/" aria-current="page"><span class="numero">06</span><span>Enrutamiento estático</span></a>
+        <ol class="indice__apartados">
+          <li><a href="#la-red-del-ejemplo">La red del ejemplo</a></li>
+          <li><a href="#que-lleva-una-tabla-de-enrutamiento">Qué lleva una tabla de enrutamiento</a></li>
+          <li><a href="#las-tablas-del-ejemplo">Las tablas del ejemplo</a></li>
+          <li><a href="#ponerlas-en-packet-tracer">Ponerlas en Packet Tracer</a></li>
+          <li><a href="#ponerlas-en-linux">Ponerlas en Linux</a></li>
+          <li><a href="#que-falla-segun-lo-que-conteste-el-ping">Qué falla según lo que conteste el ping</a></li>
+          <li><a href="#rip-que-se-lo-cuenten-entre-ellos">RIP: que se lo cuenten entre ellos</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+          <li><a href="#ej-cuarto-router">6.1 · El cuarto router</a></li>
+          <li><a href="#ej-leer-ping">6.2 · ¿Qué router está mal?</a></li>
+          <li><a href="#ej-mas-concreta">6.3 · ¿Qué línea se usa?</a></li>
+        </ol></li>
+      <li><a href="/guia-subredes/ipv6/"><span class="numero">07</span><span>Direcciones IPv6</span></a></li>
+      <li><a href="/guia-subredes/ejercicios-resueltos/"><span class="numero">08</span><span>Ejercicios resueltos</span></a></li>
+      <li><a href="/guia-subredes/calculadora/"><span class="numero">09</span><span>Calculadora</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="contenido" id="contenido"><div class="hoja">
+<nav class="migas" aria-label="Dónde estás"><a href="/">Inicio</a> › <a href="/guia-subredes/">Subredes y VLSM</a> › Enrutamiento estático</nav>
+<article class="capitulo visible">
+  <p class="antetitulo">Capítulo 6</p>
+  <h1>Enrutamiento estático con tres routers</h1>
+  <p class="entradilla">Dos subredes no se ven hasta que hay un router en medio que sabe llegar a las dos. En el enrutamiento estático los caminos se escriben a mano, en la tabla de cada router.</p>
+
+  <h2 id="la-red-del-ejemplo">La red del ejemplo</h2>
+  <p>Es la empresa del <a href="/guia-subredes/vlsm/">capítulo de VLSM</a>. Cada router tiene una IP en cada red que toca:</p>
+  <figure class="diagrama"><img src="/guia-subredes/img/tres-routers.svg" width="687" height="219" alt="R1 une el almacén con el enlace 1, R2 une los dos enlaces con las oficinas y R3 une el enlace 2 con la tienda"></figure>
+  <div class="tabla"><table>
+    <tr><th>Router</th><th>En su red local</th><th>En los enlaces</th></tr>
+    <tr><td>R1</td><td>192.168.10.1/25</td><td>192.168.10.225/30</td></tr>
+    <tr><td>R2</td><td>192.168.10.129/26</td><td>192.168.10.226/30 y 192.168.10.229/30</td></tr>
+    <tr><td>R3</td><td>192.168.10.193/27</td><td>192.168.10.230/30</td></tr>
+  </table></div>
+  <p>En las redes locales le he dado al router la primera IP. Podría ser otra, pero así se encuentra rápido. Esa IP es la puerta de enlace de los ordenadores de esa red.</p>
+
+  <h2 id="que-lleva-una-tabla-de-enrutamiento">Qué lleva una tabla de enrutamiento</h2>
+  <div class="tabla"><table>
+    <tr><th>Columna</th><th>Qué dice</th></tr>
+    <tr><td>Destino y máscara</td><td>La red a la que se quiere llegar</td></tr>
+    <tr><td>Puerta de enlace o siguiente salto</td><td>A qué router se le pasa el paquete. Tiene que estar en una red que este router tenga conectada</td></tr>
+    <tr><td>Interfaz</td><td>Por qué tarjeta sale</td></tr>
+    <tr><td>Métrica</td><td>Lo que cuesta ese camino. Si hay dos, se usa el de número más bajo</td></tr>
+  </table></div>
+  <p>El router busca de lo más concreto a lo más general. Primero mira si tiene una ruta para ese equipo, después para su red y, si no, usa la ruta por defecto. Si tampoco tiene ruta por defecto, tira el paquete y avisa a quien lo mandó.</p>
+
+  <h2 id="las-tablas-del-ejemplo">Las tablas del ejemplo</h2>
+  <p>El asterisco quiere decir que esa red está conectada al equipo y no hay que pasar por nadie. <b>0.0.0.0/0</b> es la ruta por defecto: cualquier destino que no esté en la tabla.</p>
+  <h3>Un ordenador del almacén</h3>
+  <div class="tabla"><table>
+    <tr><th>Destino</th><th>Siguiente salto</th></tr>
+    <tr><td>192.168.10.0/25</td><td>*</td></tr>
+    <tr><td>0.0.0.0/0</td><td>192.168.10.1</td></tr>
+  </table></div>
+  <h3>R1</h3>
+  <div class="tabla"><table>
+    <tr><th>Destino</th><th>Siguiente salto</th><th>Para llegar a</th></tr>
+    <tr><td>192.168.10.0/25</td><td>*</td><td>Almacén</td></tr>
+    <tr><td>192.168.10.224/30</td><td>*</td><td>Enlace 1</td></tr>
+    <tr><td>0.0.0.0/0</td><td>192.168.10.226</td><td>Todo lo demás, por R2</td></tr>
+  </table></div>
+  <h3>R2</h3>
+  <div class="tabla"><table>
+    <tr><th>Destino</th><th>Siguiente salto</th><th>Para llegar a</th></tr>
+    <tr><td>192.168.10.128/26</td><td>*</td><td>Oficinas</td></tr>
+    <tr><td>192.168.10.224/30</td><td>*</td><td>Enlace 1</td></tr>
+    <tr><td>192.168.10.228/30</td><td>*</td><td>Enlace 2</td></tr>
+    <tr><td>192.168.10.0/25</td><td>192.168.10.225</td><td>Almacén, por R1</td></tr>
+    <tr><td>192.168.10.192/27</td><td>192.168.10.230</td><td>Tienda, por R3</td></tr>
+  </table></div>
+  <h3>R3</h3>
+  <div class="tabla"><table>
+    <tr><th>Destino</th><th>Siguiente salto</th><th>Para llegar a</th></tr>
+    <tr><td>192.168.10.192/27</td><td>*</td><td>Tienda</td></tr>
+    <tr><td>192.168.10.228/30</td><td>*</td><td>Enlace 2</td></tr>
+    <tr><td>0.0.0.0/0</td><td>192.168.10.229</td><td>Todo lo demás, por R2</td></tr>
+  </table></div>
+  <p>R1 y R3 están en las puntas y solo tienen una salida. Vaya donde vaya el paquete, sale por ahí, y con la ruta por defecto es suficiente. R2 está en medio y necesita una línea para cada lado.</p>
+
+  <h2 id="ponerlas-en-packet-tracer">Ponerlas en Packet Tracer</h2>
+  <ol>
+    <li>En la pestaña <b>Config</b> del router, entra en cada tarjeta, escribe la IP y la máscara y marca <b>Port Status: On</b>. Vienen apagadas.</li>
+    <li>En <b>Config → Static</b>, escribe cada ruta en <b>Network</b>, <b>Mask</b> y <b>Next Hop</b>, y pulsa <b>Add</b>.</li>
+    <li>En cada ordenador, pon de puerta de enlace la IP que tiene el router en esa red.</li>
+  </ol>
+  <p>Las redes con asterisco no se escriben, porque el router ya las conoce por sus tarjetas. En total son estas cuatro:</p>
+  <div class="tabla"><table>
+    <tr><th>Router</th><th>Network</th><th>Mask</th><th>Next Hop</th></tr>
+    <tr><td>R1</td><td>0.0.0.0</td><td>0.0.0.0</td><td>192.168.10.226</td></tr>
+    <tr><td>R2</td><td>192.168.10.0</td><td>255.255.255.128</td><td>192.168.10.225</td></tr>
+    <tr><td>R2</td><td>192.168.10.192</td><td>255.255.255.224</td><td>192.168.10.230</td></tr>
+    <tr><td>R3</td><td>0.0.0.0</td><td>0.0.0.0</td><td>192.168.10.229</td></tr>
+  </table></div>
+  <p>Al pulsar Add, en el cuadro de abajo sale la orden que habría que escribir en la consola del router. La primera de R2 es:</p>
+  <pre data-lenguaje="cisco"><code>ip route 192.168.10.0 255.255.255.128 192.168.10.225</code></pre>
+
+  <h2 id="ponerlas-en-linux">Ponerlas en Linux</h2>
+  <p>Un Linux con dos tarjetas de red también puede hacer de router. Primero hay que decirle que pase paquetes de una tarjeta a la otra, porque de fábrica no lo hace:</p>
+  <pre data-lenguaje="bash"><code>sudo sysctl -w net.ipv4.ip_forward=1</code></pre>
+  <p>Las rutas de R2 se ponen así:</p>
+  <pre data-lenguaje="bash"><code>sudo ip route add 192.168.10.0/25 via 192.168.10.225
+sudo ip route add 192.168.10.192/27 via 192.168.10.230</code></pre>
+  <p>Y la ruta por defecto de R1:</p>
+  <pre data-lenguaje="bash"><code>sudo ip route add default via 192.168.10.226</code></pre>
+  <p>Con <code>ip route</code> se ve la tabla. Esta es la de R2:</p>
+  <pre class="salida"><code>192.168.10.0/25 via 192.168.10.225 dev eth1
+192.168.10.128/26 dev eth0 proto kernel scope link src 192.168.10.129
+192.168.10.192/27 via 192.168.10.230 dev eth2
+192.168.10.224/30 dev eth1 proto kernel scope link src 192.168.10.226
+192.168.10.228/30 dev eth2 proto kernel scope link src 192.168.10.229</code></pre>
+  <p>Las que llevan <code>via</code> son las que has escrito. Las que llevan <code>scope link</code> son las de sus tarjetas, las del asterisco.</p>
+  <p>Y con <code>ip route get</code> te dice por dónde mandaría un paquete a una IP concreta:</p>
+  <pre class="salida"><code>$ <kbd>ip route get 192.168.10.200</kbd>
+192.168.10.200 via 192.168.10.230 dev eth2 src 192.168.10.229</code></pre>
+  <p>Todo esto se borra al reiniciar. Para que se quede hay que ponerlo en la configuración de red. En Ubuntu Server es <a href="/guia-ubuntu-server/ip-fija-netplan/">Netplan</a>, en el mismo apartado <code>routes</code> donde va la puerta de enlace.</p>
+  <div class="aviso error"><strong>Error: Nexthop has invalid gateway</strong><p>El siguiente salto no está en ninguna red de este router. Tiene que ser la IP del router vecino en el cable que los une, no la que tiene en su red local.</p></div>
+  <div class="aviso error"><strong>Error: Invalid prefix for given prefix length</strong><p>Has puesto la IP de un equipo en vez de la red. <code>192.168.10.200/27</code> no es una red. La suya es <code>192.168.10.192/27</code>.</p></div>
+  <div class="aviso error"><strong>No sale ningún error, pero la ruta no funciona</strong><p>Mira si se te ha olvidado la máscara. Con <code>ip route add 192.168.10.192 via ...</code>, sin el <code>/27</code>, Linux entiende que la ruta es para esa única IP.</p></div>
+
+  <h2 id="que-falla-segun-lo-que-conteste-el-ping">Qué falla según lo que conteste el ping</h2>
+  <p>Desde un ordenador del almacén se hace ping a uno de la tienda. Según qué ruta falte, sale una cosa o la otra:</p>
+  <div class="tabla"><table>
+    <tr><th>En Linux</th><th>En Windows</th><th>Qué pasa</th></tr>
+    <tr><td><code>Destination Net Unreachable</code></td><td>Red de destino inaccesible</td><td>El router que firma el mensaje no tiene ruta para ese destino. Si pone <code>From 192.168.10.226</code>, es R2</td></tr>
+    <tr><td>No sale nada: <code>100% packet loss</code></td><td>Tiempo de espera agotado para esta solicitud</td><td>El ping llega, pero la respuesta no sabe volver. Falta una ruta de vuelta. También pasa si el otro equipo tiene un firewall que no contesta</td></tr>
+    <tr><td><code>Time to live exceeded</code></td><td>TTL expirado en tránsito</td><td>Dos routers se pasan el paquete el uno al otro. Uno de los dos tiene mal el siguiente salto</td></tr>
+    <tr><td><code>Destination Host Unreachable</code></td><td>Host de destino inaccesible</td><td>Si lo firma tu propio ordenador, su puerta de enlace está mal escrita o apagada</td></tr>
+    <tr><td><code>Network is unreachable</code></td><td>Error en la transmisión. Error general</td><td>Tu ordenador no tiene puerta de enlace</td></tr>
+  </table></div>
+  <p>El más difícil es el segundo, porque nadie dice nada. Ahí sirve <code>traceroute</code>, que va enseñando los routers por los que pasa. Aquí a R3 le falta la ruta por defecto:</p>
+  <pre class="salida"><code>$ <kbd>traceroute -n 192.168.10.194</kbd>
+ 1  192.168.10.1  0.014 ms  0.002 ms  0.002 ms
+ 2  192.168.10.226  0.006 ms  0.002 ms  0.002 ms
+ 3  * * *
+ 4  * * *</code></pre>
+  <p>Contestan R1 y R2. R3 no, porque recibe el paquete y tampoco sabe volver al almacén. El fallo está en el primer router que no contesta. Con su ruta puesta, llega hasta el final:</p>
+  <pre class="salida"><code>$ <kbd>traceroute -n 192.168.10.194</kbd>
+ 1  192.168.10.1  0.014 ms  0.003 ms  0.001 ms
+ 2  192.168.10.226  0.005 ms  0.003 ms  0.002 ms
+ 3  192.168.10.230  0.005 ms  0.003 ms  0.003 ms
+ 4  192.168.10.194  0.005 ms  0.005 ms  0.003 ms</code></pre>
+  <p>En Windows es <code>tracert -d</code>. En Ubuntu Server hay que instalarlo antes con <code>sudo apt install traceroute</code>.</p>
+
+  <h2 id="rip-que-se-lo-cuenten-entre-ellos">RIP: que se lo cuenten entre ellos</h2>
+  <p>Con tres routers las tablas se escriben en un rato. Con treinta, no. En el enrutamiento dinámico cada router les cuenta a sus vecinos las redes que conoce, y las tablas se rellenan solas. El protocolo que dimos es RIP:</p>
+  <ul>
+    <li>Cada 30 segundos manda su tabla a los routers vecinos.</li>
+    <li>La métrica son los saltos, que son los routers que hay que cruzar. Gana el camino con menos.</li>
+    <li>Llega como mucho a 15 saltos. Si son 16, da la red por perdida.</li>
+    <li>La versión 1 no manda la máscara, así que con VLSM no sirve. La versión 2 sí.</li>
+  </ul>
+  <p>En Packet Tracer está en <b>Config → RIP</b>, y en cada router se añaden las redes que tiene conectadas.</p>
+  <div class="aviso cuidado"><strong>Con la red del ejemplo hace falta la versión 2</strong><p>Aquí cada subred tiene una máscara distinta, y los routers de Cisco <a href="https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_rip/configuration/15-0sy/irr-cfg-info-prot.html" target="_blank" rel="noopener">mandan la versión 1</a> si no les dices otra cosa. Se cambia en la consola del router: dentro de <code>router rip</code>, escribe <code>version 2</code>.</p></div>
+  <div class="tabla"><table>
+    <tr><th></th><th>Estático</th><th>Dinámico</th></tr>
+    <tr><td><b>Quién escribe la tabla</b></td><td>Tú, router por router</td><td>Los routers, hablando entre ellos</td></tr>
+    <tr><td><b>Si se corta un cable</b></td><td>Hay que cambiar las rutas a mano</td><td>Buscan otro camino, si lo hay</td></tr>
+    <tr><td><b>Dónde encaja</b></td><td>Redes pequeñas o con una sola salida</td><td>Redes grandes o que cambian</td></tr>
+  </table></div>
+  <p>Hay otros protocolos, como OSPF, que calcula el camino más corto, o BGP, que es el que usan los operadores entre ellos.</p>
+
+  <h2 id="ejercicios">Ejercicios</h2>
+  <section class="ejercicio" id="ej-cuarto-router">
+    <h3>Ejercicio 6.1 · El cuarto router</h3>
+    <p>La empresa abre un garaje y pone un router más, R4, conectado a R3. El enlace es la 192.168.10.232/30 y la red del garaje, la 192.168.10.240/28.</p>
+    <figure class="diagrama"><img src="/guia-subredes/img/cuarto-router.svg" width="460" height="219" alt="R3, con la tienda, unido por el enlace 192.168.10.232/30 a R4, con el garaje" loading="lazy"></figure>
+    <p>¿Qué rutas hay que añadir para que todos los ordenadores se vean?</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <div class="tabla"><table>
+          <tr><th>Router</th><th>Destino</th><th>Siguiente salto</th></tr>
+          <tr><td>R4</td><td>0.0.0.0/0</td><td>192.168.10.233</td></tr>
+          <tr><td>R3</td><td>192.168.10.240/28</td><td>192.168.10.234</td></tr>
+          <tr><td>R2</td><td>192.168.10.240/28</td><td>192.168.10.230</td></tr>
+        </table></div>
+        <p>En R1 no hay que tocar nada, porque su ruta por defecto ya manda a R2 todo lo que no conoce.</p>
+        <p>La que más se olvida es la de R2. Sin ella, la tienda y el garaje se ven, pero el almacén y las oficinas no llegan al garaje.</p>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-leer-ping">
+    <h3>Ejercicio 6.2 · ¿Qué router está mal?</h3>
+    <p>En la red de los tres routers, desde el almacén sale esto:</p>
+    <pre class="salida"><code>$ <kbd>ping -c 1 192.168.10.194</kbd>
+PING 192.168.10.194 (192.168.10.194) 56(84) bytes of data.
+From 192.168.10.226 icmp_seq=1 Destination Net Unreachable</code></pre>
+    <p>¿Qué router falla y qué línea le falta?</p>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <p>El que contesta es 192.168.10.226, que es <b>R2</b>. Le llega el paquete, pero no sabe por dónde se va a la tienda. Le falta la ruta <b>192.168.10.192/27 con siguiente salto 192.168.10.230</b>.</p>
+        <p>R1 está bien, porque el paquete ha llegado hasta R2.</p>
+      </div>
+    </details>
+  </section>
+  <section class="ejercicio" id="ej-mas-concreta">
+    <h3>Ejercicio 6.3 · ¿Qué línea se usa?</h3>
+    <p>Un router tiene esta tabla. ¿A quién le pasa un paquete para 10.20.5.1? ¿Y para 10.30.1.1? ¿Y para 8.8.8.8?</p>
+    <div class="tabla"><table>
+      <tr><th>Destino</th><th>Siguiente salto</th></tr>
+      <tr><td>10.0.0.0/8</td><td>192.168.1.2</td></tr>
+      <tr><td>10.20.0.0/16</td><td>192.168.1.3</td></tr>
+      <tr><td>0.0.0.0/0</td><td>192.168.1.1</td></tr>
+    </table></div>
+    <details class="solucion">
+      <summary>Ver mi solución</summary>
+      <div class="respuesta">
+        <ul>
+          <li><b>10.20.5.1 va a 192.168.1.3.</b> Está en las tres rutas, pero la /16 es la más concreta. No importa el orden en el que estén escritas.</li>
+          <li><b>10.30.1.1 va a 192.168.1.2.</b> Empieza por 10, pero no por 10.20.</li>
+          <li><b>8.8.8.8 va a 192.168.1.1</b>, la ruta por defecto.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+</article>
+  <nav class="paginador" aria-label="Capítulo anterior y siguiente">
+    <a href="/guia-subredes/vlsm/"><small>← Anterior</small>VLSM</a>
+    <a class="siguiente" href="/guia-subredes/ipv6/"><small>Siguiente →</small>Direcciones IPv6</a>
+  </nav>
+  <div class="pie">
+    <p class="licencia">
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" aria-label="Licencia CC BY 4.0">
+        <!-- Icono CC BY dibujado en SVG para no depender de imágenes externas -->
+        <svg viewBox="0 0 88 31" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="87" height="30" rx="3" fill="#aab2ab" stroke="#000"/>
+          <rect x="30" y="3" width="55" height="25" rx="2" fill="#000"/>
+          <circle cx="16" cy="15.5" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <text x="16" y="20" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#000">cc</text>
+          <text x="57.5" y="21" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">BY</text>
+        </svg>
+      </a>
+      <span><i>Subredes y VLSM paso a paso</i> © 2026 por Juanma Rosado Trujillo está bajo una licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>.</span>
+    </p>
+    <p>Guía de <a href="/sobre-mi.html">Juanma Rosado</a> · 1.º DAW, IES Belén (Málaga). Última revisión: 25 de diciembre de 2026.</p>
+    <p>Otras guías: <a href="/guia-java/">aprender Java desde cero</a> · <a href="/guia-html/">aprender HTML desde cero</a> · <a href="/guia-entidad-relacion/">modelo entidad-relación con ejercicios resueltos</a> · <a href="/guia-diagrama-de-clases/">diagrama de clases UML con ejercicios resueltos</a> · <a href="/guia-git/">Git y GitHub para empezar</a> · <a href="/servidor/">servidor casero con Proxmox VE</a> · <a href="/guia-dual-w11-mint/">dual boot de Windows 11 y Linux Mint</a> · <a href="/guia-active-directory/">Active Directory en Windows Server 2025</a> · <a href="/guia-ubuntu-server/">Ubuntu Server en VirtualBox</a> · <a href="/proyectos.html">Todos mis proyectos</a></p>
+  </div>
+  </div></main>
+</div>
+<script src="/js/main.js?v=20261126d"></script>
+<script src="/comun/js/guia.js?v=20261224"></script>
+</body>
+</html>

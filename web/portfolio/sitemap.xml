@@ -6,13 +6,13 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://juanmarosado.com/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://juanmarosado.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://juanmarosado.com/en/"/>
   </url>
   <url>
     <loc>https://juanmarosado.com/proyectos.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://juanmarosado.com/proyectos.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://juanmarosado.com/en/projects.html"/>
   </url>
@@ -44,6 +44,42 @@
   <url>
     <loc>https://juanmarosado.com/guia-active-directory/redirigir-carpetas-gpo/</loc>
     <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-diagrama-de-clases/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-diagrama-de-clases/clases-y-visibilidad/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-diagrama-de-clases/multiplicidad/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-diagrama-de-clases/agregacion-y-composicion/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-diagrama-de-clases/herencia/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-diagrama-de-clases/clase-asociativa/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-diagrama-de-clases/de-entidad-relacion-a-clases/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-diagrama-de-clases/modelio/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-diagrama-de-clases/ejercicios-resueltos/</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://juanmarosado.com/guia-dual-w11-mint/</loc>
@@ -186,6 +222,46 @@
     <lastmod>2026-12-24</lastmod>
   </url>
   <url>
+    <loc>https://juanmarosado.com/guia-subredes/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-subredes/direccion-de-red-y-broadcast/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-subredes/tabla-cidr/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-subredes/clases-de-direcciones-ip/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-subredes/dividir-una-red/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-subredes/vlsm/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-subredes/enrutamiento-estatico/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-subredes/ipv6/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-subredes/ejercicios-resueltos/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://juanmarosado.com/guia-subredes/calculadora/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
     <loc>https://juanmarosado.com/servidor/avisos-telegram/</loc>
     <lastmod>2026-12-24</lastmod>
   </url>
@@ -240,13 +316,13 @@
   </url>
   <url>
     <loc>https://juanmarosado.com/en/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://juanmarosado.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://juanmarosado.com/en/"/>
   </url>
   <url>
     <loc>https://juanmarosado.com/en/projects.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://juanmarosado.com/proyectos.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://juanmarosado.com/en/projects.html"/>
   </url>
